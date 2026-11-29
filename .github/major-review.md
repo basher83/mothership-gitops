@@ -25,11 +25,10 @@ cluster. Answer one question: will this update break anything?
    removed CRDs, wider RBAC, and changed Service, Ingress or port exposure.
 2. The notes require a manual step, or remove, rename or change the meaning of
    a values key that `apps/<app>/application.yaml` sets.
-3. The upgrade migrates persistent data and the migration is not additive, or
-   the app keeps state on a PVC that has no backup tier in
-   `docs/backup-storage.md`. Without a backup, a failed migration cannot be
-   rolled back by reverting Git. For a tiered PVC, the latest scheduled backup
-   stands in for the manual pre-upgrade snapshot (see that doc).
+3. The upgrade migrates persistent data (a schema or on-disk format change).
+   Reverting Git does not undo a migration, and this review cannot confirm a
+   current snapshot or backup exists, so a person takes the pre-upgrade
+   snapshot in `docs/backup-storage.md` first.
 4. You cannot establish one of the points above, for example because the notes
    are unavailable or the diff did not render. Fail closed.
 

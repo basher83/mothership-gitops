@@ -27,7 +27,7 @@ jobs:
       github.event.pull_request.user.login == 'renovate[bot]' &&
       github.event.label.name == 'major-review'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
       PR: ${{ github.event.pull_request.number }}
@@ -86,8 +86,8 @@ jobs:
           }
           if [[ "${verdict}" != "safe" ]]; then
             escalate "verdict was not safe"
-          elif ! gh pr checks "${PR}" --required --watch --fail-fast; then
-            gh pr comment "${PR}" --body "Required checks failed after a safe verdict. Escalating."
+          elif ! timeout 15m gh pr checks "${PR}" --required --watch --fail-fast; then
+            gh pr comment "${PR}" --body "Required checks failed or did not finish within 15 minutes after a safe verdict. Escalating."
             escalate "required checks failed"
           elif ! gh pr merge "${PR}" --squash --match-head-commit "${HEAD_SHA}"; then
             gh pr comment "${PR}" --body "Merge failed after a safe verdict (head moved or merge refused). Escalating."

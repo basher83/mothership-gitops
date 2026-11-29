@@ -71,7 +71,7 @@ Major Review replaces the Dependency Dashboard checkbox for majors of the
 other charts. Renovate opens the PR with the `major-review` label, and the
 `Major Review` workflow renders the chart at both revisions, has Claude Code
 apply the rubric in `.github/major-review.md` (chart diff, upgrade notes,
-values keys, data migrations against backup coverage), and comments its
+values keys, data migrations, which always escalate), and comments its
 evidence. A `safe` verdict merges the PR after the required checks pass. Any
 other outcome, including a missing `CLAUDE_CODE_OAUTH_TOKEN` secret or a failed
 run, labels the PR `needs-human` and assigns it to the operator. To rerun a
