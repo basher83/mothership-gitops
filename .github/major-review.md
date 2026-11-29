@@ -28,7 +28,8 @@ cluster. Answer one question: will this update break anything?
 3. The upgrade migrates persistent data and the migration is not additive, or
    the app keeps state on a PVC that has no backup tier in
    `docs/backup-storage.md`. Without a backup, a failed migration cannot be
-   rolled back by reverting Git.
+   rolled back by reverting Git. For a tiered PVC, the latest scheduled backup
+   stands in for the manual pre-upgrade snapshot (see that doc).
 4. You cannot establish one of the points above, for example because the notes
    are unavailable or the diff did not render. Fail closed.
 

@@ -79,11 +79,17 @@ jobs:
             echo "Major Review produced no verdict (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Escalating." > review/comment.md
           fi
           gh pr comment "${PR}" --body-file review/comment.md
-          if [[ "${verdict}" == "safe" ]]; then
-            gh pr checks "${PR}" --required --watch --fail-fast
-            gh pr merge "${PR}" --squash --match-head-commit "${HEAD_SHA}"
-          else
+          escalate() {
             gh label create needs-human --color B60205 --description "Major Review escalated this update" --force
             gh pr edit "${PR}" --add-label needs-human --add-assignee basher83
-            echo "::notice::Escalated to a human"
+            echo "::notice::Escalated to a human: $1"
+          }
+          if [[ "${verdict}" != "safe" ]]; then
+            escalate "verdict was not safe"
+          elif ! gh pr checks "${PR}" --required --watch --fail-fast; then
+            gh pr comment "${PR}" --body "Required checks failed after a safe verdict. Escalating."
+            escalate "required checks failed"
+          elif ! gh pr merge "${PR}" --squash --match-head-commit "${HEAD_SHA}"; then
+            gh pr comment "${PR}" --body "Merge failed after a safe verdict (head moved or merge refused). Escalating."
+            escalate "merge failed"
           fi
