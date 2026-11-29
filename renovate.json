@@ -47,9 +47,18 @@
       "minimumReleaseAge": "3 days"
     },
     {
-      "description": "Require approval for ArgoCD-managed chart major updates",
+      "description": "ArgoCD chart majors: open a PR for the Major Review workflow, which merges only when its review finds no risk",
       "matchManagers": ["argocd"],
       "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["!longhorn", "!external-secrets", "!argo-cd", "!radar"],
+      "addLabels": ["major-review"],
+      "automerge": false
+    },
+    {
+      "description": "Substrate, argo-cd and radar majors stay behind Dependency Dashboard approval",
+      "matchManagers": ["argocd"],
+      "matchUpdateTypes": ["major"],
+      "matchPackageNames": ["longhorn", "external-secrets", "argo-cd", "radar"],
       "dependencyDashboardApproval": true
     },
     {

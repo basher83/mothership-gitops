@@ -96,6 +96,12 @@ while IFS= read -r application_json; do
     -summary \
     "${rendered_file}"
 
+  # The Major Review workflow sets RENDER_DIR to diff renders across revisions.
+  if [[ -n "${RENDER_DIR:-}" ]]; then
+    mkdir -p "${RENDER_DIR}"
+    cp "${rendered_file}" "${RENDER_DIR}/${app_name}.yaml"
+  fi
+
   rendered_count=$((rendered_count + 1))
 done < <(
   yq eval-all -o=json -I=0 \

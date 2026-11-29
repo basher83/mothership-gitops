@@ -54,8 +54,8 @@ any range that slips in. The update policy varies by chart:
 
 | Charts | Patch | Minor | Major |
 |--------|-------|-------|-------|
-| `homarr`, `netdata`, `tailscale-operator` | Auto-merge after 3 days | Auto-merge after 3 days, own group | Dashboard approval |
-| `phoenix` | Auto-merge | Monday review group | Dashboard approval |
+| `homarr`, `netdata`, `tailscale-operator` | Auto-merge after 3 days | Auto-merge after 3 days, own group | Major Review |
+| `phoenix` | Auto-merge | Monday review group | Major Review |
 | `radar` | Review | Monday review group | Dashboard approval |
 | `longhorn`, `external-secrets` | Review | Monday review group | Dashboard approval |
 | `argo-cd` | Review | Monday review group | Dashboard approval |
@@ -66,6 +66,16 @@ couples the UI, MCP tool surface, generated ClusterRole, and SQLite storage
 behavior. The three formerly floating charts auto-merge minors in a separate
 group because Renovate only auto-merges a grouped PR when every update in it is
 auto-mergeable, so a pending reviewed minor would otherwise block them.
+
+Major Review replaces the Dependency Dashboard checkbox for majors of the
+other charts. Renovate opens the PR with the `major-review` label, and the
+`Major Review` workflow renders the chart at both revisions, has Claude Code
+apply the rubric in `.github/major-review.md` (chart diff, upgrade notes,
+values keys, data migrations against backup coverage), and comments its
+evidence. A `safe` verdict merges the PR after the required checks pass. Any
+other outcome, including a missing `CLAUDE_CODE_OAUTH_TOKEN` secret or a failed
+run, labels the PR `needs-human` and assigns it to the operator. To rerun a
+review, remove and re-add the label.
 
 For auto-synced Applications, merging the PR is the promotion step. `argo-cd`
 is the exception: merging only updates Git, and the cluster changes when the

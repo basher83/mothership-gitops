@@ -1,0 +1,89 @@
+name: Major Review
+
+# Reviews Renovate chart-major PRs (label `major-review`, set in renovate.json)
+# against .github/major-review.md. A `safe` verdict merges the PR once the
+# required checks pass; anything else, including a failed review, escalates to
+# a human. See docs/architecture.md, Chart Versioning.
+
+on:
+  pull_request:
+    # Renovate applies the label after opening the PR. To rerun a review,
+    # remove and re-add the label.
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: major-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  major-review:
+    name: Major Review
+    if: >-
+      github.event.pull_request.user.login == 'renovate[bot]' &&
+      github.event.label.name == 'major-review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR: ${{ github.event.pull_request.number }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Install Mise tools
+        uses: jdx/mise-action@236a21c3b91f5db6d4e174b348674a0f0caac06d # v5.2.9
+        with:
+          version: 2026.11.8
+          cache: true
+
+      - name: Render chart diff
+        run: |
+          mkdir -p review
+          git worktree add /tmp/base "origin/${{ github.base_ref }}"
+          (cd /tmp/base && RENDER_DIR=/tmp/render/base bash "${GITHUB_WORKSPACE}/scripts/validate-gitops.sh")
+          RENDER_DIR=/tmp/render/head bash scripts/validate-gitops.sh
+          diff -ru /tmp/render/base /tmp/render/head > review/chart.diff || true
+          wc -l review/chart.diff
+
+      - name: Review
+        id: claude
+        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_bots: renovate[bot]
+          prompt: |
+            Follow .github/major-review.md for pull request #${{ env.PR }}
+            in ${{ github.repository }}. The rendered diff is review/chart.diff.
+          claude_args: >-
+            --allowedTools "Read,Glob,Grep,WebFetch,WebSearch,Bash(gh pr view:*),Bash(gh pr diff:*)"
+            --json-schema '{"type":"object","required":["verdict","summary"],"properties":{"verdict":{"type":"string","enum":["safe","escalate"]},"summary":{"type":"string"}}}'
+
+      - name: Act on verdict
+        if: always()
+        env:
+          RESULT: ${{ steps.claude.outputs.structured_output }}
+        run: |
+          mkdir -p review
+          verdict="$(printf '%s' "${RESULT}" | jq -r '.verdict // empty' 2>/dev/null || true)"
+          printf '%s' "${RESULT}" | jq -r '.summary // empty' > review/comment.md 2>/dev/null || true
+          if [[ ! -s review/comment.md ]]; then
+            echo "Major Review produced no verdict (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Escalating." > review/comment.md
+          fi
+          gh pr comment "${PR}" --body-file review/comment.md
+          if [[ "${verdict}" == "safe" ]]; then
+            gh pr checks "${PR}" --required --watch --fail-fast
+            gh pr merge "${PR}" --squash --match-head-commit "${HEAD_SHA}"
+          else
+            gh label create needs-human --color B60205 --description "Major Review escalated this update" --force
+            gh pr edit "${PR}" --add-label needs-human --add-assignee basher83
+            echo "::notice::Escalated to a human"
+          fi

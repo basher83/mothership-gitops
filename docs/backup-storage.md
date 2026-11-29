@@ -85,7 +85,9 @@ on-disk schema (for example, a Phoenix major on its single SQLite database).
 Reverting the chart in Git does not undo a migration. Rollback means reverting
 the bump and restoring the volume from the snapshot. This matters most for
 volumes with no backup tier, such as `phoenix/phoenix-helm-data-pvc`, where
-the snapshot is the only copy.
+the snapshot is the only copy. Major Review (`docs/architecture.md`) escalates
+a data-migrating major for any PVC missing from the tier table above, so this
+step stays manual until such a volume gets a backup tier.
 
 ```bash
 VOL=$(kubectl -n <ns> get pvc <pvc> -o jsonpath='{.spec.volumeName}')
