@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:680f250cd635234cca7b1e223f0e04256751c4de18a1136bae975df0ffcc3af1",
+  "pageVersion": "sha256:61d57ae177b6d79d3ede9d117d2591ad5b840e3239f01479288e1fc148845fea",
   "claims": [
     {
       "id": "claim_f407575ce8ba4cb1b264a50e83259eea",
@@ -90,11 +90,15 @@
     },
     {
       "id": "claim_9b71f9a7969c454ea88df4af37045b72",
-      "statement": "Omni remains the primary API and lifecycle plane, while the authenticated Tailscale API server proxy is a standing secondary Kubernetes-only path whose externally managed grants require live revalidation.",
+      "statement": "Omni remains the primary Kubernetes access and lifecycle plane; the authenticated Tailscale API proxy is a standing secondary Kubernetes-only path. The checked-in proxy mode does not verify its externally managed grant/tag policy: ADR-002's policy and matching binding verification is dated 2026-07-30 and must be revalidated before recovery relies on it.",
       "evidence": [
         {
-          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L23-L71",
-          "version": "repo-lines-v1:sha256:8644381a50131256c34a8548029cf4fe036fdd45ec3ad8544c7c682d85e5d854:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwZGJjYjg1ZDNlNDQzZDQ5NzlhYzAxNWJkMDE1YmUzNjc2ODEzN2RjYjk3OGRkNmQyODViOTczM2JjMTFiMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMTU3YTZkMjc2N2ZmN2Y0MTMzZWUyNzY1MTM2N2M2ZmRmZjdhYjRmZDliYTNjYjQyNjJlMmFhNDQ5MGNjYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0NTNhNzcxNDMyMDNkMGNjODU4ZDM1OTg0NWM5NjY3Njc5YjRkODAzZTMwNTA2MGNjOGU5NTQzNmFhOWI4NTgifQ"
+          "resource": "repo://apps/tailscale-operator/application.yaml#L27-L30",
+          "version": "repo-lines-v1:sha256:0febb7ea829dd8adb405210710f1248f39ec118fc69b9082ed477aeed2f02df2:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc5OGI2OTVlY2E3YjZjNDJjNTQyNDNiNGYwNmQxNjhiNjgxOTE2ZDI3N2UwYjgyZjQwNzc3NDg2MzRlMzY5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQ3YWFmYjUwOWIxNzQxMWZmODNjN2Q4ZTgzZDg5MmRiMjk0OWJjNmIwMDAzNjc1ZDc5MjdjMDk0YjUwZjhjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZhNmFlNzFkNmMzYzIwYzMxNzc1ZWE0M2NjMTJhZDJlMGFhZjg0YjVlYjJhYjExMjcyN2IzOWE4NTI5YjVkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWU3NTI5YzA3M2ZiMjljZjdjODA1ODk2ZTU3Y2U3NzZjYTlhZGYzNmE1N2ZlZWRjZmIyNTMzNGY5NWQ1ODQ3NSJ9"
+        },
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L21-L71",
+          "version": "repo-lines-v1:sha256:531307dcfcffaeaba0ea364a90073932644e29710d683a41aa323fd70f721dc0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkM2RiYzRlN2U3Y2JlNWRkYzg5MWIwODA3MTJmNjM1MWM5NGI3MjhlYzhiZDg1NTZmNDYxMmIwNzBkMjdiNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxYTE4NmQwNGFjNGM3MzRmZWViM2VhNzU3NTc3YWY0NzQ1OTdmZTVmMDUwOWY5MjA1NDJiNTE2MDliZjFiYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0NTNhNzcxNDMyMDNkMGNjODU4ZDM1OTg0NWM5NjY3Njc5YjRkODAzZTMwNTA2MGNjOGU5NTQzNmFhOWI4NTgifQ"
         }
       ]
     },
@@ -299,10 +303,58 @@
           "version": "repo-lines-v1:sha256:329126ea6b499b5f5e4ed91459f0b14c3835b8b59657d7c206e40c640feccee5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YmE5ZTcwMTJjMWFmYmY3NmIyNGM1MzJlZTllZGM5OTE0ZTAzYWVjMGE1Y2ZmNTU5MDQ3YWNmYWFhMDJkNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YzBmZDU4MDhkYmI4MzYxNjNmNmNkYWM4NGY1ODlhYzk0ZmVkYTIzY2E4ZTU0ODdjOGRkNjJiNmMzMDU1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNTI5MWYyZTc1M2JiN2Q2YTVjOGFlYjc0MDM2MzdkNDc4MjQwMzUwNWNkODM5YmM2MDEzN2IxNGI2NDY3OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTc4ODQxYmJiYmUzOTJhMzVmOTg0ZGFhODFiYWFhNjNiNDE1ZjQ5ZGJhMDA0NmRjMGExMGUyYjBkMGEyMjcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_f288ee4e48c94f459cd3d12b03651239",
+      "statement": "ADR-002 records an autogroup:member grant to tag:k8s-operator with system:masters impersonation, giving every covered member identity cluster-admin through Kubernetes' built-in binding; this is acceptable only while every tailnet member is intended to have that authority, and must be revisited before membership or operator access expands.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L54-L84",
+          "version": "repo-lines-v1:sha256:52c4b675c91e2b984b552769bdc02dc29fceb78dad4842bbccc461a5b213f967:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhNjI1N2M3YTc4ZjYyMjdiOTFkMjhlYjg2NmVjOWE1YjE2ZDQ3ZDc4MDc0ZDU0OTFlMjBiMDhkYWM2MzM1ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NTJlNGEwZjUxYWNhZmNkNzg2NzY2MWU3ZTg4ZTVlMjJlOTExOTU3ODZkMWRjYWNlZTRhNGI3NDNmODYzMDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3424a23a596046288f9a9ce09eeefa87",
+      "statement": "The secondary Kubernetes path must be tested without disabling or demoting Omni; working Tailscale Kubernetes access does not establish Omni recovery, Talos administration, or application ingress.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L97-L106",
+          "version": "repo-lines-v1:sha256:7d58ca5de745979cd03a96ab8fa94a80016e3ffb86df85a5b0557d6674f4f61c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZjY5ZGFiYzRiYmIxZGJhZGNjYmUyMDg2MmIzZTJlYmJkYzI5YWYxMTkzMjBjMjczZjkwNWY0NTZlY2QxMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1OGIzMTQwZGRkMzI2MDUxYmM3NWYyNTE4N2U0YjJhZmJhMTNmZWI4ZDBlN2M0MTc0ZTRmZDcxY2YxOTdkN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3ZDJlYjY2MGU5NTNiNzJkNmUzMWY4ZGE0ZmNmZTY2YjNmNzk3YzhmYWVmMGJiYmU0YTYzYWQ5ODk0MjFlY2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_696eb6a71c664ed0a82d96574132e6f4",
+      "statement": "ADR-001's Omni-only deferral was superseded by accepted ADR-002 after the 2026-04-03 certificate-expiry incident blocked primary Kubernetes access for approximately two days; ADR-002 records commit 76805e5ecbd47df1d68160e19bdaba3f557f862b as the proxy adoption change, not a current live verification.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adrs/ADR-001-tailscale-api-server-proxy-deferral.md#L1-L29",
+          "version": "repo-lines-v1:sha256:c8d29e59db7106b41df00ef644ea2576790c847b217165b61a081ab32c4467bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNDZjNzQyZWRmZTM2NmY0MjkwNmFjNTIyMTE4Njk4MmQ3NGYzYTgxOGMwMzUxM2IyYWFiZTI0NTM2N2U4N2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxZjE0NGZmMGVhY2M1ZmYzZjE3YTdhYzNhZjU1N2QwOTJkZWUwMzE4MzI4ZTA1ZDQwOWViNTQzODc5ZjU1MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4NzA4YTU4YmZhZmNlZWVlNGQ5YTViMmI1NGJjNzNmYjcyZmZhOWI1MTQwZGM1ZWUwMTUxNjUyODQ0ZjhlODAifQ"
+        },
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L1-L19",
+          "version": "repo-lines-v1:sha256:fb525cb89c1a483b94bccc13716385e0aad191d2fa75b3586fdaf4e10e8e246b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMjUxMmMzMTVkZmM3MjljZTBjNzQ3YjE1Y2UxYzNhODVlYWMyNDExYTQwM2I4ZmI0ZGEwZWQ5ZGUzYTdiZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YTk4OTNiYTAzOTNiMTg5OTAwN2M4YTJlMWY0YzBhZjJiZWY5ZDhkMDMzNGUzYjM0MjQ4MWZlYzRjNmJmODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiMTU3YTZkMjc2N2ZmN2Y0MTMzZWUyNzY1MTM2N2M2ZmRmZjdhYjRmZDliYTNjYjQyNjJlMmFhNDQ5MGNjYTMifQ"
+        },
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L50-L51",
+          "version": "repo-lines-v1:sha256:443ad8d9b7cae234a39ccb4c44141dbf4cde2647c4a5d667a7a761a5d194d79d:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjYwNGVhYjYwYTY5MTM0ZjllNDdkOGYyOGRmZWRiZWVmZjliYmE4YThjYmJlMWM1NjRmZTczNjVmYmUxYTNlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRkOTdjMzY3Mzc5MDhiYzRkZTA5MGU2NzY5ZTNiYWUwZmUyNGQwMjg5OWVkZGZkMzdmZGM2OTY2NWMwNTBhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGY0ZGJmMzk2MWM3MWZiYzRhMGU0M2Y1NTZhYmYzNmZkMjRiODVlNDBjNzQwMTQ1ZGYyNzMwNmIyNmM0MzQxMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_18c636ffeb954481826a0b35640b4cb0",
+      "statement": "Kubernetes session recording, API request event recording, and an HA ProxyGroup remain deferred: no audit/compliance requirement has been identified for recording and a single proxy replica suffices for the secondary path; a demonstrated audit or availability requirement should trigger a new ADR.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L108-L115",
+          "version": "repo-lines-v1:sha256:9cbd387ce38c3110182ace7dca1779ffa6620bbd731f0d77ab62e6ed1dc146d2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJmYTliNTAyYTQ3NTkyNzQwNGRjMTg2NTVkZmM3YzFhZmY5MTFjNTJmNTZlMGRlODY3MDZkODg2YzY4MjVmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAyMTMyYzBjMGQ3NzAwZDgzYThhMjQ2MzNjYWNkMDIzZTliMDgyZWZjYWQyNzQ0NWVjOWQ4MTVmODA2OTIyMSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T09:22:19.403Z"
+    "at": "2026-11-29T16:38:31.525Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a87fb2fd21305c08a9ec08c7ebbfe693c39a29e199fbc8668956535dcf4eed00",
+  "pageVersion": "sha256:b2ca29e6bb4e4be0125dcce7aee8592c0141d0b4a90730f24e5620ff3db92a4b",
   "claims": [
     {
       "id": "claim_0f3838bdb25b47fb9ec7b54fddeb7d77",
@@ -46,7 +46,7 @@
       "evidence": [
         {
           "resource": "repo://apps/netdata/application.yaml",
-          "version": "repo-file-v1:sha256:c3d3a85b93b1e53cec213cfb8d5c9bc8976eed8df60dea7e3ff5f987a709768c"
+          "version": "repo-file-v1:sha256:57aa5abe188231222442037dee89bdcd33192b9e424abe5954b2e1b56b96ea9b"
         },
         {
           "resource": "repo://apps/netdata/externalsecret.yaml",
@@ -60,7 +60,7 @@
       "evidence": [
         {
           "resource": "repo://apps/netdata/application.yaml",
-          "version": "repo-file-v1:sha256:c3d3a85b93b1e53cec213cfb8d5c9bc8976eed8df60dea7e3ff5f987a709768c"
+          "version": "repo-file-v1:sha256:57aa5abe188231222442037dee89bdcd33192b9e424abe5954b2e1b56b96ea9b"
         }
       ]
     },
@@ -80,7 +80,7 @@
       "evidence": [
         {
           "resource": "repo://apps/phoenix/application.yaml",
-          "version": "repo-file-v1:sha256:f0da32e7091e9ed559a62d65dedc205aa36fa800da99b86cceceb700fbc1f3b6"
+          "version": "repo-file-v1:sha256:e46a65a8b2132cbd92325ca97d69da207324ec07f8b3e83e75cd90773cf276fd"
         },
         {
           "resource": "repo://docs/troubleshooting.md#L368-L394",
@@ -94,7 +94,7 @@
       "evidence": [
         {
           "resource": "repo://apps/phoenix/application.yaml",
-          "version": "repo-file-v1:sha256:f0da32e7091e9ed559a62d65dedc205aa36fa800da99b86cceceb700fbc1f3b6"
+          "version": "repo-file-v1:sha256:e46a65a8b2132cbd92325ca97d69da207324ec07f8b3e83e75cd90773cf276fd"
         },
         {
           "resource": "repo://apps/phoenix/ingress.yaml",
@@ -108,7 +108,7 @@
       "evidence": [
         {
           "resource": "repo://apps/phoenix/application.yaml",
-          "version": "repo-file-v1:sha256:f0da32e7091e9ed559a62d65dedc205aa36fa800da99b86cceceb700fbc1f3b6"
+          "version": "repo-file-v1:sha256:e46a65a8b2132cbd92325ca97d69da207324ec07f8b3e83e75cd90773cf276fd"
         },
         {
           "resource": "repo://apps/phoenix/externalsecret.yaml",
@@ -132,7 +132,7 @@
       "evidence": [
         {
           "resource": "repo://apps/phoenix/application.yaml",
-          "version": "repo-file-v1:sha256:f0da32e7091e9ed559a62d65dedc205aa36fa800da99b86cceceb700fbc1f3b6"
+          "version": "repo-file-v1:sha256:e46a65a8b2132cbd92325ca97d69da207324ec07f8b3e83e75cd90773cf276fd"
         }
       ]
     },
@@ -280,17 +280,31 @@
         },
         {
           "resource": "repo://apps/netdata/application.yaml",
-          "version": "repo-file-v1:sha256:c3d3a85b93b1e53cec213cfb8d5c9bc8976eed8df60dea7e3ff5f987a709768c"
+          "version": "repo-file-v1:sha256:57aa5abe188231222442037dee89bdcd33192b9e424abe5954b2e1b56b96ea9b"
         },
         {
           "resource": "repo://apps/phoenix/application.yaml",
-          "version": "repo-file-v1:sha256:f0da32e7091e9ed559a62d65dedc205aa36fa800da99b86cceceb700fbc1f3b6"
+          "version": "repo-file-v1:sha256:e46a65a8b2132cbd92325ca97d69da207324ec07f8b3e83e75cd90773cf276fd"
+        }
+      ]
+    },
+    {
+      "id": "claim_470bc6790d6c4732b3192a08e67777bc",
+      "statement": "The Netdata and Phoenix Applications pin Helm chart revisions 3.7.181 and 13.0.4 respectively; these targetRevision values identify charts, not application image versions, and do not by themselves establish new runtime behavior.",
+      "evidence": [
+        {
+          "resource": "repo://apps/netdata/application.yaml#L12-L19",
+          "version": "repo-lines-v1:sha256:7179c47ae0a7648a66531727333fed61f5913ea2a3714546f5838cfc6a746168:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNjNjUwNTI5YzNlM2ZkMzMyMDY0Nzg0Y2VmZWQwNWYwODI4ZTgyZDljYTBjZGZiNjliYjBhZDgyODZkYjIzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWZiYWYzODk0NjgyYWQ4ZDlkMjE2NjY4ZjFkOTY3OGU0MWI5ZjgzZGQ0OTJmOTQ3ODBhMzdjYTMzMGM3NTdjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2YmVlMzkxYTYwNTdiM2MwMTQwN2Q0NzJjODI3NDQzOGY0MzBlMDY1ODgxNGY5MDExZmM1ZGI3MTRlNmQ0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGExNTM2NTMxM2E2YWJhYmJiNzg1ODk5MmZkMTBlYmJhMWFiOGVkZWZhNzJiYmI0MDRjOTllNjU1YmQyYmZiOCJ9"
+        },
+        {
+          "resource": "repo://apps/phoenix/application.yaml#L12-L17",
+          "version": "repo-lines-v1:sha256:1c4fd7ea8ba4465a4e4b7c55cc8187bf3296201b3f990e5f839427d80aa328db:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNjNjUwNTI5YzNlM2ZkMzMyMDY0Nzg0Y2VmZWQwNWYwODI4ZTgyZDljYTBjZGZiNjliYjBhZDgyODZkYjIzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU5MDFmYTY4M2RiMjA2MWQ2NTY1YTZmZjc4M2RiZWY4NDMzNDhlZGFlYjJlZjUyNzBiYTBjZDNiMDA3YmVhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2YmVlMzkxYTYwNTdiM2MwMTQwN2Q0NzJjODI3NDQzOGY0MzBlMDY1ODgxNGY5MDExZmM1ZGI3MTRlNmQ0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQwOTVhYjVhZjkxMmRhMGExMzIwMWE0OGY5NzI0NzRkYjI1MGZlMWZlY2EyNDZkYTA1YTQwNWEzZGQ2Yzg3NiJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T09:22:19.403Z"
+    "at": "2026-11-29T16:38:31.525Z"
   }
 }

@@ -5,7 +5,7 @@ description: Runtime state, secrets, network dependencies, and upgrade hazards f
 tags: [architecture, workloads, observability, secrets, llm, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-11T09:22:19.403Z
+    at: 2026-11-29T16:38:31.525Z
 sources:
   - id: openwiki-source-cb5eccfa5885c550d7c54c72
     resource: repo://apps/anthropic-oauth-proxy.yaml
@@ -37,12 +37,14 @@ sources:
     resource: repo://scripts/validate-gitops.sh
   - id: openwiki-source-b4432958d311f87ee678cc22
     resource: repo://specs/oauth-proxy-boundary-remediation.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-11T09:22:19.403Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
 ---
 
 # Dashboard, telemetry, and LLM workload contracts
 
 These workloads depend on more than their Helm revisions: persistent application state, ESO-owned keys, Tailscale routing, and cross-repository promotion all affect safe changes. Homarr, Netdata, and Phoenix have automated prune/self-heal; the proxy has a deliberate manual sync gate. See [application changes](../workflows/application-changes.md) for the broader promotion workflow.
+
+The current manifests pin the Netdata chart to `3.7.181` and the Phoenix chart to `13.0.4`. These are **chart revisions**, not application image versions or evidence of changed runtime behavior. Recheck rendered resources and the actual running image when evaluating release-specific behavior; the historical Phoenix timeout diagnosis below remains scoped to its observed release and date.
 
 ## Homarr: preserve the database and its encryption identity
 

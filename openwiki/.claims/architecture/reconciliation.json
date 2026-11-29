@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4f0fc9631968ebe1dd28a42407a3822cad20448b0fbb85d0f0102cf6c0cdf958",
+  "pageVersion": "sha256:39114e744fd7617f411f918c6e6ddf04de62a38737017260fd8d508f712d93e2",
   "claims": [
     {
       "id": "claim_b325b483778a4d16b64f7877bff199e1",
@@ -48,7 +48,7 @@
         },
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:dabfb590a9c5ada753c8d1e49498c07a23bb4311e7656cdde96f4a371fa58a17"
+          "version": "repo-file-v1:sha256:914979cf7d06fa1aa7d7983313c538ed883c3f5d5b8b11262f60f474b740ed25"
         }
       ]
     },
@@ -84,7 +84,7 @@
         },
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:dabfb590a9c5ada753c8d1e49498c07a23bb4311e7656cdde96f4a371fa58a17"
+          "version": "repo-file-v1:sha256:914979cf7d06fa1aa7d7983313c538ed883c3f5d5b8b11262f60f474b740ed25"
         },
         {
           "resource": "repo://apps/tailscale-operator/coredns-patch.yaml",
@@ -228,7 +228,7 @@
         },
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:dabfb590a9c5ada753c8d1e49498c07a23bb4311e7656cdde96f4a371fa58a17"
+          "version": "repo-file-v1:sha256:914979cf7d06fa1aa7d7983313c538ed883c3f5d5b8b11262f60f474b740ed25"
         },
         {
           "resource": "repo://apps/tailscale-operator/externalsecret.yaml",
@@ -349,10 +349,38 @@
           "version": "repo-lines-v1:sha256:21e03ea2f3a54b36b0832510696beb788ff14091ac7538e276ebde1e87859e0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4Y2VkM2VlMWZiNDIyY2UwZjEwNGIzYjk3YzcyZDMxNDI0OTNlZGYzMmE0MWQ3ZWQ1MTVlMTc1NzljMGFmYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDU2NWUzNmFkNjY4YWRjMGNiMzk3Y2M1ODQ5MmRlOGU1ZTY1YTZkZTRlOWU3ODk1ZTgxM2Q4NTI2MGQ2NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkZjY4NjA0ZDYzY2VhZTdiYTJlNzMzMzc2Mjg5NjNiODk0YTE3YmI2OGM3ZmE4N2RlZmExZTRjYjMzZWUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMjEwNTYwNTYwYTI2ODMwNWI2NTJmOWQwODJlMWU5NGRjYTQwMTJkYWFhYTU0N2QzMDU1ZTYwMDc5MWEwY2EifQ"
         }
       ]
+    },
+    {
+      "id": "claim_123c12a957cc47369674ec65726ad7c8",
+      "statement": "The nested tailscale-operator-helm Application pins the tailscale-operator chart to 1.104.7 and explicitly enables automated prune and self-heal with CreateNamespace=true, ServerSideApply=true, and RespectIgnoreDifferences=true; it has no manual sync gate.",
+      "evidence": [
+        {
+          "resource": "repo://apps/tailscale-operator/application.yaml#L3-L49",
+          "version": "repo-lines-v1:sha256:278d4eac8415ee381487a83ea3af41d90f44a3ec6b8908d65eef02d134e7f79b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZGQ2ZjNmYjFhYzFkYTljMTA5YTBjNTcyNzg4NDE0ZDNmMTMwMGI5OGM5NGRiMjUxOGMwYzY4Nzg2OTllNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MWZlOWJhMjRlNTc3ZWRhOGJkM2Y0NzcxZDg0NTQwOGNhZjMwZGY3NmM5ZTJhYWRkYzUwNmJhOTEyNTJhZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlZjBjZjU5MTk3N2Y0ZTcxMmI3ZTU2ODZjNmJjMjBkNmEyYjYwN2UwMzU2MGQwMzE5Nzc4ZjZkMDRhOTI3ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8554f161d1cb44ca8a67fd924fc98f08",
+      "statement": "Tailscale's chart values reference operator-oauth through oauth.clientId.existingSecret key client_id and oauth.clientSecret.existingSecret key client_secret; the parent's ExternalSecret materializes those keys from Infisical CLIENT_ID and CLIENT_SECRET.",
+      "evidence": [
+        {
+          "resource": "repo://apps/external-secrets/clustersecretstore.yaml#L9-L33",
+          "version": "repo-lines-v1:sha256:66733b171574aedd37a8684b3f503c7ec286ccb1b9a542f51201e7d515de0f1a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjYTlhZjRjMDU1ZTJiZjE5YzY0YWNmMjMyZWQzZDEzODc2NzY2Y2NjOTliNDQzMzc5N2Y3OWNkNjNhYmExZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzOTQ4MDMxYmI4ZTJmMTA3ZjQ1YTMwNTkyMjM4ZGUyYzgzYjg4NjYxYTRjN2ZkZmRhOGNmOWJhMjI3NjRlOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmZWMyZjFkNmY3YmUxZTQyNjdmMGRlMjk1ZGUwMWNlN2UwZmQxNzIxYzgxZGFmYzliOWRiZTQwNDhhZmMwY2QifQ"
+        },
+        {
+          "resource": "repo://apps/tailscale-operator/application.yaml#L16-L26",
+          "version": "repo-lines-v1:sha256:89bf3241d14996325101ddfc591d1bc4d849e17a87a661da3457b1ba355f1dfb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1ZmM5YTY5NDFlNDQ4MDEwMmMyNjk1ZDE5MDY4OTYzNDg1YzAxOTA2MzljYzY2YzVlZDkxMDY1Y2MxM2JkZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhNDVhYWRiNzU5MWM4OTg4YWE5NjJkZDJkNWNiYjIyM2RhOWQ3Yjg3OTZjZTcwMDYxZmM3NWE2ZTQ5MjNmYmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3YjhmYTM1OTI0ODRlOGFkNmRlOWM3MWI5ZDRmYmY4ZGIxODA1MDVjMjJhOWI1YWM0YjMxNDExYTJhODUxNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2OWRkY2ZjNjdiYjExNWNhY2M2YmIwNTA2ZWE5NjNhYzA4OTljNWMwZDI4YzcxYjNiMDFmMDM5NjJiN2FlMzAifQ"
+        },
+        {
+          "resource": "repo://apps/tailscale-operator/externalsecret.yaml#L11-L25",
+          "version": "repo-lines-v1:sha256:101062670fbe988a9712e27f16b297069bedd86ebc1342447d19c50028048af3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTFlNTFjZTUzOGVmMTIwZWUyMGNiZGY5NDE1OGJhY2UxY2MxMTc5MDZmODY0ZmVkMmQ5NGUzNzExMGNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ODVhOWUyYmEwZWIyMzQzYWJhOGUyMGU4ZjI5YjUzMzNhZDkyZWNmZDE5NjM2MjRjY2QyNDZkMzNkNjExZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxYWVmZmY0ZGRhNzczMjM4MGM5ZGNjY2UzNmQxNzJjZGQ1OTBiMWFmMzQwMDE1NmM0ZGU5NjczZmNhM2U4MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T09:22:19.403Z"
+    "at": "2026-11-29T16:38:31.525Z"
   }
 }
