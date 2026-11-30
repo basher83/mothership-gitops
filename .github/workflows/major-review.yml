@@ -19,16 +19,19 @@ permissions:
   # The Tailscale action authenticates with GitHub OIDC (`audience`).
   id-token: write
 
-concurrency:
-  group: major-review-${{ github.event.pull_request.number }}
-  cancel-in-progress: false
-
 jobs:
   major-review:
     name: Major Review
     if: >-
       github.event.pull_request.user.login == 'renovate[bot]' &&
       github.event.label.name == 'major-review'
+    # Job-level, so only the run for the `major-review` label joins the
+    # group. At workflow level, the runs for Renovate's other labels (added
+    # in the same second) queued behind it and replaced it as the pending
+    # run, so the review was cancelled and the others were skipped (#124).
+    concurrency:
+      group: major-review-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
