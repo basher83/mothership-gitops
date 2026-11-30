@@ -77,6 +77,11 @@ other outcome, including a missing `CLAUDE_CODE_OAUTH_TOKEN` secret or a failed
 run, labels the PR `needs-human` and assigns it to the operator. To rerun a
 review, remove and re-add the label.
 
+The reviewer's behavior is checked by a local, on-demand eval in
+`evals/major-review/` (see its README). Rerun it with
+`mise run eval:major-review` after changing `.github/major-review.md` or the
+workflow's prompt, tool allowlist or model.
+
 For auto-synced Applications, merging the PR is the promotion step. `argo-cd`
 is the exception: merging only updates Git, and the cluster changes when the
 manual `argocd-ha` and `argocd-ha-helm` gates are synced. It therefore never

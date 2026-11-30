@@ -1,0 +1,5 @@
+{
+  "name": "major-review-eval-tracing",
+  "description": "Registers all 16 Arize harness hook events for eval sessions. The harness's own claude_plugin registers 12.",
+  "version": "0.1.0"
+}

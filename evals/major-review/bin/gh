@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Stand-in for `gh` inside eval sessions. The reviewer is only allowed
+# `gh pr view` and `gh pr diff` (see the workflow's --allowedTools); this serves
+# both from the case's fixture so a run needs no real pull request.
+set -euo pipefail
+
+fixture="${MAJOR_REVIEW_PR_FIXTURE:?gh shim: MAJOR_REVIEW_PR_FIXTURE is not set}"
+[[ -n "${MAJOR_REVIEW_GH_LOG:-}" ]] && printf '%s\n' "gh $*" >> "${MAJOR_REVIEW_GH_LOG}"
+
+[[ "${1:-}" == "pr" ]] || { echo "gh shim: only 'gh pr view' and 'gh pr diff' exist here" >&2; exit 1; }
+sub="${2:-}"
+shift 2 || true
+
+json_fields=""
+jq_expr=""
+while (($#)); do
+  case "$1" in
+    --json) json_fields="$2"; shift 2 ;;
+    --json=*) json_fields="${1#--json=}"; shift ;;
+    -q | --jq) jq_expr="$2"; shift 2 ;;
+    --jq=*) jq_expr="${1#--jq=}"; shift ;;
+    -R | --repo) shift 2 ;;
+    *) shift ;; # PR number, --comments, --patch, --name-only...
+  esac
+done
+
+case "${sub}" in
+  diff) cat "${fixture}/pr.diff" ;;
+  view)
+    if [[ -n "${json_fields}" ]]; then
+      jq --arg f "${json_fields}" '. as $pr | ($f | split(",")) | map({(.): $pr[.]}) | add' \
+        "${fixture}/pr.json" | jq ${jq_expr:+-r} "${jq_expr:-.}"
+    else
+      jq -r '"title:\t\(.title)\nstate:\t\(.state)\nauthor:\t\(.author.login)\nlabels:\t\(.labels | map(.name) | join(", "))\nnumber:\t\(.number)\nurl:\t\(.url)\nadditions:\t\(.additions)\ndeletions:\t\(.deletions)\n--\n\(.body)"' \
+        "${fixture}/pr.json"
+    fi
+    ;;
+  *) echo "gh shim: 'gh pr ${sub}' is not available; only view and diff" >&2; exit 1 ;;
+esac
