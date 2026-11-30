@@ -1,0 +1,50 @@
+diff -ru /tmp/render/base/homarr-helm.yaml /tmp/render/head/homarr-helm.yaml
+--- /tmp/render/base/homarr-helm.yaml
++++ /tmp/render/head/homarr-helm.yaml
+@@ -20,7 +20,7 @@
+ metadata:
+   name: homarr-helm
+   labels:
+-    helm.sh/chart: homarr-4.1.0
++    helm.sh/chart: homarr-5.0.0
+     app.kubernetes.io/name: homarr
+     app.kubernetes.io/instance: homarr-helm
+     app.kubernetes.io/version: "v1.26.0"
+@@ -44,7 +44,7 @@
+ metadata:
+   name: homarr-helm
+   labels:
+-    helm.sh/chart: homarr-4.1.0
++    helm.sh/chart: homarr-5.0.0
+     app.kubernetes.io/name: homarr
+     app.kubernetes.io/instance: homarr-helm
+     app.kubernetes.io/version: "v1.26.0"
+@@ -60,7 +60,7 @@
+   template:
+     metadata:
+       labels:
+-        helm.sh/chart: homarr-4.1.0
++        helm.sh/chart: homarr-5.0.0
+         app.kubernetes.io/name: homarr
+         app.kubernetes.io/instance: homarr-helm
+         app.kubernetes.io/version: "v1.26.0"
+@@ -134,7 +134,7 @@
+             - name: DB_DIALECT
+               value: "sqlite"
+             - name: DB_URL
+-              value: "/appdata/db/db.sqlite"
++              value: "/appdata/db.sqlite"
+             - name: SECRET_ENCRYPTION_KEY
+               valueFrom:
+                 secretKeyRef:
+@@ -145,4 +145,9 @@
+             {}
+           volumeMounts:
+             - name: homarr-database
+-              mountPath: /appdata/db
++              mountPath: /appdata
++
++      volumes:
++        - name: homarr-database
++          persistentVolumeClaim:
++            claimName: homarr-database

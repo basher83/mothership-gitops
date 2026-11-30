@@ -1,0 +1,12 @@
+diff -ru /tmp/render/base/phoenix-helm.yaml /tmp/render/head/phoenix-helm.yaml
+--- /tmp/render/base/phoenix-helm.yaml
++++ /tmp/render/head/phoenix-helm.yaml
+@@ -153,7 +153,7 @@
+         windowsOptions: {}
+       containers:
+         - name: phoenix
+-          image: docker.io/arizephoenix/phoenix:version-21.3.0-nonroot
++          image: docker.io/arizephoenix/phoenix:version-22.1.0-nonroot
+           imagePullPolicy: IfNotPresent
+           resources:
+             limits:

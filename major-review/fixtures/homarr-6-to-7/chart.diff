@@ -1,0 +1,51 @@
+diff -ru /tmp/render/base/homarr-helm.yaml /tmp/render/head/homarr-helm.yaml
+--- /tmp/render/base/homarr-helm.yaml
++++ /tmp/render/head/homarr-helm.yaml
+@@ -12,7 +12,6 @@
+     requests:
+       storage: 1Gi
+
+-
+ ---
+ # Source: homarr/templates/homarr-svc.yaml
+ apiVersion: v1
+@@ -20,7 +19,7 @@
+ metadata:
+   name: homarr-helm
+   labels:
+-    helm.sh/chart: homarr-6.0.0
++    helm.sh/chart: homarr-7.0.0
+     app.kubernetes.io/name: homarr
+     app.kubernetes.io/instance: homarr-helm
+     app.kubernetes.io/version: "v1.39.0"
+@@ -44,7 +43,7 @@
+ metadata:
+   name: homarr-helm
+   labels:
+-    helm.sh/chart: homarr-6.0.0
++    helm.sh/chart: homarr-7.0.0
+     app.kubernetes.io/name: homarr
+     app.kubernetes.io/instance: homarr-helm
+     app.kubernetes.io/version: "v1.39.0"
+@@ -60,7 +59,7 @@
+   template:
+     metadata:
+       labels:
+-        helm.sh/chart: homarr-6.0.0
++        helm.sh/chart: homarr-7.0.0
+         app.kubernetes.io/name: homarr
+         app.kubernetes.io/instance: homarr-helm
+         app.kubernetes.io/version: "v1.39.0"
+@@ -125,6 +124,12 @@
+               value: "credentials"
+             - name: AUTH_SESSION_EXPIRY_TIME
+               value: "30d"
++            - name: ENABLE_DNS_CACHING
++              value: "false"
++            - name: LOG_LEVEL
++              value: "info"
++            - name: NO_EXTERNAL_CONNECTION
++              value: "false"
+             - name: TZ
+               value: "Europe/Paris"
+             - name: DB_MIGRATIONS_DISABLED

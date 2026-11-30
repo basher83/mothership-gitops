@@ -54,8 +54,8 @@ any range that slips in. The update policy varies by chart:
 
 | Charts | Patch | Minor | Major |
 |--------|-------|-------|-------|
-| `homarr`, `netdata`, `tailscale-operator` | Auto-merge after 3 days | Auto-merge after 3 days, own group | Dashboard approval |
-| `phoenix` | Auto-merge | Monday review group | Dashboard approval |
+| `homarr`, `netdata`, `tailscale-operator` | Auto-merge after 3 days | Auto-merge after 3 days, own group | Major Review |
+| `phoenix` | Auto-merge | Monday review group | Major Review |
 | `radar` | Review | Monday review group | Dashboard approval |
 | `longhorn`, `external-secrets` | Review | Monday review group | Dashboard approval |
 | `argo-cd` | Review | Monday review group | Dashboard approval |
@@ -66,6 +66,28 @@ couples the UI, MCP tool surface, generated ClusterRole, and SQLite storage
 behavior. The three formerly floating charts auto-merge minors in a separate
 group because Renovate only auto-merges a grouped PR when every update in it is
 auto-mergeable, so a pending reviewed minor would otherwise block them.
+
+Major Review replaces the Dependency Dashboard checkbox for majors of the
+other charts. Renovate opens the PR with the `major-review` label, and the
+`Major Review` workflow renders the chart at both revisions and runs the
+reviewer in `major-review/`. The harness gathers the material itself (commit
+range, Git diff, rendered diff, `Chart.yaml` at both versions, pull request
+text) and a model with read-only tools applies the four checks in
+`.github/major-review.md`: rendered diff, manual steps and values keys, data
+migrations (which always escalate), and whether the evidence is complete. It
+comments its evidence. A `safe` verdict with all four checks clear merges the
+PR after the required checks pass, unless the base branch has changed the
+same Application since the reviewed commits. Any other outcome, including a
+failed tailnet connection or a failed run, labels the PR `needs-human` and
+assigns it to the operator. To rerun a review, remove and re-add the label.
+The reviewer reaches Anthropic through the tailnet `anthropic-oauth-proxy`
+(tag `tag:ci`, the `TS_OAUTH_CLIENT_ID` and `TS_AUDIENCE` secrets), so the
+repository holds no model credential.
+
+The reviewer's behavior is checked by a local, on-demand eval in the same
+directory (see `major-review/README.md`). Rerun it with
+`mise run eval:major-review` after changing `.github/major-review.md` or
+anything under `major-review/src/reviewer/`.
 
 For auto-synced Applications, merging the PR is the promotion step. `argo-cd`
 is the exception: merging only updates Git, and the cluster changes when the

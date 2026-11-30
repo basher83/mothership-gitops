@@ -87,6 +87,10 @@ the bump and restoring the volume from the snapshot. This matters most for
 volumes with no backup tier, such as `phoenix/phoenix-helm-data-pvc`, where
 the snapshot is the only copy.
 
+Major Review (`docs/architecture.md`) escalates every major that migrates
+persistent data, because it runs in CI and cannot confirm that a snapshot or a
+completed scheduled backup exists. Take this snapshot before merging those.
+
 ```bash
 VOL=$(kubectl -n <ns> get pvc <pvc> -o jsonpath='{.spec.volumeName}')
 cat <<EOF | kubectl apply -f -
