@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b61f0e0a7382d6bc93e409e38de9fe06bccb5aecc71c79e7f75fab9cdb7239b4",
+  "pageVersion": "sha256:d5e3e1f841f96d654f8ed550093b43ce30f3764d6d3d674efa83a6b5ec610c6a",
   "claims": [
     {
       "id": "claim_378b282e097541f5bf68c032a0e13436",
@@ -18,11 +18,15 @@
     },
     {
       "id": "claim_75401c8db378466a9a1ebadbb972b15b",
-      "statement": "The Tailscale operator Helm Application is pinned to 1.104.4, consumes operator-oauth credentials, configures talos-prod-operator and API server proxy mode, and reconciles with automated prune/self-heal and server-side apply.",
+      "statement": "The Tailscale operator Helm Application is pinned to 1.104.7 in tailscale-operator, references operator-oauth keys client_id and client_secret, configures hostname talos-prod-operator and authenticated API server proxy mode (apiServerProxyConfig.mode: \"true\"), and reconciles with automated prune/self-heal, server-side apply, and RespectIgnoreDifferences=true.",
       "evidence": [
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:dabfb590a9c5ada753c8d1e49498c07a23bb4311e7656cdde96f4a371fa58a17"
+          "version": "repo-file-v1:sha256:914979cf7d06fa1aa7d7983313c538ed883c3f5d5b8b11262f60f474b740ed25"
+        },
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L21-L50",
+          "version": "repo-lines-v1:sha256:0989ecaeb93fdc09b930db2ce4be570add1576e600cafe8f7fd78f2d2191b701:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkM2RiYzRlN2U3Y2JlNWRkYzg5MWIwODA3MTJmNjM1MWM5NGI3MjhlYzhiZDg1NTZmNDYxMmIwNzBkMjdiNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MDRlYWI2MGE2OTEzNGY5ZTQ3ZDhmMjhkZmVkYmVlZmY5YmJhOGE4Y2JiZTFjNTY0ZmU3MzY1ZmJlMWEzZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxYTE4NmQwNGFjNGM3MzRmZWViM2VhNzU3NTc3YWY0NzQ1OTdmZTVmMDUwOWY5MjA1NDJiNTE2MDliZjFiYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNjI1N2M3YTc4ZjYyMjdiOTFkMjhlYjg2NmVjOWE1YjE2ZDQ3ZDc4MDc0ZDU0OTFlMjBiMDhkYWM2MzM1ZWUifQ"
         }
       ]
     },
@@ -209,10 +213,66 @@
           "version": "repo-file-v1:sha256:13afc67f9eebbb472cd3882fa52993fe462b63c580d6d2ff9d169b6191911fe8"
         }
       ]
+    },
+    {
+      "id": "claim_4b82619a628146058e248da202c15468",
+      "statement": "The tailscale-operator-oauth ExternalSecret materializes operator-oauth from CLIENT_ID and CLIENT_SECRET through the infisical-tailscale ClusterSecretStore with a 1h refresh interval.",
+      "evidence": [
+        {
+          "resource": "repo://apps/tailscale-operator/externalsecret.yaml",
+          "version": "repo-file-v1:sha256:ae8ab1ec4efe5bc7af39a19035aba1fa4dbffeb2802664af6c98c318786b7851"
+        }
+      ]
+    },
+    {
+      "id": "claim_af537a16d8e54dc686ec4a87ef9bc261",
+      "statement": "The Tailscale chart Application ignores operator-oauth Secret data, annotations, and labels and respects those ignores during sync, preserving the ESO-managed Secret ownership boundary.",
+      "evidence": [
+        {
+          "resource": "repo://apps/tailscale-operator/application.yaml#L34-L49",
+          "version": "repo-lines-v1:sha256:71c1786a1e309aafa5a851033fe2549f06337f0eb10a10c9a7e1b21352716a88:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkZjBkMjk0MTZkNmMxMzhmOTUzOWY2ZmMzMWRjODRlOTBjMTY2ZDhlNmI3NGQwOTRkYjYxZjFjZDI1YmFhOTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MWZlOWJhMjRlNTc3ZWRhOGJkM2Y0NzcxZDg0NTQwOGNhZjMwZGY3NmM5ZTJhYWRkYzUwNmJhOTEyNTJhZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNzUyOWMwNzNmYjI5Y2Y3YzgwNTg5NmU1N2NlNzc2Y2E5YWRmMzZhNTdmZWVkY2ZiMjUzMzRmOTVkNTg0NzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://apps/tailscale-operator/externalsecret.yaml",
+          "version": "repo-file-v1:sha256:ae8ab1ec4efe5bc7af39a19035aba1fa4dbffeb2802664af6c98c318786b7851"
+        }
+      ]
+    },
+    {
+      "id": "claim_f87be315a21740b880e16cf124664510",
+      "statement": "The authenticated Tailscale Kubernetes API proxy is a standing secondary kubectl access path, separate from application Ingress and workload egress; Omni remains primary and owns lifecycle management, and successful proxy access does not establish application ingress, Omni recovery, or Talos administration.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L21-L37",
+          "version": "repo-lines-v1:sha256:e0b3396b19fc06f9756729fa840faf2f88bffdc00e917ad8cc8a9791f2f2b9bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkM2RiYzRlN2U3Y2JlNWRkYzg5MWIwODA3MTJmNjM1MWM5NGI3MjhlYzhiZDg1NTZmNDYxMmIwNzBkMjdiNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODcyNGMzNmIwYTM3ZDZjZDMzNWZjOTRjYmU3ZTkzYzZmMDU2ZDdlYWZjYzRlMTRiYTY1MGZlOTI3MDkyNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxYTE4NmQwNGFjNGM3MzRmZWViM2VhNzU3NTc3YWY0NzQ1OTdmZTVmMDUwOWY5MjA1NDJiNTE2MDliZjFiYTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0NGVkNWZmMjlhMDZiOGM2OTM1YTA0ZWU3ZTM2ODA4Mzk5MDQ4MTA4NmYwMWRlY2U0MWJiNDdmNDIyMDQyYmIifQ"
+        },
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L95-L105",
+          "version": "repo-lines-v1:sha256:30f001c09222bdba64828f36f549f3496405bed2fc95174ddadb494f48e71d2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWRjYjViZDUyMzRjNzg2ZGQ2YjExZWI2MWQwYjI4YTVjZGZjMTg1YjU0YTlmY2YwMzNlZTc3ZDA0YjM4ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZGY1ZDk5Y2QxM2FkMmZiYjE5MjE0NDU3MzkxNDFkNGRmNWNkMTk1NTAwMWJlOTA3YmFhODdjMjQyOGRlZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZDcxNGE3NzI1Y2VlMTg5NDRmNmIyODMzMTYxMTRhNDc1ODM2MzY2ZWQ4ZTY0NGU2YzY1Mjk5ZjNhMDAxNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NGUzODM3YzQ3NDY3ODQ5NTQzNWQ1YWQ4M2E5ZDM5ZjJkMDE1NGUxMjE5OTE0OTNiZmEyNWRiNTY0OTllN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_160bdc1859f94a1c87e7d4f82af05abe",
+      "statement": "The API proxy's tailnet authorization policy is externally managed and can drift, so it requires live revalidation before recovery relies on it and does not confer application authorization or internal ClusterIP isolation.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L55-L70",
+          "version": "repo-lines-v1:sha256:768fdc8db0e882716bf5a7630152b630aeb1a98bb4812ec39374bf7178293e0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZGMyMjkxNDRiOGIzZDJhYmJhMDczYWI5MTQ3MjM5MzAzNDEyYjE3NjkyMTg5NWM5ZTU4Zjc2Zjg3NGJmYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MjEzNjNjYTY1NDU3MTliMjhmNzJiMTdmNzdiYTg4N2Q0MzBmM2VlODM0YzY1NDFhNTcyYWVjYzViMjk5MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmNGRiZjM5NjFjNzFmYmM0YTBlNDNmNTU2YWJmMzZmZDI0Yjg1ZTQwYzc0MDE0NWRmMjczMDZiMjZjNDM0MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNzMyODlkZTFiYjVlM2E4NDM0Y2ZmMzYxNjczOGY4NWU3ZDQzMmM5MTM2Y2E4MDk0MGI0NTk4MGE4YWViOGUifQ"
+        },
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L95-L105",
+          "version": "repo-lines-v1:sha256:30f001c09222bdba64828f36f549f3496405bed2fc95174ddadb494f48e71d2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWRjYjViZDUyMzRjNzg2ZGQ2YjExZWI2MWQwYjI4YTVjZGZjMTg1YjU0YTlmY2YwMzNlZTc3ZDA0YjM4ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZGY1ZDk5Y2QxM2FkMmZiYjE5MjE0NDU3MzkxNDFkNGRmNWNkMTk1NTAwMWJlOTA3YmFhODdjMjQyOGRlZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZDcxNGE3NzI1Y2VlMTg5NDRmNmIyODMzMTYxMTRhNDc1ODM2MzY2ZWQ4ZTY0NGU2YzY1Mjk5ZjNhMDAxNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NGUzODM3YzQ3NDY3ODQ5NTQzNWQ1YWQ4M2E5ZDM5ZjJkMDE1NGUxMjE5OTE0OTNiZmEyNWRiNTY0OTllN2QifQ"
+        },
+        {
+          "resource": "repo://docs/tailscale-networking.md#L21-L45",
+          "version": "repo-lines-v1:sha256:b7e0684df719da6c3d2724dfae0c80fc14bb1da8d18c0008f39c8af32558ee02:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZGM3M2FkYzk3NmUwMTJlOWY1ZDhkNDNjZGI3YmMzOGQ3ODQxMWZlNmI0NWRmMmZkOTdlZGU3M2MyZGFmZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjYThhOGRmOWYxZDcyM2Q1NjY5ZDdjZTllYTNmODg3Y2M2NWZkMGE0M2ZjYWU4YTNlMjdmZTc0MjRlMGI5ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNDNlYzY5NWZhZDY0NmNhNTQzNTFiOWY1M2FhMTk0ZWVkYzI3ZTU3OGM4ZWY2MGQ4ODRiMGRkZGM4MDM2NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlMjY2ZTljMjU3ZGQ1MTFmNmU0M2U1MGVmNGQ4MjU1MTMwZTdhN2ZjYjRjMjEyMTgwNzczMDlmNTA1ZDFhMjQifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T09:22:19.403Z"
+    "at": "2026-11-29T16:38:31.525Z"
   }
 }

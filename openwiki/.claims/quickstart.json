@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6f27c1cdccdc7f0e088a59b0ba9b633c93d45db2780503a67d59bc896cf99f78",
+  "pageVersion": "sha256:1f63a9e9ca2f3742966c59cf75f26b72d1d15ddc472c94bfb00b33a39caad572",
   "claims": [
     {
       "id": "claim_ca0b979edb4d47f5a953f0241c66d293",
@@ -72,7 +72,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:e6c3b92b3a6958211542214fdee793e6d1bcd0a22dd058cd012397cbd083c862"
+          "version": "repo-file-v1:sha256:faaaa2d484f77b476df20b6840727b09e476a2f91d441aff21e6978d17bead9b"
         }
       ]
     },
@@ -169,10 +169,48 @@
           "version": "repo-lines-v1:sha256:7fc7c5ef6c54e3a994c7cb780997afad392a64b33d69b39ef8dd677db300743e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I3OWI1YWZiOGQ4MzUzNjFmNDU3MWE2YjUwNjQxOGVhYTlhZWNmOWJiZDJlZjk5NmQ0ZGMwZWZmMWM2MzVkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRhMmM1ZDg2ZjE1Yzc4NGIwMzc1MWI3YzgyZWJkN2QxNzc3MGQzY2Y2OTRmNGUyOTI5NzQwNjc1ZDk0YTAyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFjZWQ4MDRlNTNjODdiZmRiNDUzOGVkNzRmNTJjNTllNTA3YzhjZjU1ZjFjY2JmNzUwNjg1NGFlMzI2ODA5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNiNmQ3MzgyMGQwNzJiMDgxNDU1ZThkZDMyOTdkMTI5NGI4ZmMwNWJiMDQyOWVmOGFhMDIwMzJiNGY4MmU4NCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_b9846df33bbb4b9fa183c744ecaf76cc",
+      "statement": "AGENTS.md treats OpenWiki as optional just-in-time context rather than required startup reading; source code and tests remain authoritative, and wiki unknowns and review items are verification gaps rather than automatic requirements. When retrieval tools are unavailable, it directs readers to quickstart.md and its relevant links.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L98-L107",
+          "version": "repo-lines-v1:sha256:9ea919cd56f8b6b1bd2211ee84733daa44ccd50c2f6f24f9643cdc0247a11d96:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjMTYxOGRlODA4NmQ4NDVhZjA3NjYzYTU0MTkzOGUzZWNhZjRiYjliM2NiNzU4NjBhYzY4MDk5NTY3NjNkZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0Y2Q1NmYzZjg0MWExMjkxNjM1ZDNjODM1MjEwYjI1YjU5MTUzMmMwMWUxZTdkMWU3YmVkNGIyODQxYzQ2MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1YmI3Y2Y4N2RhMTBmNjFhNTJjYjM4MTkxODkwNWFhNmU4MTFjZjcxMjc5YzA5YjUyOWEzNzQyN2VjNWEyZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4YTEzMzhhZTdkMTFjOTQ0ZTg1YzU1NDdiYjZlZjQ0ZWU5YzJjZGYwOGQ2YzliMDkyN2Q4MzBiMTcxY2MwZTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbd44a91057848e58d259c8cd2566544",
+      "statement": "Generated OpenWiki pages should normally be refreshed through the repository's documented maintenance process after source changes, rather than hand-edited unless explicitly requested; AGENTS.md requires checking configuration and completed runs before relying on automatic updates.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L109-L109",
+          "version": "repo-lines-v1:sha256:07553b0d52eb824ef41e76bf45b562f1ce483a1263f4ffb43b11b09a072858ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1NTNiMGQ1MmViODI0ZWY0MWU3NmJmNDViNTYyZjFjZTQ4M2ExMjYzZjRmZmI0M2IxMWIwOWEwNzI4NThiYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc1NTNiMGQ1MmViODI0ZWY0MWU3NmJmNDViNTYyZjFjZTQ4M2ExMjYzZjRmZmI0M2IxMWIwOWEwNzI4NThiYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTAyZDFlNjcyNTU4MTg3NTZjYjYyYmUxNGViZDVjMWI1M2FlYmQxOGZhZTVkNWMyMGVkYWNiYWZiYjdjZTMzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjZjYjMwYThmOTQ4MTMxNDkwODJmM2RjYjkxOWRiMTJmMjIwYjMxYTI5NWZiZWU5NTM1MWNmOGYxNGJhZGEyZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_165ef7abb0c840dc9ebb839f52b0dde3",
+      "statement": "The OpenWiki Update workflow is configured for manual dispatch and a weekly schedule, runs openwiki code --update --print, and creates or updates an openwiki/update pull request.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L6",
+          "version": "repo-lines-v1:sha256:f98347bc60404faf470d78565fb0be6446a56ad6def24473dbe81c7a775af764:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwMjc4N2FmNmRjYzA4MzRkZTEyMWNiYjFjYjk1Zjk0NTliNzIxZWFiMDM0OWYxMDUwMWI5OTZjMWM3N2ZmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NkYzU5NDM4Y2IyYjc2ODU2MDkxNjFiMGMzNjc4NTEwNjg1NGFmNDQ5MzAyYjQ2MDU5ODY2YzFhNjdkNjEwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzk0NjJkNWYyYzIwN2U2YjRmODI4NDNkOTE1NGZmMGJiYWQwMzQzOTI0YjJjM2M0YmFiZDk5Yjg3Y2NkNGI4MiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L42-L46",
+          "version": "repo-lines-v1:sha256:4611fa9324ac6d896ea4d1f30513e7b4c2a6f1e4458b0201d8b9ab533aafbeb6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBlOGY5ZmE0MGU3YmQwNDk5ZDFjMGQ4M2ZkNzU4YWE4NWIzMDg0MmRiZDYxZjBlYTZiN2FlMTBlZmVjNzZkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwNzg0OGE0MzY2NjU2YjJiYTYxOTdiZTAyYjkyMDgxNDU0NmY5ZDlhZDBiNTMzOWU0YzI2YTJjOTQ2NTExNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjNmNzA0NTRjM2NiYjVhMjUxN2JlYWMwNmZmZTk5ZmFiZDM1NzhlMGM2MmNjMGMwZTFmNTE5ZDVjN2ExMTg3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk0YmUxNTM1YzFiMzk1YzljNDcwMWVhZWI5ODY0OWNkMmY4MjI3MmVjMjg5NzFjZTljZWU3MDE4NGQzNGFmMSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L76-L86",
+          "version": "repo-lines-v1:sha256:057ceb46946b9821e2c5303047b5978e86f25847949f2171585e8d642924af62:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxY2ZmNGFkMzNiYTkxYjE0OGUxYjFiODI5MGI4ZmZmMjdiMjAzZmFiZmVlNTg3MDI4MmRlMzY3MzgzYjFiZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNjE4YTI0ZmM2Y2MyYTBjNTU5ZjEyNzIxOTljZjI2ZGI2MDFiMWZmNDgxYmUyMDAwZTc5NTNhZjFlY2QwZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4N2QzMWVlYjJhNWI3ODEzYzZiY2Q3ZTdiYzczYWVlZWM5YWYzZDNiMDBhZTBjMjhiNzUyYzc1ZjliYzZmMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NTYzMTQyNGUxMGZmMDgzYTVhNTE3MzcwMzU5ZmYwMjQ5ZmNlOWY2YzRiYTgwM2U2MWE0ZjJlZTc3NmExNTYifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T09:22:19.403Z"
+    "at": "2026-11-29T16:38:31.525Z"
   }
 }

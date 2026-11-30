@@ -5,7 +5,7 @@ description: How the root and nested ArgoCD Applications reconcile the cluster, 
 tags: [argocd, gitops, reconciliation, promotion, storage]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-11T09:22:19.403Z
+    at: 2026-11-29T16:38:31.525Z
 sources:
   - id: openwiki-source-cb5eccfa5885c550d7c54c72
     resource: repo://apps/anthropic-oauth-proxy.yaml
@@ -41,7 +41,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-11T09:22:19.403Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
 ---
 
 # ArgoCD reconciliation and promotion boundaries
@@ -117,6 +117,8 @@ Preserve these exceptions when adding or refactoring Applications:
 
 For ordinary auto-synced charts, merging the exact-pinned chart revision or values change is the promotion step. Chart versions are exact-pinned and Renovate proposes updates. ArgoCD chart changes are not auto-merged: merging changes Git, while both manual HA stages still control cluster promotion.
 
+The current [Tailscale chart Application](../../apps/tailscale-operator/application.yaml) pins `tailscale-operator` to `1.104.7`. Its manifest explicitly enables automated prune and self-heal, with `CreateNamespace=true`, `ServerSideApply=true`, and `RespectIgnoreDifferences=true`. This chart pin is not a separate manual promotion gate; the OAuth Secret references and ignore rules below are explicit manifest contracts, not behavior inferred from a version bump.
+
 After verifying Longhorn is healthy and can provision PVCs, promote HA in two steps:
 
 ```bash
@@ -133,7 +135,7 @@ The proxy gate is a separate cross-repository contract: the architecture documen
 Self-heal restores Git-owned desired state; it should not fight legitimate controller defaults or refreshed credentials. The manifests establish narrow exceptions:
 
 - Directory parents such as Tailscale, Longhorn, and Radar ignore ESO-added `remoteRef.conversionStrategy`, `decodingStrategy`, and `metadataPolicy` across **all** `.spec.data[]` entries, with `RespectIgnoreDifferences=true`. The parent owns the ExternalSecret definition; ESO owns its defaults and materializes the Secret.
-- The nested Tailscale chart references ESO's `operator-oauth` Secret and ignores that Secret's `/data`, annotations, and labels, again respecting the ignores during sync.
+- The nested Tailscale chart sets `oauth.clientId.existingSecret` to `operator-oauth` key `client_id`, and `oauth.clientSecret.existingSecret` to the same Secret's `client_secret` key. The parent's wave-0 [ExternalSecret](../../apps/tailscale-operator/externalsecret.yaml) materializes those keys from Infisical `CLIENT_ID` and `CLIENT_SECRET`. The chart Application ignores `/data`, `/metadata/annotations`, and `/metadata/labels` on the named `operator-oauth` Secret, again respecting the ignores during sync.
 - Selected parents ignore Service `/spec/externalName`. The HA chart configures global ignores for `/status/terminatingReplicas` on Deployments, StatefulSets, ReplicaSets, and DaemonSets. Because that config is inside the HA chart, it inherits the manual gates.
 
 [CoreDNS reconciliation](../../apps/tailscale-operator/coredns-patch.yaml) is a deliberate counterexample to ignoring external writes: SSA plus self-heal restores the committed `ts.net` forwarding after Talos lifecycle events overwrite the ConfigMap. The committed target is `10.108.67.5`; if DNSConfig is recreated, verify the nameserver Service ClusterIP before trusting the restored forwarding:

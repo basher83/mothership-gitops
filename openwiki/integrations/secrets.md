@@ -5,7 +5,7 @@ description: How scoped Infisical stores deliver credentials through External Se
 tags: [secrets, infisical, external-secrets, argocd, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-11T09:22:19.403Z
+    at: 2026-11-29T16:38:31.525Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -47,7 +47,7 @@ sources:
     resource: repo://docs/troubleshooting.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-11T09:22:19.403Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
 ---
 
 # Infisical and External Secrets ownership
@@ -91,9 +91,9 @@ The following are key names and references only, not values. Each row's remote k
 
 | Store and path | Remote key → Kubernetes Secret key | Target Secret and consumer |
 |---|---|---|
-| `infisical-tailscale`, `/tailscale-operator` | `CLIENT_ID` → `client_id`; `CLIENT_SECRET` → `client_secret` | `tailscale-operator/operator-oauth`; chart `oauth.clientId.existingSecret` and `oauth.clientSecret.existingSecret` |
+| `infisical-tailscale`, `/tailscale-operator` | `CLIENT_ID` → `client_id`; `CLIENT_SECRET` → `client_secret` | `tailscale-operator/operator-oauth`; [chart configuration](../../apps/tailscale-operator/application.yaml) references `oauth.clientId.existingSecret` and `oauth.clientSecret.existingSecret` |
 | `infisical-homarr`, `/homarr` | `HOMARR_DB_KEY` → `db-encryption-key` | `homarr/db-encryption`; Homarr database encryption |
-| `infisical-netdata`, `/netdata` | `CLAIMING_TOKEN` → `NETDATA_CLAIM_TOKEN`; `CLAIMING_ROOM` → `NETDATA_CLAIM_ROOMS` | `netdata/netdata-claiming`; both parent and child use `envFrom.secretRef` |
+| `infisical-netdata`, `/netdata` | `CLAIMING_TOKEN` → `NETDATA_CLAIM_TOKEN`; `CLAIMING_ROOM` → `NETDATA_CLAIM_ROOMS` | `netdata/netdata-claiming`; [both parent and child](../../apps/netdata/application.yaml) use `envFrom.secretRef` |
 | `infisical-longhorn`, `/longhorn` | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINTS` → same names | `longhorn-system/longhorn-backup-credentials`; chart `defaultSettings.backupTargetCredentialSecret` |
 | `infisical-phoenix`, `/phoenix` | `PHOENIX_SECRET`, `PHOENIX_ADMIN_SECRET` → same names | `phoenix/phoenix-secret`; Phoenix chart auth secret injection |
 | `infisical-radar`, `/radar` | `ARGOCD_TOKEN` → `token` | `radar/radar-argocd-token`; chart `argocd.existingSecret` and `argocd.existingSecretKey` |
@@ -110,7 +110,7 @@ Preserve the original encryption key alongside encrypted database state when pla
 
 ### Radar: token delivery is separate from authorization
 
-[Radar](../../apps/radar/application.yaml) reads `radar-argocd-token`, key `token`, and points its ArgoCD integration at `http://argocd-ha-helm-server.argocd.svc.cluster.local`. The [ArgoCD configuration](../../apps/argocd/ha-upgrade.yaml) enables account `radar` with `apiKey` and grants role `radar` only `applications, get, */*`. ESO delivers the token; it does not mint it or define its ArgoCD permissions. Radar's `rbac.secrets: false` is a separate Kubernetes access restriction, not the ArgoCD token's authorization policy.
+[Radar](../../apps/radar/application.yaml) reads `radar-argocd-token`, key `token`, and points its ArgoCD integration at `http://argocd-ha-helm-server.argocd.svc.cluster.local`. The [ArgoCD configuration](../../apps/argocd/ha-upgrade.yaml) enables account `radar` with `apiKey` and grants role `radar` only `applications, get, */*`. ESO delivers the token; it does not mint it or define its ArgoCD permissions. The authorization configuration belongs to the manually synced `argocd-ha` / `argocd-ha-helm` stack: refreshing Radar's Secret does not promote an ArgoCD account or policy change through that gate. Radar's `rbac.secrets: false` is a separate Kubernetes access restriction, not the ArgoCD token's authorization policy.
 
 After rotation, validate an actual Radar-to-ArgoCD read, not just the ExternalSecret status. See [Radar integration](radar.md).
 

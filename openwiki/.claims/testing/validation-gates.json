@@ -1,38 +1,38 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:c275ec101ae63f281f9c581e194a77fa6cded83f20dfb5f713d47d1119b1815c",
+  "pageVersion": "sha256:189b864151ccdd82c49e7b5c411c1b006d147d88e1246347fe538d5998357e0d",
   "claims": [
     {
       "id": "claim_b79a841106c246728a2f3a6356e68058",
-      "statement": "Mise installs pinned Helm, kubeconform, pre-commit, ripgrep, and yq tools; ci depends on hygiene and validate:gitops, while validate:renovate is a focused schema-hook task.",
+      "statement": "mise.toml requires Mise 2026.8.12 or newer and pins Helm 4.3.2, kubeconform 0.8.0, pre-commit 4.7.0, ripgrep 15.2.0, and yq 4.54.3; ci depends on hygiene and validate:gitops, while validate:renovate runs only the Renovate schema hook. The task configuration specifies no fixed two-job limit.",
       "evidence": [
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:e6c3b92b3a6958211542214fdee793e6d1bcd0a22dd058cd012397cbd083c862"
+          "version": "repo-file-v1:sha256:faaaa2d484f77b476df20b6840727b09e476a2f91d441aff21e6978d17bead9b"
         }
       ]
     },
     {
       "id": "claim_a6570fcb8cc14d6481beb3da264d73f0",
-      "statement": "Repository hygiene runs pre-commit across all files, covering whitespace, EOF, conflict markers, large files, multi-document YAML parsing, private keys, relaxed yamllint, and Renovate and GitHub workflow schemas.",
+      "statement": "Repository hygiene runs pre-commit across all files for whitespace, EOF, conflicts, large files, multi-document YAML, private keys, relaxed yamllint, and Renovate/workflow schemas. All hooks exclude ^openwiki/; only trailing-whitespace and end-of-file-fixer additionally exclude the exact .github/workflows/openwiki-update.yml path, leaving other applicable hooks to check that workflow.",
       "evidence": [
         {
           "resource": "repo://.pre-commit-config.yaml",
-          "version": "repo-file-v1:sha256:7dab88cecb3cc82b2d1a15ce85483cf7b1ff2a3a78eda19b9e3e2dd0499c787f"
+          "version": "repo-file-v1:sha256:d35e9a674d1e6b873b795517892197256fbc29d5c780da083c508e7abf3c4324"
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:e6c3b92b3a6958211542214fdee793e6d1bcd0a22dd058cd012397cbd083c862"
+          "version": "repo-file-v1:sha256:faaaa2d484f77b476df20b6840727b09e476a2f91d441aff21e6978d17bead9b"
         }
       ]
     },
     {
       "id": "claim_98b31fa236d945ffbbb38ab2004dd332",
-      "statement": "Fast Gate runs mise run ci on pull requests and pushes to main and renovate/**, with read-only contents, a ten-minute Ubuntu job, Mise installation, and cancellation of superseded workflow/ref runs.",
+      "statement": "Fast Gate runs mise run ci on pull requests and pushes to main and renovate/** with read-only contents, a ten-minute ubuntu-latest job, SHA-pinned checkout v7.0.1 and mise-action v5.2.9, Mise 2026.11.8 with caching, and cancellation of superseded workflow/ref runs.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/fast-gate.yml",
-          "version": "repo-file-v1:sha256:9db8780afd4fdfdeec2c96885fc84d0f022644ef37a31f15e7edd9f6a2b26ea0"
+          "version": "repo-file-v1:sha256:9b663196f87184f3095e34210e5209b00120b3fa8a6d65d057799294913dabde"
         }
       ]
     },
@@ -255,10 +255,50 @@
           "version": "repo-lines-v1:sha256:199928a6f9ea4f9162e4ae58752768b7a40e018388a85b331d8853ebf4554835:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkOTc4Y2E2MWQ3MjE1OTZkOTE5MGRjODNlYWEzZmQ0NmViMmNmN2FlMjc2ODYxMjc4NjQ2MzQ1NTJkYzFmMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwYzc5MmYzYjQyYzJhNDVlZDliZDQ1YzIwMmQxM2RjM2E0YzNkMzMyN2QxZTVlMWNjZjNlZjEzNTI1MGQ0MjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2OGQ0MjAwMDI5MmQ5MmE1NTExM2RhMjU3NTM4MzMyYmYyN2M5MWM4MThjOGM2ZTQzNzAzMjljZTA5YjgwODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9dd1689850274a6aaa7929115d4f636e",
+      "statement": "OpenWiki Update runs weekly Sunday 08:00 UTC or manually, uses full Git history for incremental documentation comparison, connects to the tailnet with tag:ci and ping agents, and opens or refreshes an openwiki/update documentation PR rather than validating cluster health; it requests contents, pull-requests, and id-token write permissions.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:bd9b27be772c72213d39a9a7f00979fbf78107a018c3c65953fb730e693082de"
+        }
+      ]
+    },
+    {
+      "id": "claim_95a9b4a90062401386357726c37773bb",
+      "statement": "OpenWiki Update sets up Node.js 22 and OpenWiki 0.9.0 with Mermaid/jsdom validation dependencies, and runs openwiki code --update --print using the OpenAI-compatible endpoint http://agents.tailfb3ea.ts.net/v1, Responses API, and model gpt-6.1-sol.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L32-L63",
+          "version": "repo-lines-v1:sha256:171fa9bdf46b8867c66296a0e3d3b1ccd1c25d33ff2242042d56d7c18328c5e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OWM4ODBmNjJkNDIyNTM4YmNhODRjYjU1ZWNlOGZlMTBlOTY1OGIwNjExMTVjM2ZhYmNkYzdiM2JlY2Y0NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3MmEzNzIzNmJmNzgxOGVmYWVkY2I5NDhlMmI3ZmZjNzE5OWVlOWM3N2ZjNzdhZDk5N2RlOTU3NjljZjQwNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmZTVjYTdmYmJkMTk5YTZhZDgyZGU1MmY0ZWE2NDMxODVmNjM1MGE4MGJhNTJkNWFkN2VlYTMyNTY3NzUwYzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_125a98719ab746f68dac82bb6d2aabd9",
+      "statement": "OpenWiki Update allows the OpenWiki command to fail while preserving completed partial progress through PR handling: unless cancelled it removes transient openwiki/.run.json and stages openwiki, AGENTS.md, the workflow, and CLAUDE.md if present; its PR body records the outcome and partial-progress baseline semantics, and a final step propagates command failure after PR handling.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L41-L97",
+          "version": "repo-lines-v1:sha256:fc3aa4771fac5af6b96d199cb9c6e78472870c8fc40f323a275e17bd96c60bd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NmEwOTU4OGJmZDQ1MGFlYWU2ZWQ3ODJkYjQ5OWJjMDU0YzIzYzEwZTZlMjQ5ZTU3YWNhM2JmNmMwM2IzOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_40587131d8f54ff1a1189b87615c1f5f",
+      "statement": "Repository agent guidance treats source code and tests as authoritative and requires checking maintenance configuration and completed runs before relying on automatic OpenWiki updates; configured automation alone is not completed-run evidence.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L105-L113",
+          "version": "repo-lines-v1:sha256:425c30aacdddab09711a14fafb88d66712a6a3eaaf819c55a45619be290996df:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFmZjgwOGViZDlhMGFkZjE3ZjczYjEzMzU4OTgzNmI5MTVjYWUzYjllYzg5MjAxM2FjMjczNzQ0OWYzMDcwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNjYzRhNzEwYmYzMWEyN2Q3MTk2MDRmYTdkYTEyZWJhNGY5MTY4ZTZjYzRkOWY4NmQ4YjJjOTE5NTYzYzRjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA4OWRmOTNmOGJhNTdhNGRkYmZkOGYwMTM5NjJjMzk3OGNlNGRiNjgxOTljNGRhNjY2NjQ5YjA5OTZjZWRhOSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T09:22:19.403Z"
+    "at": "2026-11-29T16:38:31.525Z"
   }
 }

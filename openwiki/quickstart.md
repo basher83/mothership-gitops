@@ -5,8 +5,10 @@ description: "Start here to identify ownership, authoritative entrypoints, and t
 tags: [gitops, orientation, argocd, task-routing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-11T09:22:19.403Z
+    at: 2026-11-29T16:38:31.525Z
 sources:
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
   - id: openwiki-source-8223aa7ee93a67a7e22499e2
@@ -25,7 +27,7 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-11T09:22:19.403Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
 ---
 
 # Mothership GitOps: orientation and task routing
@@ -36,10 +38,13 @@ Mothership GitOps answers **what runs on `talos-prod-01` after the Omni-managed 
 
 ## Start with the right authority
 
+OpenWiki is **optional just-in-time context**, not required startup reading. Retrieve only what the task needs; if OpenWiki retrieval tools are unavailable, use this page's links. **Source code and tests are authoritative**; wiki unknowns and review items are verification gaps, not automatic requirements.
+
 - **Working rules:** [AGENTS.md](../AGENTS.md) governs changes and wins if another document contradicts it. Durable operational knowledge belongs in the matching source document under `docs/`.
 - **Installation and rebuilds:** [README bootstrap](../README.md#bootstrap) and [recovery](../README.md#recovery) are the command authority. Follow them directly; this page does not maintain a second bootstrap recipe. Applying the bootstrap manifest alone is not a complete cluster installation: prerequisite CNI, ESO, Longhorn, and non-HA ArgoCD installation comes first.
 - **Reconciliation entrypoint:** [bootstrap/bootstrap.yaml](../bootstrap/bootstrap.yaml) creates the `root` Application in `argocd`, tracking this repository's `main` branch at `apps/`. [apps/root.yaml](../apps/root.yaml) declares the wave-ordered platform Applications; standalone Application YAML in `apps/` is also discovered. This is an App of Apps graph, not one flat Helm release.
 - **Local checks:** [mise.toml](../mise.toml) pins the validation toolchain and defines the hygiene, GitOps validation, and combined CI tasks. The operator `argocd` CLI is installed separately through Homebrew; use the [CLI guide](../docs/argocd-cli.md) for context setup and access modes.
+- **Generated-wiki maintenance:** Update authoritative source/docs first and normally refresh generated pages through the documented automation, not hand edits unless explicitly requested. [OpenWiki Update](../.github/workflows/openwiki-update.yml) is configured for manual dispatch and a weekly schedule, runs `openwiki code --update --print`, and opens or updates an `openwiki/update` pull request. Check the configuration and completed runs before relying on automatic refresh; see the workflow and validation routes below.
 
 ## Route by task
 
@@ -49,6 +54,7 @@ Mothership GitOps answers **what runs on `talos-prod-01` after the Omni-managed 
 | Add an app, change Helm values, upgrade, or promote a revision | [Application change workflow](workflows/application-changes.md) | Follow layout, dependency, exact-version, validation, and promotion rules together. |
 | Inspect a failing app, bootstrap, or recover a cluster | [Bootstrap and triage](operations/bootstrap-and-triage.md) | Start with diagnostics and the authoritative README procedure rather than ad hoc live mutations. |
 | Check what local or CI validation proves | [Validation gates](testing/validation-gates.md) | Separate rendering and schema checks from live reconciliation and runtime verification. |
+| Refresh generated OpenWiki after source changes | [Application change workflow](workflows/application-changes.md), then [validation gates](testing/validation-gates.md) | Use the maintenance automation and review its output rather than treating generated pages as source authority. |
 | Wire credentials or diagnose ExternalSecret drift | [Infisical and External Secrets](integrations/secrets.md) | Follow the credential ownership chain and controller-default handling. |
 | Expose a UI, reach a tailnet service, or diagnose DNS/access | [Tailnet networking](integrations/tailscale-networking.md) | Distinguish ingress, egress, operator mutations, and cluster-internal access boundaries. |
 | Change Radar UI, MCP, or ArgoCD diff access | [Radar integration](integrations/radar.md) | Review its API authorities, access restrictions, persistence, and validation contract. |

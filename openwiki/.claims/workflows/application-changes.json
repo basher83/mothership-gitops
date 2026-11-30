@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1b58edec03bc04b50b64dc51461e8abdcb8f9d4c0b5e8a35da15289d3bff739a",
+  "pageVersion": "sha256:cb80f0572ecfec66fdc0c6eacc15a43fc03c19e4bf4aa7864173eb9d546f6511",
   "claims": [
     {
       "id": "claim_1f34b56d41f84634a2c3799e5ea2928d",
@@ -176,23 +176,23 @@
     },
     {
       "id": "claim_3d00735f56e34e0682ca746d8816cafd",
-      "statement": "Fast Gate runs mise run ci on pull requests and main and renovate branch pushes, combining hygiene/schema checks and chart rendering, with Renovate branch checks supplying results before inherited not-pending PR creation.",
+      "statement": "Fast Gate installs Mise tools and runs mise run ci on pull requests and pushes to main and renovate/**; ci depends on all-file pre-commit hygiene/schema checks and validate:gitops chart rendering/schema validation, with Renovate branch results available before inherited not-pending PR creation.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/fast-gate.yml",
-          "version": "repo-file-v1:sha256:9db8780afd4fdfdeec2c96885fc84d0f022644ef37a31f15e7edd9f6a2b26ea0"
+          "version": "repo-file-v1:sha256:9b663196f87184f3095e34210e5209b00120b3fa8a6d65d057799294913dabde"
         },
         {
           "resource": "repo://.pre-commit-config.yaml",
-          "version": "repo-file-v1:sha256:7dab88cecb3cc82b2d1a15ce85483cf7b1ff2a3a78eda19b9e3e2dd0499c787f"
+          "version": "repo-file-v1:sha256:d35e9a674d1e6b873b795517892197256fbc29d5c780da083c508e7abf3c4324"
         },
         {
           "resource": "repo://docs/architecture.md#L85-L98",
           "version": "repo-lines-v1:sha256:3106eefc2edc99c2a6be6d2007d7875ddaddac029504a9ea4603c81e5b3c9d1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MThhZmYzMjE1ZDg2NDZiMzlkMTExOTg4MWMyYWQ3MjMwM2MyZGJjZDg5ODcwNDQ5OTk1MGM3M2UwMDMzMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZGU3ZWQ2YmRmNTE5Y2RiZGY3NzU5MzA5NzU2OTAzYzI2ODQwOWE5MWJkOWIwMjYyYjg1NWRhMDU3NTVlMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkNDJjMTc5M2FlOThhNGM5MmU1NjZlMzgxZjEzN2Q1NzNiMDk2YTI5ZDhhYjk3NzdiNzVkMmQ4NjAyNGEwNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYmUzMjI5MTEyZGJiNzE4NzcwNGE0ZGYxYWIyZjQ1OGI0MGFiMjM3OWFiNmMxN2RhNzA3NjliZDVlNTM5Y2UifQ"
         },
         {
-          "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:e6c3b92b3a6958211542214fdee793e6d1bcd0a22dd058cd012397cbd083c862"
+          "resource": "repo://mise.toml#L10-L25",
+          "version": "repo-lines-v1:sha256:329126ea6b499b5f5e4ed91459f0b14c3835b8b59657d7c206e40c640feccee5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YmE5ZTcwMTJjMWFmYmY3NmIyNGM1MzJlZTllZGM5OTE0ZTAzYWVjMGE1Y2ZmNTU5MDQ3YWNmYWFhMDJkNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YzBmZDU4MDhkYmI4MzYxNjNmNmNkYWM4NGY1ODlhYzk0ZmVkYTIzY2E4ZTU0ODdjOGRkNjJiNmMzMDU1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmMDg1NjliMTRmNTcyOTczYzIzZjhmZTViMmFjOTU0NTU0YWNiMGRiZWQyYjcyNDhjODlmNjk4ZTBjZTdhNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -251,10 +251,38 @@
           "version": "repo-lines-v1:sha256:71ac92efc145a60e5160c22ea37561656ca87657c9e8bdff763cc4bf943ba5fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NmI5NjFlZjFmZTU2NjgyYzJjNzllODM3NmNmNWI3N2E0MjA3MmJmMzJmYmZhOGI1NjY3Njk1MWM2N2ZlODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwNDEyYjE0MTc1ZTQ1MGI2ZGRhNzFjNjQ1NjdjYjc0NDE5N2U0NzIyYjkwNWMwNjlmZjgyZTkwZWMxNDY3M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1OTY0Y2Q4NGNlMTI5OGEwY2Q0M2U2ZmJkMjljZThjYmY5ZGYwZDc3OTZiYmU3ZjI5NDg1NWRlNDk4MWZlMjYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_3603e6fad469468ea0eca3bd35fffe67",
+      "statement": "Durable operational knowledge belongs in relevant source docs; generated OpenWiki should normally refresh through the configured maintenance process rather than manual edits unless explicitly requested, and configuration and completed runs should be checked before relying on automatic updates.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L21-L32",
+          "version": "repo-lines-v1:sha256:f745df9a9ce6c6a5832aa400f1a5e1d71a5d9a8292d9352a0f4f755dfd8e5fb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZjEzNGJkOGRmM2YzNTg0YjU4YzE5N2ViNTgyYzZhYWNmY2RhMjRkZDZmNDhmYjVjZDRjYTUyNWRkNmRmMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxMWFiMjYzNTM3YmM4YTAwMDEwMzg0YzMwZDM4ZjQ3Yzg5OGRlZWVmMDQyNDllMTQ5ZGM2MGQyZjFlMDNhZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MTIxMGRjZDA2NjE3YTdjMTRjYWM1YTJjZTU2NzJjZDlmNzdkYjhkYWE3YjRlY2YyMTc0ZGQ2OWUxNThlNWIifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md#L97-L113",
+          "version": "repo-lines-v1:sha256:8bfa3b835af08db8d4e6d79cccf855f63418f909eb44edc589a7bd99037461e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNTdkNzdkZjk4ZjhkYjVlNWRjMmQ1ZDJlNDQ1ZDBmOTBmOWRlOWE2M2FlYWQ1OTNhNDJlYjAxYTU2MWMzZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZmY4MDhlYmQ5YTBhZGYxN2Y3M2IxMzM1ODk4MzZiOTE1Y2FlM2I5ZWM4OTIwMTNhYzI3Mzc0NDlmMzA3MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMGVjYWUzODc0OGM2NWU0M2I5NDAyYjg1NmRkZjRkMTViODY2MDZjN2EwNTc0YTZlZjRkZWE5Mjc1YTQ2NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwODlkZjkzZjhiYTU3YTRkZGJmZDhmMDEzOTYyYzM5NzhjZTRkYjY4MTk5YzRkYTY2NjY0OWIwOTk2Y2VkYTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_04e46cdd5f034a5d90f4b2d69c02b7a5",
+      "statement": "OpenWiki Update supports manual dispatch and a weekly schedule; an OpenWiki failure can still produce a PR preserving completed pages, whose merge establishes progress as the baseline for the next scheduled run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L6",
+          "version": "repo-lines-v1:sha256:f98347bc60404faf470d78565fb0be6446a56ad6def24473dbe81c7a775af764:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwMjc4N2FmNmRjYzA4MzRkZTEyMWNiYjFjYjk1Zjk0NTliNzIxZWFiMDM0OWYxMDUwMWI5OTZjMWM3N2ZmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NkYzU5NDM4Y2IyYjc2ODU2MDkxNjFiMGMzNjc4NTEwNjg1NGFmNDQ5MzAyYjQ2MDU5ODY2YzFhNjdkNjEwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzk0NjJkNWYyYzIwN2U2YjRmODI4NDNkOTE1NGZmMGJiYWQwMzQzOTI0YjJjM2M0YmFiZDk5Yjg3Y2NkNGI4MiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L43-L97",
+          "version": "repo-lines-v1:sha256:dbbd380da7d97094091e74a5bb9984b484a9211c76304897eb7c886a4033c5b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZGZjMjAyNTY4YmExODk0Y2I5NjNlNjU1NTQyMjhmNGY5ZjEwN2I0NmE2ZjQ5NTM0ZjBlYjI5ZjVkYTE1NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhZWY5NzAzNzYzMjZlM2QxZDE1Yjc1ZDVmOTJkYWFiMzlhMTA1NTdiZTdlMzkwYzRhYjM4MzY1OGZmZTkzZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T09:22:19.403Z"
+    "at": "2026-11-29T16:38:31.525Z"
   }
 }

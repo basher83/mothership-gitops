@@ -5,12 +5,16 @@ description: Explains the repository's local and CI checks, the exact-pinned Hel
 tags: [testing, validation, gitops, helm, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-11T09:22:19.403Z
+    at: 2026-11-29T16:38:31.525Z
 sources:
   - id: openwiki-source-3317c37c8efcc638f3359745
     resource: repo://.github/workflows/fast-gate.yml
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-4d1645cb6317345817452838
     resource: repo://.pre-commit-config.yaml
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
   - id: openwiki-source-2c27f199195c739deb177b51
     resource: repo://apps/radar/application.yaml
   - id: openwiki-source-115b2dad781e2a2c5b5a980d
@@ -25,7 +29,7 @@ sources:
     resource: repo://specs/oauth-proxy-boundary-remediation.md
   - id: openwiki-source-589c4b9f6c1d98a51110564e
     resource: repo://specs/radar-in-cluster.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-11T09:22:19.403Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
 ---
 
 # Local validation, Fast Gate, and runtime verification gaps
@@ -40,7 +44,7 @@ A green **Fast Gate** means repository hygiene and the supported Helm render/sch
 
 ## Local entrypoints and installed tools
 
-[`mise.toml`](../../mise.toml) requires Mise `2026.8.12` or newer and installs Helm `4.3.1`, kubeconform `0.8.0`, pre-commit `4.7.0`, ripgrep `15.2.0`, and yq `4.54.2`. From the repository, use:
+[`mise.toml`](../../mise.toml) requires Mise `2026.8.12` or newer and installs Helm `4.3.2`, kubeconform `0.8.0`, pre-commit `4.7.0`, ripgrep `15.2.0`, and yq `4.54.3`. From the repository, use:
 
 ```sh
 mise install
@@ -53,17 +57,25 @@ mise run ci
 - `hygiene` runs `pre-commit run --all-files --show-diff-on-failure`.
 - `validate:renovate` runs only the `check-renovate` hook across all files; it is useful for configuration edits, not a replacement for the full gate.
 - `validate:gitops` runs `bash scripts/validate-gitops.sh`.
-- `ci` depends on `hygiene` and `validate:gitops`, then prints `Fast gate passed`. Mise allows two jobs; do not interpret these dependencies as a mandatory serial hygiene-then-render sequence.
+- `ci` depends on `hygiene` and `validate:gitops`, then prints `Fast gate passed`. The dependency list does not specify a mandatory serial hygiene-then-render sequence or a fixed job limit.
 
-The [pre-commit configuration](../../.pre-commit-config.yaml) checks trailing whitespace, end-of-file newlines, merge-conflict markers, added files over 1024 KB, YAML parsing with multiple documents allowed, and private-key detection. It also runs relaxed yamllint and schema checks for Renovate and GitHub workflows. These are concrete hygiene and configuration checks, not application behavior tests.
+The [pre-commit configuration](../../.pre-commit-config.yaml) checks trailing whitespace, end-of-file newlines, merge-conflict markers, added files over 1024 KB, YAML parsing with multiple documents allowed, and private-key detection. It also runs relaxed yamllint and schema checks for Renovate and GitHub workflows. All hooks exclude generated `openwiki/` via the top-level `^openwiki/` exclusion. Only `trailing-whitespace` and `end-of-file-fixer` additionally exclude `.github/workflows/openwiki-update.yml` (the anchored `^\.github/workflows/openwiki-update\.yml$` pattern); the other applicable hooks still check that workflow. These are concrete hygiene and configuration checks, not application behavior tests.
 
 ## CI and Renovate's status dependency
 
-The [Fast Gate workflow](../../.github/workflows/fast-gate.yml) runs on pull requests and pushes to `main` and `renovate/**`. It has read-only repository contents permission, uses `ubuntu-latest`, and has a ten-minute timeout. It checks out the repository, installs the Mise tools through `jdx/mise-action` with Mise `2026.11.6` and caching, then runs `mise run ci`. A newer run cancels an in-progress run with the same workflow/ref concurrency group.
+The [Fast Gate workflow](../../.github/workflows/fast-gate.yml) runs on pull requests and pushes to `main` and `renovate/**`. It has read-only repository contents permission, uses `ubuntu-latest`, and has a ten-minute timeout. It checks out the repository with SHA-pinned `actions/checkout` v7.0.1, installs the Mise tools through SHA-pinned `jdx/mise-action` v5.2.9 with Mise `2026.11.8` and caching, then runs `mise run ci`. A newer run cancels an in-progress run with the same workflow/ref concurrency group.
 
 The Renovate branch-push trigger is intentional: the inherited `prCreation: not-pending` policy needs a repository-owned result **before** Renovate creates a PR. Renovate automerge depends on this repository's status checks; validating `renovate.json` alone does not validate a proposed chart deployment. The [architecture explanation](../../docs/architecture.md) records this relationship; the external inherited presets are not reproduced in this repository.
 
 [`renovate.json`](../../renovate.json) discovers ArgoCD dependencies under `apps/` using a `.ya?ml` pattern and applies `rangeStrategy: pin`. Chart patches generally allow automerge, but Radar explicitly disables it at every level, as do `longhorn`, `external-secrets`, and `argo-cd`. This distinction matters: a passing render does not replace the rendered RBAC, MCP-surface, and storage review required for a Radar upgrade.
+
+## Generated-wiki maintenance is a separate workflow
+
+[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs **weekly on Sunday at 08:00 UTC** (`0 8 * * 0`) or manually through `workflow_dispatch`, not on the Fast Gate PR/push triggers. It checks out full history (`fetch-depth: 0`) so `openwiki code --update` can compare against the previously documented commit, connects to the tailnet as `tag:ci` and pings `agents`, sets up Node.js 22, and installs OpenWiki `0.9.0` with Mermaid/jsdom validation dependencies. The update uses the configured OpenAI-compatible endpoint `http://agents.tailfb3ea.ts.net/v1`, the Responses API, and model `gpt-6.1-sol`. Its purpose is to open or refresh a documentation PR on `openwiki/update`, **not to validate cluster health**; unlike Fast Gate's read-only contents permission, it requests contents, pull-request, and OIDC-token write permissions.
+
+The OpenWiki command has `continue-on-error: true` so completed partial progress can still be preserved. Unless cancelled, subsequent steps remove transient `openwiki/.run.json`, collect `openwiki`, `AGENTS.md`, the OpenWiki workflow, and `CLAUDE.md` only if present, then handle the refresh PR. The PR body records the command outcome and explains that merging completed pages after a failure makes that progress the next run's baseline. After PR handling, a final step exits with failure if the OpenWiki command failed: preserving partial work does not turn a failed update green.
+
+This describes configured behavior, not evidence of a completed or healthy automated run. [Agent guidance](../../AGENTS.md) requires checking maintenance configuration and completed runs before relying on automatic updates, and treats source code and tests as authoritative. Generated-wiki refreshes do not replace `mise run ci`, application acceptance tests, or live boundary verification.
 
 ## How Helm validation works
 

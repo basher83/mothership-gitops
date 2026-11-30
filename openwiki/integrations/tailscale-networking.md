@@ -5,7 +5,7 @@ description: How Tailscale exposes cluster UIs and connects workloads to tailnet
 tags: [tailscale, networking, dns, gitops, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-11T09:22:19.403Z
+    at: 2026-11-29T16:38:31.525Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -31,20 +31,24 @@ sources:
     resource: repo://apps/tailscale-operator/coredns/configmap.yaml
   - id: openwiki-source-fbe0f15137db77f736d702f1
     resource: repo://apps/tailscale-operator/dnsconfig.yaml
+  - id: openwiki-source-c088d22b7993227b716e3dbf
+    resource: repo://apps/tailscale-operator/externalsecret.yaml
   - id: openwiki-source-cde9895204de6d20ca05a9c2
     resource: repo://apps/tailscale-operator/namespace.yaml
+  - id: openwiki-source-17ad53d7bfd81cb5903a0b18
+    resource: repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md
   - id: openwiki-source-8889ba2f1aa87f54da837921
     resource: repo://docs/tailscale-networking.md
   - id: openwiki-source-24da63931d7b260f1749f6ef
     resource: repo://docs/troubleshooting.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-11T09:22:19.403Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
 ---
 
 # Tailnet ingress, egress, DNS, and access boundaries
 
-Tailscale has two separate roles here: **ingress** gives tailnet users HTTPS access to cluster applications; **egress** lets cluster workloads reach hosts on the tailnet. DNS connects the egress pieces, while NetworkPolicy closes a different boundary: direct access from other cluster pods.
+Application networking has two directions: **ingress** gives tailnet users HTTPS access to cluster applications; **egress** lets cluster workloads reach hosts on the tailnet. DNS connects the egress pieces, while NetworkPolicy closes a different boundary: direct access from other cluster pods. The operator's Kubernetes API proxy is a separate administration path, not an application access control.
 
 All web UIs **must use Tailscale Ingress, with no public exposure**. That requirement is not a claim that backend ClusterIPs are inaccessible inside Kubernetes. An application relying on the tailnet as its user-access boundary also needs an explicit internal access policy. These are repository requirements in [AGENTS.md](../../AGENTS.md) and the [networking guide](../../docs/tailscale-networking.md).
 
@@ -52,11 +56,19 @@ This repository owns application-facing manifests. Talos/Omni provisioning, Side
 
 ## Operator and reconciliation responsibilities
 
-The [operator Application](../../apps/tailscale-operator/application.yaml) installs the Tailscale Helm chart, currently pinned to `1.104.4`, in `tailscale-operator`. It consumes the `operator-oauth` Secret, sets hostname `talos-prod-operator`, and enables `apiServerProxyConfig.mode: "true"`. Its automated sync uses prune, self-heal, server-side apply, and `RespectIgnoreDifferences=true`.
+The [operator Application](../../apps/tailscale-operator/application.yaml) installs the Tailscale Helm chart, currently pinned to `1.104.7`, in `tailscale-operator`. It consumes the `operator-oauth` Secret keys `client_id` and `client_secret`, sets hostname `talos-prod-operator`, and enables authenticated Kubernetes API proxy mode with `apiServerProxyConfig.mode: "true"`. Its automated sync uses prune, self-heal, server-side apply, and `RespectIgnoreDifferences=true`.
+
+The [ExternalSecret](../../apps/tailscale-operator/externalsecret.yaml) materializes `operator-oauth` from `CLIENT_ID` and `CLIENT_SECRET` through the `infisical-tailscale` ClusterSecretStore, with a `1h` refresh interval. The chart Application ignores that Secret's `/data`, annotations, and labels, respecting those ignores during sync rather than fighting ESO ownership. See [Secrets](secrets.md) and [Reconciliation](../architecture/reconciliation.md) for the ownership model.
 
 Proxy pods need privileged networking. The [namespace manifest](../../apps/tailscale-operator/namespace.yaml) therefore sets the Pod Security `enforce`, `audit`, and `warn` labels to `privileged`. A proxy creation error mentioning a baseline PodSecurity violation should lead here before debugging application endpoints.
 
 Git declares Ingress resources, annotated egress Services, and DNS configuration. The operator creates the proxies and nameserver and rewrites egress Service destinations. ArgoCD must preserve those runtime-owned fields rather than continuously trying to restore placeholders.
+
+## Kubernetes API access is a separate path
+
+The authenticated API server proxy is a standing **secondary `kubectl` path**, not application ingress or workload egress. Omni remains the primary Kubernetes access path and authoritative lifecycle plane; the Tailscale proxy supplies independent Kubernetes API access only. A working proxy does not prove application ingress, Omni recovery, or Talos administration works.
+
+Use [Bootstrap and triage: establish access](../operations/bootstrap-and-triage.md#establish-access-then-inspect-without-mutating) for recovery-access checks and context selection. [ADR-002](../../docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md) defines the accepted API-access boundary; its external tailnet authorization must be revalidated before recovery relies on it. Do not infer application authorization or internal ClusterIP isolation from this proxy setting.
 
 ## Ingress: tailnet HTTPS to a backend Service
 
@@ -74,6 +86,7 @@ sequenceDiagram
     Service->>App: Route request
     App-->>Browser: Response through proxy
 ```
+*Tailnet browsers reach the backend through the HTTPS ingress proxy.*
 
 The ingress path uses tailnet name resolution and automatic TLS, independently of the CoreDNS forwarding used by cluster workloads below.
 
@@ -139,6 +152,7 @@ sequenceDiagram
     Egress->>Host: Forward over tailnet
     Host-->>Pod: Response through proxy
 ```
+*Workload DNS resolution selects the managed egress path to the tailnet host.*
 
 The workload uses the real tailnet FQDN while DNS directs it through the managed egress path. Keeping `https://foxtrot.tailfb3ea.ts.net` preserves SNI for valid TLS with Tailscale Serve; changing clients to a Kubernetes Service alias is not the documented TLS pattern.
 
@@ -171,4 +185,4 @@ Use these checks when introducing an ingress, adding an egress host, or upgradin
 | After an operator upgrade | Radar proxy labels still match the combined namespace/pod selector. |
 | Test Radar through ingress and from an ordinary cluster pod | The tailnet path succeeds while direct backend access from the ordinary pod is denied. |
 
-The repository's [GitOps validator](../../scripts/validate-gitops.sh) renders exact-pinned Helm Applications and schema-checks their output. It is useful for chart changes, but is not a live test of DNS forwarding, operator-generated labels, TLS, or ClusterIP bypass prevention. Use [Bootstrap and triage](../operations/bootstrap-and-triage.md) and the [source networking guide](../../docs/tailscale-networking.md) alongside these focused checks.
+The repository's [GitOps validator](../../scripts/validate-gitops.sh) renders exact-pinned Helm Applications and schema-checks their output. It is useful for chart changes, but is not a live test of DNS forwarding, operator-generated labels, TLS, or ClusterIP bypass prevention. In particular, the `1.104.7` chart pin does not prove live Radar proxy-label compatibility. Use [Validation gates](../testing/validation-gates.md), [Bootstrap and triage](../operations/bootstrap-and-triage.md), and the [source networking guide](../../docs/tailscale-networking.md) alongside these focused checks.
