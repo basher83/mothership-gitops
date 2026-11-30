@@ -1,0 +1,25 @@
+<relay from="coordinator" session="REDACTED" current-time="2026-11-30T08:26:04Z" reason="spawn">
+  The note below was written by the coordinator session, a Claude session, not by your user.
+  <note>
+      Brent wants a fresh Longhorn snapshot of Phoenix's volume (PVC `phoenix-helm-data-pvc` on the mothership cluster) taken now, as the rollback point before upgrading Phoenix 21.3.0 -&gt; 22.1.0 (chart 13.0.4 -&gt; 14.0.2). Context from earlier thread "Find why Phoenix 22.1.0 isn't deployed": upgrade judged safe, two additive Alembic migrations, PVC has no backup-tier label, existing snapshots only from v17 and v21 (newest ~30 days old). Use his local kubectl/Longhorn access. Take the snapshot only (creating a snapshot is reversible and approved by his ask); verify by read-back that it exists and is ready. Do NOT approve/merge the Renovate upgrade, add backup labels, or delete old snapshots without asking him. If a Renovate PR for the Phoenix major exists, report its number and state. Follow project rules: label claims measured/inferred, run checks yourself.
+  </note>
+</relay>
+
+---
+
+<wake reason="mention" current-time="2026-11-30T08:26:03Z">
+  <project id="REDACTED" type="project">
+    <message trigger="true" from="human" trust="principal" author-id="user_01XZpDnDuromKZmboTLcSqj5" id="REDACTED" sent-at="2026-11-30T08:25:55Z" mention="true">the start a thread on my computer to handle the snapshot</message>
+  </project>
+</wake>
+
+---
+
+<wake reason="mention" current-time="2026-11-30T08:48:06Z">
+  <project id="REDACTED" type="project">
+    <thread ts="REDACTED">
+      <message trigger="true" from="human" trust="principal" author-id="user_01XZpDnDuromKZmboTLcSqj5" id="REDACTED" sent-at="2026-11-30T08:48:06Z" mention="true">add it, you&#39;ll have to pr in the add too</message>
+    </thread>
+  </project>
+  <system-note>If one quick read gets you the answer, just answer. Otherwise, before any other tool, instead of a reaction, send one `reply` of at most 20 words saying your first step without restating the message, so the person is not left waiting.</system-note>
+</wake>
