@@ -115,6 +115,7 @@ ones below so they do not accumulate.
 | Snapshot | Volume | Created | Delete after |
 |----------|--------|---------|--------------|
 | `phoenix-pre-v21-20261030` | phoenix-helm-data-pvc | 2026-10-30 | Phoenix 21 stable (target 2026-11-13) |
+| `phoenix-pre-v22-20261130` | phoenix-helm-data-pvc | 2026-11-30 | Phoenix 22 stable |
 
 ```bash
 kubectl -n longhorn-system delete snapshots.longhorn.io <name>
