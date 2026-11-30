@@ -28,8 +28,10 @@ export type ClaimJudge = (review: string, claim: string) => Promise<ClaimCheck>;
 
 /** A decision-model judge that answers whether a review makes a given claim. */
 export function createClaimJudge(): ClaimJudge {
-  // The Aperture gateway holds the provider credential; the key here is unused.
-  const provider = createOpenAI({ baseURL: DECISION_BASE_URL, apiKey: process.env.OPENAI_API_KEY ?? "unused" });
+  // The Aperture gateway holds the provider credential. Never forward a
+  // developer's OPENAI_API_KEY to it; DECISION_API_KEY is for a gateway that
+  // does want one.
+  const provider = createOpenAI({ baseURL: DECISION_BASE_URL, apiKey: process.env.DECISION_API_KEY ?? "unused" });
   const classify = createClassifierFn<{ review: string; claim: string }>({
     model: provider.decisionModel(DECISION_MODEL),
     choices: { yes: 1, no: 0 },

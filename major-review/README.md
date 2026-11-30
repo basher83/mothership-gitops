@@ -108,7 +108,7 @@ records a dataset (`major-review-cases`) and an experiment in Phoenix.
 
 It needs a signed-in Claude Code, the Arize harness installed at
 `~/.arize/harness` with Phoenix configured, and tailnet access to the decision
-gateway. `DECISION_BASE_URL` and `DECISION_MODEL` override the judge. The AI
+gateway. `DECISION_BASE_URL` and `DECISION_MODEL` override the judge, and `DECISION_API_KEY` sets its key (`OPENAI_API_KEY` is never sent to it). The AI
 SDK appends `/decisions` to the base URL, so the base URL ends in `/v1`.
 
 ### Tracing

@@ -16,8 +16,9 @@ jq -c '.[] | select(.fixturesFrom | not)' "${package_dir}/cases/cases.json" | wh
   file="$(jq -r .applicationFile <<< "${case_json}")"
   out="${package_dir}/fixtures/${id}"
   mkdir -p "${out}"
-  chart="$(yq -r '.spec.source.chart' "${repo_root}/${file}")"
-  repo_url="$(yq -r '.spec.source.repoURL' "${repo_root}/${file}")"
+  # Read the chart identity from HEAD, the same tree that is archived and rendered.
+  chart="$(git -C "${repo_root}" show "HEAD:${file}" | yq -r '.spec.source.chart')"
+  repo_url="$(git -C "${repo_root}" show "HEAD:${file}" | yq -r '.spec.source.repoURL')"
   for side in base head; do
     version="$(jq -r "if \"${side}\" == \"base\" then .from else .to end" <<< "${case_json}")"
     tree="${work}/${id}/${side}"
@@ -35,7 +36,8 @@ jq -c '.[] | select(.fixturesFrom | not)' "${package_dir}/cases/cases.json" | wh
   done
   # Same paths the workflow diffs, without the timestamps, so fixtures are stable.
   # Trailing whitespace is dropped because the repository's pre-commit hook strips it.
-  (cd "${work}/${id}/render" && command diff -ru base head || true) \
+  # diff exits 1 when the trees differ; anything above 1 is a failed comparison.
+  (cd "${work}/${id}/render" && { command diff -ru base head || rc=$?; [[ "${rc:-0}" -le 1 ]] || exit "${rc}"; }) \
     | sed -E -e 's#^(diff -ru) base/(.*) head/(.*)#\1 /tmp/render/base/\2 /tmp/render/head/\3#' \
       -e 's#^(---|\+\+\+) (base|head)/([^[:space:]]+).*#\1 /tmp/render/\2/\3#' \
       -e 's/[[:space:]]+$//' > "${out}/chart.diff"
