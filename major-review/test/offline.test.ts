@@ -9,7 +9,7 @@ import * as evaluators from "../src/eval/evaluators.ts";
 import { ARIZE_HOOKS, missingHooks, tallyHookLog } from "../src/eval/hooks.ts";
 import { buildWorkspace, revisionDiff } from "../src/eval/workspace.ts";
 import { PACKAGE_DIR, REPO_ROOT, RUBRIC, TRACING_PLUGIN } from "../src/paths.ts";
-import { precheck, REVIEWER_TOOLS, type ReviewerRun } from "../src/reviewer/agent.ts";
+import { precheck, REVIEWER_TOOLS, type ReviewerRun, ToolLedger } from "../src/reviewer/agent.ts";
 import { chartMetadata } from "../src/reviewer/collect.ts";
 import { diffStat, INLINE_DIFF_LIMIT, renderPayload } from "../src/reviewer/context.ts";
 import { CHECK_IDS, type CheckStatus, decide, type Review, REVIEW_SCHEMA } from "../src/reviewer/gate.ts";
@@ -88,6 +88,19 @@ test("check statuses, evidence, bounds and upstream fetch", async () => {
   const findings = [{ id: "a", claim: "a" }, { id: "b", claim: "b" }];
   assert.equal((await evaluators.findingsMatch(good, expected({ findings }), judge)).score, 0.5);
   assert.equal((await evaluators.findingsMatch(run({}), expected({ findings }), judge)).label, "no_review");
+});
+
+test("a tool call succeeds only when a non-error result arrives", () => {
+  const ledger = new ToolLedger();
+  ledger.started("a", "WebFetch", { url: "https://a" });
+  ledger.started("b", "WebFetch", { url: "https://b" });
+  ledger.started("c", "WebFetch", { url: "https://c" }); // session ends before its result
+  ledger.finished("a", false);
+  ledger.finished("b", true);
+  ledger.finished("unknown", false);
+  assert.deepEqual(ledger.calls.map((call) => [call.target, call.ok]), [["https://a", true], ["https://b", false], ["https://c", false]]);
+  const cutOff = run({ toolCalls: ledger.calls.slice(2) });
+  assert.equal(evaluators.fetchedUpstreamNotes(cutOff, expected({})).score, 0);
 });
 
 test("every case has its fixtures and a consistent expectation", () => {

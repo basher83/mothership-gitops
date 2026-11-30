@@ -25,8 +25,29 @@ export interface ToolCall {
   name: string;
   /** The URL, path, pattern or query the tool was given. */
   target: string;
-  /** False when the tool returned an error or was denied. */
+  /** True only once the tool returned a result that is not an error. */
   ok: boolean;
+}
+
+/**
+ * Pairs tool calls with their results. A call counts as succeeded only after
+ * a non-error result arrives, so a call cut off by a timeout or a turn cap is
+ * not mistaken for a success.
+ */
+export class ToolLedger {
+  readonly calls: ToolCall[] = [];
+  private readonly pending = new Map<string, ToolCall>();
+
+  started(id: string, name: string, input: Record<string, unknown>): void {
+    const call = { name, target: target(input), ok: false };
+    this.pending.set(id, call);
+    this.calls.push(call);
+  }
+
+  finished(id: string, isError: boolean): void {
+    const call = this.pending.get(id);
+    if (call) call.ok = !isError;
+  }
 }
 
 export interface ReviewerRun {
@@ -99,7 +120,8 @@ export async function runReviewer(context: ReviewContext, options: ReviewerOptio
 
   const abort = new AbortController();
   const timer = setTimeout(() => abort.abort(), options.timeoutMs ?? 20 * 60_000);
-  const calls = new Map<string, ToolCall>();
+  const ledger = new ToolLedger();
+  run.toolCalls = ledger.calls;
 
   try {
     const session = query({
@@ -133,16 +155,11 @@ export async function runReviewer(context: ReviewContext, options: ReviewerOptio
       } else if (message.type === "assistant") {
         for (const block of message.message.content) {
           if (block.type !== "tool_use" || block.name === "StructuredOutput") continue;
-          const call = { name: block.name, target: target(block.input as Record<string, unknown>), ok: true };
-          calls.set(block.id, call);
-          run.toolCalls.push(call);
+          ledger.started(block.id, block.name, block.input as Record<string, unknown>);
         }
       } else if (message.type === "user" && Array.isArray(message.message.content)) {
         for (const block of message.message.content) {
-          if (block.type === "tool_result" && block.is_error) {
-            const call = calls.get(block.tool_use_id);
-            if (call) call.ok = false;
-          }
+          if (block.type === "tool_result") ledger.finished(block.tool_use_id, block.is_error === true);
         }
       } else if (message.type === "result") {
         run.resultSubtype = message.subtype;
