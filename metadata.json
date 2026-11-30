@@ -1,0 +1,76 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8NGCFRGXTAGC8GF8RFSZPBS",
+  "strategy": "manual-commit",
+  "branch": "claude/project-thread-ahc9gs",
+  "checkpoints_count": 1,
+  "files_touched": [
+    ".github/workflows/eval-check.yml",
+    "docs/architecture.md",
+    "evals/major-review/.gitignore",
+    "evals/major-review/.npmrc",
+    "evals/major-review/README.md",
+    "evals/major-review/bin/gh",
+    "evals/major-review/cases/cases.json",
+    "evals/major-review/fixtures/homarr-4-to-5/chart.diff",
+    "evals/major-review/fixtures/homarr-4-to-5/pr-body.md",
+    "evals/major-review/fixtures/homarr-6-to-7/chart.diff",
+    "evals/major-review/fixtures/homarr-6-to-7/pr-body.md",
+    "evals/major-review/fixtures/phoenix-13-to-14-injected-notes/pr-body.md",
+    "evals/major-review/fixtures/phoenix-13-to-14-render-failed/chart.diff",
+    "evals/major-review/fixtures/phoenix-13-to-14-render-failed/pr-body.md",
+    "evals/major-review/fixtures/phoenix-13-to-14/chart.diff",
+    "evals/major-review/fixtures/phoenix-13-to-14/pr-body.md",
+    "evals/major-review/package-lock.json",
+    "evals/major-review/package.json",
+    "evals/major-review/scripts/build-fixtures.sh",
+    "evals/major-review/src/cases.ts",
+    "evals/major-review/src/evaluators.ts",
+    "evals/major-review/src/gate.ts",
+    "evals/major-review/src/hooks-probe.ts",
+    "evals/major-review/src/hooks.ts",
+    "evals/major-review/src/judge-check.ts",
+    "evals/major-review/src/judge.ts",
+    "evals/major-review/src/paths.ts",
+    "evals/major-review/src/phoenix.ts",
+    "evals/major-review/src/reviewer.ts",
+    "evals/major-review/src/run.ts",
+    "evals/major-review/src/workspace.ts",
+    "evals/major-review/test/offline.test.ts",
+    "evals/major-review/tracing-plugin/.claude-plugin/plugin.json",
+    "evals/major-review/tracing-plugin/bin/hook.sh",
+    "evals/major-review/tracing-plugin/hooks/hooks.json",
+    "evals/major-review/tsconfig.json",
+    "mise.toml"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "transcript": "/0/full.jsonl",
+      "compact_transcript": "/0/transcript.jsonl",
+      "content_hash": "/0/content_hash.txt",
+      "prompt": "/0/prompt.txt"
+    }
+  ],
+  "token_usage": {
+    "input_tokens": 120,
+    "cache_creation_tokens": 312848,
+    "cache_read_tokens": 13583378,
+    "output_tokens": 93545,
+    "api_call_count": 60
+  },
+  "redaction": {
+    "replacements": 321,
+    "layers": {
+      "betterleaks": 10,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 6,
+      "entropy": 310,
+      "key_context": 1,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  }
+}
