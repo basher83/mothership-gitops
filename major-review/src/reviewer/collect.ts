@@ -40,17 +40,23 @@ export interface CollectInput {
  * Application's targetRevision, because then this is not a single chart bump.
  */
 export function collectContext(input: CollectInput): ReviewContext {
-  const range = `${input.baseSha}..${input.headSha}`;
+  // Compare from the merge base, so commits that reached the base branch after
+  // the pull request was opened are not mistaken for part of it.
+  const mergeBase = run("git", ["merge-base", input.baseSha, input.headSha], input.repoDir).trim();
+  const range = `${mergeBase}..${input.headSha}`;
   const changed = run("git", ["diff", "--name-only", range, "--", "apps"], input.repoDir).split("\n").filter(Boolean);
   if (changed.length !== 1) {
     throw new Error(`Expected one changed file under apps/ in ${range}, found ${changed.length}: ${changed.join(", ")}`);
   }
   const applicationFile = changed[0]!;
   const at = (sha: string) => parse(run("git", ["show", `${sha}:${applicationFile}`], input.repoDir));
-  const [baseApp, headApp] = [at(input.baseSha), at(input.headSha)];
+  const [baseApp, headApp] = [at(mergeBase), at(input.headSha)];
   const source = headApp?.spec?.source;
   if (!source?.chart || !source?.repoURL || !source?.targetRevision) {
     throw new Error(`${applicationFile} is not a Helm chart Application`);
+  }
+  if (baseApp?.spec?.source?.chart !== source.chart || baseApp?.spec?.source?.repoURL !== source.repoURL) {
+    throw new Error(`${applicationFile}: chart or repoURL changes in ${range}; not a single chart bump`);
   }
   const from = String(baseApp?.spec?.source?.targetRevision ?? "");
   const to = String(source.targetRevision);

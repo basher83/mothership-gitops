@@ -176,7 +176,8 @@ export async function runReviewer(context: ReviewContext, options: ReviewerOptio
     clearTimeout(timer);
   }
 
-  run.decision = decide(run.review);
+  // A run that recorded an error escalates, even if a review arrived before it.
+  run.decision = decide(run.error ? undefined : run.review);
   run.durationSeconds = Math.round((Date.now() - started) / 1000);
   return run;
 }
