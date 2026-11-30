@@ -39,6 +39,9 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # The reviewed head, not the merge ref, so the rendered diff, the
+          # reviewer and the merge all use the same commits.
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       - name: Install Mise tools
@@ -47,10 +50,14 @@ jobs:
           version: 2026.11.8
           cache: true
 
+      # Base is merge-base(base SHA, head SHA), the same commit the reviewer's
+      # Git range starts from (major-review/src/reviewer/collect.ts).
       - name: Render chart diff
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           mkdir -p review
-          git worktree add /tmp/base "origin/${{ github.base_ref }}"
+          git worktree add --detach /tmp/base "$(git merge-base "${BASE_SHA}" "${HEAD_SHA}")"
           (cd /tmp/base && RENDER_DIR=/tmp/render/base bash "${GITHUB_WORKSPACE}/scripts/validate-gitops.sh")
           RENDER_DIR=/tmp/render/head bash scripts/validate-gitops.sh
           diff -ru /tmp/render/base /tmp/render/head > review/chart.diff || true
