@@ -76,12 +76,13 @@ text) and a model with read-only tools applies the four checks in
 `.github/major-review.md`: rendered diff, manual steps and values keys, data
 migrations (which always escalate), and whether the evidence is complete. It
 comments its evidence. A `safe` verdict with all four checks clear merges the
-PR after the required checks pass. Any other outcome, including a failed
-tailnet connection or a failed run, labels the PR `needs-human` and assigns it
-to the operator. To rerun a review, remove and re-add the label. The reviewer
-reaches Anthropic through
-the tailnet `anthropic-oauth-proxy` (tag `tag:ci`, the `TS_OAUTH_CLIENT_ID`
-and `TS_AUDIENCE` secrets), so the repository holds no model credential.
+PR after the required checks pass, unless the base branch has changed the
+same Application since the reviewed commits. Any other outcome, including a
+failed tailnet connection or a failed run, labels the PR `needs-human` and
+assigns it to the operator. To rerun a review, remove and re-add the label.
+The reviewer reaches Anthropic through the tailnet `anthropic-oauth-proxy`
+(tag `tag:ci`, the `TS_OAUTH_CLIENT_ID` and `TS_AUDIENCE` secrets), so the
+repository holds no model credential.
 
 The reviewer's behavior is checked by a local, on-demand eval in the same
 directory (see `major-review/README.md`). Rerun it with

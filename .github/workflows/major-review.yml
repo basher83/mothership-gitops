@@ -104,6 +104,9 @@ jobs:
 
       - name: Act on verdict
         if: always()
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          BASE_REF: ${{ github.base_ref }}
         run: |
           mkdir -p review
           outcome="$(jq -r '.outcome // empty' review/result.json 2>/dev/null || true)"
@@ -117,11 +120,26 @@ jobs:
             gh pr edit "${PR}" --add-label needs-human --add-assignee basher83
             echo "::notice::Escalated to a human: $1"
           }
+          # The review covers merge-base..head. If the base branch has since
+          # changed the same Application (say, its values), the merge result
+          # was never reviewed.
+          base_moved_app() {
+            git fetch -q origin "${BASE_REF}" || return 0
+            local mb file
+            mb="$(git merge-base "${BASE_SHA}" "${HEAD_SHA}")" || return 0
+            for file in $(git diff --name-only "${mb}" "${HEAD_SHA}" -- apps); do
+              git diff --quiet "${mb}" FETCH_HEAD -- "${file}" || return 0
+            done
+            return 1
+          }
           if [[ "${outcome}" != "merge" ]]; then
             escalate "review outcome was not merge"
           elif ! timeout 15m gh pr checks "${PR}" --required --watch --fail-fast; then
             gh pr comment "${PR}" --body "Required checks failed or did not finish within 15 minutes after a safe verdict. Escalating."
             escalate "required checks failed"
+          elif base_moved_app; then
+            gh pr comment "${PR}" --body "The base branch changed this Application after the reviewed commits, so the merge result was not reviewed. Escalating."
+            escalate "base branch changed the reviewed Application"
           elif ! gh pr merge "${PR}" --squash --match-head-commit "${HEAD_SHA}"; then
             gh pr comment "${PR}" --body "Merge failed after a safe verdict (head moved or merge refused). Escalating."
             escalate "merge failed"
