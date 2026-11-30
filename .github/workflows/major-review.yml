@@ -114,7 +114,10 @@ jobs:
           if [[ ! -s review/comment.md ]]; then
             echo "Major Review produced no verdict (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Escalating." > review/comment.md
           fi
-          gh pr comment "${PR}" --body-file review/comment.md
+          # A failed comment must not stop the handoff; a merge needs the review posted.
+          comment() { gh pr comment "${PR}" "$@" || { echo "::warning::Could not comment on the PR"; return 1; }; }
+          posted=true
+          comment --body-file review/comment.md || posted=false
           escalate() {
             gh label create needs-human --color B60205 --description "Major Review escalated this update" --force
             gh pr edit "${PR}" --add-label needs-human --add-assignee basher83
@@ -134,13 +137,16 @@ jobs:
           }
           if [[ "${outcome}" != "merge" ]]; then
             escalate "review outcome was not merge"
+          elif [[ "${posted}" != true ]]; then
+            # A merge must leave its review on the PR for audit.
+            escalate "the review comment could not be posted"
           elif ! timeout 15m gh pr checks "${PR}" --required --watch --fail-fast; then
-            gh pr comment "${PR}" --body "Required checks failed or did not finish within 15 minutes after a safe verdict. Escalating."
+            comment --body "Required checks failed or did not finish within 15 minutes after a safe verdict. Escalating." || true
             escalate "required checks failed"
           elif base_moved_app; then
-            gh pr comment "${PR}" --body "The base branch changed this Application after the reviewed commits, so the merge result was not reviewed. Escalating."
+            comment --body "The base branch changed this Application after the reviewed commits, so the merge result was not reviewed. Escalating." || true
             escalate "base branch changed the reviewed Application"
           elif ! gh pr merge "${PR}" --squash --match-head-commit "${HEAD_SHA}"; then
-            gh pr comment "${PR}" --body "Merge failed after a safe verdict (head moved or merge refused). Escalating."
+            comment --body "Merge failed after a safe verdict (head moved or merge refused). Escalating." || true
             escalate "merge failed"
           fi
