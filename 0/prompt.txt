@@ -1,0 +1,122 @@
+<task-notification>
+<task-id>bp9c5dx7g</task-id>
+<tool-use-id>toolu_01GhPuJdUMMwX7aMFuTyjMkX</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-basher8383-3I-lab-mothership-gitops/f50ce4a0-03c7-46b0-88ac-7f40be599b6f/tasks/bp9c5dx7g.output</output-file>
+<status>completed</status>
+<summary>Background command "Run the final eval pass and hook probe on the committed code" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+<wake reason="mention" current-time="2026-11-30T05:26:10Z">
+  <project id="REDACTED" type="project">
+    <message trigger="true" from="human" trust="principal" author-id="user_01XZpDnDuromKZmboTLcSqj5" id="REDACTED" sent-at="2026-11-30T05:25:58Z" mention="true">[Local: work on my computer in &#34;/Users/basher8383/3I/lab/mothership-gitops&#34;] Follow lab-mode principles. For the thread Automate Renovate major-version approvals, I think that was a solid effort but I need a eval harness built out to prove it works first before setting a key and kicking it off. I need to eval the behavior first before I enable a continual CI agent spend. What good looks like is from a prior thread:
+Verdict: safe to upgrade. Take a snapshot first, because Phoenix&#39;s volume still has no backups. Nothing in chart 14.0.2 or Phoenix 22.1.0 touches your config.
+Chart diff, 13.0.4 to 14.0.2 (measured): the only change is the image tag, which goes from `version-21.3.0-nonroot` to `version-22.1.0-nonroot`. No values keys, templates or defaults changed, so your `valuesObject` renders exactly the same.
+Breaking changes (measured): the v21-to-v22 section of Arize&#39;s MIGRATION.md says, in full, that no manual steps are needed. The major bump covers new cost tracking for decision and embedding spans. There are no changes to env vars, auth, bind address or secrets, so the v21 traps (loopback bind, auth on by default, `PHOENIX_SECRET`) don&#39;t come up again. 22.0.1 and 22.1.0 are bug fixes and additive features only.
+Database migrations (measured): two new Alembic revisions come after the `7c2bc8452d60` head you landed on with v21.
+
+* `b109a51ab9b6` adds a `type` column to `generative_models`, defaulting to `LLM`, and adds that column to two unique indexes. Adding a column to a unique index can only loosen it, so existing rows can&#39;t violate it. On SQLite this rebuilds that one small table.
+* `5d472ea4b4be` drops one index on `spans`, using `if_exists`.
+
+v22.0.0 also makes SQLite migrations run inside an explicit transaction, so a failure midway should roll back cleanly instead of leaving a half-migrated database. That&#39;s inferred from the changelog entry. I didn&#39;t test it.
+Upstream reports (measured, limited): I found no open issues since Nov 20 about failed v22 upgrades or migrations. That search was by keyword, so it isn&#39;t exhaustive.
+The one real risk (measured): reverting the chart in Git won&#39;t undo the schema change, and `phoenix-helm-data-pvc` still has no backup-tier label. Your only copies are the snapshots from v17 and v21, and the newest is 30 days old. A fresh snapshot is your rollback.
+For the automation thread: the checks behind this &#34;safe&#34; verdict can all be run by a machine. The chart diff has to be the image tag only. The migration notes have to say no manual steps. The new migrations have to be additive or loosening. And a fresh snapshot has to be ready before the bump. I haven&#39;t ticked the box or deployed anything.
+
+That&#39;s the behavior  I need right there. The prior agent created https://github.com/basher83/mothership-gitops/pull/120 which is close. Have the agent load /phoenix-evals skill (installed locally) and ground on that. I want a eval with harness TypeScript sdk for Full parity — all 16 hooks fire, including SessionStart, Notification, PermissionRequest, and SessionEnd.
+
+Considerations:
+feat branch, pr the work in.
+Trace Claude Code CLI and Agent SDK sessions, tool usage, and token costs in Phoenix.
+This is installed locally already via curl installer. Settings are set in ~/.arize/harness/config.json and hooks at ~/.claude/settings.json MUST not modify these files without my permission. 
+Agent SDK Setup
+The tracing plugin also works with the Claude Agent SDK in both Python and TypeScript. The SDK loads the plugin locally — no marketplace install is required — but the setup must be done in your application code before the SDK session starts, so the agent cannot configure it at runtime.
+You must use ClaudeSDKClient. The standalone query() function does not support hooks, so tracing will not work with it.
+the plugin lives at ~/.arize/harness/tracing/claude_code
+the harness ships a Python convenience helper that returns a pre-configured `ClaudeAgentOptions` (plugin path + `setting_sources=[&#34;user&#34;]` so user-level Claude settings are honored):
+
+```
+from tracing.claude_code.agent_sdk import claude_options
+
+async with ClaudeSDKClient(options=claude_options()) as client:
+    ...
+
+```
+
+Validate
+Add `&#34;ARIZE_DRY_RUN&#34;: &#34;true&#34;` to your settings file to verify hooks fire without sending data, and tail `~/.arize/harness/logs/claude-code.log` to confirm activity.
+For the full list of environment variables, default file paths, and troubleshooting steps, see ~/.arize/harness/tracing/claude_code/README.md
+
+For LLM evaluators I have API access to DecisionModel, provider: openai
+Classification evaluators can use a decision model as the judge instead of a language model. A decision model answers a typed choice question directly, returning a label with per-label probabilities (and a confidence when the provider reports one) but no explanation. See  https://arize.com/docs/phoenix/evaluation/concepts-evals/decision-models-as-a-judge for the concept.
+This page covers how to configure a decision model. For language-model judges, see [Configuring the LLM](https://arize.com/docs/phoenix/evaluation/how-to-evals/configuring-the-llm).
+
+TypeScript Configuration
+The TypeScript library uses the [AI SDK’s](https://sdk.vercel.ai/docs) decision-model type. Create a decision model with a provider’s `decisionModel()` function and pass it to an evaluator exactly like a language model.
+Configuring the Decision Model
+
+```
+import { openai } from &#34;@ai-sdk/openai&#34;;
+
+// A decision model (not a language model)
+const decisionModel = openai.decisionModel(&#34;gpt-6-luna&#34;);
+
+```
+
+The AI SDK handles authentication via environment variables (e.g., `OPENAI_API_KEY`), or you can pass configuration directly with `createOpenAI`:
+
+```
+import { createOpenAI } from &#34;@ai-sdk/openai&#34;;
+
+const openai = createOpenAI({
+  apiKey: &#34;my-openai-api-key&#34;,
+  baseURL: &#34;http://agents.tailfb3ea.ts.net/v1/decisions&#34;,
+});
+const decisionModel = openai.decisionModel(&#34;gpt-6-luna&#34;);
+
+```
+
+Smoke check (API key is not needed this routes through my Aperture gateway):
+curl http://agents.tailfb3ea.ts.net/v1/decisions \
+  -H &#34;Content-Type: application/json&#34; \
+  -H &#34;Authorization: Bearer $OPENAI_API_KEY&#34; \
+  -d &#39;{
+    &#34;model&#34;: &#34;gpt-6-luna&#34;,
+    &#34;input&#34;: &#34;The package arrived with a broken screen.&#34;,
+    &#34;questions&#34;: [
+      {
+        &#34;type&#34;: &#34;predicate&#34;,
+        &#34;name&#34;: &#34;damaged&#34;,
+        &#34;instructions&#34;: &#34;Does the customer report a damaged item?&#34;
+      }
+    ]
+  }&#39;</message>
+  </project>
+</wake>
+
+---
+
+<wake reason="mention" current-time="2026-11-30T05:42:22Z">
+  <project id="REDACTED" type="project">
+    <thread ts="REDACTED">
+      <message trigger="true" from="human" trust="principal" author-id="user_01XZpDnDuromKZmboTLcSqj5" id="REDACTED" sent-at="2026-11-30T05:42:22Z" mention="true">be mindful of projects you create in phoenix. they do not merge or copy once they are there they are there. I see a smoke and a second variant. make one and use it</message>
+    </thread>
+  </project>
+  <system-note>If one quick read gets you the answer, just answer. Otherwise, before any other tool, instead of a reaction, send one `reply` of at most 20 words saying your first step without restating the message, so the person is not left waiting.</system-note>
+</wake>
+
+---
+
+<project_claude_message session="REDACTED" thread_id="REDACTED">
+<relay from="coordinator" session="REDACTED" current-time="2026-11-30T06:52:39Z">
+  The messages below are picked by the coordinator session and not necessarily consecutive. User messages are copied verbatim by the server.
+  <cited id="REDACTED" author="user" name="Brent" at="2026-11-30T06:52:35Z" where="timeline">
+      check review comments, for some reason the thread isn't activly getting notified and woken by them
+  </cited>
+  The note below was written by the coordinator session, a Claude session, not by your user.
+  <note>
+      Brent asks you to check the review comments on PR #121 (and #120 if any are new). You aren't being woken by them automatically, so please read and address them now and subscribe to PR activity if you can.
+  </note>
+</relay>
+</project_claude_message>
