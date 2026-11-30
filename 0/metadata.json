@@ -1,0 +1,115 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8NN0WP6FFGF1CP4JAY0C4XK",
+  "session_id": "f50ce4a0-03c7-46b0-88ac-7f40be599b6f",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-30T07:17:04.745741Z",
+  "branch": "claude/project-thread-ahc9gs",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "major-review/docs/rework-results-dark.svg",
+    "major-review/docs/rework-results-light.svg"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "c5ea5d3c2cd4",
+  "checkpoint_transcript_start": 1124,
+  "transcript_lines_at_start": 1124,
+  "compact_transcript_start": 124,
+  "token_usage": {
+    "input_tokens": 30,
+    "cache_creation_tokens": 32968,
+    "cache_read_tokens": 6691167,
+    "output_tokens": 13355,
+    "api_call_count": 15
+  },
+  "session_token_usage": {
+    "input_tokens": 234,
+    "cache_creation_tokens": 462322,
+    "cache_read_tokens": 35607360,
+    "output_tokens": 177029,
+    "api_call_count": 117
+  },
+  "redaction": {
+    "replacements": 386,
+    "layers": {
+      "betterleaks": 10,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 6,
+      "entropy": 371,
+      "key_context": 5,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01SkaF2AvUosikkMyMYCxdM4",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "arize-phoenix:phoenix-evals"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "e467b4349da1",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 89,
+        "end": 90,
+        "entry_ids": [
+          "0e9d4248-249d-4107-8676-bf819c0b81e6"
+        ],
+        "tool_use_id": "toolu_01SkaF2AvUosikkMyMYCxdM4"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01SkaF2AvUosikkMyMYCxdM4"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: arize-phoenix:phoenix-evals",
+        "default_collapsed": true
+      }
+    },
+    {
+      "id": "claude-skill-toolu_01XUbfA6MKFC3so25rVMXHnT",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "dataviz"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "c5ea5d3c2cd4",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 1195,
+        "end": 1196,
+        "entry_ids": [
+          "d9cf6580-a1ea-4028-83ce-cd0def9b2925"
+        ],
+        "tool_use_id": "toolu_01XUbfA6MKFC3so25rVMXHnT"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01XUbfA6MKFC3so25rVMXHnT"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: dataviz",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 5
+  }
+}
