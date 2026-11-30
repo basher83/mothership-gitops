@@ -34,7 +34,9 @@ different revision than the one it was handed. It is capped at 40 turns and $3,
 loads no settings files and no MCP servers, and its model is pinned in
 `REVIEWER_MODEL`. Its only output is the review schema in `gate.ts`: a
 verdict, the four rubric checks each with a status of `clear`, `triggered` or
-`unknown` plus evidence, and a Markdown comment.
+`unknown` plus evidence, and a Markdown comment. In the workflow it reaches
+Anthropic through the tailnet OAuth proxy (`ANTHROPIC_BASE_URL`), which
+replaces the placeholder `ANTHROPIC_API_KEY` with its own credential.
 
 `gate.ts` turns a review into the workflow's action. A merge needs a `safe`
 verdict and all four checks present once and `clear`. A `safe` verdict with a

@@ -41,8 +41,8 @@ try {
   for (const name of ["repository", "pr", "base-sha", "head-sha"] as const) {
     if (!flags[name]) throw new Error(`--${name} is required`);
   }
-  if (!process.env.CLAUDE_CODE_OAUTH_TOKEN && !process.env.ANTHROPIC_API_KEY) {
-    finish("escalate", "no reviewer credential", "Major Review has no `CLAUDE_CODE_OAUTH_TOKEN`, so no review ran. Escalating.");
+  if (!process.env.ANTHROPIC_BASE_URL && !process.env.CLAUDE_CODE_OAUTH_TOKEN && !process.env.ANTHROPIC_API_KEY) {
+    finish("escalate", "no model gateway", "Major Review has no model gateway (`ANTHROPIC_BASE_URL`) or credential, so no review ran. Escalating.");
   }
   // The harness reads the pull request, not the model.
   const pr = JSON.parse(

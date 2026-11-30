@@ -16,6 +16,8 @@ permissions:
   contents: write
   pull-requests: write
   issues: write
+  # The Tailscale action authenticates with GitHub OIDC (`audience`).
+  id-token: write
 
 concurrency:
   group: major-review-${{ github.event.pull_request.number }}
@@ -61,13 +63,27 @@ jobs:
           cache: npm
           cache-dependency-path: major-review/package-lock.json
 
+      # The reviewer reaches Anthropic through the tailnet OAuth proxy, which
+      # injects the Claude Max credential. No model credential lives in this
+      # repository.
+      - name: Connect to tailnet
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          audience: ${{ secrets.TS_AUDIENCE }}
+          tags: tag:ci
+          ping: anthropic-oauth-proxy
+
       # The harness gathers the material (commit range, Git diff, rendered
       # diff, Chart.yaml at both versions, the pull request text) and hands it
       # to a reviewer with read-only tools. See major-review/README.md.
       - name: Review
         working-directory: major-review
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_BASE_URL: https://anthropic-oauth-proxy.tailfb3ea.ts.net
+          # Not a secret. The proxy strips client credentials and injects its
+          # own; Claude Code only needs a value to send.
+          ANTHROPIC_API_KEY: proxy-placeholder
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           npm ci
