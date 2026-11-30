@@ -1,0 +1,84 @@
+{
+  "cli_version": "0.13.4",
+  "checkpoint_id": "01M8NMV62E16R7SDSH0RKRXSR3",
+  "session_id": "f50ce4a0-03c7-46b0-88ac-7f40be599b6f",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-30T07:13:57.649362Z",
+  "branch": "claude/project-thread-ahc9gs",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "major-review/src/reviewer/agent.ts",
+    "major-review/test/offline.test.ts"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-fable-5-2",
+  "turn_id": "1d3106c01112",
+  "checkpoint_transcript_start": 987,
+  "transcript_lines_at_start": 987,
+  "compact_transcript_start": 109,
+  "token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 25254,
+    "cache_read_tokens": 5005257,
+    "output_tokens": 11284,
+    "api_call_count": 12
+  },
+  "session_token_usage": {
+    "input_tokens": 204,
+    "cache_creation_tokens": 429354,
+    "cache_read_tokens": 28916193,
+    "output_tokens": 163674,
+    "api_call_count": 102
+  },
+  "redaction": {
+    "replacements": 370,
+    "layers": {
+      "betterleaks": 10,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 6,
+      "entropy": 356,
+      "key_context": 4,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "claude-skill-toolu_01SkaF2AvUosikkMyMYCxdM4",
+      "event_type": "tool_invocation",
+      "skill": {
+        "name": "arize-phoenix:phoenix-evals"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "skill_tool_use",
+        "confidence": "explicit"
+      },
+      "turn_id": "e467b4349da1",
+      "transcript_anchor": {
+        "unit": "line",
+        "start": 89,
+        "end": 90,
+        "entry_ids": [
+          "0e9d4248-249d-4107-8676-bf819c0b81e6"
+        ],
+        "tool_use_id": "toolu_01SkaF2AvUosikkMyMYCxdM4"
+      },
+      "native": {
+        "tool_name": "Skill",
+        "tool_use_id": "toolu_01SkaF2AvUosikkMyMYCxdM4"
+      },
+      "collapse": {
+        "target": "tool_pair",
+        "label": "Skill: arize-phoenix:phoenix-evals",
+        "default_collapsed": true
+      }
+    }
+  ],
+  "session_metrics": {
+    "turn_count": 4
+  }
+}
