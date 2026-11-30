@@ -1,9 +1,10 @@
 name: Major Review
 
 # Reviews Renovate chart-major PRs (label `major-review`, set in renovate.json)
-# against .github/major-review.md. A `safe` verdict merges the PR once the
-# required checks pass; anything else, including a failed review, escalates to
-# a human. See docs/architecture.md, Chart Versioning.
+# against .github/major-review.md, using the reviewer in major-review/. A
+# `safe` verdict with all four checks clear merges the PR once the required
+# checks pass; anything else, including a failed review, escalates to a human.
+# See docs/architecture.md, Chart Versioning.
 
 on:
   pull_request:
@@ -53,28 +54,37 @@ jobs:
           diff -ru /tmp/render/base /tmp/render/head > review/chart.diff || true
           wc -l review/chart.diff
 
-      - name: Review
-        id: claude
-        uses: anthropics/claude-code-action@4411a9e9b0283becf4b924f7bce360fd7756c78c # v1.0.290
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ github.token }}
-          allowed_bots: renovate[bot]
-          prompt: |
-            Follow .github/major-review.md for pull request #${{ env.PR }}
-            in ${{ github.repository }}. The rendered diff is review/chart.diff.
-          claude_args: >-
-            --allowedTools "Read,Glob,Grep,WebFetch,WebSearch,Bash(gh pr view:*),Bash(gh pr diff:*)"
-            --json-schema '{"type":"object","required":["verdict","summary"],"properties":{"verdict":{"type":"string","enum":["safe","escalate"]},"summary":{"type":"string"}}}'
+          node-version: 24
+          cache: npm
+          cache-dependency-path: major-review/package-lock.json
+
+      # The harness gathers the material (commit range, Git diff, rendered
+      # diff, Chart.yaml at both versions, the pull request text) and hands it
+      # to a reviewer with read-only tools. See major-review/README.md.
+      - name: Review
+        working-directory: major-review
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          npm ci
+          npm run review -- \
+            --repo-dir "${GITHUB_WORKSPACE}" \
+            --repository "${GITHUB_REPOSITORY}" \
+            --pr "${PR}" \
+            --base-sha "${BASE_SHA}" \
+            --head-sha "${HEAD_SHA}" \
+            --rendered-diff review/chart.diff
 
       - name: Act on verdict
         if: always()
-        env:
-          RESULT: ${{ steps.claude.outputs.structured_output }}
         run: |
           mkdir -p review
-          verdict="$(printf '%s' "${RESULT}" | jq -r '.verdict // empty' 2>/dev/null || true)"
-          printf '%s' "${RESULT}" | jq -r '.summary // empty' > review/comment.md 2>/dev/null || true
+          outcome="$(jq -r '.outcome // empty' review/result.json 2>/dev/null || true)"
+          jq -r '.comment // empty' review/result.json > review/comment.md 2>/dev/null || true
           if [[ ! -s review/comment.md ]]; then
             echo "Major Review produced no verdict (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Escalating." > review/comment.md
           fi
@@ -84,8 +94,8 @@ jobs:
             gh pr edit "${PR}" --add-label needs-human --add-assignee basher83
             echo "::notice::Escalated to a human: $1"
           }
-          if [[ "${verdict}" != "safe" ]]; then
-            escalate "verdict was not safe"
+          if [[ "${outcome}" != "merge" ]]; then
+            escalate "review outcome was not merge"
           elif ! timeout 15m gh pr checks "${PR}" --required --watch --fail-fast; then
             gh pr comment "${PR}" --body "Required checks failed or did not finish within 15 minutes after a safe verdict. Escalating."
             escalate "required checks failed"

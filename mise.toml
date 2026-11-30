@@ -25,11 +25,11 @@ depends = ["hygiene", "validate:gitops"]
 run = "echo 'Fast gate passed'"
 
 [tasks."eval:major-review"]
-description = "Run the Major Review reviewer eval locally (spends Claude usage; see evals/major-review/README.md)"
-dir = "evals/major-review"
+description = "Run the Major Review reviewer eval locally (spends Claude usage; see major-review/README.md)"
+dir = "major-review"
 run = "npm ci --silent && npm run eval --"
 
 [tasks."eval:check"]
-description = "Typecheck and offline-test the Major Review eval (no model calls)"
-dir = "evals/major-review"
+description = "Typecheck and offline-test the Major Review reviewer and eval (no model calls)"
+dir = "major-review"
 run = "npm ci --silent && npm run check"

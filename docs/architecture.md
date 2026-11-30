@@ -69,18 +69,22 @@ auto-mergeable, so a pending reviewed minor would otherwise block them.
 
 Major Review replaces the Dependency Dashboard checkbox for majors of the
 other charts. Renovate opens the PR with the `major-review` label, and the
-`Major Review` workflow renders the chart at both revisions, has Claude Code
-apply the rubric in `.github/major-review.md` (chart diff, upgrade notes,
-values keys, data migrations, which always escalate), and comments its
-evidence. A `safe` verdict merges the PR after the required checks pass. Any
+`Major Review` workflow renders the chart at both revisions and runs the
+reviewer in `major-review/`. The harness gathers the material itself (commit
+range, Git diff, rendered diff, `Chart.yaml` at both versions, pull request
+text) and a model with read-only tools applies the four checks in
+`.github/major-review.md`: rendered diff, manual steps and values keys, data
+migrations (which always escalate), and whether the evidence is complete. It
+comments its evidence. A `safe` verdict with all four checks clear merges the
+PR after the required checks pass. Any
 other outcome, including a missing `CLAUDE_CODE_OAUTH_TOKEN` secret or a failed
 run, labels the PR `needs-human` and assigns it to the operator. To rerun a
 review, remove and re-add the label.
 
-The reviewer's behavior is checked by a local, on-demand eval in
-`evals/major-review/` (see its README). Rerun it with
-`mise run eval:major-review` after changing `.github/major-review.md` or the
-workflow's prompt, tool allowlist or model.
+The reviewer's behavior is checked by a local, on-demand eval in the same
+directory (see `major-review/README.md`). Rerun it with
+`mise run eval:major-review` after changing `.github/major-review.md` or
+anything under `major-review/src/reviewer/`.
 
 For auto-synced Applications, merging the PR is the promotion step. `argo-cd`
 is the exception: merging only updates Git, and the cluster changes when the
