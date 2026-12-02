@@ -12,7 +12,7 @@ spec:
   source:
     repoURL: https://homarr-labs.github.io/charts/
     chart: homarr
-    targetRevision: 8.44.0
+    targetRevision: 8.45.0
     helm:
       valuesObject:
         # Recreate strategy avoids RWO volume scheduling conflicts on rolling updates
