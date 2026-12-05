@@ -15,15 +15,10 @@ spec:
     targetRevision: 1.104.7
     helm:
       valuesObject:
-        oauth:
-          clientId:
-            existingSecret:
-              name: operator-oauth
-              key: client_id
-          clientSecret:
-            existingSecret:
-              name: operator-oauth
-              key: client_secret
+        # No oauth block: the chart then mounts the Secret named operator-oauth,
+        # which apps/tailscale-operator/externalsecret.yaml (ESO) owns. The
+        # chart has no existingSecret support; setting it rendered a junk
+        # operator-oauth Secret that raced ESO on every sync (#95).
         apiServerProxyConfig:
           mode: "true"
         operatorConfig:
