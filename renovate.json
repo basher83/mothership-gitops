@@ -35,7 +35,7 @@
     {
       "description": "Formerly floating charts: auto-merge minors in their own group so pending reviewed minors cannot block automerge",
       "matchManagers": ["argocd"],
-      "matchPackageNames": ["homarr", "netdata", "tailscale-operator"],
+      "matchPackageNames": ["ghcr.io/homarr-labs/charts/homarr", "netdata", "tailscale-operator"],
       "matchUpdateTypes": ["minor"],
       "groupName": "ArgoCD Charts (Minor, automerge)",
       "automerge": true
@@ -43,7 +43,7 @@
     {
       "description": "Formerly floating charts: hold auto-merged updates for 3 days as a day-zero buffer",
       "matchManagers": ["argocd"],
-      "matchPackageNames": ["homarr", "netdata", "tailscale-operator"],
+      "matchPackageNames": ["ghcr.io/homarr-labs/charts/homarr", "netdata", "tailscale-operator"],
       "minimumReleaseAge": "3 days"
     },
     {
