@@ -420,3 +420,23 @@ redis-ha:
     enabled: true
     storageClass: longhorn
 ```
+
+## Chart Repository Index Returns 404
+
+Symptom: `mise run validate:gitops` (Fast Gate) fails with
+`looks like "<repo>" is not a valid chart repository or cannot be reached ...
+index.yaml : 404 Not Found`, and the Renovate Dependency Dashboard reports
+`Failed to look up helm package <chart>: no-result`. Every branch fails the
+same way, including `main`, because the gate renders every pinned chart.
+
+Cause: the upstream HTTP Helm repository stopped serving `index.yaml`. Homarr's
+`homarr-labs.github.io/charts/` index began returning 404 on 2026-12-05.
+
+Fix: if upstream also publishes to an OCI registry, point the Application at
+it. Write `repoURL` without a scheme (`ghcr.io/homarr-labs/charts`, the same
+form as `apps/phoenix/application.yaml`); Argo CD treats a scheme-less
+`repoURL` as OCI, and `scripts/validate-gitops.sh` prefixes `oci://`. Before
+switching, confirm the OCI artifact matches the old one (compare the release
+`.tgz` digest). Renovate then names the dependency `<registry>/<chart>`
+(for example `ghcr.io/homarr-labs/charts/homarr`), so update any
+`matchPackageNames` in `renovate.json` that used the bare chart name.

@@ -10,7 +10,9 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://homarr-labs.github.io/charts/
+    # OCI: the homarr-labs.github.io Helm index returned 404 from 2026-12-05;
+    # upstream publishes the same chart to GHCR (byte-identical 8.44.0 tgz).
+    repoURL: ghcr.io/homarr-labs/charts
     chart: homarr
     targetRevision: 8.44.0
     helm:
