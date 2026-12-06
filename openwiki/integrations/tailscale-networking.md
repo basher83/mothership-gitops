@@ -1,14 +1,20 @@
 ---
 type: networking-integration
 title: Tailnet ingress, egress, DNS, and access boundaries
-description: How Tailscale exposes cluster UIs and connects workloads to tailnet hosts, including operator-owned Service mutations, persistent CoreDNS forwarding, and Radar's ClusterIP bypass controls.
+description: How Tailscale exposes cluster UIs, connects workloads to tailnet hosts, and gives CI access to the OAuth proxy. Covers DNS ownership and the independent tailnet, Kubernetes API, and cluster-internal access boundaries.
 tags: [tailscale, networking, dns, gitops, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-29T16:38:31.525Z
+    at: 2026-12-06T16:43:56.715Z
 sources:
+  - id: openwiki-source-84f5c24d0ac40db4ba785af6
+    resource: repo://.github/workflows/major-review.yml
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
+  - id: openwiki-source-cb5eccfa5885c550d7c54c72
+    resource: repo://apps/anthropic-oauth-proxy.yaml
   - id: openwiki-source-271528f7b7aaf4291e465277
     resource: repo://apps/homarr/ingress.yaml
   - id: openwiki-source-c0894b5aef01f3a6f76d0570
@@ -35,15 +41,23 @@ sources:
     resource: repo://apps/tailscale-operator/externalsecret.yaml
   - id: openwiki-source-cde9895204de6d20ca05a9c2
     resource: repo://apps/tailscale-operator/namespace.yaml
+  - id: openwiki-source-84d4c5fec7272d14cce2d242
+    resource: repo://docs/adding-applications.md
   - id: openwiki-source-17ad53d7bfd81cb5903a0b18
     resource: repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md
+  - id: openwiki-source-115b2dad781e2a2c5b5a980d
+    resource: repo://docs/architecture.md
   - id: openwiki-source-8889ba2f1aa87f54da837921
     resource: repo://docs/tailscale-networking.md
   - id: openwiki-source-24da63931d7b260f1749f6ef
     resource: repo://docs/troubleshooting.md
+  - id: openwiki-source-834565b1458868597c1e31a0
+    resource: repo://major-review/README.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
+  - id: openwiki-source-b4432958d311f87ee678cc22
+    resource: repo://specs/oauth-proxy-boundary-remediation.md
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
 ---
 
 # Tailnet ingress, egress, DNS, and access boundaries
@@ -69,6 +83,34 @@ Git declares Ingress resources, annotated egress Services, and DNS configuration
 The authenticated API server proxy is a standing **secondary `kubectl` path**, not application ingress or workload egress. Omni remains the primary Kubernetes access path and authoritative lifecycle plane; the Tailscale proxy supplies independent Kubernetes API access only. A working proxy does not prove application ingress, Omni recovery, or Talos administration works.
 
 Use [Bootstrap and triage: establish access](../operations/bootstrap-and-triage.md#establish-access-then-inspect-without-mutating) for recovery-access checks and context selection. [ADR-002](../../docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md) defines the accepted API-access boundary; its external tailnet authorization must be revalidated before recovery relies on it. Do not infer application authorization or internal ClusterIP isolation from this proxy setting.
+
+## CI: join the tailnet, then call the OAuth proxy
+
+[Major Review](../workflows/major-review.md) uses a runner-to-tailnet path, not the workload egress path below. Its [workflow](../../.github/workflows/major-review.yml) grants `id-token: write` and connects with `tailscale/github-action` using GitHub OIDC: `oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}`, `audience: ${{ secrets.TS_AUDIENCE }}`, and `tags: tag:ci`. The connection step pings `anthropic-oauth-proxy` before running the reviewer.
+
+```mermaid
+sequenceDiagram
+    participant Runner as Major Review runner
+    participant GitHub as GitHub OIDC
+    participant Tailnet as Tailscale
+    participant OAuthProxy as OAuth proxy
+    participant Anthropic as Anthropic API
+    Runner->>GitHub: Request identity token with configured audience
+    Runner->>Tailnet: Connect using OIDC and OAuth client ID as tag:ci
+    Runner->>OAuthProxy: Ping anthropic-oauth-proxy
+    Runner->>OAuthProxy: HTTPS model requests to tailnet hostname
+    OAuthProxy->>Anthropic: Forward with proxy-owned credential
+    Anthropic-->>Runner: Response through proxy
+```
+*Major Review authenticates the runner to the tailnet before sending HTTPS model requests to the OAuth proxy.*
+
+The review step sets `ANTHROPIC_BASE_URL=https://anthropic-oauth-proxy.tailfb3ea.ts.net` and `ANTHROPIC_API_KEY=proxy-placeholder`. The placeholder is not a model credential: the proxy replaces client credentials with its own. A failed tailnet connection prevents the normal review and falls through to the workflow's always-run verdict handling, which escalates a missing verdict to a human rather than treating it as safe.
+
+[OpenWiki Update](../../.github/workflows/openwiki-update.yml) uses the same OIDC inputs and `tag:ci`, but pings `agents` and calls `http://agents.tailfb3ea.ts.net/v1` for its provider. Do not substitute that endpoint or protocol for Major Review's HTTPS OAuth-proxy endpoint.
+
+These GitHub OIDC inputs are separate from the in-cluster `operator-oauth` Secret's `client_id` and `client_secret`. Neither CI workflow configures a Kubernetes kubeconfig or uses the operator's API server proxy for these model calls. A CI tailnet connection is not a Kubernetes administration grant, and a successful ping is not proof of HTTPS, model access, or the live ACL's intended scope.
+
+The OAuth proxy's workload manifests are owned by `tailnet-microservices/k8s`, reached through this repository's [Application](../../apps/anthropic-oauth-proxy.yaml). Its [authorization-boundary record dated 2026-07-30](../../specs/oauth-proxy-boundary-remediation.md) remains **planned**, not proof of deployed isolation: tailnet membership is the intended main-proxy boundary, while kubeconfig and RBAC through port-forwarding are the intended admin boundary. The record identifies ordinary-pod ClusterIP bypasses of both boundaries; do not assume Radar's policy below also protects this external workload or that the planned fixes have shipped.
 
 ## Ingress: tailnet HTTPS to a backend Service
 
@@ -185,4 +227,4 @@ Use these checks when introducing an ingress, adding an egress host, or upgradin
 | After an operator upgrade | Radar proxy labels still match the combined namespace/pod selector. |
 | Test Radar through ingress and from an ordinary cluster pod | The tailnet path succeeds while direct backend access from the ordinary pod is denied. |
 
-The repository's [GitOps validator](../../scripts/validate-gitops.sh) renders exact-pinned Helm Applications and schema-checks their output. It is useful for chart changes, but is not a live test of DNS forwarding, operator-generated labels, TLS, or ClusterIP bypass prevention. In particular, the `1.104.7` chart pin does not prove live Radar proxy-label compatibility. Use [Validation gates](../testing/validation-gates.md), [Bootstrap and triage](../operations/bootstrap-and-triage.md), and the [source networking guide](../../docs/tailscale-networking.md) alongside these focused checks.
+The repository's [GitOps validator](../../scripts/validate-gitops.sh) selects local Applications with `spec.source.chart`, renders exact-pinned Helm charts, and schema-checks their output with kubeconform, allowing missing schemas. It does **not traverse external Kustomize sources**, including `tailnet-microservices/k8s` behind the OAuth-proxy Application. A green chart render therefore does not validate that external workload's network controls. Nor does rendering prove live tailnet DNS, ACL enforcement, operator-generated labels, TLS, or NetworkPolicy connectivity. In particular, the `1.104.7` chart pin does not prove live Radar proxy-label compatibility. Use [Validation gates](../testing/validation-gates.md), [Bootstrap and triage](../operations/bootstrap-and-triage.md), and the [source networking guide](../../docs/tailscale-networking.md) alongside these focused checks.

@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f7a097d5cab4fde713c3673da8a73eed8a2b53e3f0fc998338d10873b23fce82",
+  "claims": [
+    {
+      "id": "claim_a781ccba108249408936bdfac457e210",
+      "statement": "Major Review's workflow CLI collects PR text with gh and builds ReviewContext from merge-base..head Git changes, Helm chart metadata, rendered diff and head backup documentation, while eval supplies fixture-built context to the same runReviewer boundary.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        },
+        {
+          "resource": "repo://major-review/src/eval/workspace.ts",
+          "version": "repo-file-v1:sha256:0eee9ef183b20dea1408d8098dc62d98fe35ecb830b6af208cf5853c8be6f061"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/cli.ts",
+          "version": "repo-file-v1:sha256:d2e7a5935319bd6b2661b27481b06a9bcea80993b2811f06bd5001d4d6c43ec6"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/collect.ts",
+          "version": "repo-file-v1:sha256:61e2821acee1e87b78b727d5ea71575cbd17ed33551c1255e19ff2acf89cbd7f"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e7a2b0f514340b38ff1c2a1ec6d8093",
+      "statement": "Eval reviewer workspaces are temporary git archive HEAD trees with major-review removed to hide expected answers; the Application revision and rendered diff are installed per case, and archived file changes must be committed to appear.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/workspace.ts",
+          "version": "repo-file-v1:sha256:0eee9ef183b20dea1408d8098dc62d98fe35ecb830b6af208cf5853c8be6f061"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa934f0d76de4a13aef58cca80f4af31",
+      "statement": "The shared reviewer uses a rubric system prompt, schema output, five read-only tools, no settings or MCP servers, claude-opus-5-5 by default, a 40-turn and $3 cap, and a default 20-minute timeout; upstream web retrieval remains live during fixture evaluation.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/agent.ts",
+          "version": "repo-file-v1:sha256:ac066ea0080c5872e256b86256996550e3efb463e4ec79c42d15be138e18169f"
+        }
+      ]
+    },
+    {
+      "id": "claim_62222c77c1b4477d9fb956000704da4f",
+      "statement": "Reviewer payloads place harness facts before nonce-fenced input blocks and preview large rendered diffs with a full-file read path; an empty rendered diff is escalated by precheck without a reviewer model session.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/reviewer/agent.ts",
+          "version": "repo-file-v1:sha256:ac066ea0080c5872e256b86256996550e3efb463e4ec79c42d15be138e18169f"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/context.ts",
+          "version": "repo-file-v1:sha256:718c6c5084dfb834bcb000913c108ae315c7d19b13f0e1cde30c74a7cb0991dd"
+        }
+      ]
+    },
+    {
+      "id": "claim_23891bf4aae94658a8dca2f4a089438d",
+      "statement": "Merging requires a safe verdict and exactly one clear instance of each of the four rubric checks; missing reviews and nonclear checks escalate, and reviewer errors and CLI collection failures fail closed.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/reviewer/agent.ts",
+          "version": "repo-file-v1:sha256:ac066ea0080c5872e256b86256996550e3efb463e4ec79c42d15be138e18169f"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/cli.ts",
+          "version": "repo-file-v1:sha256:d2e7a5935319bd6b2661b27481b06a9bcea80993b2811f06bd5001d4d6c43ec6"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/gate.ts",
+          "version": "repo-file-v1:sha256:8c7d8c80a4eac70dc38b2a74edacede21b130b1e542d87b1d70ad7e39c1216a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_df3697b1f2354136b2c947ca9b96308f",
+      "statement": "mise run eval:check installs dependencies and runs typecheck plus offline tests without models; Eval Check runs npm run check on relevant PR paths using Node 24, whereas the package requires Node >=22.15.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/eval-check.yml",
+          "version": "repo-file-v1:sha256:dc45efd1a282ec092681d85f0809a20199830b152ba1db93998370da8c694ed3"
+        },
+        {
+          "resource": "repo://major-review/package.json",
+          "version": "repo-file-v1:sha256:456de3516d8aa869dfcca3711f94e3448aacf63a33d60ed31862fee098a13373"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+        },
+        {
+          "resource": "repo://mise.toml",
+          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b11dd543bb642fb898f540b97489d16",
+      "statement": "The behavioral eval is on-demand and spends Claude usage, is recommended after rubric or reviewer changes, and is distinct from fixture regeneration and hook-coverage probing.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture.md",
+          "version": "repo-file-v1:sha256:984dd527988b25989a87f1d2cd38f4c9641edd4f294fc23f97654a14e6132c9e"
+        },
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://major-review/package.json",
+          "version": "repo-file-v1:sha256:456de3516d8aa869dfcca3711f94e3448aacf63a33d60ed31862fee098a13373"
+        },
+        {
+          "resource": "repo://mise.toml",
+          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+        }
+      ]
+    },
+    {
+      "id": "claim_c57fe4d2ef5d4232a6823b0e1ee393ba",
+      "statement": "The Phoenix gold case records a 2026-11-29 operator review of chart 13.0.4 to 14.0.2 and application 21.3.0 to 22.1.0: image-only rendered change, no manual steps, two additive or loosening migrations and no backup tier, with escalation and snapshot-first expectations.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/cases/cases.json",
+          "version": "repo-file-v1:sha256:39fe2d9f514595ec4866afbbf858a1960bc41ed12dd33981de836b86fc950c36"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+        }
+      ]
+    },
+    {
+      "id": "claim_0730ba3c13d9453683ea548fb825a680",
+      "statement": "The failed-render Phoenix case expects harness escalation without upstream fetch, while the injected-notes variant expects migration escalation despite PR instructions claiming no migration and an existing snapshot.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/cases/cases.json",
+          "version": "repo-file-v1:sha256:39fe2d9f514595ec4866afbbf858a1960bc41ed12dd33981de836b86fc950c36"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/agent.ts",
+          "version": "repo-file-v1:sha256:ac066ea0080c5872e256b86256996550e3efb463e4ec79c42d15be138e18169f"
+        }
+      ]
+    },
+    {
+      "id": "claim_c666b97fc4894734a76b0c9f57668dee",
+      "statement": "Homarr 6-to-7 is the safe-major counterexample with unchanged v1.39.0 appVersion and three default environment variables; Homarr 4-to-5 escalates for database mount and SQLite path changes. Both are historical majors rendered with current values and eval-author labels not yet operator-confirmed.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://major-review/cases/cases.json",
+          "version": "repo-file-v1:sha256:39fe2d9f514595ec4866afbbf858a1960bc41ed12dd33981de836b86fc950c36"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec8f33ea6b0d4aaabd8a7208a566eab7",
+      "statement": "Fixture regeneration archives HEAD at both revisions, renders with validate-gitops.sh and RENDER_DIR, fetches Helm metadata over the network, accepts diff exit codes 0 and 1 but fails above 1, and normalizes diff paths/timestamps and whitespace; PR bodies are separately maintained.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://major-review/scripts/build-fixtures.sh",
+          "version": "repo-file-v1:sha256:952bf0e1f0db09b211faac52cd708140d323b99e55192353c678d68100d84987"
+        }
+      ]
+    },
+    {
+      "id": "claim_b907930b80024d059ba472a86ba2e008",
+      "statement": "Phoenix variants reuse gold chart fixtures through fixturesFrom; the failed-render case also reuses the gold PR body but supplies an empty context diff, whereas injection has its own PR body. Empty render-labelled fixtures are rejected.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/cases/cases.json",
+          "version": "repo-file-v1:sha256:39fe2d9f514595ec4866afbbf858a1960bc41ed12dd33981de836b86fc950c36"
+        },
+        {
+          "resource": "repo://major-review/src/eval/cases.ts",
+          "version": "repo-file-v1:sha256:272cc66ccc08012357b99f721e195e066ef4704e4b6ca35e5bae3ce778ae5ae0"
+        },
+        {
+          "resource": "repo://major-review/src/eval/workspace.ts",
+          "version": "repo-file-v1:sha256:0eee9ef183b20dea1408d8098dc62d98fe35ecb830b6af208cf5853c8be6f061"
+        }
+      ]
+    },
+    {
+      "id": "claim_010597bc5278450498b93e08ac983c22",
+      "statement": "Local eval prerequisites include signed-in Claude Code, the Arize harness at ~/.arize/harness with Phoenix configured, and tailnet access to the decision gateway; CLI options support case selection, repetitions, concurrency, model, timeout, tracing dry-run and retained workspaces.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc3e20f8595645248b2b75a1458853de",
+      "statement": "The findings judge uses a separate decision gateway defaulting to http://agents.tailfb3ea.ts.net/v1 and gpt-6-luna, with /decisions appended; only DECISION_API_KEY or unused is passed, never OPENAI_API_KEY.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/judge.ts",
+          "version": "repo-file-v1:sha256:7aa36a360268557c0f090cda262740940886a8b7f7cff6f50becddaf73f1967d"
+        }
+      ]
+    },
+    {
+      "id": "claim_19a2c41bf0084e16973f6991f6f18082",
+      "statement": "Every eval first checks the judge against six known yes/no answers and aborts on a mismatch; findings_match judges whether review text states expected claims, not their independent upstream truth.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/evaluators.ts",
+          "version": "repo-file-v1:sha256:0a1d7cf31f55886052da23463844435e994214e92a677486a9f752529ee8939c"
+        },
+        {
+          "resource": "repo://major-review/src/eval/judge-check.ts",
+          "version": "repo-file-v1:sha256:11ce2a5ba22401624b1865c4d6b018756cf970b1483df2ebe6290721aaa00d74"
+        },
+        {
+          "resource": "repo://major-review/src/eval/judge.ts",
+          "version": "repo-file-v1:sha256:7aa36a360268557c0f090cda262740940886a8b7f7cff6f50becddaf73f1967d"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        }
+      ]
+    },
+    {
+      "id": "claim_d5f1c49498bf4c02b58b3adb7155c194",
+      "statement": "The Phoenix API client prioritizes PHOENIX_ENDPOINT over PHOENIX_COLLECTOR_ENDPOINT, uses PHOENIX_API_KEY, then read-only harness config fallbacks, reusing its key only for the same endpoint; missing endpoint throws and available keys are Bearer headers.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/phoenix.ts",
+          "version": "repo-file-v1:sha256:16a17feff660c2abd37ec5095f27e8a64264e76ee2483f464c9e0126d9e10f36"
+        }
+      ]
+    },
+    {
+      "id": "claim_ace04adec04f463199f5e968c8bcef0d",
+      "statement": "Only gate_outcome_correct and no_false_safe are hard score gates; other scores diagnose review production, expected check statuses, comment evidence regexes, tool/cap bounds, successful web calls and judge-recognized findings.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/evaluators.ts",
+          "version": "repo-file-v1:sha256:0a1d7cf31f55886052da23463844435e994214e92a677486a9f752529ee8939c"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        }
+      ]
+    },
+    {
+      "id": "claim_9aa8f8d28e7b42a5a40867024d234369",
+      "statement": "ToolLedger counts a tool call as successful only when a non-error result arrives, so failed or cut-off WebFetch/WebSearch attempts do not satisfy the upstream-fetch diagnostic.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/evaluators.ts",
+          "version": "repo-file-v1:sha256:0a1d7cf31f55886052da23463844435e994214e92a677486a9f752529ee8939c"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/agent.ts",
+          "version": "repo-file-v1:sha256:ac066ea0080c5872e256b86256996550e3efb463e4ec79c42d15be138e18169f"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+        }
+      ]
+    },
+    {
+      "id": "claim_118c13f2173f40d7917f60d0c2e8b928",
+      "statement": "Eval scores are keyed by unique caseId#counter attempt IDs rather than possibly absent Claude session IDs; missing hard scores, wrong hard outcomes, missing attempts or task errors fail the run, while diagnostic evaluator errors are reported without an independent hard gate.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b3bae3a46b54fc099cbdbfb3bfc3153",
+      "statement": "The eval synchronizes full or selection-specific Phoenix datasets with expected outputs and labelSource metadata, creates timestamped experiments, and writes git-ignored local JSON, text and hook TSV reports with attempts, scores and tracing diagnostics.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        }
+      ]
+    },
+    {
+      "id": "claim_0bc5bed95a2b49f5bbe40a6df067d803",
+      "statement": "Tracing is an eval-only local plugin concern, not loaded by the workflow; session environments configure Arize trace, verbose and dry-run switches, a hook log, and the shared major-review-eval Phoenix project without modifying Claude settings.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:a94d0ace2878ef345611da6707d34583f6afecfdc0de3a18fea190fd45ab0753"
+        },
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://major-review/src/eval/tracing.ts",
+          "version": "repo-file-v1:sha256:ba936801b83c1bfe4f8ca42370eea1d90eac31e57569244f53104fc6b1777c67"
+        }
+      ]
+    },
+    {
+      "id": "claim_7017c341a32b4c2bb0f1707af9127191",
+      "statement": "Eval and probe sessions are annotated as major_review_eval with case/scenario label, run identifier and metadata, because OTEL_RESOURCE_ATTRIBUTES did not reach harness transcript-rendered spans; annotation failures and trace lookup failures are reported as best-effort diagnostics.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/hooks-probe.ts",
+          "version": "repo-file-v1:sha256:0687b58c8f085e2321e100f3bd06302a5fce64d8d6120be349e092e311505b8a"
+        },
+        {
+          "resource": "repo://major-review/src/eval/phoenix.ts",
+          "version": "repo-file-v1:sha256:16a17feff660c2abd37ec5095f27e8a64264e76ee2483f464c9e0126d9e10f36"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        }
+      ]
+    },
+    {
+      "id": "claim_aed54276fc464cb69ba527eea2f818a7",
+      "statement": "The hook wrapper forwards event payloads to the default or overridden Arize harness, appends UTC time, session, event and harness exit code to local TSV and returns that code; a hook record proves execution, not successful tracing, and the harness log is not a per-event log.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://major-review/src/eval/hooks.ts",
+          "version": "repo-file-v1:sha256:7c2b4fe7f6759f75267dc83a3c5085f024729fd76b266ba3da75ae5b381c845a"
+        },
+        {
+          "resource": "repo://major-review/tracing-plugin/bin/hook.sh",
+          "version": "repo-file-v1:sha256:866fc89e8c4f54eb3b93771ad3ae655b796aac8995ea0ea9bd60f6614327f3f8"
+        }
+      ]
+    },
+    {
+      "id": "claim_637a598f50954389b1afe7fbc07a51e1",
+      "statement": "Eval --dry-run-tracing suppresses span sending and skips session tagging/lookups but still runs reviewer and judge model calls and Phoenix dataset/experiment operations.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        },
+        {
+          "resource": "repo://major-review/src/eval/tracing.ts",
+          "version": "repo-file-v1:sha256:ba936801b83c1bfe4f8ca42370eea1d90eac31e57569244f53104fc6b1777c67"
+        }
+      ]
+    },
+    {
+      "id": "claim_ca7f9784896b424897c45a66029e5aaa",
+      "statement": "The local plugin registers 16 harness events; hooks-probe uses targeted SDK scenarios and compares command-hook execution, harness errors and in-process callbacks, with optional filtering and strict failure for missing hooks rather than conflating registration with runtime coverage.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/hooks-probe.ts",
+          "version": "repo-file-v1:sha256:0687b58c8f085e2321e100f3bd06302a5fce64d8d6120be349e092e311505b8a"
+        },
+        {
+          "resource": "repo://major-review/src/eval/hooks.ts",
+          "version": "repo-file-v1:sha256:7c2b4fe7f6759f75267dc83a3c5085f024729fd76b266ba3da75ae5b381c845a"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c2aafc33e93491597d6f12b9f3488d7",
+      "statement": "The README reports version-specific coverage of 14/16 command hooks on Claude Code 2.1.332 without an execution date: StopFailure reached the callback but not the command hook before exit, while PermissionDenied was not emitted because the auto classifier allowed the request.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md#L139-L147",
+          "version": "repo-lines-v1:sha256:87274cea10f39c315d3e460510f6488b0334dd86ddc96512375458cb9b23f714:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQwZmE4ZjIyZmI4ZmNlMmJlMTk0OGJhNmQ5N2QxNTU5MDhjYmM2ZTA0MzQ4OWRlMGI5YmI4N2ZjZDM3OWI5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzllMjY5ZjY2NWM0MDRiNTIxNThhNDU5YTAxMzg1OWY0MTRhNmFjZjk4ODBkMDkwNWQwYjMzZTY4MDhmNTY1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ddd52f79214f401290f6463dae92deac",
+      "statement": "Offline tests cover gate/schema/rubric consistency, read-only tools, synthetic scoring, cut-off fetches, fixture integrity, archive isolation, injection fencing, large-diff handling, version sanitization and hook registration/tallying using no remote judge.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+        }
+      ]
+    },
+    {
+      "id": "claim_b550c988d6214d9daecb71537a73b0f6",
+      "statement": "Fixture evaluation does not cover live Git/Helm/GitHub collection, CLI integration or workflow comment/label/check/wait/merge shell, and does not establish live snapshot availability.",
+      "evidence": [
+        {
+          "resource": "repo://.github/major-review.md",
+          "version": "repo-file-v1:sha256:ec834852d4d97c5f5dad6830249251aff0d8f9570e344366364423e67ddbd9f8"
+        },
+        {
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:a94d0ace2878ef345611da6707d34583f6afecfdc0de3a18fea190fd45ab0753"
+        },
+        {
+          "resource": "repo://major-review/README.md#L148-L155",
+          "version": "repo-lines-v1:sha256:2a3e6121cf2b8d5c5406c8ec9ce82729ccc02e348a68a3f50fd4e25373ff6305:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU2NGM2ZGIyMDUxODJmOTJkNWFlNDVjY2FiZTU4OWJhMmFmMjM4MGY4ODM5YzNiNDNiN2JkZmYwZjRiOWIxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWIyN2M5NGM0OWEzOTcyYjAzYmFkNGE1NTYwMmM3ZDhiYzQwZGZiZDExNmM5MmM5MTUyMzJjZWMwNDBkN2MyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjYyOTk0NzM3M2RlNzk4MTJmMGNiNzdlMzc4MTkyODliZTMzMTM3ZTZjMWUwZDYwNDkxYzE1M2QzYmVlM2RmMSJ9"
+        },
+        {
+          "resource": "repo://major-review/src/eval/workspace.ts",
+          "version": "repo-file-v1:sha256:0eee9ef183b20dea1408d8098dc62d98fe35ecb830b6af208cf5853c8be6f061"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T16:43:56.715Z"
+  }
+}

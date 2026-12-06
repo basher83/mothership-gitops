@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:189b864151ccdd82c49e7b5c411c1b006d147d88e1246347fe538d5998357e0d",
+  "pageVersion": "sha256:175ab21cdb68afb1f98e7016cf210c680d01c0bbe7e560c5382b795843a298c1",
   "claims": [
     {
       "id": "claim_b79a841106c246728a2f3a6356e68058",
-      "statement": "mise.toml requires Mise 2026.8.12 or newer and pins Helm 4.3.2, kubeconform 0.8.0, pre-commit 4.7.0, ripgrep 15.2.0, and yq 4.54.3; ci depends on hygiene and validate:gitops, while validate:renovate runs only the Renovate schema hook. The task configuration specifies no fixed two-job limit.",
+      "statement": "mise.toml requires Mise 2026.8.12 or newer and pins Helm 4.3.2, kubeconform 0.8.0, pre-commit 4.7.0, ripgrep 16.0.0, and yq 4.54.3; ci depends on hygiene and validate:gitops, while validate:renovate runs only the Renovate schema hook. The task configuration specifies no fixed two-job limit.",
       "evidence": [
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:faaaa2d484f77b476df20b6840727b09e476a2f91d441aff21e6978d17bead9b"
+          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
         }
       ]
     },
@@ -22,17 +22,17 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:faaaa2d484f77b476df20b6840727b09e476a2f91d441aff21e6978d17bead9b"
+          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
         }
       ]
     },
     {
       "id": "claim_98b31fa236d945ffbbb38ab2004dd332",
-      "statement": "Fast Gate runs mise run ci on pull requests and pushes to main and renovate/** with read-only contents, a ten-minute ubuntu-latest job, SHA-pinned checkout v7.0.1 and mise-action v5.2.9, Mise 2026.11.8 with caching, and cancellation of superseded workflow/ref runs.",
+      "statement": "Fast Gate runs mise run ci on pull requests and pushes to main and renovate/** with read-only contents, a ten-minute ubuntu-latest job, SHA-pinned checkout v7.0.1 and mise-action v5.5.0, Mise 2026.12.3 with caching, and cancellation of superseded workflow/ref runs.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/fast-gate.yml",
-          "version": "repo-file-v1:sha256:9b663196f87184f3095e34210e5209b00120b3fa8a6d65d057799294913dabde"
+          "version": "repo-file-v1:sha256:4044959b862cac284504f0b13f5a1b9535bffc9ae536b87faf57d999426e5d18"
         }
       ]
     },
@@ -41,7 +41,7 @@
       "statement": "Renovate automerge relies on repository-owned Fast Gate results, and renovate branch pushes provide status before PR creation under inherited prCreation: not-pending.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L75-L90",
+          "resource": "repo://docs/architecture.md#L97-L112",
           "version": "repo-lines-v1:sha256:26b7f2bef21fd6d0786ea209ef2ae04f5c70852f4c7ee319704dced13961b3c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTJjNWQ4NmYxNWM3ODRiMDM3NTFiN2M4MmViZDdkMTc3NzBkM2NmNjk0ZjRlMjkyOTc0MDY3NWQ5NGEwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNDcyMzlmZTgwYTY2ZjNlOTRjODc0NzhhYmFjODE3MWIyYzRhOGM2NGJlNjNmMmRjMzg3ODRjNDI2OTdiNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
         }
       ]
@@ -52,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://renovate.json",
-          "version": "repo-file-v1:sha256:798bb58f3c65aa0ceac50086213b15dbe446d2e5d8ba0db4ff091462d12a844d"
+          "version": "repo-file-v1:sha256:b8e3f89e2b0ba1ca0a52358ac91e9969cea5beba297a5761af8e337311e4e6c0"
         },
         {
           "resource": "repo://specs/radar-in-cluster.md#L533-L541",
@@ -69,7 +69,7 @@
           "version": "repo-lines-v1:sha256:a29e5a1118c244ec8e83ca6e08f2919d899c4d51d560a86a7712b487fa6ce6e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhM2JiM2E4NTUxNGJmOTBjNzAxMDRiMzg0ZjMxZTE5MTU4MDM3YWFlMGJmMTZlMTRlZGVlNzRhODMxYzU4MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZWQ0YzMxYTljOWUxYzYwM2JjZmU2MzRjYjYyY2M2ZmFmNTNlY2M0ZDRjMDE3ZDZkMmExOGQ3NDI0Nzk0ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkOWNkNGI2MWMzMTZlNjFkYzExZDg3ZWIyYmNkZGQ5YTQxOGVhNjAzNzBlNTY0OTNmMmMxN2YyNWNiNjFkMDgifQ"
         },
         {
-          "resource": "repo://scripts/validate-gitops.sh#L99-L103",
+          "resource": "repo://scripts/validate-gitops.sh#L105-L109",
           "version": "repo-lines-v1:sha256:5324c94e506144aafecd3cd62e5727643443f99988bee0d69e44699795cef1bf:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmM4Yjg5MDY1YTQ3NDhjNzYzYTc2YTRjOWZmMDY4MTIzODY3ODA2MTJiZDg3MmE0NTVmYWQ1ZDU2M2NmMTlmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDU0MWNiNWVhMGQxZWUxMzZjMjc2ZGFjN2M4ZjZhMWI5Y2VhYzgyODAwNTM3ZGE3MjYzNzU5MGI2ZTNjNWRhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWM5OGEwNDc4YmE5ZGExZjEyZTY4M2IyY2Y3NGExMThhZTg2ZGYwNDYxZTJmNzkzN2M4NGQ2ODkzZWUxNTliNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRjNWNlNmI5MWI2ZmE3M2JjMDZhYWIwY2VhMDNhOTc4YzQ2OWYyOWM1YzQ4MTMxZGZhNzVmYTQ1MDQwMmYwYyJ9"
         }
       ]
@@ -79,7 +79,7 @@
       "statement": "GitOps validation accepts only revisions matching its optional-v exact three-part version pattern, counts and skips unpinned charts, and finally fails for any unpinned chart or zero rendered charts.",
       "evidence": [
         {
-          "resource": "repo://scripts/validate-gitops.sh#L105-L116",
+          "resource": "repo://scripts/validate-gitops.sh#L111-L122",
           "version": "repo-lines-v1:sha256:e50a187c3b2581fab23c86d40ee594898eb6d5f995f6b5123b924e5d249c768e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3YjZmYjZhMTE5NDhiNTIwNDNhNDhjZmFjZWI0OWYyNDY1NjRkM2Q3NDcxMGVhZmRiMWI3ZjIzM2Q5ODU5NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YmU1MzNhNDJjYWJlMWZjN2NhNmZmNWMwOWU4NWNhZWNlMGU0MWFjNmZjNzk3ZWIzMDZhMzgzMjMyZDcyYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -147,12 +147,12 @@
       "statement": "The cluster-independent gate does not establish CRD semantics, admission behavior, Argo reconciliation, external Kustomize validity, or runtime health.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L75-L90",
+          "resource": "repo://docs/architecture.md#L97-L112",
           "version": "repo-lines-v1:sha256:26b7f2bef21fd6d0786ea209ef2ae04f5c70852f4c7ee319704dced13961b3c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTJjNWQ4NmYxNWM3ODRiMDM3NTFiN2M4MmViZDdkMTc3NzBkM2NmNjk0ZjRlMjkyOTc0MDY3NWQ5NGEwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNDcyMzlmZTgwYTY2ZjNlOTRjODc0NzhhYmFjODE3MWIyYzRhOGM2NGJlNjNmMmRjMzg3ODRjNDI2OTdiNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
         },
         {
           "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:13afc67f9eebbb472cd3882fa52993fe462b63c580d6d2ff9d169b6191911fe8"
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
         }
       ]
     },
@@ -234,7 +234,7 @@
       "evidence": [
         {
           "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:13afc67f9eebbb472cd3882fa52993fe462b63c580d6d2ff9d169b6191911fe8"
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
         },
         {
           "resource": "repo://specs/oauth-proxy-boundary-remediation.md#L1-L5",
@@ -262,7 +262,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:bd9b27be772c72213d39a9a7f00979fbf78107a018c3c65953fb730e693082de"
+          "version": "repo-file-v1:sha256:32df2112e5d5f43ce51afcc73705b4c2163d2a505b68054be506c107c386a585"
         }
       ]
     },
@@ -295,10 +295,124 @@
           "version": "repo-lines-v1:sha256:425c30aacdddab09711a14fafb88d66712a6a3eaaf819c55a45619be290996df:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFmZjgwOGViZDlhMGFkZjE3ZjczYjEzMzU4OTgzNmI5MTVjYWUzYjllYzg5MjAxM2FjMjczNzQ0OWYzMDcwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNjYzRhNzEwYmYzMWEyN2Q3MTk2MDRmYTdkYTEyZWJhNGY5MTY4ZTZjYzRkOWY4NmQ4YjJjOTE5NTYzYzRjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA4OWRmOTNmOGJhNTdhNGRkYmZkOGYwMTM5NjJjMzk3OGNlNGRiNjgxOTljNGRhNjY2NjQ5YjA5OTZjZWRhOSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_bb505ddc46fd4abc8de9eead2b9734b7",
+      "statement": "Eval Check is a pull-request-only workflow filtered to major-review/**, the reviewer rubric, Major Review workflow, and its own workflow; its read-only ten-minute ubuntu-latest job cancels superseded ref runs, sets up Node 24 with npm caching, and runs npm ci and npm run check in major-review.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/eval-check.yml",
+          "version": "repo-file-v1:sha256:dc45efd1a282ec092681d85f0809a20199830b152ba1db93998370da8c694ed3"
+        }
+      ]
+    },
+    {
+      "id": "claim_d9b5360bbc3441f1b3b7b302d914e8b5",
+      "statement": "mise run eval:check installs Major Review dependencies and runs npm run check, which typechecks with tsc --noEmit then runs test/*.test.ts through Node with tsx; this task is separate from and not a dependency of mise run ci.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/package.json",
+          "version": "repo-file-v1:sha256:456de3516d8aa869dfcca3711f94e3448aacf63a33d60ed31862fee098a13373"
+        },
+        {
+          "resource": "repo://mise.toml",
+          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+        }
+      ]
+    },
+    {
+      "id": "claim_e4de3d2466214d5bb598a09ee7c56a65",
+      "statement": "Major Review offline tests make no model, gateway, Helm, or Phoenix calls; they verify fail-closed decisions, rubric/schema consistency and read-only tool declarations, evaluator and tool-result accounting, fixture expectations, workspace isolation, prompt data fencing, and tracing-hook registration and tallying rather than live reviewer or integration behavior.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+        }
+      ]
+    },
+    {
+      "id": "claim_96d9e7f902ad47d29f65ceff65c78dc9",
+      "statement": "mise run eval:major-review is a usage-spending local model-backed evaluation of the same reviewer using fixture-built contexts and live upstream-note fetching; it does not exercise the live Git/Helm/GitHub collector, CLI, or workflow comment/label/check-wait/merge shell action.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://mise.toml",
+          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+        }
+      ]
+    },
+    {
+      "id": "claim_e0a6de3034854ec2aecc9437ab1fdb63",
+      "statement": "Major Review, not Eval Check or local evaluation, acts on labelled Renovate major PRs: merging requires a safe review with all four checks clear, a posted comment, successful required checks, no conflicting base change to the reviewed Application, and a head-matched squash merge; missing or failed review evidence escalates.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:a94d0ace2878ef345611da6707d34583f6afecfdc0de3a18fea190fd45ab0753"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/gate.ts",
+          "version": "repo-file-v1:sha256:8c7d8c80a4eac70dc38b2a74edacede21b130b1e542d87b1d70ad7e39c1216a8"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1c55baa16d441ce85f3d3ffe748332a",
+      "statement": "When RENDER_DIR is set, validate-gitops.sh copies each successfully schema-validated chart render to RENDER_DIR/Application-name.yaml; exports outside its temporary workspace survive EXIT cleanup, including earlier exports when later charts or final pin checks fail, and the script does not clear old destination files.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/validate-gitops.sh",
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
+        }
+      ]
+    },
+    {
+      "id": "claim_82490f5aa1fa4e86938a2072d48a5e16",
+      "statement": "Major Review uses RENDER_DIR to render the merge-base checkout and reviewed head into /tmp/render/base and /tmp/render/head and writes their recursive diff to review/chart.diff.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L56-L65",
+          "version": "repo-lines-v1:sha256:2d18ce6b8d48d01fb416cbce86779434d4787c784935091b18a53d15136d8c4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNzVjMDFiNmI1Njc3MDEzMzhhNmFlYjA4YjY5YjUzNjlhYmJhZmJjNzgzZjdiNTYyNjgxZTAyNmFmM2Y2YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNTE0ZGVhOWZlZWU2MTRiN2Q2MjM3ODU3NDM3ZmUxMDQ0ZjYyYWQ0ZjMyYjA4ZGMyMmI0NzdlNTU3NzhlZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxZTUxZjBmNzk2ZWFmYjYxZDRhODU5ZDhkNzdhYWIxYjQ3ODFiNTM3YmUyYjc3YmNhMjRlYjFlMzk1Y2QxY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2MjUyNThlMGVlNTQyNmQxZWYyYjEzNmEzMWUwYTkyMDFjMmQ5ZmIwYjMxNzMzYTU4ODQwYjhjMTYwMTk1OTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39e8fd1de6c84a3fbe653777262d276f",
+      "statement": "npm run fixtures invokes a network-dependent builder that archives HEAD into base/head trees, substitutes case chart versions, renders all charts via validate-gitops.sh and RENDER_DIR, captures helm show chart metadata, and persists normalized diffs and metadata in major-review/fixtures for offline tests.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/package.json",
+          "version": "repo-file-v1:sha256:456de3516d8aa869dfcca3711f94e3448aacf63a33d60ed31862fee098a13373"
+        },
+        {
+          "resource": "repo://major-review/scripts/build-fixtures.sh",
+          "version": "repo-file-v1:sha256:952bf0e1f0db09b211faac52cd708140d323b99e55192353c678d68100d84987"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+        }
+      ]
+    },
+    {
+      "id": "claim_241cba31165c4dd9adc388aa050004b9",
+      "statement": "Because GitOps validation renders every selected pinned chart and aborts on render failure, an unreachable chart repository can fail unrelated branches and main; the documented Homarr HTTP-index remedy is to verify OCI artifact equivalence, switch to a scheme-less OCI repoURL, and update Renovate matchPackageNames to registry-qualified names.",
+      "evidence": [
+        {
+          "resource": "repo://docs/troubleshooting.md#L424-L442",
+          "version": "repo-lines-v1:sha256:71cffbbb345d9dac7bcae4cef9f3a6a9541db791a64d76b879737854705c33a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNDlmNDJmMDMzMTYwYTY1MmY4MDM5MWU1NmVhYjc4N2U2ZDNmZjc5NjM4M2IxNTQzMTI5NTMwYWQyNWY1MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMWNkMTI4MGI4NGQ3MzI5YzQ0NzkyYzVjZTQ0ZjE3MjIxMmNjOTEyZmEwMmVjYzI0YzExNTg1NjNiNGRkNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NDM3MmM4OTFhNGYwZTBhOGI4NDU5MzY4MGQ3YzZjMTI4YjllOTE0NmVkYjE0YzcwMzQ4OWQyNmZmMDAzNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh",
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-29T16:38:31.525Z"
+    "at": "2026-12-06T16:43:56.715Z"
   }
 }

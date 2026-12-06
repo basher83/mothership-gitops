@@ -5,8 +5,10 @@ description: How PVCs use Longhorn storage and scheduled MinIO backups over Tail
 tags: [storage, longhorn, backups, recovery, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-11T09:22:19.403Z
+    at: 2026-12-06T16:43:56.715Z
 sources:
+  - id: openwiki-source-2840a0ee7f2cb10fc28a2016
+    resource: repo://.github/major-review.md
   - id: openwiki-source-e99714b8d7455d6ca787a7a0
     resource: repo://apps/external-secrets/clustersecretstore.yaml
   - id: openwiki-source-fe1284d994b28082f8ac7238
@@ -29,11 +31,15 @@ sources:
     resource: repo://docs/backup-storage.md
   - id: openwiki-source-24da63931d7b260f1749f6ef
     resource: repo://docs/troubleshooting.md
+  - id: openwiki-source-39a4127e452b82dabf791321
+    resource: repo://major-review/src/reviewer/gate.ts
+  - id: openwiki-source-08df4b1348c29c3d67a05276
+    resource: repo://major-review/test/offline.test.ts
   - id: openwiki-source-553ea1e631591d0b22f508ab
     resource: repo://minio-config/longhorn-backups-policy.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-11T09:22:19.403Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
 ---
 
 # Longhorn persistence, backup tiers, and restore safety
@@ -170,29 +176,15 @@ argocd app sync longhorn-helm \
 
 ### Application schema migrations
 
-Before an upgrade that changes on-disk schema, take a manual Longhorn snapshot and verify readiness. **Reverting a chart version does not revert the database schema.** The documented rollback model is to revert the version bump **and restore the volume from the pre-migration snapshot**, not simply restart the older binary against migrated data.
+Before an upgrade that changes on-disk schema, format, or layout, take a manual Longhorn snapshot and verify readiness. **Reverting a chart version does not revert the database schema.** The documented rollback model is to revert the version bump **and restore the volume from the pre-migration snapshot**, not simply restart the older binary against migrated data.
 
-```bash
-VOL=$(kubectl -n <ns> get pvc <pvc> -o jsonpath='{.spec.volumeName}')
-cat <<EOF | kubectl apply -f -
-apiVersion: longhorn.io/v1beta2
-kind: Snapshot
-metadata:
-  name: <app>-pre-<version>-<yyyymmdd>
-  namespace: longhorn-system
-spec:
-  volume: ${VOL}
-  createSnapshot: true
-EOF
-kubectl -n longhorn-system get snapshots.longhorn.io <name> \
-  -o jsonpath='{.status.readyToUse}'
-```
+Every persistent-data migration escalates in [Major Review](../workflows/major-review.md), including an additive migration that appears safe. The `data_migration` check in the [review rubric](../../.github/major-review.md) must be `triggered`: CI cannot establish whether a current snapshot or completed scheduled backup exists. A person must take and verify the pre-upgrade snapshot **before merging**, because merging an auto-synced Application promotes the change. The decision gate rejects a `safe` verdict when any check is triggered or unknown; its [offline tests](../../major-review/test/offline.test.ts) exercise that rule, not actual backup readiness.
 
-The backup guide describes running-pod snapshots as crash-consistent and acceptable for its SQLite example; this is not a general application-consistency guarantee. For other applications, establish the required quiescing or database backup procedure before changing schema. These manual Snapshot objects are outside ArgoCD management. Record them and remove them only after the upgraded application has run cleanly under normal load:
+Use the authoritative [Pre-Upgrade Snapshots procedure](../../docs/backup-storage.md#pre-upgrade-snapshots) for the Snapshot manifest, PVC-to-volume lookup, `.status.readyToUse` check, tracking table, and eventual deletion command. Keep that procedure as the single runbook rather than duplicating commands here.
 
-```bash
-kubectl -n longhorn-system delete snapshots.longhorn.io <name>
-```
+The backup guide describes running-pod snapshots as crash-consistent and acceptable for its SQLite example; this is not a general application-consistency guarantee. For other applications, establish the required quiescing or database backup procedure before changing schema. These manual Snapshot objects are outside ArgoCD management. Record them and remove them only after the upgraded application has run cleanly under normal load.
+
+The guide records **`phoenix-pre-v22-20261130`** for `phoenix-helm-data-pvc`, created **2026-11-30**, with deletion gated on **Phoenix 22 stable**. It also retains the earlier `phoenix-pre-v21-20261030` entry. These are recorded outstanding snapshots, not live readiness checks, restore-test results, or evidence of independent MinIO copies. Check actual snapshot state and compatibility before relying on either recovery point; do not delete one merely because a target date has passed.
 
 The repository documents the snapshot primitive and restore-based rollback requirement, not a complete tested MinIO disaster-recovery procedure. Confirm recovery-point visibility, restore compatibility, and application correctness before declaring recovery complete.
 
@@ -202,10 +194,10 @@ Longhorn instance-manager PDBs selecting one healthy pod with zero allowed volun
 
 For a storage or backup change, use these focused checks:
 
-1. Run the repository's `mise run ci` gate. [validate-gitops.sh](../../scripts/validate-gitops.sh) renders exact-pinned Helm charts with committed values and validates rendered built-in schemas; missing CRD schemas are ignored. This does not test recurring-job selection, S3 connectivity, admission, or restore behavior.
+1. Run the repository's `mise run ci` gate. [validate-gitops.sh](../../scripts/validate-gitops.sh) renders exact-pinned chart Applications from `apps/` with committed `valuesObject` and inline `values`; floating revisions fail, and Helm `valueFiles` or `parameters` are rejected rather than silently omitted. It runs `helm template` with `--include-crds` and `--skip-tests`, then strict kubeconform validation with missing schemas ignored. The Kubernetes render/schema target defaults to `1.36.0` and can be overridden by `KUBERNETES_VERSION`; it is not a live-cluster discovery result. If `RENDER_DIR` is set, the script also exports per-Application renders for Major Review diffs. None of this proves recurring-job selection, S3 connectivity, admission, runtime health, or restore behavior.
 2. Inspect actual PVC-to-PV-to-Longhorn-volume identities, replica health, and recurring-job membership. In particular, test a newly provisioned tiered PVC after fixing the selector wiring.
 3. Verify ExternalSecret readiness, endpoint configuration, Tailscale egress, and successful backup records at the destination. Do not infer success from the cron declaration.
 4. After rebuild, reapply the documented existing-volume tier labels and verify new backups. A reconstructed GitOps control plane does not by itself restore workload data.
 5. Validate a restore and application read/write behavior in a safe target before relying on a recovery plan. No restore-test result or guaranteed RPO/RTO is established by these manifests.
 
-For broader triage and promotion workflow, see [Bootstrap and triage](bootstrap-and-triage.md) and [Application changes](../workflows/application-changes.md).
+For broader triage, validation boundaries, and promotion workflow, see [Bootstrap and triage](bootstrap-and-triage.md), [Validation gates](../testing/validation-gates.md), [Reconciliation](../architecture/reconciliation.md), and [Application changes](../workflows/application-changes.md).

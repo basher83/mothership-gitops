@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d5e3e1f841f96d654f8ed550093b43ce30f3764d6d3d674efa83a6b5ec610c6a",
+  "pageVersion": "sha256:c908bffc9c0190b4c6f601687407d922eda3490b75d37e8613e28790d6dbc534",
   "claims": [
     {
       "id": "claim_378b282e097541f5bf68c032a0e13436",
@@ -206,11 +206,19 @@
     },
     {
       "id": "claim_df060973ce08457b904f5af46733a47f",
-      "statement": "The GitOps validator renders exact-pinned Helm Applications and schema-checks rendered manifests; it does not exercise live tailnet DNS, proxy labels, TLS, or NetworkPolicy connectivity.",
+      "statement": "The GitOps validator selects local Applications with spec.source.chart, renders exact-pinned Helm charts, and schema-checks rendered output with kubeconform allowing missing schemas; it neither traverses external Kustomize sources such as the OAuth proxy's tailnet-microservices/k8s source nor proves live DNS, ACL, proxy-label, TLS, or NetworkPolicy behavior.",
       "evidence": [
         {
+          "resource": "repo://apps/anthropic-oauth-proxy.yaml",
+          "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
+        },
+        {
+          "resource": "repo://docs/adding-applications.md#L23-L33",
+          "version": "repo-lines-v1:sha256:b92944c10bebc1cd7310b90deb358433106510072c6ea44ef83286a61316aea0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhY2UxZjc1ZDMwYjg5YjgxZmJjMzVjNDUxZTdkNTA5ZjI2ZmM5ZWJlMDIwNTZiYWQ2ZWYxM2UwZGEwNmVlZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ODAyZDgzZmFiNDc5YzMyZTA4MWFmZTJkY2U3ZWRmYmU2ZmRhZWQ5OGFlOGFhMTJiNmM5M2EwM2QxODljNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4OGYxMGRkZWZiNmMwY2EyNWViNjkyYWUwODYyOWNiYmUxMzAxYzFkODQ3YTUyMGMyYzNhNzFhMDhmMDYxMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YjRkYjhlYzc0MWI1NzU5ZjE5OTMyMDA3N2RkMWIyMjIwMmNkODgzNTY4YWNmMjc2Mjg5NmJlNmUzMjE0NjIifQ"
+        },
+        {
           "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:13afc67f9eebbb472cd3882fa52993fe462b63c580d6d2ff9d169b6191911fe8"
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
         }
       ]
     },
@@ -269,10 +277,118 @@
           "version": "repo-lines-v1:sha256:b7e0684df719da6c3d2724dfae0c80fc14bb1da8d18c0008f39c8af32558ee02:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ZGM3M2FkYzk3NmUwMTJlOWY1ZDhkNDNjZGI3YmMzOGQ3ODQxMWZlNmI0NWRmMmZkOTdlZGU3M2MyZGFmZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjYThhOGRmOWYxZDcyM2Q1NjY5ZDdjZTllYTNmODg3Y2M2NWZkMGE0M2ZjYWU4YTNlMjdmZTc0MjRlMGI5ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNDNlYzY5NWZhZDY0NmNhNTQzNTFiOWY1M2FhMTk0ZWVkYzI3ZTU3OGM4ZWY2MGQ4ODRiMGRkZGM4MDM2NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlMjY2ZTljMjU3ZGQ1MTFmNmU0M2U1MGVmNGQ4MjU1MTMwZTdhN2ZjYjRjMjEyMTgwNzczMDlmNTA1ZDFhMjQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_5a9150335d204e50b92e731ffde08fd0",
+      "statement": "Major Review grants id-token: write and joins the tailnet through tailscale/github-action using GitHub OIDC with TS_OAUTH_CLIENT_ID, TS_AUDIENCE, and tag:ci, pinging anthropic-oauth-proxy before the reviewer runs.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L15-L20",
+          "version": "repo-lines-v1:sha256:70c4e77accab21c90b0ec37b85bb430e11c43f2c98a7cc94aadcebe11f89f4c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNjI0N2VkZTAwNmU5YmRhYjljNjg1MDcyODQyNWQxYjQxNjZjYWY1Y2FjNTBjZjA5NTVjNDRkMjRjMWE4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFkNmRjNzMwNWM2YTJkZDllNzNjOWY1NWY0NmUzMDllMTI4NTIwZDdiMDgzNGEzZTliZDQxNDBlZjBlNTg5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFjZjdiMTE5NDkxMzBiZjA0OTQzZTFlYmRhN2YzZGMyZGIwYjdmZGY0ZTY5ZmU3YjI0NDNiMTc3ODEzYjRjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzZhNWEyNTUyNDJlMzQ3MmU3YWVhZTUyZTYwM2ExYjRjZmNmOTcyYjQ3NGM5MmI4NDU4YmJiMzZmNmIzNmJlNSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L76-L100",
+          "version": "repo-lines-v1:sha256:64434289d0e7cb891949e1841e628aa7e8e28c46d493168c1cd37f26c1a4caf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTAwOTZiMGMwYTZmMWU2ZDkwMzJjOWNlZGY1NjdjMzkwZjdlYmUxMTE0M2NhMjVjYmZjZDhiOWZjNjNhNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzJlMzZkZjBhMDI4YmEyNDJiMjU5MGI1ODhiOTM4ODc5NjBkMDFiNDEwNjhiODE1NzNjZTFhMjI0ZWIzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce9c2988b06f4d898dba5db87e1e15d8",
+      "statement": "Major Review sends model requests to https://anthropic-oauth-proxy.tailfb3ea.ts.net with ANTHROPIC_API_KEY=proxy-placeholder; the proxy replaces client credentials with its own, so the workflow does not hold the model credential.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L76-L100",
+          "version": "repo-lines-v1:sha256:64434289d0e7cb891949e1841e628aa7e8e28c46d493168c1cd37f26c1a4caf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTAwOTZiMGMwYTZmMWU2ZDkwMzJjOWNlZGY1NjdjMzkwZjdlYmUxMTE0M2NhMjVjYmZjZDhiOWZjNjNhNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzJlMzZkZjBhMDI4YmEyNDJiMjU5MGI1ODhiOTM4ODc5NjBkMDFiNDEwNjhiODE1NzNjZTFhMjI0ZWIzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
+        },
+        {
+          "resource": "repo://major-review/README.md#L27-L39",
+          "version": "repo-lines-v1:sha256:2e91bff31a910c1c341e574b08abf1b9a164f00cb6b5c4ffdd6ed4588036a8d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMWFmNTUzOGI4YTk2Njk4ZmFhYzE5NjY1NGY1YjY4ZmZhOGI4NGZkNmQ5ODI2MGQ0OTUxZGI4ZjAzOWViOWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0ZjhiZTZlMTY2Njk3ODAxZWM1YzYxNjEzYzM5OWM5ZTE5MTY2OWZjNjQ1MDA4NGE3OTRiYTFhZTY2Mzg0Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2ZjRhZWExNzAwOTk5ZWRjMzI0ODhkZTEzNjk3ODFhYzQyYTE4ZDVmNWIzMTZmNDYxMWJmODNkYTc4MmFlMTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bca9470bf1394a2fa2b1125c2917760a",
+      "statement": "A failed Major Review tailnet connection prevents normal review, but its always-run verdict handling escalates a missing verdict to a human rather than treating it as safe.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L79-L155",
+          "version": "repo-lines-v1:sha256:7c6c63bf20dd18281a26d176e23773a52a96217b2114df6d6ee6ab39dd0f1425:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDQ3ODQ2ZjhmZWVjM2FmYTE5MDdlNWNhNzk4NzNlNTViYjM2YjQxZDZiM2I1OWU1M2QxYjVlZDljMWE4ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMTQ0YzM0MDk4YjMxY2VmZDZlZGRkNzY3YTEyOTdiYmFkY2YwNGZjMTdkODQxMTlmNjVkMDVkMjFkNzYyZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/architecture.md#L73-L85",
+          "version": "repo-lines-v1:sha256:405c38f6af555e38dcb67f698590d66570d55f5a0b0f6ba24945b9c8f4313f41:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTNmMDM0NDJmODVhOGQwNWEyYjAyY2JmNGU1ZGM5NjA2YTE1MGI0OGJkYmE5Y2E4YzhjNGY0OGI4Yzc2M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZWZlYzQwMTlhMjY0ZTFhMWEzNTQ2Zjg2ZWVjYWMxMzczYjk0YThhYTUyODRlZDhlMWRkNGNlOWZhMmE3NjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiYjI1MWM4ZGQ1YTRhYzM0N2NmODgwZDVkZjdkMTAwYTZiOTViNGZmMDc3OWI3NzJhOGFjYjUwODM0NGQ3MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMmE2OWU5MjViYmUyMWMzODU4ODhhYmFlMzYzYmMyN2U5YWM1YjM0NDYxMTdmMmRiNmE4ZjNiYTQ4MjFlNTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f99ff54b054b4bb49e8234aceb21f273",
+      "statement": "OpenWiki Update uses the same TS_OAUTH_CLIENT_ID and TS_AUDIENCE OIDC inputs and tag:ci, but pings agents and uses http://agents.tailfb3ea.ts.net/v1 rather than Major Review's HTTPS OAuth-proxy endpoint.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L79-L100",
+          "version": "repo-lines-v1:sha256:4780b4f1f5f4aa386181ed654738d4cf4e1a1bd6d6eb2866ae7b18b0fa231396:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDQ3ODQ2ZjhmZWVjM2FmYTE5MDdlNWNhNzk4NzNlNTViYjM2YjQxZDZiM2I1OWU1M2QxYjVlZDljMWE4ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMTQ0YzM0MDk4YjMxY2VmZDZlZGRkNzY3YTEyOTdiYmFkY2YwNGZjMTdkODQxMTlmNjVkMDVkMjFkNzYyZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L10-L55",
+          "version": "repo-lines-v1:sha256:402ae6c4577d97899317028f6ffd803547507411e995eaa4ac11bf2e15b3b57c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NDNhMmEyZmI4MmVhZWQyNDg4ZTI4NjRkNDIzYmViNTAwNjFkZDQyM2Q4MGI4NzIxZDNiYWU1YTY0N2E3ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0OWE5NjliZjM0ZTg4NDIyZjcwYmJhNDc2MDI3M2VkOGYyYmQ1Y2UyZjZhYTI2NGJiZGNlNzQwMjc5OWJkOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5NDYyZDVmMmMyMDdlNmI0ZjgyODQzZDkxNTRmZjBiYmFkMDM0MzkyNGIyYzNjNGJhYmQ5OWI4N2NjZDRiODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MGQxMjg5MGQxMzk5MTkyOWUxMjBkMDg0OTIwMjJiYWQ2ZTIzZTNjMGE0ZTA5NzYxZTY4ZTMyYjNmNjE3ZGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f62ed366b634a31957eea24c11e56c1",
+      "statement": "The CI workflows' OIDC tailnet connections are distinct from the operator's in-cluster operator-oauth client_id/client_secret Secret and from authenticated Kubernetes API proxy access; neither workflow configures kubeconfig or uses that API proxy for model calls, and tailnet connectivity alone does not establish Kubernetes authorization or live ACL scope.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:a94d0ace2878ef345611da6707d34583f6afecfdc0de3a18fea190fd45ab0753"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:32df2112e5d5f43ce51afcc73705b4c2163d2a505b68054be506c107c386a585"
+        },
+        {
+          "resource": "repo://apps/tailscale-operator/application.yaml",
+          "version": "repo-file-v1:sha256:914979cf7d06fa1aa7d7983313c538ed883c3f5d5b8b11262f60f474b740ed25"
+        },
+        {
+          "resource": "repo://apps/tailscale-operator/externalsecret.yaml",
+          "version": "repo-file-v1:sha256:ae8ab1ec4efe5bc7af39a19035aba1fa4dbffeb2802664af6c98c318786b7851"
+        },
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L55-L78",
+          "version": "repo-lines-v1:sha256:d18dff141cdebc2e78d237225920644a8b88e15104f835aa37d6147de14642d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZGMyMjkxNDRiOGIzZDJhYmJhMDczYWI5MTQ3MjM5MzAzNDEyYjE3NjkyMTg5NWM5ZTU4Zjc2Zjg3NGJmYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmNGRiZjM5NjFjNzFmYmM0YTBlNDNmNTU2YWJmMzZmZDI0Yjg1ZTQwYzc0MDE0NWRmMjczMDZiMjZjNDM0MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMTJhNDU1ZTczMzkwMmJhMGY1MjU3NDE4NjhhNjQzYWNjOTg1MDRjYTg4ODIzMjVkM2IzYzhhZjU3NjE0Y2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3e94131d8394cb9b67f75c63cca5167",
+      "statement": "The OAuth proxy's workload manifests come from tailnet-microservices/k8s through a local ArgoCD Application; the 2026-07-30 boundary-remediation record remains planned, identifies ordinary-pod ClusterIP bypasses of the intended tailnet main-proxy and kubeconfig/RBAC port-forward admin boundaries, and does not establish that isolation fixes are deployed.",
+      "evidence": [
+        {
+          "resource": "repo://apps/anthropic-oauth-proxy.yaml",
+          "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
+        },
+        {
+          "resource": "repo://docs/architecture.md#L140-L149",
+          "version": "repo-lines-v1:sha256:692d54cd00b2819742abe824ea89596911c9394421f42f097247e7c993c0dfa4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NjMzODI0ZmUyMmFlMDA0NDhlZjA5M2RmMjk2Y2VjNTAwMmU5N2Y2NzcyOTU1YWY1ZmMwZTllNTU1NDk2ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MzllM2UyOGQ5MDdmYjJmN2I1M2QyMTNjOWFkMGUzYmM2YjEwMGJhMmViM2ExMDk5NGU4ZjI3M2I5ZjMwYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMDcyNmYzYWIxNTQwMThhNTcyZTdiYzcwNmY3OGJjMDQxMDQwNzkxNzE2NDFiMzVlN2ZhYTE3ZWJiNDg2MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2NTJjYzA2YjU4YTJmNjc1MzQxYzk1M2RjYzUwY2Y1Y2E0ZGJhYWQzOGRkOTA4ZDZjZDU4OTE2MTRlNjM3YmUifQ"
+        },
+        {
+          "resource": "repo://specs/oauth-proxy-boundary-remediation.md#L1-L23",
+          "version": "repo-lines-v1:sha256:f91723a523fedd9f5c976523accc5de7266d02cd24716fbf154bf07124083722:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MTFkOTcyOWI3NWMzMTBjMDY4YTlkNDIzODliZjk0Nzg0ODQ4NTI2ZWQxYjI5ODY0MzM5YTBkMzc2NDIxYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzZGRlNDdlOWEwZWFiMGUzMzBlY2QxOTc2ZDc3NWE5NmFhMDgyZmRhOGFjMzBhMWQ5ZTZlYjZhY2I2MzBlMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1ODM4NTdlNDRlMTgyMTA2OTkyMDFmNDRhZmNhNjJjMzdiNjk0NzhjNDg4YTlhNDczYTJkMzE1OGQwMDliYzYifQ"
+        },
+        {
+          "resource": "repo://specs/oauth-proxy-boundary-remediation.md#L102-L115",
+          "version": "repo-lines-v1:sha256:2730d69d147a16b4f51dbda8454f0d620c69f2eaa4b0867982a5634c273fa797:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2Yjk2NzUzODAyNGI2ODRiYWI2M2ExY2UyZGViNzY1MTUwYzIwM2JkN2NkMjZhMGQwNDgwN2ZmMjMxMmVjYmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZmJhNWI5NzM5YjJmZDU4ZjcxNGE4Yjg4NDc1NjJmYjQyNTIwZjIzNzAyNzc3YmEzNjAwYWRkNzlhZWVkM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5MmYyYTBjNmNkMzE1ZmNhZjk0MDRiMTMyMDQ0NTdjNmQ2YjE0ZjIzMzc3OTU5M2RkYjBhNWFhYjk5Y2Q2OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjYmY5NzllM2E3Y2E5Zjg4NjI2YWY1YWQzMmNmYWEwYmYxYjliYTBlMDEzNDA2NWJlMjM1ZDczNDkxZjAzOWYifQ"
+        },
+        {
+          "resource": "repo://specs/oauth-proxy-boundary-remediation.md#L55-L83",
+          "version": "repo-lines-v1:sha256:eeffd4f315c907da668e7a3797788d90bc4add601a6cdbcc6daa3ccf114bfa4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YzNkOWVlOGZlYzMxZmViMmE4ZmNhZWI0M2JhYWU0OGFjY2UwOTk3MzBlM2ZjOGNmZjZkZTAxNDEwMzVjYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViMTBkNzBlNjg2OTk1ODJkZjIyMjExNjYxNjRjZWQ3OWY0N2ZlNTcxNTc0Y2ZhYTU1MGZmOGJlYWQ3MWYwNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlYTQ0MmFkZjEzYmNiMTNjMzY3NWYwMTRlMGI0Nzk2OGIzMjUyMmEyNDhiOTFjM2I0YmQ2NzFlYzFkMDNiZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0MWNiNjg5YjU0OTBmMzYzYWUzZmU3NTI1MmIzZDE0MDRlNDg0MzE0MGI2NDRhZjg1NWNiOWY2ZGExNzA5Y2YifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-29T16:38:31.525Z"
+    "at": "2026-12-06T16:43:56.715Z"
   }
 }

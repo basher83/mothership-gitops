@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7f7b2bda58c40f4dfe026232b72afbaf1af47b9469e125c75d49dacee17a3047",
+  "pageVersion": "sha256:36de8c505b8f2debde94147e30197dfb0f8454bb703987a6517f53dd9d0d4160",
   "claims": [
     {
       "id": "claim_555e2a30a8fb4e16bdfe35f8590d8b74",
@@ -168,25 +168,29 @@
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:82f399fbe214a4c1b190f9dfcdf2afd3775fbeac2a591deabe44969af3d4992a"
+          "version": "repo-file-v1:sha256:ccbf72dbbd01189eec31c1c8f40df5eee29c26a587b6ae48c4cea8bd9b274828"
         }
       ]
     },
     {
       "id": "claim_dda02d46cf534d72b20ae5c7fc6b868f",
-      "statement": "The Radar chart is exactly pinned to 1.10.0 and Renovate disables automerge for all Radar updates because tool surface, RBAC and storage changes require review.",
+      "statement": "The Radar chart is exactly pinned to 1.10.0 and requires manual review at every update level with Renovate automerge disabled because tool surface, RBAC and storage changes require review; majors additionally require Dependency Dashboard approval and are excluded from the eligible-chart Major Review merge path.",
       "evidence": [
         {
-          "resource": "repo://apps/radar/application.yaml",
-          "version": "repo-file-v1:sha256:06f592dcd7d163133df6bcbc3a3feaafe5e42819e4febd34c84baf5b4fb3c23a"
+          "resource": "repo://apps/radar/application.yaml#L10-L16",
+          "version": "repo-lines-v1:sha256:b2a327f9e1c1d24e5ee60d99eb177b8a3687fbe277210436bfc8bb329c907625:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJjNDdkNDFiNTIxYjBmZmM5ZThlZTZmNjkxM2JlYWZiZTU5ZjdiNmMyODVkZWRlNTFkOWY4OGUyYmU3NmIzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRiNTU0ZDA3ODVlYWRjYjcyZjlhNDA2NGM3ZTNiNjY0YzQzNTJiOGE0ODBmMmNiYzQ4NDI2NzM4NTUyZjYzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjlhMzk1MzVkODc1NDcxNzE5Y2M2ZDRhNzEzNjA0ZDdhZDFjNjQ1YWMyMjIyYmE4YmRjNzhiZWE0ZTI2YTY4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODExMWU0N2ZlOGEyM2M1NWM3ZTc2Zjk0ZDNiMTBhNmZmYTMzYjIzMWEyMTcxZDE0ODU1ZmRkZDBlYmFiOGUzZSJ9"
         },
         {
           "resource": "repo://renovate.json#L22-L27",
           "version": "repo-lines-v1:sha256:748fc478db4875de8dabbad8983cac5e0de02b67179fb2f9a07a61bd2389686c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljYTg5MWJmZjdhYzFmN2NlYWFlNDBlZjA1MTA2NmJlOWVmZTQ3YjRlNDI4MWU4NmMzMTliZTJjNTVlYmNlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZlNzYxYWZkZDdhOGIwMGUyY2Y5YTg4MzgwZTJkYWUzNDRlZjBmYWM5ZDFkNzBjODUyMGMxNWM0Mjg0ZmU1NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDEwNmYzN2IyNWVjZjIwY2UyMjQ0ZWQ2MTg4MTUxNWY5NzkzZWZhOTRkNDlmNWRiYzk1ZDE5ZWY4NWVjZTg2NSJ9"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "resource": "repo://renovate.json#L49-L63",
+          "version": "repo-lines-v1:sha256:be8de614f310078e06cf6f4c8daef4033d8677511c242a5b0d2ff616c501bfb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ODBjOWE1NzA0OTVmMTdiN2QzM2JhZDkwOTM2ZDRlNzFjNTJjZWI1ZmEwM2FhOGQ1NzExNzFlNTRjOTAxZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZTQ1NzhmN2E5YTBhNGY0ZWRkOWZhZjJlMGU5ZDkwZGE1NDExODZjN2M5YTgwNTlkMzFjYmYzODEwZTlkYTAifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L535-L544",
+          "version": "repo-lines-v1:sha256:8b37421ba9e038652efb5e36191a7aabce950c7587d0faeca3541ee808d378b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2Njk1ZGQ3ZGM1YWQyYTA1ZDAwZGNjMzllOGVjZThkMmMwOGYwMGJhYWZkNDkxYzFmOGUxN2NjYmU3YTI0Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MzA0MDg4MTBjN2QxNDlhOGU1NjY3NDdjYTZkZDg4NTQyMjliNmE0OTNhZDg2YjkwNjcwNDdkN2I4MWFmMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzYzAwOGZmZWI1OTc1N2M4YmE5ODljM2Y0NzYxYTU2ZjJiMDI1MzJiYTQ2Y2ExODMzYzA4NzU5NzFmMTBkOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NmU5NDYzNWYxNDRhMDBjZDZlNTYyNmNlMjg1ZDYxZWE2YjdjYjQ2ODIzNjU0MTEwNGVkYjU5MzQ3YWJkOGMifQ"
         }
       ]
     },
@@ -301,6 +305,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T09:22:19.403Z"
+    "at": "2026-12-06T16:43:56.715Z"
   }
 }

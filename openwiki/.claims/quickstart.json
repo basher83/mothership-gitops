@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1f63a9e9ca2f3742966c59cf75f26b72d1d15ddc472c94bfb00b33a39caad572",
+  "pageVersion": "sha256:0bed5ae9697974d7881bfa8c4369f750140bc618f7d66bfcd6183c395edd52df",
   "claims": [
     {
       "id": "claim_ca0b979edb4d47f5a953f0241c66d293",
@@ -72,7 +72,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:faaaa2d484f77b476df20b6840727b09e476a2f91d441aff21e6978d17bead9b"
+          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
         }
       ]
     },
@@ -143,7 +143,7 @@
       "statement": "The GitOps validation task renders exact-pinned Helm Applications and validates rendered Kubernetes resources, while the combined CI task also runs hygiene; passing these cluster-independent checks does not prove CRD semantics, admission, reconciliation, or runtime health.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L77-L89",
+          "resource": "repo://docs/architecture.md#L99-L111",
           "version": "repo-lines-v1:sha256:44852ecf44bc85ce9c5c3ca621c1641539a5ee81db88ec5eeb4373ae0b03e061:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjI3ZTFmZDAwOTZkMmQzNjg3NWVkNDcwMjYyN2I2YzdmMGE5Y2Y1NDc0ZGMyOTU3NjU4N2Y1YzY2YTNhOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOGIzYzlhY2VmOThlZTczYjQ4ZTU3NGQ4ZmFlOTJkYjU2MTIzOGE5ZTU5YjExZjFlYmE3MWEzYTg3MjhkNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YTgwMzkyYmUzNWI3NjRlNGU1YzNiMTdiNmQyOTRkYWU4YWYwNWQ4NTJhNzNkYjFlNTUyY2ZmM2EwNDY1YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZjRjYjQyOTkyNjMwOWJlOThhNjA1ZmQwMzkyZDRhMmYzNzYwNzhlY2I1MTA4MzE4NWFiNWVlZGNkMGUyNGMifQ"
         },
         {
@@ -152,7 +152,7 @@
         },
         {
           "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:13afc67f9eebbb472cd3882fa52993fe462b63c580d6d2ff9d169b6191911fe8"
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
         }
       ]
     },
@@ -165,7 +165,7 @@
           "version": "repo-lines-v1:sha256:1d71a203d86a21ff41905471d667582eff29bb7345b36f32a3fe889e7abe3f08:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FlNGQ2ZTU3MTIwOWYzMTFjZWMxYWQwODhkMTQ0YjAzYjcxNzVmNzcyNjE5ZWZkMTgyNzY0M2FlN2FhYjhlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFkYzUzODE5MjhkZGUzOGMwYmEwOWRiNmY1MDgzNzU2OWU3Y2Y1ZDhhZTA3Y2RjM2FhMzU5NWUwNGVmNzMyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZThiYmRmOTcwODg4MGI4NmY5NjQ3YWFlN2U3MDkwNjcxNDRhYjlkM2E0NzA1MjkyMDc4ZWQ4YzQyMWYyMmUyOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFjY2E1NWU2ZTZhZjczODg2MTE4NzViNTA0ZGMzZjUxNzVkMWJiMTQwMmIxYWM5Zjg3MWQ4OTU4OWE2Mjc0MSJ9"
         },
         {
-          "resource": "repo://docs/architecture.md#L72-L75",
+          "resource": "repo://docs/architecture.md#L94-L97",
           "version": "repo-lines-v1:sha256:7fc7c5ef6c54e3a994c7cb780997afad392a64b33d69b39ef8dd677db300743e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2I3OWI1YWZiOGQ4MzUzNjFmNDU3MWE2YjUwNjQxOGVhYTlhZWNmOWJiZDJlZjk5NmQ0ZGMwZWZmMWM2MzVkMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRhMmM1ZDg2ZjE1Yzc4NGIwMzc1MWI3YzgyZWJkN2QxNzc3MGQzY2Y2OTRmNGUyOTI5NzQwNjc1ZDk0YTAyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFjZWQ4MDRlNTNjODdiZmRiNDUzOGVkNzRmNTJjNTllNTA3YzhjZjU1ZjFjY2JmNzUwNjg1NGFlMzI2ODA5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNiNmQ3MzgyMGQwNzJiMDgxNDU1ZThkZDMyOTdkMTI5NGI4ZmMwNWJiMDQyOWVmOGFhMDIwMzJiNGY4MmU4NCJ9"
         }
       ]
@@ -207,10 +207,136 @@
           "version": "repo-lines-v1:sha256:057ceb46946b9821e2c5303047b5978e86f25847949f2171585e8d642924af62:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxY2ZmNGFkMzNiYTkxYjE0OGUxYjFiODI5MGI4ZmZmMjdiMjAzZmFiZmVlNTg3MDI4MmRlMzY3MzgzYjFiZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNjE4YTI0ZmM2Y2MyYTBjNTU5ZjEyNzIxOTljZjI2ZGI2MDFiMWZmNDgxYmUyMDAwZTc5NTNhZjFlY2QwZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4N2QzMWVlYjJhNWI3ODEzYzZiY2Q3ZTdiYzczYWVlZWM5YWYzZDNiMDBhZTBjMjhiNzUyYzc1ZjliYzZmMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NTYzMTQyNGUxMGZmMDgzYTVhNTE3MzcwMzU5ZmYwMjQ5ZmNlOWY2YzRiYTgwM2U2MWE0ZjJlZTc3NmExNTYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_c33c5527becf4b08b92f37fdf466a865",
+      "statement": "Alongside the declarative ArgoCD platform, major-review contains executable TypeScript review tooling: the Renovate chart-major workflow and recorded-case local evaluation call the same reviewer, using .github/major-review.md as the rubric.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:a94d0ace2878ef345611da6707d34583f6afecfdc0de3a18fea190fd45ab0753"
+        },
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://major-review/package.json",
+          "version": "repo-file-v1:sha256:456de3516d8aa869dfcca3711f94e3448aacf63a33d60ed31862fee098a13373"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/cli.ts",
+          "version": "repo-file-v1:sha256:d2e7a5935319bd6b2661b27481b06a9bcea80993b2811f06bd5001d4d6c43ec6"
+        }
+      ]
+    },
+    {
+      "id": "claim_e78475b3e30147e88e22e533981fc502",
+      "statement": "mise run eval:check installs Major Review dependencies and runs TypeScript typechecking and offline tests without model calls; Eval Check runs these checks for reviewer, rubric, and review-workflow pull-request changes, separately from the hygiene and GitOps tasks in mise run ci.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/eval-check.yml",
+          "version": "repo-file-v1:sha256:dc45efd1a282ec092681d85f0809a20199830b152ba1db93998370da8c694ed3"
+        },
+        {
+          "resource": "repo://major-review/package.json",
+          "version": "repo-file-v1:sha256:456de3516d8aa869dfcca3711f94e3448aacf63a33d60ed31862fee098a13373"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+        },
+        {
+          "resource": "repo://mise.toml",
+          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+        }
+      ]
+    },
+    {
+      "id": "claim_12d20803fd544926afd3c4b98271898d",
+      "statement": "The local model-backed Major Review evaluation spends Claude usage and requires signed-in Claude Code, the configured Arize/Phoenix harness, and tailnet access to the decision gateway; source guidance calls for rerunning it after rubric or shared-reviewer changes.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture.md",
+          "version": "repo-file-v1:sha256:984dd527988b25989a87f1d2cd38f4c9641edd4f294fc23f97654a14e6132c9e"
+        },
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://mise.toml",
+          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+        }
+      ]
+    },
+    {
+      "id": "claim_677ef1bce010490faf50b51a1b5e6de7",
+      "statement": "Major Review evaluation workspaces are built from git archive HEAD and fixture contexts, so uncommitted repository-context changes are not included in those workspaces.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+        },
+        {
+          "resource": "repo://major-review/src/eval/workspace.ts#L50-L103",
+          "version": "repo-lines-v1:sha256:b071ed470f0dc4a58b2bbbf01ebe82f6a6e56dd7688dad250ed00841ceb2cc1b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlNGJhNmZiNjI1ZGFiYjI1ZGQyNzVkNmU5ODFiMzllZjFmMGJjZjYyNTdiMWNhODEwMGEwNTJjMmMwMWY3ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2238b229168423b855467d99ce17e98",
+      "statement": "Recorded-context Major Review evaluation exercises the shared reviewer, not live Git/Helm/GitHub context collection or the workflow shell that comments, labels, waits for checks, and merges; passing it is not end-to-end workflow verification.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:a94d0ace2878ef345611da6707d34583f6afecfdc0de3a18fea190fd45ab0753"
+        },
+        {
+          "resource": "repo://major-review/README.md#L146-L153",
+          "version": "repo-lines-v1:sha256:f02e602c493467152c14316f0185f4491e8a50296b278384f0679ca32627af35:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2IzNWNjM2I4YTczMzY0MTEyOWE5ZWNkMTJlZjYyZjc0NWE5M2UxODI4Zjk4ZTVhOGE1ODdkNTc3MTBhMGMzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVkMzczNjE1YmM2YTJlNTM0NmQ4ZGE0OGQyMjgyMWM4MGE1MzY4ZWY0OTAxNjQzYjk1Y2JhOTY2N2M4NjU2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQ4M2RkZjhmMGZiNjIyNzM2NjhjNjU1YTM1ODQ0YTc3YWIxNmZlZjQxZWEyYjM3OTc0NDRiMTNmNjBmYjdjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmE0YTMwZDBiYTcxZTY1NDAxOGJkYzU0MjY3NGZlNTk5N2NhZGFmNWM4MmUxNTBhNzAxYTQyZDY3NDRiY2I1NyJ9"
+        },
+        {
+          "resource": "repo://major-review/src/eval/workspace.ts",
+          "version": "repo-file-v1:sha256:0eee9ef183b20dea1408d8098dc62d98fe35ecb830b6af208cf5853c8be6f061"
+        }
+      ]
+    },
+    {
+      "id": "claim_9654958e4b6c4beeb9b6a5cd1a7f1af9",
+      "statement": "The GitOps renderer is shared with Major Review evidence generation: the workflow runs scripts/validate-gitops.sh at the base and head with RENDER_DIR and diffs the resulting manifests, so renderer changes can affect both platform validation and review evidence.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L56-L65",
+          "version": "repo-lines-v1:sha256:2d18ce6b8d48d01fb416cbce86779434d4787c784935091b18a53d15136d8c4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNzVjMDFiNmI1Njc3MDEzMzhhNmFlYjA4YjY5YjUzNjlhYmJhZmJjNzgzZjdiNTYyNjgxZTAyNmFmM2Y2YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNTE0ZGVhOWZlZWU2MTRiN2Q2MjM3ODU3NDM3ZmUxMDQ0ZjYyYWQ0ZjMyYjA4ZGMyMmI0NzdlNTU3NzhlZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxZTUxZjBmNzk2ZWFmYjYxZDRhODU5ZDhkNzdhYWIxYjQ3ODFiNTM3YmUyYjc3YmNhMjRlYjFlMzk1Y2QxY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2MjUyNThlMGVlNTQyNmQxZWYyYjEzNmEzMWUwYTkyMDFjMmQ5ZmIwYjMxNzMzYTU4ODQwYjhjMTYwMTk1OTYifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh",
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
+        }
+      ]
+    },
+    {
+      "id": "claim_551fa386106442d3a850c385ad655578",
+      "statement": "Major Review separates reviewer logic from workflow merge authority: the workflow posts review evidence and only attempts a pinned-head merge after a merge outcome, successful audit comment, required checks, and a guard against base-branch changes to the reviewed Application; other outcomes escalate.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L109-L155",
+          "version": "repo-lines-v1:sha256:d70568d73947485c77a10569889fbfc8aefd5fbcdbd7c02a7feaa4eab7f6d779:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZTI0OGYzYjEwN2RmMDI4YjAwNTA0YjQ5YzVjNDI3YjJkMGRkNWU2ZDBlOTY5YmY4NTQ2YmQxNWNmNDQ1OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhNDUxYWNlMjRkZDNjZjJjNWY4NTk1ZWM1YTcxZTM5YmU1MThjZTFhZmFlN2Q2ODIyNmEwNjJkNGU4ZmRmNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts#L29-L45",
+          "version": "repo-lines-v1:sha256:7fc5d6721297e87fb8146153ef72e3afced1152faa1ed181704284b72bec8879:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjMzZmYzYzYzdhZDNkMThhNTQwNzBmNjViY2JlNDQ2NjBiMjFhMzViMmM0ZjU5ZmRkOWU0NGE3YzE3ZjlkNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNDJhNzQ2OTM0YzgyYTgzY2QzNzY0NTY5OGY0YTM4NzQxMmMxZTA4MzViNjg1MTk2ZDM1M2Q1Njg1MmIyY2EifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-29T16:38:31.525Z"
+    "at": "2026-12-06T16:43:56.715Z"
   }
 }
