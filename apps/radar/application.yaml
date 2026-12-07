@@ -25,6 +25,11 @@ spec:
           enabled: false
         auth:
           mode: none
+        # Chart >= 1.18.3 (radar PR #2354) answers 403 to unknown Host headers
+        # when auth.mode is none. The Tailscale Ingress (ingress.yaml, not the
+        # chart's ingress) preserves the tailnet FQDN as Host, so allow it.
+        allowedHosts:
+          - radar.tailfb3ea.ts.net
         cloud:
           enabled: false
         mcp:
