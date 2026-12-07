@@ -427,8 +427,10 @@ plain strings; setting them to a map renders a chart-owned `operator-oauth`
 Secret with stringified-map values that races the ESO-managed Secret on every
 sync (#95). Omit the `oauth` block entirely: the chart (verified on 1.104.7)
 then renders no Secret and mounts the precreated `operator-oauth` Secret from
-`apps/tailscale-operator/externalsecret.yaml`. Use `oauthSecretVolume` only
-to mount a Secret under a different name.
+`apps/tailscale-operator/externalsecret.yaml`. `oauthSecretVolume` replaces
+that default volume when the credentials come from elsewhere, for example a
+Secret with a different name or a CSI secrets-store volume (the chart's
+`values.yaml` has a commented `csi` example).
 
 ```yaml
 # NOT oauth.clientId.existingSecret / oauth.clientSecret.existingSecret
