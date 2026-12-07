@@ -2,7 +2,10 @@
 # The parent argocd-ha auto-syncs this Application spec. This Application is
 # the single manual gate: the cluster changes only when it is synced.
 #
-# To promote: argocd app diff argocd-ha-helm && argocd app sync argocd-ha-helm
+# To promote (diff exits 1 when changes exist, so run the steps separately;
+# --prune removes resources the chart stopped rendering, e.g. redis-ha):
+#   argocd app diff argocd-ha-helm
+#   argocd app sync argocd-ha-helm --prune
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application

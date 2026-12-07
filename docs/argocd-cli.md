@@ -114,11 +114,15 @@ The manual gates (`argocd-ha-helm`, `anthropic-oauth-proxy`) are promoted
 with `argocd app sync`. Run `argocd app diff` first and read the result,
 because these gates exist precisely so a human reviews the change. The parent
 `argocd-ha` auto-syncs the `argocd-ha-helm` spec from Git, so promoting
-ArgoCD itself takes one sync:
+ArgoCD itself takes one sync. `argocd-ha-helm` has no automated prune, so pass
+`--prune` to remove resources the chart stopped rendering (for example the
+redis-ha StatefulSet, Deployments and Services once `redis-ha.enabled` is
+false). Pruning leaves StatefulSet PVCs in place; delete those separately if
+wanted:
 
 ```bash
 argocd app diff argocd-ha-helm
-argocd app sync argocd-ha-helm
+argocd app sync argocd-ha-helm --prune
 ```
 
 ## Version Skew
