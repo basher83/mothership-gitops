@@ -21,7 +21,7 @@
     "typescript": "7.0.2"
   },
   "dependencies": {
-    "@ai-sdk/openai": "4.0.126",
+    "@ai-sdk/openai": "4.0.129",
     "@anthropic-ai/claude-agent-sdk": "0.3.332",
     "@arizeai/phoenix-client": "8.0.3",
     "@arizeai/phoenix-evals": "2.8.1",
