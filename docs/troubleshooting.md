@@ -427,6 +427,39 @@ argocd app sync <app> --replace
 Prevention: when a chart needs `Recreate`, also set `rollingUpdate: null` in
 values so SSA clears the sub-fields (see `apps/phoenix/application.yaml`).
 
+## Longhorn Engines Stay on Old Images After an Upgrade
+
+Symptom: after a Longhorn chart upgrade, `volumes.longhorn.io`
+`status.currentImage` still shows older `longhorn-engine` tags, and several
+`engineimages.longhorn.io` stay deployed with a non-zero `refCount`.
+
+Longhorn upgrades volume engines automatically only when the setting
+`concurrent-automatic-engine-upgrade-per-node-limit` is above `0`. Until
+2026-12-07 it was unset here, so engines accumulated across v1.10.1 to v1.12.1
+through several chart upgrades. It is now `1` in
+`apps/longhorn/application.yaml` (`defaultSettings`) and on the live Setting.
+Set the live Setting directly too; do not assume a change to the chart's
+`defaultSettings` reaches an existing install:
+
+```bash
+kubectl -n longhorn-system patch settings.longhorn.io \
+  concurrent-automatic-engine-upgrade-per-node-limit --type merge -p '{"value":"1"}'
+```
+
+To upgrade a volume by hand, live, while it stays attached (V1 engine), patch
+its engine image and wait until the volume is `healthy` and every replica runs
+the new image before moving to the next volume:
+
+```bash
+kubectl -n longhorn-system patch volumes.longhorn.io <pvc-...> --type merge \
+  -p '{"spec":{"image":"docker.io/longhornio/longhorn-engine:<version>"}}'
+kubectl -n longhorn-system get replicas.longhorn.io -l longhornvolume=<pvc-...> \
+  -o custom-columns=N:.metadata.name,IMG:.status.currentImage,STATE:.status.currentState
+```
+
+On 2026-12-07 each live upgrade took about 5 seconds with no pod restarts.
+Delete an old `engineimages.longhorn.io` only once its `refCount` is `0`.
+
 ## Helm Chart Value Gotchas
 
 Symptom: a Helm value appears correct but has no effect on the deployed
