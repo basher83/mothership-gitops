@@ -16,7 +16,7 @@
 #   7: Homarr (homelab dashboard)
 #   8: Anthropic OAuth Proxy (Kustomize from tailnet-microservices)
 #   9: Phoenix (LLM observability eval backend)
-#   99: ArgoCD HA (needs Longhorn PVCs, manual sync)
+#   99: ArgoCD self-management (parent auto-syncs; argocd-ha-helm is the manual gate)
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -348,6 +348,10 @@ spec:
     server: https://kubernetes.default.svc
     namespace: argocd
   syncPolicy:
-    # Manual sync - safety gate for HA upgrade
+    # Delivers only the argocd-ha-helm Application spec. That child stays
+    # manual and is the single promotion gate (docs/architecture.md).
+    automated:
+      prune: true
+      selfHeal: true
     syncOptions:
       - ServerSideApply=true

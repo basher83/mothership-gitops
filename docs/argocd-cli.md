@@ -110,15 +110,13 @@ Before running `argocd app sync`, check the sync policy exceptions in
 [`architecture.md`](architecture.md). Never pass `--prune` to `longhorn`,
 `longhorn-helm`, or `coredns-tailscale`.
 
-The manual gates (`argocd-ha`, `argocd-ha-helm`, `anthropic-oauth-proxy`) are
-promoted with `argocd app sync`. Run `argocd app diff` first and read the
-result, because these gates exist precisely so a human reviews the change.
-`argocd-ha` creates `argocd-ha-helm` but does not sync it, so promoting
-ArgoCD HA takes two syncs:
+The manual gates (`argocd-ha-helm`, `anthropic-oauth-proxy`) are promoted
+with `argocd app sync`. Run `argocd app diff` first and read the result,
+because these gates exist precisely so a human reviews the change. The parent
+`argocd-ha` auto-syncs the `argocd-ha-helm` spec from Git, so promoting
+ArgoCD itself takes one sync:
 
 ```bash
-argocd app diff argocd-ha
-argocd app sync argocd-ha
 argocd app diff argocd-ha-helm
 argocd app sync argocd-ha-helm
 ```
