@@ -62,7 +62,20 @@ kubectl label volumes.longhorn.io <volume-name> -n longhorn-system \
 
 ## StorageClasses for New Volumes
 
-Tiered StorageClasses auto-assign recurring jobs to new volumes:
+Tiered StorageClasses assign a recurring-job group to new volumes via
+`recurringJobSelector` with `isGroup: true`. Longhorn turns that into the
+volume label `recurring-job-group.longhorn.io/backup-<tier>=enabled` — a
+*group* name, not the job name. Each RecurringJob therefore declares two
+groups for the same schedule: the short `<tier>` group used by manual labels
+and the `backup-<tier>` group used by the StorageClasses. Longhorn backs up a
+volume once per run even if it matches both. Do not remove either group:
+volumes in the cluster carry both forms (e.g. `radar/radar` via
+`longhorn-standard`). StorageClass parameters are immutable, so fix selector
+mismatches on the job side rather than by recreating classes.
+
+Verify enrollment on the Longhorn volume, not the StorageClass: check its
+`recurring-job-group.longhorn.io/*` label and that `status.lastBackupAt`
+advances after the tier's next scheduled run.
 
 | StorageClass | Backup Tier |
 |--------------|-------------|
