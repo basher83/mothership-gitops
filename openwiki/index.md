@@ -4,7 +4,7 @@ okf_version: "0.2"
 
 # Files
 
-- [Mothership GitOps: orientation and task routing](quickstart.md) - Start here to identify ownership, authoritative entrypoints, and the safest route to inspect or change applications on talos-prod-01. Routes application, integration, recovery, and validation tasks to focused guides.
+- [Mothership GitOps: orientation and task routing](quickstart.md) - Identify ownership, authoritative entrypoints, and safe local checks for the talos-prod-01 platform and the executable Major Review reviewer. Route application, integration, recovery, review automation, and evaluation tasks to focused guides.
 
 # Directories
 

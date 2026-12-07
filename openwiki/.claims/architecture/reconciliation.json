@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:39114e744fd7617f411f918c6e6ddf04de62a38737017260fd8d508f712d93e2",
+  "pageVersion": "sha256:7a1320059491e2d2a6250e68a8210eb224096395fdb9a7408d1b5ee398988e64",
   "claims": [
     {
       "id": "claim_b325b483778a4d16b64f7877bff199e1",
@@ -199,8 +199,8 @@
       "statement": "Exact-pinned chart changes normally promote on merge for auto-synced Applications, while argo-cd changes are never auto-merged and still require both manual HA gates after merge.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L49-L74",
-          "version": "repo-lines-v1:sha256:5239dacfa70b9f8e079baac7920c02fb29d4da11cca66dfd486502fa8566b152:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NTdhM2Y2NTUxNzIxNmY2Zjc0Zjc4NTVhYTBhMjE3YjMwNGFmMTYxN2U2NWY4Njk4YmUzMmZlMmUzYWE1Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMTRlZTI2MWJlYjRhZWU3YzU2NTI2OWIwNjg1NzNmNDE3YWExZmU1NGMxYzk5YzM0OWE1MjIwOWY4NzZkOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNmVhZWM0Zjc0NWFjZWM3NjEwNzEyYTlkY2YwYjAwOGY4YWYwNTQ3ZmM0NTE1MTBhZGQwY2U4ZTJkZTA4YmQifQ"
+          "resource": "repo://docs/architecture.md#L49-L96",
+          "version": "repo-lines-v1:sha256:19cecb4167e7c772683d2fd01a6dcdc4038bbe233c28d2be189fe3f88637bf38:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0NTdhM2Y2NTUxNzIxNmY2Zjc0Zjc4NTVhYTBhMjE3YjMwNGFmMTYxN2U2NWY4Njk4YmUzMmZlMmUzYWE1Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhMTRlZTI2MWJlYjRhZWU3YzU2NTI2OWIwNjg1NzNmNDE3YWExZmU1NGMxYzk5YzM0OWE1MjIwOWY4NzZkOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNmVhZWM0Zjc0NWFjZWM3NjEwNzEyYTlkY2YwYjAwOGY4YWYwNTQ3ZmM0NTE1MTBhZGQwY2U4ZTJkZTA4YmQifQ"
         }
       ]
     },
@@ -213,7 +213,7 @@
           "version": "repo-lines-v1:sha256:c5c747dbf0628981394da00ab8f27943edb2c5e29c274441ed4d1a53a697c602:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3ODZhN2M0NDk3NzY1MGEwNmE3YzlhN2IxNTJiM2EzOWY0NDI1ZWI0OWExM2I5OWFmOTJjM2I1ODdhY2VhM2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwMzM4ZWE3NzAwNzVhMDM2M2FiY2Q4YjJlOTM4YzYwYzBlMTYxMDQ2NGM5Mzc2ZTI1ZWJkNzFhYTkzMDEyNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://docs/architecture.md#L108-L114",
+          "resource": "repo://docs/architecture.md#L130-L136",
           "version": "repo-lines-v1:sha256:2f4e1f6275d26545dee13132b2db36aa17d11343d5143b7ab0646996b36ebdd9:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVkYzU4OWZhNDVlODI1MWU4YWIxOWRiNWNhMTUyMTAwY2Q5MjZhZDhlOGE0NjQ5MzhhNDZiMGE3MDc2NGNiYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY1ZDA3ODUwY2EzZWZlYTc0MGExNTc5Y2Q2OWU1NmRiYzg4ZmU2YTQxYzgxMWIzMjczMjkwMjE2MjZmYzE1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJhN2E3YmY2OWJiYTMwNTI5NWI0ZGQzNGQyYzJiYzdlN2NmZmY0NTZiMzU1NzlhNmY5MzgxNDJlNDE1MGY2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWIwNzI2ZjNhYjE1NDAxOGE1NzJlN2JjNzA2Zjc4YmMwNDEwNDA3OTE3MTY0MWIzNWU3ZmFhMTdlYmI0ODYxNSJ9"
         }
       ]
@@ -331,12 +331,12 @@
       "statement": "Fast Gate runs mise run ci and validates exact-pinned chart renders with committed values and kubeconform; the validator rejects floating revisions and unsupported valueFiles or parameters and ignores missing schemas, so it does not prove live Argo reconciliation, CRD semantics, admission or runtime health.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L76-L90",
+          "resource": "repo://docs/architecture.md#L98-L112",
           "version": "repo-lines-v1:sha256:a56fbd8c671c48bf8768da5ce16324e78527d7ba8676c7bcbb4eb9a9a6f5d193:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMjE2MTRlZjgzNjU0YWNiNGQ1MWY0OGRjMTA3NGQwYWI3YjMwOTdiODlhMjQ0NjVlYTBlOTM0NWM4ZTU0NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZGI2Mzg0N2MwOTk4ZjUwMGZjNTNkMzJjNGU1NWRkNjEwYTk5OWIwYTNkMTA4M2NiMDgxMmYyNjcwMGQ3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
         },
         {
           "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:13afc67f9eebbb472cd3882fa52993fe462b63c580d6d2ff9d169b6191911fe8"
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
         }
       ]
     },
@@ -377,10 +377,46 @@
           "version": "repo-lines-v1:sha256:101062670fbe988a9712e27f16b297069bedd86ebc1342447d19c50028048af3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTFlNTFjZTUzOGVmMTIwZWUyMGNiZGY5NDE1OGJhY2UxY2MxMTc5MDZmODY0ZmVkMmQ5NGUzNzExMGNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ODVhOWUyYmEwZWIyMzQzYWJhOGUyMGU4ZjI5YjUzMzNhZDkyZWNmZDE5NjM2MjRjY2QyNDZkMzNkNjExZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxYWVmZmY0ZGRhNzczMjM4MGM5ZGNjY2UzNmQxNzJjZGQ1OTBiMWFmMzQwMDE1NmM0ZGU5NjczZmNhM2U4MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9daed4b7a4064b4f9384c91d393bea19",
+      "statement": "For eligible chart majors, Major Review is an additional merge authorization path that can merge a safe reviewed update after required checks pass and escalates other outcomes to a human; it does not perform ArgoCD sync or replace the owning Application's automatic or manual deployment policy.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L106-L155",
+          "version": "repo-lines-v1:sha256:4131d3f885945fe051eda231a08886bb9acda1849f22c4ac931338da524c0201:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNmUyMDA1ZmY3ODUwYmNhMzkxMWVlZTE4NmFiYjVkYWNjZThjYjcwNmZjNTMxNDAwOTJiZGU3YmNmNDJlZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0ZDYwOWJmNThlY2IzN2UwZWFlYjM2Y2RhZWU2ODg3OTA5ZTdhNTc3MTQxMjlkZjg2MWE5OTdmMDY3YWU4MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/architecture.md#L69-L97",
+          "version": "repo-lines-v1:sha256:74eb08fb00cdcc2657e10cfc38cb502213c48422e6b23ce3ee96b96eeb4d8b51:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTJjNWQ4NmYxNWM3ODRiMDM3NTFiN2M4MmViZDdkMTc3NzBkM2NmNjk0ZjRlMjkyOTc0MDY3NWQ5NGEwMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmZjJiNDkyMmY5YmI4NGJiYjI3MjFjMjBjNzVhMjg0NWYzM2ZjZDZmNDY2N2UxM2QwNjc1YjljNDU1ZWM3ZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYjZkNzM4MjBkMDcyYjA4MTQ1NWU4ZGQzMjk3ZDEyOTRiOGZjMDViYjA0MjllZjhhYTAyMDMyYjRmODJlODQifQ"
+        },
+        {
+          "resource": "repo://renovate.json#L48-L71",
+          "version": "repo-lines-v1:sha256:5bdb4e9db71b07bd19b07a0aa4717c46bfc50b48068bd10c343912402bf2eea1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NTkxYTI4ZDk4ZDcxMDBiMThkYmE1MTNmNjhhMWRjYWJmNTcxMDBlMDhhNWM2MGNkMDQ2Yzg5MTU4NGU1MTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMzk1MGYzYzQ2YzY1OTYyZjBkYmI3NjkwNmZiYmRhNzc5NDZhYWQ0NWVlZmU5N2Y2YWJlNzI1NDUzYWFjZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0ZDNmNjJhNDExM2JlZmYwMjI3YTFjY2FmZmM5N2E1OGUwZGIwZGIxOGY0MmY3MTIwNWQxNTE3YjA1YzRiMzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4efd26f4b7f644f6a22c1a033412116b",
+      "statement": "Major Review reuses validate-gitops.sh to render and validate charts at the merge base and reviewed PR head with the head's validator; RENDER_DIR exports per-Application YAML for the rendered diff, providing static merge-review evidence rather than proof of live deployment.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L43-L68",
+          "version": "repo-lines-v1:sha256:95e12debc0f0cfc1bb1cd9a7cc39ec9998840797067d463943a310ebf4761e43:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MWYxMDA4MGMzNjZmZTFjMmFlNjFiMzJmZWY4MjM1M2U1NmY4MTIyNzBmYTIzMTNjOWI0M2Q4YmYyNWY3ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1MzMzN2I1NzBkODUwNWU5MTdjZmVjMDJkMmQ0NDNlNWQ3MWVlNzYzZTY2YjllZmY1OGZhNWRjMTA3NTA2ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMjllM2JlMDg3Nzc2OGM2MTQ3ZmE3OTQwNTgxODcwMzkwOTVmMmRmNjA1NTg0YTAzMDMwNTdlM2VlNDA4ODAifQ"
+        },
+        {
+          "resource": "repo://docs/architecture.md#L99-L112",
+          "version": "repo-lines-v1:sha256:d0a3eb8f0440d6f3c76a322716aa36afeeee0a79d721b842aa5ced2f25c5b8c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjI3ZTFmZDAwOTZkMmQzNjg3NWVkNDcwMjYyN2I2YzdmMGE5Y2Y1NDc0ZGMyOTU3NjU4N2Y1YzY2YTNhOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YTgwMzkyYmUzNWI3NjRlNGU1YzNiMTdiNmQyOTRkYWU4YWYwNWQ4NTJhNzNkYjFlNTUyY2ZmM2EwNDY1YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L86-L100",
+          "version": "repo-lines-v1:sha256:25a80b80a81f04e8b447b387dec5a260867dc58e904f69e2b217cc12e10fd4dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMmMyNmNhYzhjY2NiY2Q3YjQ5NmIxZWEzZDIxODgwZDIwM2JiZmRkMjdlZmFlNzYwZTU3MDM1MGY3NzM4ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YjgzYjNkMTU4NGJjNWEwOTZmNWQzOGFjMzU1ZTQ3NTlmODE0OTNkOGY2NGM3MTY2YzU1YzUyY2YyNGEzMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwOGIzMDM0NTc1OGIyMjFmZDEyZmMyMDdjMjM0N2U3MzQ3MjhjM2Y5OWYxYTNmNDA0ZTIwZmJmMDc3ZGFlMTQifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-29T16:38:31.525Z"
+    "at": "2026-12-06T16:43:56.715Z"
   }
 }

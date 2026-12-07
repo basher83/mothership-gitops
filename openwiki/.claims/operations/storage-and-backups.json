@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1bd375eb677f35ede1c8558a4c806cf162838b0076b9914fc3d867aa29d2cb8a",
+  "pageVersion": "sha256:5d7253cb170a095f92e7f8a73f077f571132455cdd4123bb2f15bb59c1ecb0f2",
   "claims": [
     {
       "id": "claim_cade4825239540cda6406c43657fe53b",
@@ -97,8 +97,8 @@
           "version": "repo-lines-v1:sha256:dea14e34c79807370503a60ffbb51d97824c077f2e6e0ad120c4884d55b0658d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY0M2QzYjg5YjViZGI0ZDRjYWI3NzdmYTE5ZjhlYWRlYjYxZTExYTQ3YjhhZTEyNmM4MDczZmRjNjMzNjcxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZiNTIyMjBjZDkzNWYwZWY1NWUzMDAyNWZhNjhiNDkwNjJmMDFiOTUwODFmOGMyMzUxNDkwZDNhZThkYjQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWMxNDZiOTg2ODQ2NThmOTUwY2RlYjc5OWVjMjNiMWE5ZTMyYmU4MWMwNDViYzg5ODdhNGE2N2E3N2VhMjMzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjBlOTAxMjJjYjhiMTBjZDg1NDRiMTljOTQzMGM2NjE3NzAwYWEwYjc1YzY4NTU1NDQ2ZWMzMGNiZmRlYzc4NSJ9"
         },
         {
-          "resource": "repo://docs/backup-storage.md#L87-L95",
-          "version": "repo-lines-v1:sha256:bb7466f675da28932c2b8e10886da77ea0a76105bc4ff133aefa46e63159aaf7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E1NGMyOTJjY2U0ZWQzMDNjNjFjNzQyMGI2OTQ4NGY4NmNjN2ZiZmNlNDY0YjkyNmY3OTRlZjFjZjE3ZDI2ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E2ZjRkZGEzZWFlYzAzMGY1NTI4MjgxYWViMjU4ZGZjNGI5MDIwOGViOWU1ZGJkOTFkYmVjYTMxZGJkMWE1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmVhYzI5MWMzYzkzZTI5YzUwOTJkOTQ4M2E0ZjNlYmNjN2Q2MjZhY2VmODBiOGZjZmY1OTU5MGIxZTc3ODE2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzAxOTdkZGRiYWNmMDQ2MzhiYjE3N2VjZTUxOGIwODViYWMzNmYwOTEwNTc1YWU3YmM4YjhhMzVmM2E4MDc5YSJ9"
+          "resource": "repo://docs/backup-storage.md#L87-L99",
+          "version": "repo-lines-v1:sha256:16bcc0e6a08f1becab70d7695b0c420b1c600b84859bae0a81464b39a4a08855:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNTRjMjkyY2NlNGVkMzAzYzYxYzc0MjBiNjk0ODRmODZjYzdmYmZjZTQ2NGI5MjZmNzk0ZWYxY2YxN2QyNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhNmY0ZGRhM2VhZWMwMzBmNTUyODI4MWFlYjI1OGRmYzRiOTAyMDhlYjllNWRiZDkxZGJlY2EzMWRiZDFhNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlYWMyOTFjM2M5M2UyOWM1MDkyZDk0ODNhNGYzZWJjYzdkNjI2YWNlZjgwYjhmY2ZmNTk1OTBiMWU3NzgxNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMTk3ZGRkYmFjZjA0NjM4YmIxNzdlY2U1MThiMDg1YmFjMzZmMDkxMDU3NWFlN2JjOGI4YTM1ZjNhODA3OWEifQ"
         }
       ]
     },
@@ -195,8 +195,8 @@
       "statement": "Before application schema migrations the documented procedure creates a Longhorn Snapshot and checks readyToUse; rollback requires reverting the version bump and restoring the volume because chart reversion does not undo on-disk migration.",
       "evidence": [
         {
-          "resource": "repo://docs/backup-storage.md#L87-L110",
-          "version": "repo-lines-v1:sha256:96e542065ab8c7feab4c6c3d368f5e0b5591a4e9b61abd87925b21aeb73dcfa7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNTRjMjkyY2NlNGVkMzAzYzYxYzc0MjBiNjk0ODRmODZjYzdmYmZjZTQ2NGI5MjZmNzk0ZWYxY2YxN2QyNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlYWMyOTFjM2M5M2UyOWM1MDkyZDk0ODNhNGYzZWJjYzdkNjI2YWNlZjgwYjhmY2ZmNTk1OTBiMWU3NzgxNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZjhmOWExMDI2MTJhN2E2ZGQyODMzOTIzMjNlZGE4YTQ2NmE1MDU2ZDEyZWM5Y2E4MDhlNmVmZjY1OGJlYjEifQ"
+          "resource": "repo://docs/backup-storage.md#L87-L114",
+          "version": "repo-lines-v1:sha256:d2038c4e52d9a15e953905c6ab74e926d363776e6e738774b3e6de77b2361705:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNTRjMjkyY2NlNGVkMzAzYzYxYzc0MjBiNjk0ODRmODZjYzdmYmZjZTQ2NGI5MjZmNzk0ZWYxY2YxN2QyNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlYWMyOTFjM2M5M2UyOWM1MDkyZDk0ODNhNGYzZWJjYzdkNjI2YWNlZjgwYjhmY2ZmNTk1OTBiMWU3NzgxNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZjhmOWExMDI2MTJhN2E2ZGQyODMzOTIzMjNlZGE4YTQ2NmE1MDU2ZDEyZWM5Y2E4MDhlNmVmZjY1OGJlYjEifQ"
         }
       ]
     },
@@ -205,8 +205,8 @@
       "statement": "Manual pre-upgrade Snapshot objects are outside ArgoCD management and should be tracked and deleted after clean operation; the guide describes running-pod snapshots as crash-consistent for its SQLite example rather than establishing general application-consistent backups.",
       "evidence": [
         {
-          "resource": "repo://docs/backup-storage.md#L111-L122",
-          "version": "repo-lines-v1:sha256:b7528e8f52a5b840562b62e1ae70a87a3b5fd2f9e8305bd84f1daeb0cb8ee119:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwN2RlNTU2MmFiMjliYjlhOGYyZGMzMTY1NmZjNWIxYmI3MzY5ODYxOGU3MTE0NGRiOWEyYWMyMzU1OGI1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZjNlMDRiZDc0ZGIyODMwZmFjMTcyYzQxNzc0YjU3ZTY5MmE5Njg5NDdiNTlhMDM2NzMwZTQxZDY5YjA5ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ODA4ZWI1ZDg5OTFhNTk3YWJkMGEyOTBhZjkxODYzNjQzMWQ3MGM5M2RlMmY4Y2Q0YTliMTIyZThhODg2N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NzlkNWU2NjUyZTgzNzdjYjZmZWM5ZTA1M2Y0NzQ5M2Q0NzU4ZDBjZDQ4MDA1Mzc1YWFjZjExYzQxODI2ODkifQ"
+          "resource": "repo://docs/backup-storage.md#L115-L127",
+          "version": "repo-lines-v1:sha256:a90c08c1f1a7b14e21814cd6bd861e978cc83612cdf640b8b6c5ae1186814bf6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwN2RlNTU2MmFiMjliYjlhOGYyZGMzMTY1NmZjNWIxYmI3MzY5ODYxOGU3MTE0NGRiOWEyYWMyMzU1OGI1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZjNlMDRiZDc0ZGIyODMwZmFjMTcyYzQxNzc0YjU3ZTY5MmE5Njg5NDdiNTlhMDM2NzMwZTQxZDY5YjA5ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ODA4ZWI1ZDg5OTFhNTk3YWJkMGEyOTBhZjkxODYzNjQzMWQ3MGM5M2RlMmY4Y2Q0YTliMTIyZThhODg2N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NzlkNWU2NjUyZTgzNzdjYjZmZWM5ZTA1M2Y0NzQ5M2Q0NzU4ZDBjZDQ4MDA1Mzc1YWFjZjExYzQxODI2ODkifQ"
         }
       ]
     },
@@ -222,15 +222,15 @@
     },
     {
       "id": "claim_774d347c65334a99a3f9b6c3f188d676",
-      "statement": "Repository validation renders exact-pinned Helm charts with committed values and validates built-in schemas while ignoring missing schemas; it does not prove Longhorn recurring-job semantics, live connectivity, runtime health, or successful restoration.",
+      "statement": "Repository GitOps validation renders exact-pinned chart Applications under apps/ using committed valuesObject and inline values, rejecting floating revisions and Helm valueFiles or parameters. It includes CRDs, skips Helm tests, and runs strict kubeconform with missing schemas ignored against KUBERNETES_VERSION (default 1.36.0); this cluster-independent gate does not establish recurring-job semantics, connectivity, runtime health, admission behavior, or successful restoration.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L76-L89",
-          "version": "repo-lines-v1:sha256:8439a8d86feb3ccc3e193752f7c0a84807b11dadad0e08f12d817cca3b69b842:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMjE2MTRlZjgzNjU0YWNiNGQ1MWY0OGRjMTA3NGQwYWI3YjMwOTdiODlhMjQ0NjVlYTBlOTM0NWM4ZTU0NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOGIzYzlhY2VmOThlZTczYjQ4ZTU3NGQ4ZmFlOTJkYjU2MTIzOGE5ZTU5YjExZjFlYmE3MWEzYTg3MjhkNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZGI2Mzg0N2MwOTk4ZjUwMGZjNTNkMzJjNGU1NWRkNjEwYTk5OWIwYTNkMTA4M2NiMDgxMmYyNjcwMGQ3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZjRjYjQyOTkyNjMwOWJlOThhNjA1ZmQwMzkyZDRhMmYzNzYwNzhlY2I1MTA4MzE4NWFiNWVlZGNkMGUyNGMifQ"
+          "resource": "repo://docs/architecture.md#L95-L107",
+          "version": "repo-lines-v1:sha256:c77d512f67f48fa15776cf6378cb3e097d39769ed75e129b7b61f697d8d86f30:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NzUxYjQwOTE2YWVjMTFmYjJjMWUyMTA2MTE2MmM0Mjg5Y2ViYzY1YzQ5N2FkMzAzODVhYmM4NDRkOTEwNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MThhZmYzMjE1ZDg2NDZiMzlkMTExOTg4MWMyYWQ3MjMwM2MyZGJjZDg5ODcwNDQ5OTk1MGM3M2UwMDMzMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxZjVlMmUxNWQzYTNmZjkzNDE2ZDY2MThiNzYzYjQ4ZjgwM2YzZGVkZDNiMDE2NGU1OTY4ZjNiNjZiMzEzZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNzVhZjk2ZjMxYmZjZGZjNjJkZTU4ZmZiYzE5NGY2NDI4ZTBlODQzMWEwYzkwNDNmYWIwMjQwY2VkZGQ3YzcifQ"
         },
         {
           "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:13afc67f9eebbb472cd3882fa52993fe462b63c580d6d2ff9d169b6191911fe8"
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
         }
       ]
     },
@@ -240,13 +240,59 @@
       "evidence": [
         {
           "resource": "repo://docs/backup-storage.md",
-          "version": "repo-file-v1:sha256:3c387c34e90ca06a93888a707c0dcd34f2133511afebcbfdb700ec85c125fe72"
+          "version": "repo-file-v1:sha256:391b46c228bd8f6cbbff0ed3fab73cdf2495ff09798f9b8d4998b8bfa3cbc88f"
+        }
+      ]
+    },
+    {
+      "id": "claim_67f0c4b240f240f6b104f764057192ea",
+      "statement": "Every persistent-data migration in Major Review, including apparently safe additive schema or on-disk format/layout changes, triggers data_migration and escalates because CI cannot confirm snapshot or completed-backup readiness; the documented human prerequisite is a pre-upgrade snapshot before merge. The decision gate and offline tests prevent a safe verdict with a triggered or unknown check from merging.",
+      "evidence": [
+        {
+          "resource": "repo://.github/major-review.md#L47-L63",
+          "version": "repo-lines-v1:sha256:06a06bc53886b945513940aea9bd7dabd04b6c9facb1a7048c8302a37ae9df6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5YjkxYmMxOWRmZTVhOTBiOWZkNDlkODdkZTQ0MjFhNmUyYWI2ZjlhYzVlY2QyM2VjZmQyNzM1ZTZkZWZjMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5OWU4YTlkOWEwMDdlN2IxZGQyYzhkZDIxODk0YjZkNTdjYTM1OWQ2ZDJkMzMwNmQwZWQyZjRmZWUyMTlmOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNDc2Yjg4MmFiZmY4MDA5MDU0ODg2Yzg5MTljMjZkNGJlMjY3MjA5OTRjYjM1YTYxZjQ5NzEyM2M4NTlkMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNTliMDEyZjY5ZjA2NmNkYzRkMTRjMDg2YzllY2U2MjYwZDc2NTUxYWYzYzk3ZDM2MDM0MjRiNTQ2OTdkMTQifQ"
+        },
+        {
+          "resource": "repo://docs/backup-storage.md#L81-L96",
+          "version": "repo-lines-v1:sha256:c50b4bbf322007cc1779689688e932c27d85a400ea62c2d1cb13579367c002a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzY2E3ZDE3MDMwYWM2YWJlNDQ1NTBkYzcyOGQyNmJkZDcyMDcxZDM5ODM2N2JlNWUwMWQ5ZDdmZjRkNjBkNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YjliZjk4YjA5Yzg4NmRkNGQ5ZjIyMjAzYTM2MGMzNGRiZTUzZDhlMDcxZDQ3MGViM2Q0ZDQwOWFlZjMwZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNWNiN2U4ZTJmYzVkMTZiNmJmMWMwZTczZmQyM2MyZTlkZTg2ZDNkYTNkMGQwMjZlZjlmZjAxOWI3ZmZmYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYjNjN2JjM2Y4ZDQ0OGJiMWYwN2E4NDI2NmFhNTg0ODRjMGRmODNiZjE2NDllMzliNTk4NDM5M2E1MTYwZDUifQ"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/gate.ts#L56-L73",
+          "version": "repo-lines-v1:sha256:71a9bcbf29a7973569aaa57a742444c4022c27b5e70d354ae1dd530ae4671828:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyMWM4YTc4YzMwOGZhMTg3MGI0YmFkOGVhZWFhNTNmMGViZmYxODBiNGI1MmRhNDk0NmIzOGYyNWQzYzlhMGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts#L29-L44",
+          "version": "repo-lines-v1:sha256:265e48a378fe54e324a9615ee143b1e635d0be50b43e0658c989052913659e9e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzA4Y2M1ZWNmMzhlMzgxODBhYjhjY2M4MDVjN2M2OWViODVlNzk0OTJhY2Q5YWYzZjdmMzRjMTYwYjE4MWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjMzZmYzYzYzdhZDNkMThhNTQwNzBmNjViY2JlNDQ2NjBiMjFhMzViMmM0ZjU5ZmRkOWU0NGE3YzE3ZjlkNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzMmU1MDE1MjNkNzdmZDUyMzc2Y2ZiZWZlOTRhYTFlYWZmYWIxMDJmNmUwYTI3YTBjZTY1NzgzNzNlM2M3YWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_527631facced40a49ab11018899cf40b",
+      "statement": "The backup guide records phoenix-pre-v22-20261130 for phoenix-helm-data-pvc as created on 2026-11-30 and deletable after Phoenix 22 is stable, alongside phoenix-pre-v21-20261030; this tracking table is not evidence of live readyToUse state, a tested restore, or an independent MinIO backup.",
+      "evidence": [
+        {
+          "resource": "repo://docs/backup-storage.md#L98-L121",
+          "version": "repo-lines-v1:sha256:0052a1832fc333fe9316be514ba264a316902bc4c5d044d4c74b34251e212048:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmZlZmMzZWQzNDA3ZTMzMGE2YjNjOTRhMTk2YzllODhiMWI0ZGUyY2UyYTY5MDUxNDgwYzc5NTllY2FkNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NmI5NjFlZjFmZTU2NjgyYzJjNzllODM3NmNmNWI3N2E0MjA3MmJmMzJmYmZhOGI1NjY3Njk1MWM2N2ZlODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0ZjcwYWFkNTUwZDI5NTFjNjIzYmE2MjJiN2E2YzgzZWIyMTc1YjViNzM1ZDE2OGMzNzk3ZWQ0ZTFmZGY0M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1OTY0Y2Q4NGNlMTI5OGEwY2Q0M2U2ZmJkMjljZThjYmY5ZGYwZDc3OTZiYmU3ZjI5NDg1NWRlNDk4MWZlMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a537104212244f0883a8b656e86f982",
+      "statement": "When RENDER_DIR is set, validate-gitops.sh exports per-Application rendered YAML for Major Review revision diffs; the exported render is an additional review artifact, not a backup-readiness check.",
+      "evidence": [
+        {
+          "resource": "repo://.github/major-review.md#L47-L53",
+          "version": "repo-lines-v1:sha256:7b9f8bda304bd8438fc6fa94c8051383823c5ed432da1113b1ce74f2a7aaf53b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzliOTFiYzE5ZGZlNWE5MGI5ZmQ0OWQ4N2RlNDQyMWE2ZTJhYjZmOWFjNWVjZDIzZWNmZDI3MzVlNmRlZmMxZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZmZGNkNThlYTUyMjcyNGU5NzcxNTQxY2UyYzQ0ZThkOWYwOWVlNDdmZTQwODhhNmNjNTU2MjBlZjE3ZmRmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWQ0NzZiODgyYWJmZjgwMDkwNTQ4ODZjODkxOWMyNmQ0YmUyNjcyMDk5NGNiMzVhNjFmNDk3MTIzYzg1OWQyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTk1OWE1MjkyZTlkNDQ5ZDYxOWI2YTZjMWRjNTEyMDk2YzUyOGUwZTExN2EyMWY1NDJlMDQ1NjNmYjNkMjBlZSJ9"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L97-L101",
+          "version": "repo-lines-v1:sha256:184444ce975f99f7ba2c883f8e37ededfd0af6a4652958b38affd6b971a44439:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg0N2JlZTdkNGJhZjlhODFhOTczOTMyMGQ0NWU1MzEwODhmMjYzOTg1NTY3MzY4OTNlYTI1ODQ3M2RkNTcwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDJiZTgzY2I1Y2NiOWExMGI0YTQ0MDYzZjcyY2UxZmNlOTA1Y2MxZmYzN2Y1MDBiMzc4OGFiMGZlZWM0MzQwNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDUwZWJjMTZkYjMyM2Y4MDljMzMxZTk2YjNhM2IzMmM4MTQ0YmYwM2E5Y2RiNzM1ZmM1OTM1NjExOWI4YTBmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjAxYzdjZTdiMTRjOTEzMzMyYzY2YTVjZjdhM2MwN2YxOTE0ODhiZmM2NzcyMjVkODAzZjdhN2I1ZDI5MGU5ZSJ9"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-11T09:22:19.403Z"
+    "at": "2026-12-06T16:43:56.715Z"
   }
 }

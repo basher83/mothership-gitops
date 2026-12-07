@@ -5,7 +5,7 @@ description: Radar's tailnet-only UI and MCP access, independent Kubernetes and 
 tags: [radar, mcp, argocd, tailscale, authorization, observability]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-11T09:22:19.403Z
+    at: 2026-12-06T16:43:56.715Z
 sources:
   - id: openwiki-source-67ed8df8bbceccf748639b1f
     resource: repo://apps/argocd/ha-upgrade.yaml
@@ -27,7 +27,7 @@ sources:
     resource: repo://renovate.json
   - id: openwiki-source-589c4b9f6c1d98a51110564e
     resource: repo://specs/radar-in-cluster.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-11T09:22:19.403Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
 ---
 
 # Radar UI, MCP, and read-only ArgoCD diffs
@@ -102,7 +102,7 @@ The chart supplies `RADAR_ARGOCD_TOKEN` from the Secret. Radar reads environment
 
 Parent `radar` is at root sync wave 6, after Tailscale and Longhorn. Its children use wave 0 for NetworkPolicy and ExternalSecret, wave 1 for `radar-helm`, and wave 2 for Ingress. Parent and child use automated sync, prune, and self-heal. The parent ignores ESO-added remote-reference defaults with `RespectIgnoreDifferences=true` to avoid reconciliation churn.
 
-The child Application is named `radar-helm`, but **`releaseName: radar` must remain explicit**: rendered Service, PVC, and instance labels must match the locally owned Ingress and NetworkPolicy. The chart is exactly pinned to `1.10.0`. [Renovate](../../renovate.json) disables Radar automerge at every update level because chart updates can change MCP tools, generated RBAC, and storage behavior.
+The child Application is named `radar-helm`, but **`releaseName: radar` must remain explicit**: rendered Service, PVC, and instance labels must match the locally owned Ingress and NetworkPolicy. The chart is exactly pinned to `1.10.0`. [Renovate](../../renovate.json) disables Radar automerge at every update level because chart updates can change MCP tools, generated RBAC, and storage behavior. Radar majors additionally require Dependency Dashboard approval and are explicitly excluded from the eligible-chart Major Review merge path; that workflow does not replace Radar's manual review requirement. See [Application changes](../workflows/application-changes.md) for the broader upgrade workflow.
 
 Account policy and consumer configuration have different promotion paths:
 

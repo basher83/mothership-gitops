@@ -5,10 +5,14 @@ description: Explains the repository's local and CI checks, the exact-pinned Hel
 tags: [testing, validation, gitops, helm, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-29T16:38:31.525Z
+    at: 2026-12-06T16:43:56.715Z
 sources:
+  - id: openwiki-source-38d785df9609503a781f5a1a
+    resource: repo://.github/workflows/eval-check.yml
   - id: openwiki-source-3317c37c8efcc638f3359745
     resource: repo://.github/workflows/fast-gate.yml
+  - id: openwiki-source-84f5c24d0ac40db4ba785af6
+    resource: repo://.github/workflows/major-review.yml
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-4d1645cb6317345817452838
@@ -19,6 +23,18 @@ sources:
     resource: repo://apps/radar/application.yaml
   - id: openwiki-source-115b2dad781e2a2c5b5a980d
     resource: repo://docs/architecture.md
+  - id: openwiki-source-24da63931d7b260f1749f6ef
+    resource: repo://docs/troubleshooting.md
+  - id: openwiki-source-d4ac1500401a909004e7d206
+    resource: repo://major-review/package.json
+  - id: openwiki-source-834565b1458868597c1e31a0
+    resource: repo://major-review/README.md
+  - id: openwiki-source-dc5651e62cf04ac896b11059
+    resource: repo://major-review/scripts/build-fixtures.sh
+  - id: openwiki-source-39a4127e452b82dabf791321
+    resource: repo://major-review/src/reviewer/gate.ts
+  - id: openwiki-source-08df4b1348c29c3d67a05276
+    resource: repo://major-review/test/offline.test.ts
   - id: openwiki-source-72b5d686f860ea86c8592080
     resource: repo://mise.toml
   - id: openwiki-source-cc2828785988d51226a4241e
@@ -29,22 +45,24 @@ sources:
     resource: repo://specs/oauth-proxy-boundary-remediation.md
   - id: openwiki-source-589c4b9f6c1d98a51110564e
     resource: repo://specs/radar-in-cluster.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
 ---
 
 # Local validation, Fast Gate, and runtime verification gaps
 
-A green **Fast Gate** means repository hygiene and the supported Helm render/schema checks passed. It is not a deployment, a unit-test suite, or proof that the deployed system enforces its access boundaries. Treat validation as three distinct layers:
+A green **Fast Gate** means repository hygiene and the supported Helm render/schema checks passed. It is not a deployment, a unit-test suite, or proof that the deployed system enforces its access boundaries. Keep these validation layers distinct:
 
 | Layer | What exists | What it establishes |
 |---|---|---|
 | Executable repository checks | Pre-commit hooks and `scripts/validate-gitops.sh`, composed by Mise and CI | File hygiene, selected configuration schemas, exact chart revisions, and schema validation of rendered resources where schemas exist |
+| Reviewer implementation checks | Eval Check: TypeScript typecheck and offline tests | Deterministic reviewer/eval contracts and fixture consistency, without model or cluster calls |
+| Model-backed reviewer evaluation | Local, on-demand Major Review eval | Reviewer behavior on recorded cases, not the live workflow's collection or merge action |
 | Focused acceptance contracts | Render inspection, server-side checks, and live tests in deployment specifications | Application-specific security, integration, and persistence behavior, when actually executed and recorded |
 | Proposed deterministic assertions | OAuth proxy boundary remediation design | Future checks, not current gate coverage or deployed controls |
 
 ## Local entrypoints and installed tools
 
-[`mise.toml`](../../mise.toml) requires Mise `2026.8.12` or newer and installs Helm `4.3.2`, kubeconform `0.8.0`, pre-commit `4.7.0`, ripgrep `15.2.0`, and yq `4.54.3`. From the repository, use:
+[`mise.toml`](../../mise.toml) requires Mise `2026.8.12` or newer and installs Helm `4.3.2`, kubeconform `0.8.0`, pre-commit `4.7.0`, ripgrep `16.0.0`, and yq `4.54.3`. From the repository, use:
 
 ```sh
 mise install
@@ -63,11 +81,21 @@ The [pre-commit configuration](../../.pre-commit-config.yaml) checks trailing wh
 
 ## CI and Renovate's status dependency
 
-The [Fast Gate workflow](../../.github/workflows/fast-gate.yml) runs on pull requests and pushes to `main` and `renovate/**`. It has read-only repository contents permission, uses `ubuntu-latest`, and has a ten-minute timeout. It checks out the repository with SHA-pinned `actions/checkout` v7.0.1, installs the Mise tools through SHA-pinned `jdx/mise-action` v5.2.9 with Mise `2026.11.8` and caching, then runs `mise run ci`. A newer run cancels an in-progress run with the same workflow/ref concurrency group.
+The [Fast Gate workflow](../../.github/workflows/fast-gate.yml) runs on pull requests and pushes to `main` and `renovate/**`. It has read-only repository contents permission, uses `ubuntu-latest`, and has a ten-minute timeout. It checks out the repository with SHA-pinned `actions/checkout` v7.0.1, installs the Mise tools through SHA-pinned `jdx/mise-action` v5.5.0 with Mise `2026.12.3` and caching, then runs `mise run ci`. A newer run cancels an in-progress run with the same workflow/ref concurrency group.
 
 The Renovate branch-push trigger is intentional: the inherited `prCreation: not-pending` policy needs a repository-owned result **before** Renovate creates a PR. Renovate automerge depends on this repository's status checks; validating `renovate.json` alone does not validate a proposed chart deployment. The [architecture explanation](../../docs/architecture.md) records this relationship; the external inherited presets are not reproduced in this repository.
 
 [`renovate.json`](../../renovate.json) discovers ArgoCD dependencies under `apps/` using a `.ya?ml` pattern and applies `rangeStrategy: pin`. Chart patches generally allow automerge, but Radar explicitly disables it at every level, as do `longhorn`, `external-secrets`, and `argo-cd`. This distinction matters: a passing render does not replace the rendered RBAC, MCP-surface, and storage review required for a Radar upgrade.
+
+## Eval Check, model evaluation, and merge authority
+
+[Eval Check](../../.github/workflows/eval-check.yml) is a separate **pull-request-only, path-filtered** workflow. It runs when a PR touches `major-review/**`, `.github/major-review.md`, `.github/workflows/major-review.yml`, or `.github/workflows/eval-check.yml`. Its ten-minute `ubuntu-latest` job has read-only contents permission and cancels superseded runs for the same ref. It sets up **Node 24** with npm caching, runs `npm ci` in `major-review`, then `npm run check`. In [package.json](../../major-review/package.json), `check` runs `tsc --noEmit` followed by the Node test runner over `test/*.test.ts`.
+
+Locally, `mise run eval:check` installs the package dependencies and runs the same check. It is **not a dependency of `mise run ci`**. The [offline tests](../../major-review/test/offline.test.ts) make no model, gateway, Helm, or Phoenix calls. They check fail-closed merge decisions, rubric/schema agreement and read-only tool declarations, scoring and tool-result accounting, fixture expectations, workspace isolation, prompt data fencing, and tracing-hook registration/tallies. These are deterministic implementation checks; they do not show that a model follows the rubric, that an upstream repository is reachable, or that tracing reached Phoenix.
+
+`mise run eval:major-review` is the separate, usage-spending model-backed eval. It runs the same reviewer on fixture-built contexts with live upstream-note fetching. It does not exercise the live Git/Helm/GitHub context collector, CLI, or workflow shell that comments, labels, waits for required checks, and merges. For prerequisites, case selection, scoring, fixture regeneration, and tracing evidence, see [Major Review evaluation](major-review-evaluation.md).
+
+The [Major Review workflow](../../.github/workflows/major-review.yml), not Eval Check or the local eval, holds merge authority for Renovate PRs receiving the `major-review` label. It renders base/head, invokes the reviewer, and acts on its result. A merge requires a `safe` review with all four checks clear, a posted review comment, passing required checks, no conflicting base-branch change to the reviewed Application, and a head-matched squash merge. Missing or failed review evidence escalates to a human. See [Major Review](../workflows/major-review.md) for that promotion workflow; none of these configured paths is evidence that a live run succeeded.
 
 ## Generated-wiki maintenance is a separate workflow
 
@@ -90,13 +118,19 @@ flowchart TD
     Inputs -->|No| Fail["Fail gate"]
     Inputs -->|Yes| Render["Helm template into temporary file"]
     Render --> Schema["kubeconform strict validation"]
-    Schema --> Totals["Require no rejected pins and at least one render"]
+    Schema --> Export{"RENDER_DIR set?"}
+    Export -->|Yes| Copy["Copy validated render to export directory"]
+    Export -->|No| Next["Continue with next chart"]
+    Copy --> Next
+    Next --> Totals["After loop: require no rejected pins and at least one render"]
     Record --> Totals
-    Totals --> Cleanup["EXIT trap removes temporary workspace"]
+    Render -->|Failure| Fail
+    Schema -->|Failure| Fail
+    Totals --> Cleanup["EXIT trap removes temporary workspace only"]
     Fail --> Cleanup
 ```
 
-*The script rejects unsupported inputs and floating chart revisions, renders supported chart Applications, and cleans up its isolated workspace on exit.*
+*The renderer validates each supported chart, optionally exports its manifest, and removes temporary state on exit without removing exports outside that workspace.*
 
 ### Discovery and revision invariants
 
@@ -143,7 +177,21 @@ kubeconform \
 
 **Missing schemas are ignored.** Including CRDs in rendered output does not prove custom-resource semantics or controller behavior. Helm tests are explicitly skipped; the script does not run `helm test`.
 
-A fresh `mktemp` workspace holds rendered manifests, extracted values, the schema cache, and isolated `HELM_CACHE_HOME`, `HELM_CONFIG_HOME`, and `HELM_DATA_HOME`. An `EXIT` trap removes the entire workspace, including on ordinary failures. Do not expect rendered files or chart caches to remain available afterward.
+A fresh `mktemp` workspace holds rendered manifests, extracted values, the schema cache, and isolated `HELM_CACHE_HOME`, `HELM_CONFIG_HOME`, and `HELM_DATA_HOME`. An `EXIT` trap removes that workspace, including on ordinary failures. Temporary chart caches and unexported renders do not survive cleanup.
+
+**`RENDER_DIR` is the export exception.** After each successful kubeconform invocation, the script creates that directory if needed and copies the render to `${RENDER_DIR}/${app_name}.yaml`. Use an export path outside the temporary workspace; those copies are not removed by the script's cleanup. For example:
+
+```sh
+RENDER_DIR=/tmp/render/local mise run validate:gitops
+```
+
+Exports are incremental, not an atomic success artifact: already-copied charts remain if a later chart fails or the final unpinned-count check fails. The script does not empty `RENDER_DIR`, so use a fresh destination to avoid stale files. Copying follows schema validation with missing schemas ignored; it does not strengthen the validation guarantee.
+
+[Major Review](../../.github/workflows/major-review.yml) uses this interface to render the merge-base checkout and reviewed head into `/tmp/render/base` and `/tmp/render/head`, then writes `diff -ru` output to `review/chart.diff`. The [fixture builder](../../major-review/scripts/build-fixtures.sh), exposed as `npm run fixtures`, similarly renders base/head versions from archived HEAD trees, captures `helm show chart` metadata, and writes normalized diffs and metadata into `major-review/fixtures/`. Fixture generation needs chart-repository network access; running the offline tests only reads those recorded fixtures.
+
+### Repository outages affect the whole gate
+
+This is an all-chart gate, not a changed-chart-only check. An unreachable repository or failed download for any selected pinned chart aborts validation, so unrelated branches and `main` can fail identically. Isolation does not make rendering network-free. For Homarr's retired HTTP index, see [Chart Repository Index Returns 404](../../docs/troubleshooting.md#chart-repository-index-returns-404): verify the OCI artifact against the old release digest, use the scheme-less OCI `repoURL`, and update Renovate package-name rules to the registry-qualified name. Do not bypass the failure by weakening exact pins or skipping the affected chart.
 
 ## What a passing gate does not prove
 

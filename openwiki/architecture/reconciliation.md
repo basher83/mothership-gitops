@@ -5,8 +5,10 @@ description: How the root and nested ArgoCD Applications reconcile the cluster, 
 tags: [argocd, gitops, reconciliation, promotion, storage]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-29T16:38:31.525Z
+    at: 2026-12-06T16:43:56.715Z
 sources:
+  - id: openwiki-source-84f5c24d0ac40db4ba785af6
+    resource: repo://.github/workflows/major-review.yml
   - id: openwiki-source-cb5eccfa5885c550d7c54c72
     resource: repo://apps/anthropic-oauth-proxy.yaml
   - id: openwiki-source-67ed8df8bbceccf748639b1f
@@ -39,9 +41,11 @@ sources:
     resource: repo://docs/troubleshooting.md
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
+  - id: openwiki-source-cc2828785988d51226a4241e
+    resource: repo://renovate.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
 ---
 
 # ArgoCD reconciliation and promotion boundaries
@@ -117,6 +121,8 @@ Preserve these exceptions when adding or refactoring Applications:
 
 For ordinary auto-synced charts, merging the exact-pinned chart revision or values change is the promotion step. Chart versions are exact-pinned and Renovate proposes updates. ArgoCD chart changes are not auto-merged: merging changes Git, while both manual HA stages still control cluster promotion.
 
+For eligible chart majors, [Major Review](../workflows/major-review.md) provides an additional **merge authorization** path: it can merge a reviewed safe update after required checks pass; other outcomes escalate to a human. This is not an ArgoCD sync gate or a separate deployment mechanism. Once merged, the owning Application's sync policy still determines whether deployment is automatic or requires manual promotion.
+
 The current [Tailscale chart Application](../../apps/tailscale-operator/application.yaml) pins `tailscale-operator` to `1.104.7`. Its manifest explicitly enables automated prune and self-heal, with `CreateNamespace=true`, `ServerSideApply=true`, and `RespectIgnoreDifferences=true`. This chart pin is not a separate manual promotion gate; the OAuth Secret references and ignore rules below are explicit manifest contracts, not behavior inferred from a version bump.
 
 After verifying Longhorn is healthy and can provision PVCs, promote HA in two steps:
@@ -160,6 +166,8 @@ Before destructive changes, inspect live Application finalizers and resource own
 ## What validation proves—and does not
 
 The repository's `Fast Gate` runs `mise run ci`, including [validate-gitops.sh](../../scripts/validate-gitops.sh). The script finds chart Applications, rejects floating revisions, renders exact versions with committed values and CRDs, and validates rendered resources with kubeconform. It rejects unsupported Helm `valueFiles` and `parameters`; missing schemas are ignored.
+
+[Major Review](../workflows/major-review.md) reuses this validator as its renderer: setting `RENDER_DIR` exports each validated chart render as `<Application-name>.yaml`. The workflow compares renders from the merge base and the reviewed PR head, using the reviewed head's validator for both. This supplies static chart-change evidence for merge authorization, not evidence of a successful live deployment. See [validation gates](../testing/validation-gates.md) for the broader check boundary.
 
 That is useful static promotion evidence, **not** a live reconciliation or dependency test: it does not prove CRD semantics, admission behavior, nameserver IP correctness, secret refresh, storage provisioning, or runtime health. After a change, check the owning parent and child Applications separately, then the relevant controllers and workloads. `Synced`, `Healthy`, and the last operation result are separate signals: the documented Longhorn recovery case can leave a historical failed operation even after desired and live state converge. Do not force a downgrade or enable prune merely to clear an old failure badge.
 

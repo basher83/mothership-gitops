@@ -5,8 +5,10 @@ description: Runtime state, secrets, network dependencies, and upgrade hazards f
 tags: [architecture, workloads, observability, secrets, llm, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-29T16:38:31.525Z
+    at: 2026-12-06T16:43:56.715Z
 sources:
+  - id: openwiki-source-84f5c24d0ac40db4ba785af6
+    resource: repo://.github/workflows/major-review.yml
   - id: openwiki-source-cb5eccfa5885c550d7c54c72
     resource: repo://apps/anthropic-oauth-proxy.yaml
   - id: openwiki-source-9c995ad348bebe925b4f6eb6
@@ -33,18 +35,40 @@ sources:
     resource: repo://docs/incidents/2026-08-27-phoenix-experiment-timeouts.md
   - id: openwiki-source-24da63931d7b260f1749f6ef
     resource: repo://docs/troubleshooting.md
+  - id: openwiki-source-834565b1458868597c1e31a0
+    resource: repo://major-review/README.md
+  - id: openwiki-source-b212fa82bdf1e1c59521c717
+    resource: repo://major-review/src/eval/phoenix.ts
+  - id: openwiki-source-54a2ad3fa32396c804a46de3
+    resource: repo://major-review/src/eval/run.ts
+  - id: openwiki-source-ec0d593473c26b308decfb01
+    resource: repo://major-review/src/eval/tracing.ts
+  - id: openwiki-source-75e81656e835ea48d347564b
+    resource: repo://major-review/tracing-plugin/bin/hook.sh
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
   - id: openwiki-source-b4432958d311f87ee678cc22
     resource: repo://specs/oauth-proxy-boundary-remediation.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
 ---
 
 # Dashboard, telemetry, and LLM workload contracts
 
 These workloads depend on more than their Helm revisions: persistent application state, ESO-owned keys, Tailscale routing, and cross-repository promotion all affect safe changes. Homarr, Netdata, and Phoenix have automated prune/self-heal; the proxy has a deliberate manual sync gate. See [application changes](../workflows/application-changes.md) for the broader promotion workflow.
 
-The current manifests pin the Netdata chart to `3.7.181` and the Phoenix chart to `13.0.4`. These are **chart revisions**, not application image versions or evidence of changed runtime behavior. Recheck rendered resources and the actual running image when evaluating release-specific behavior; the historical Phoenix timeout diagnosis below remains scoped to its observed release and date.
+The current manifest pins are:
+
+| Workload | Helm source | Chart revision |
+|---|---|---|
+| Homarr | `ghcr.io/homarr-labs/charts`, chart `homarr` (OCI) | `8.44.0` |
+| Netdata | `https://netdata.github.io/helmchart`, chart `netdata` | `3.7.183` |
+| Phoenix | `registry-1.docker.io/arizephoenix`, chart `phoenix-helm` (OCI) | `14.0.2` |
+
+These are **chart revisions**, not application image versions or proof of deployed runtime behavior. Netdata explicitly selects image tag `stable`; Phoenix does not override its image tag in the Application. Recheck rendered resources and the actual running image when evaluating release-specific behavior; the historical Phoenix timeout diagnosis below remains scoped to its observed release and date.
+
+Homarr's Application now uses GHCR OCI rather than the old HTTP Helm index. Its source comment records that the index returned 404 from 2026-12-05 and that the GHCR `8.44.0` archive was byte-identical. Treat this as a chart-distribution change, not evidence of a database migration or a different running image. The local validator renders non-HTTP sources as `oci://` chart references.
+
+Sources: [Homarr Application](../../apps/homarr/application.yaml), [Netdata Application](../../apps/netdata/application.yaml), [Phoenix Application](../../apps/phoenix/application.yaml), [render validator](../../scripts/validate-gitops.sh).
 
 ## Homarr: preserve the database and its encryption identity
 
@@ -111,7 +135,7 @@ Sources: [Phoenix values](../../apps/phoenix/application.yaml), [Secret rational
 
 Before an upgrade that migrates the on-disk schema, take a Longhorn snapshot and verify `status.readyToUse`. Reverting a chart revision **does not reverse the SQLite migration**: rollback requires reverting the bump **and restoring the volume**. The storage runbook specifically identifies `phoenix/phoenix-helm-data-pvc` as having no backup tier; the plain `longhorn` StorageClass provides no automatic backup assignment. Do not infer backup coverage from persistence being enabled.
 
-The runbook accepts a running-pod snapshot as crash-consistent for SQLite. Snapshot objects are not ArgoCD-managed; record them and clean them up after the upgraded version has proved stable. Follow [storage and backups](../operations/storage-and-backups.md) and the [pre-upgrade snapshot procedure](../../docs/backup-storage.md#pre-upgrade-snapshots).
+The runbook accepts a running-pod snapshot as crash-consistent for SQLite. Snapshot objects are not ArgoCD-managed; record them and clean them up after the upgraded version has proved stable. It records `phoenix-pre-v22-20261130` for `phoenix-helm-data-pvc`, created 2026-11-30 and retained until Phoenix 22 is stable. This is a **recorded pre-v22 rollback point**, not proof that the snapshot still exists, is ready or restorable today, or that scheduled backups cover Phoenix. Major Review runs in CI and cannot confirm snapshot or completed-backup availability; data-migrating majors require operator escalation and a snapshot before merging. Follow [storage and backups](../operations/storage-and-backups.md) and the [pre-upgrade snapshot procedure](../../docs/backup-storage.md#pre-upgrade-snapshots).
 
 ## Proxy ownership and authorization: planned remediation, not deployed controls
 
@@ -132,6 +156,29 @@ This creates a review-critical coupling: Phoenix currently describes an **in-clu
 Required rollout checks include a successful tailnet request, an ordinary-pod connection denied to main, no rendered admin Service or Tailscale admin exposure, ordinary-pod admin denial, working RBAC-authorized port-forward, and healthy probes. Source render assertions must pass before manual promotion. A green ArgoCD sync does not close the security findings. If ingress selectors fail, roll back through source/Git and ArgoCD; do not recreate an admin Service as a workaround. A rollback reopens the affected finding.
 
 Source: [boundary remediation specification](../../specs/oauth-proxy-boundary-remediation.md), [local promotion gate](../../apps/anthropic-oauth-proxy.yaml).
+
+## Review automation depends on the proxy; local evaluation depends on Phoenix
+
+The **Major Review workflow is a tailnet caller of the externally promoted proxy**, not a separate model-credential owner. The GitHub runner joins the tailnet with `tag:ci` using `TS_OAUTH_CLIENT_ID` and `TS_AUDIENCE`, pings `anthropic-oauth-proxy`, and calls `https://anthropic-oauth-proxy.tailfb3ea.ts.net` through `ANTHROPIC_BASE_URL`. `ANTHROPIC_API_KEY: proxy-placeholder` is not a model secret: the proxy strips client credentials and injects its own Claude Max credential. Proxy reachability is therefore a review dependency as well as a Phoenix provider dependency, despite the two callers using different documented routes. A failed connection or review escalates rather than authorizing a merge. See [Major Review](../workflows/major-review.md) for review and promotion mechanics.
+
+The **local eval is a Phoenix data producer**, using the same reviewer against recorded cases. It writes the `major-review-cases` dataset (selection-specific names for partial runs), an experiment with evaluator results, and local reports. Its tracing plugin forwards session hooks to the Arize harness, which sends traces to project `major-review-eval`; session annotations named `major_review_eval` connect case, run and outcome. The workflow does not load this tracing plugin, so these eval traces must not be assumed to cover CI reviews. `--dry-run-tracing` suppresses trace sending, not the dataset and experiment API writes.
+
+The eval API client takes `PHOENIX_ENDPOINT` (or `PHOENIX_COLLECTOR_ENDPOINT`) and `PHOENIX_API_KEY` from the environment, falling back to the read-only `~/.arize/harness/config.json` entry for `claude-code`. It only reuses a harness key for that harness's endpoint and fails if no endpoint is available. This lets API records and harness traces share a server without hard-coding the cluster hostname; it does not prove that arbitrary environment overrides match the harness's trace destination. These client credentials are distinct from the workload's encryption keys in `phoenix-secret`. See [Major Review evaluation](../testing/major-review-evaluation.md) for setup, scoring and trace diagnostics.
+
+```mermaid
+flowchart LR
+    CI["Major Review GitHub runner"] -->|"tag:ci tailnet HTTPS"| Proxy["Externally owned OAuth proxy"]
+    Promotion["Manual ArgoCD promotion"] -. "deploys external k8s source" .-> Proxy
+    Proxy -->|"proxy-owned credential"| Anthropic["Anthropic upstream"]
+    Eval["Local Major Review eval"] -->|"dataset and experiment APIs"| Phoenix["Configured Phoenix server"]
+    Eval -->|"session hook plugin"| Harness["Arize harness"]
+    Harness -->|"session traces"| Phoenix
+    Eval -->|"session annotations and trace lookup"| Phoenix
+    Phoenix --> SQLiteStore["SQLite state when using this cluster deployment"]
+```
+*CI uses the manually promoted proxy, while local evaluation records datasets, experiments and session telemetry in Phoenix. The eval's configured endpoint determines whether it targets this cluster.*
+
+Sources: [workflow caller](../../.github/workflows/major-review.yml), [eval runner](../../major-review/src/eval/run.ts), [Phoenix client](../../major-review/src/eval/phoenix.ts), [tracing setup](../../major-review/src/eval/tracing.ts), [hook forwarding](../../major-review/tracing-plugin/bin/hook.sh), [reviewer/eval guide](../../major-review/README.md).
 
 ## Diagnose experiment timeouts at the stream boundary
 

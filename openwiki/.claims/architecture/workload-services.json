@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b2ca29e6bb4e4be0125dcce7aee8592c0141d0b4a90730f24e5620ff3db92a4b",
+  "pageVersion": "sha256:98313af322345641b4c31796dcf36dc56d9868ecb17527ebb21a1ecdd5a8dd59",
   "claims": [
     {
       "id": "claim_0f3838bdb25b47fb9ec7b54fddeb7d77",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://apps/homarr/application.yaml",
-          "version": "repo-file-v1:sha256:c60feaf6c0a7b451c1720d17f9b01c1d9e86d7b75b289dd5bbf686c91de5ec95"
+          "version": "repo-file-v1:sha256:95a5d90d547a18b4ffd953f95fc3cd13c34ce87f0dc888c96a50aacdf77b81d4"
         },
         {
           "resource": "repo://docs/troubleshooting.md#L396-L410",
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://apps/homarr/application.yaml",
-          "version": "repo-file-v1:sha256:c60feaf6c0a7b451c1720d17f9b01c1d9e86d7b75b289dd5bbf686c91de5ec95"
+          "version": "repo-file-v1:sha256:95a5d90d547a18b4ffd953f95fc3cd13c34ce87f0dc888c96a50aacdf77b81d4"
         },
         {
           "resource": "repo://apps/homarr/externalsecret.yaml",
@@ -46,7 +46,7 @@
       "evidence": [
         {
           "resource": "repo://apps/netdata/application.yaml",
-          "version": "repo-file-v1:sha256:57aa5abe188231222442037dee89bdcd33192b9e424abe5954b2e1b56b96ea9b"
+          "version": "repo-file-v1:sha256:6d173d5c577857fb6df0b8809624b02103b070e1eca365b8ac89956efb20f894"
         },
         {
           "resource": "repo://apps/netdata/externalsecret.yaml",
@@ -60,7 +60,7 @@
       "evidence": [
         {
           "resource": "repo://apps/netdata/application.yaml",
-          "version": "repo-file-v1:sha256:57aa5abe188231222442037dee89bdcd33192b9e424abe5954b2e1b56b96ea9b"
+          "version": "repo-file-v1:sha256:6d173d5c577857fb6df0b8809624b02103b070e1eca365b8ac89956efb20f894"
         }
       ]
     },
@@ -80,7 +80,7 @@
       "evidence": [
         {
           "resource": "repo://apps/phoenix/application.yaml",
-          "version": "repo-file-v1:sha256:e46a65a8b2132cbd92325ca97d69da207324ec07f8b3e83e75cd90773cf276fd"
+          "version": "repo-file-v1:sha256:c6a175b129b679157f42e17b3e08d75015efa8647a096dbe5d94f9683b27b9f1"
         },
         {
           "resource": "repo://docs/troubleshooting.md#L368-L394",
@@ -94,7 +94,7 @@
       "evidence": [
         {
           "resource": "repo://apps/phoenix/application.yaml",
-          "version": "repo-file-v1:sha256:e46a65a8b2132cbd92325ca97d69da207324ec07f8b3e83e75cd90773cf276fd"
+          "version": "repo-file-v1:sha256:c6a175b129b679157f42e17b3e08d75015efa8647a096dbe5d94f9683b27b9f1"
         },
         {
           "resource": "repo://apps/phoenix/ingress.yaml",
@@ -108,7 +108,7 @@
       "evidence": [
         {
           "resource": "repo://apps/phoenix/application.yaml",
-          "version": "repo-file-v1:sha256:e46a65a8b2132cbd92325ca97d69da207324ec07f8b3e83e75cd90773cf276fd"
+          "version": "repo-file-v1:sha256:c6a175b129b679157f42e17b3e08d75015efa8647a096dbe5d94f9683b27b9f1"
         },
         {
           "resource": "repo://apps/phoenix/externalsecret.yaml",
@@ -132,7 +132,7 @@
       "evidence": [
         {
           "resource": "repo://apps/phoenix/application.yaml",
-          "version": "repo-file-v1:sha256:e46a65a8b2132cbd92325ca97d69da207324ec07f8b3e83e75cd90773cf276fd"
+          "version": "repo-file-v1:sha256:c6a175b129b679157f42e17b3e08d75015efa8647a096dbe5d94f9683b27b9f1"
         }
       ]
     },
@@ -151,8 +151,8 @@
       "statement": "The storage procedure accepts running-pod snapshots as crash-consistent for SQLite, requires readiness verification, and treats snapshot lifecycle as outside ArgoCD.",
       "evidence": [
         {
-          "resource": "repo://docs/backup-storage.md#L81-L113",
-          "version": "repo-lines-v1:sha256:cf74dd668f86bdcff3c9508e56ff45e143c3c39e68994b88fa36b830d12931b6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzY2E3ZDE3MDMwYWM2YWJlNDQ1NTBkYzcyOGQyNmJkZDcyMDcxZDM5ODM2N2JlNWUwMWQ5ZDdmZjRkNjBkNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMTc0MGNlY2FjNmNjNTQ4Y2NiOWQ0MThmOGRiZmQxZTY3MjcxMTY5YjhlMTU3ODQ4YzkxYTEwMGYzOWI3ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNWNiN2U4ZTJmYzVkMTZiNmJmMWMwZTczZmQyM2MyZTlkZTg2ZDNkYTNkMGQwMjZlZjlmZjAxOWI3ZmZmYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlYjZmODJjZTAwZjBhM2U5NTM2N2I0MWI0OWM5ZmFlNzZiOGIzMDJhZjI1OGI1OGEwNWRjOTdjODVjMjEzMDIifQ"
+          "resource": "repo://docs/backup-storage.md#L81-L118",
+          "version": "repo-lines-v1:sha256:15f40a9920aa40a96e073b730160c40515fb4b0c8e4d9cc419c47f41c67970f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzY2E3ZDE3MDMwYWM2YWJlNDQ1NTBkYzcyOGQyNmJkZDcyMDcxZDM5ODM2N2JlNWUwMWQ5ZDdmZjRkNjBkNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNTRiMzY2N2QwNWY4YTdjM2JmN2I1YmI5MTQ4NjA0ZTJjOWY1Nzk2OWEyYjUwYTNjMGYyMDM5MDdmMDhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNWNiN2U4ZTJmYzVkMTZiNmJmMWMwZTczZmQyM2MyZTlkZTg2ZDNkYTNkMGQwMjZlZjlmZjAxOWI3ZmZmYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlYjZmODJjZTAwZjBhM2U5NTM2N2I0MWI0OWM5ZmFlNzZiOGIzMDJhZjI1OGI1OGEwNWRjOTdjODVjMjEzMDIifQ"
         }
       ]
     },
@@ -257,12 +257,12 @@
       "statement": "The local validator renders exact-pinned chart Applications with committed values, skips Helm tests and missing schemas, and validates built-in schemas rather than external proxy Kustomize or runtime secret/network/stream behavior.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L79-L94",
+          "resource": "repo://docs/architecture.md#L101-L116",
           "version": "repo-lines-v1:sha256:c1ae0898360db8fafe219302af096dab83d696a1ca327d8ed59e29e6539a0970:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YmEwMjQzMmUwYzgxODU0ZTVkY2EzMTQ3ZTgxOGE1NTE5NWM2ZTc0MGViZWI0ZDlmNzZmZTVmZGIyMGUzNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyM2M4N2Q3MzVjMWZkOGI2NzA0YzVlYTQ1NDVmZTIzYTliYzVjNTNmZGFhYWMyOTk4MjU3NGJkNGVkZDM1Y2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzYjZkNzM4MjBkMDcyYjA4MTQ1NWU4ZGQzMjk3ZDEyOTRiOGZjMDViYjA0MjllZjhhYTAyMDMyYjRmODJlODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNjNjMTBiMTg1MGYxYjY1YWU2NTYwNzdjYjk4NmQ5NjcxZTIxZjU2NjA2OTNhODE2NTAwZDczNzI3ZTU2OWQifQ"
         },
         {
           "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:13afc67f9eebbb472cd3882fa52993fe462b63c580d6d2ff9d169b6191911fe8"
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
         }
       ]
     },
@@ -276,35 +276,183 @@
         },
         {
           "resource": "repo://apps/homarr/application.yaml",
-          "version": "repo-file-v1:sha256:c60feaf6c0a7b451c1720d17f9b01c1d9e86d7b75b289dd5bbf686c91de5ec95"
+          "version": "repo-file-v1:sha256:95a5d90d547a18b4ffd953f95fc3cd13c34ce87f0dc888c96a50aacdf77b81d4"
         },
         {
           "resource": "repo://apps/netdata/application.yaml",
-          "version": "repo-file-v1:sha256:57aa5abe188231222442037dee89bdcd33192b9e424abe5954b2e1b56b96ea9b"
+          "version": "repo-file-v1:sha256:6d173d5c577857fb6df0b8809624b02103b070e1eca365b8ac89956efb20f894"
         },
         {
           "resource": "repo://apps/phoenix/application.yaml",
-          "version": "repo-file-v1:sha256:e46a65a8b2132cbd92325ca97d69da207324ec07f8b3e83e75cd90773cf276fd"
+          "version": "repo-file-v1:sha256:c6a175b129b679157f42e17b3e08d75015efa8647a096dbe5d94f9683b27b9f1"
         }
       ]
     },
     {
       "id": "claim_470bc6790d6c4732b3192a08e67777bc",
-      "statement": "The Netdata and Phoenix Applications pin Helm chart revisions 3.7.181 and 13.0.4 respectively; these targetRevision values identify charts, not application image versions, and do not by themselves establish new runtime behavior.",
+      "statement": "The Netdata and Phoenix Applications pin Helm chart revisions 3.7.183 and 14.0.2 respectively, not application image versions or proven runtime behavior; Netdata selects image tag stable and Phoenix has no local image-tag override.",
       "evidence": [
         {
-          "resource": "repo://apps/netdata/application.yaml#L12-L19",
-          "version": "repo-lines-v1:sha256:7179c47ae0a7648a66531727333fed61f5913ea2a3714546f5838cfc6a746168:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNjNjUwNTI5YzNlM2ZkMzMyMDY0Nzg0Y2VmZWQwNWYwODI4ZTgyZDljYTBjZGZiNjliYjBhZDgyODZkYjIzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWZiYWYzODk0NjgyYWQ4ZDlkMjE2NjY4ZjFkOTY3OGU0MWI5ZjgzZGQ0OTJmOTQ3ODBhMzdjYTMzMGM3NTdjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2YmVlMzkxYTYwNTdiM2MwMTQwN2Q0NzJjODI3NDQzOGY0MzBlMDY1ODgxNGY5MDExZmM1ZGI3MTRlNmQ0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGExNTM2NTMxM2E2YWJhYmJiNzg1ODk5MmZkMTBlYmJhMWFiOGVkZWZhNzJiYmI0MDRjOTllNjU1YmQyYmZiOCJ9"
+          "resource": "repo://apps/netdata/application.yaml",
+          "version": "repo-file-v1:sha256:6d173d5c577857fb6df0b8809624b02103b070e1eca365b8ac89956efb20f894"
         },
         {
-          "resource": "repo://apps/phoenix/application.yaml#L12-L17",
-          "version": "repo-lines-v1:sha256:1c4fd7ea8ba4465a4e4b7c55cc8187bf3296201b3f990e5f839427d80aa328db:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNjNjUwNTI5YzNlM2ZkMzMyMDY0Nzg0Y2VmZWQwNWYwODI4ZTgyZDljYTBjZGZiNjliYjBhZDgyODZkYjIzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU5MDFmYTY4M2RiMjA2MWQ2NTY1YTZmZjc4M2RiZWY4NDMzNDhlZGFlYjJlZjUyNzBiYTBjZDNiMDA3YmVhMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2YmVlMzkxYTYwNTdiM2MwMTQwN2Q0NzJjODI3NDQzOGY0MzBlMDY1ODgxNGY5MDExZmM1ZGI3MTRlNmQ0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQwOTVhYjVhZjkxMmRhMGExMzIwMWE0OGY5NzI0NzRkYjI1MGZlMWZlY2EyNDZkYTA1YTQwNWEzZGQ2Yzg3NiJ9"
+          "resource": "repo://apps/phoenix/application.yaml",
+          "version": "repo-file-v1:sha256:c6a175b129b679157f42e17b3e08d75015efa8647a096dbe5d94f9683b27b9f1"
+        }
+      ]
+    },
+    {
+      "id": "claim_42f4bb8e661b46cda3bfda6fdd75714a",
+      "statement": "Homarr pins chart homarr 8.44.0 from GHCR OCI at ghcr.io/homarr-labs/charts; its comments record an HTTP index 404 from 2026-12-05 and a byte-identical GHCR chart archive, documenting a distribution change rather than evidence of a runtime or database change.",
+      "evidence": [
+        {
+          "resource": "repo://apps/homarr/application.yaml#L12-L17",
+          "version": "repo-lines-v1:sha256:d418e9ac854ea88775afdfc38ca46b7b4edbb35e2dbaf65b9d217ddf86682599:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNjNjUwNTI5YzNlM2ZkMzMyMDY0Nzg0Y2VmZWQwNWYwODI4ZTgyZDljYTBjZGZiNjliYjBhZDgyODZkYjIzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzgzNTE3YWYxOGI5NWU4OTdhYjJlMzE2YzA1NjMyNDZkODcxY2ZlYjkzOTMyNTg3YWM4YTY1YzhhNjQ1NjFkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2YmVlMzkxYTYwNTdiM2MwMTQwN2Q0NzJjODI3NDQzOGY0MzBlMDY1ODgxNGY5MDExZmM1ZGI3MTRlNmQ0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzRhZTA1ZjliYmQ2ZDAxMDljODEwYzU2NzM0ZjU0M2Q1MWJmNTNlY2Y0Yzk1YTdlMGI2NmIxOTg4MjMxZWIzNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f0b69cd00e74768a47c7d3225e9d24d",
+      "statement": "The local GitOps validator renders non-HTTP chart repositories as oci:// references, supporting the Homarr GHCR and Phoenix OCI chart sources.",
+      "evidence": [
+        {
+          "resource": "repo://apps/homarr/application.yaml",
+          "version": "repo-file-v1:sha256:95a5d90d547a18b4ffd953f95fc3cd13c34ce87f0dc888c96a50aacdf77b81d4"
+        },
+        {
+          "resource": "repo://apps/phoenix/application.yaml",
+          "version": "repo-file-v1:sha256:c6a175b129b679157f42e17b3e08d75015efa8647a096dbe5d94f9683b27b9f1"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L79-L83",
+          "version": "repo-lines-v1:sha256:a96f6549f76434376a3f840344135e1acad291db879fa77b6a6a35c0abe3dcfc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmYzkwZmY4YTQ0MTRjNTQ0MWQwZjY3N2M1Y2JmZGEzOGI0NzRlNTFiZmQ1NTlhNTU1OWRlMGY4NzcwNTUyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmZWMyNzJlNzZmMjQ4YTkzY2RlNzE3NzZmMzkzMjEwNjhlYWZjMzI4NzM3NWY3YTZhODI0ZGU5ODc3ODBlZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2FiMTRjZWNiYTNmOTM4NzNiMzA3ZTQ0OWFlOTM1YzlhZDRjZTY2Y2IwZjFlM2M3YTFlZGY0MDdjMjRlMmM3YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWVhZGIzOTk4YWE4MGM5OTRiOTU1ZjM4YTIxNmIzMjk4ODRjZDI4YTJjN2I4ODg0YzhiNjQzNmQ5NzRhNTVjYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_35b6bb3ea1984e988415a0122fdbdc92",
+      "statement": "The backup runbook records phoenix-pre-v22-20261130 on phoenix-helm-data-pvc, created 2026-11-30 for retention until Phoenix 22 is stable; this historical rollback record does not establish present snapshot readiness, restorability or scheduled backup coverage.",
+      "evidence": [
+        {
+          "resource": "repo://docs/backup-storage.md#L81-L119",
+          "version": "repo-lines-v1:sha256:46747fae57ba3e8bb7090cd44bf1aaf0ba892467ab7ba58157e5b04250ef6116:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzY2E3ZDE3MDMwYWM2YWJlNDQ1NTBkYzcyOGQyNmJkZDcyMDcxZDM5ODM2N2JlNWUwMWQ5ZDdmZjRkNjBkNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNWNiN2U4ZTJmYzVkMTZiNmJmMWMwZTczZmQyM2MyZTlkZTg2ZDNkYTNkMGQwMjZlZjlmZjAxOWI3ZmZmYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMzczZjUzOGRiZGYwYzhhZDVlZTMzYTlmMTAzM2FmYmQwZGYzZjc2Y2ViYTFiMDM4Mzk5NmFlNzExNTNkMTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f98c597c71cb4c57a0953e2729aa1349",
+      "statement": "Major Review cannot verify snapshot or completed-backup availability from CI, so persistent-data-migrating majors escalate and require a pre-merge snapshot.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture.md#L70-L85",
+          "version": "repo-lines-v1:sha256:0d8b38c1900c05180b8a668344913475a9854ea275fc2a5bda0b6daa417a7ab6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNjk5ODUyOWViNzYxZWU0Yjc1NzJmODY3ZTBhYTRjNTFlZWEyNDI5YTgzNWMyZTRlMmJhMDIwNzEwMjI2ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZWZlYzQwMTlhMjY0ZTFhMWEzNTQ2Zjg2ZWVjYWMxMzczYjk0YThhYTUyODRlZDhlMWRkNGNlOWZhMmE3NjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhOTZkZmZlYjlhYzBlOTZjNTZlOWFlM2VlMTJhMmI3ZGI1M2MyMWFhZjg5YThhNzFjOTIzNzllODg0MDAzN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMmE2OWU5MjViYmUyMWMzODU4ODhhYmFlMzYzYmMyN2U5YWM1YjM0NDYxMTdmMmRiNmE4ZjNiYTQ4MjFlNTcifQ"
+        },
+        {
+          "resource": "repo://docs/backup-storage.md#L83-L92",
+          "version": "repo-lines-v1:sha256:194fafca019169ae2925f90bc5bc8d7d335c5e85a0b9692feaedc5735578327c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2OWEyNDdmY2M0OTEyNDYyZTE2YjEwMjg3ZTgxZWQzODQyNDc4YTlkMDUzMzZhYmY0ZDIwNWFkMmM0YTNiNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMWUzNDYxOTExOGUxNjM5MmRjNDM4YTcyNDA1OGVkOTg0MjRhNWQ3ZWMwY2FmY2YzY2RjYjE3OTUwM2FiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MTFhYzA2N2UzZGY0NGFhNjI4MTM2NTQ3ZDZhOTA5MTg4MmFjY2U1YmE2NGI0N2U0YTA3MGM4MTZkYWZkZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2NjNlZDhjNDhhMTRkNmVlOGI4MDIyYTU4MmNiZmNiMTE4YmU4ZTU5MGE3OThhYjEyMTBjOGNmNjQ0ZjNlNWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_71f14b9a53e44d76932bd66a30229436",
+      "statement": "Major Review joins the tailnet as tag:ci with TS_OAUTH_CLIENT_ID and TS_AUDIENCE, then calls the externally promoted OAuth proxy through ANTHROPIC_BASE_URL with a placeholder API key; the proxy injects its own Claude Max credential, making proxy reachability a review dependency without storing a model credential here.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L78-L105",
+          "version": "repo-lines-v1:sha256:3780e100dc6fc39ac60736289ddc723d7ca72cf5bf12168da51babddd306fd1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NGY5M2NlZDliNDAwMzg1Y2M5NjViNzI5YzM5YTQ4NmNiYjM5NjAyYmFlOTI2MTk4YmUzZGI1YjAzZWZiNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZDNjZGI2NjU2NmY4YTc5ZGNjY2FjNGYwYTMzZWMwNzg0NjI5ZDUxNmI5N2U4MDQ0MDI4M2NhZmNmZDVlYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwMGYyOTc5Yzc0ZTU0OGJjZGE4NTA2YjVjOWQ2ZjQ3NTM2ZDQ5MGZjNWQ3MDliNjdmNDRmNGI0NmEzMWZlY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhNDUxYWNlMjRkZDNjZjJjNWY4NTk1ZWM1YTcxZTM5YmU1MThjZTFhZmFlN2Q2ODIyNmEwNjJkNGU4ZmRmNjIifQ"
+        },
+        {
+          "resource": "repo://apps/anthropic-oauth-proxy.yaml",
+          "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
+        }
+      ]
+    },
+    {
+      "id": "claim_4dbe81cc506f4a8a9de58c1824475502",
+      "statement": "A failed Major Review connection or reviewer run escalates to a human rather than authorizing a merge.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L109-L155",
+          "version": "repo-lines-v1:sha256:d70568d73947485c77a10569889fbfc8aefd5fbcdbd7c02a7feaa4eab7f6d779:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZTI0OGYzYjEwN2RmMDI4YjAwNTA0YjQ5YzVjNDI3YjJkMGRkNWU2ZDBlOTY5YmY4NTQ2YmQxNWNmNDQ1OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhNDUxYWNlMjRkZDNjZjJjNWY4NTk1ZWM1YTcxZTM5YmU1MThjZTFhZmFlN2Q2ODIyNmEwNjJkNGU4ZmRmNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/architecture.md#L70-L85",
+          "version": "repo-lines-v1:sha256:0d8b38c1900c05180b8a668344913475a9854ea275fc2a5bda0b6daa417a7ab6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNjk5ODUyOWViNzYxZWU0Yjc1NzJmODY3ZTBhYTRjNTFlZWEyNDI5YTgzNWMyZTRlMmJhMDIwNzEwMjI2ZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZWZlYzQwMTlhMjY0ZTFhMWEzNTQ2Zjg2ZWVjYWMxMzczYjk0YThhYTUyODRlZDhlMWRkNGNlOWZhMmE3NjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhOTZkZmZlYjlhYzBlOTZjNTZlOWFlM2VlMTJhMmI3ZGI1M2MyMWFhZjg5YThhNzFjOTIzNzllODg0MDAzN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMmE2OWU5MjViYmUyMWMzODU4ODhhYmFlMzYzYmMyN2U5YWM1YjM0NDYxMTdmMmRiNmE4ZjNiYTQ4MjFlNTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_58aaa62ab220446ca0855d2df70c3a71",
+      "statement": "The local eval runs the same reviewer on recorded cases and writes a major-review-cases dataset, selection-specific datasets for partial runs, experiments with evaluator results, and local reports.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md#L50-L56",
+          "version": "repo-lines-v1:sha256:8981d52dbee5cc7af3aeecdf5ff7aa188890daa212d53411877f2d30dbaae503:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y4ODFkODYyNTIxNDI5ZWE3OGUyMTYwNzY5NWM4NzEwZTQzOTdlYTgyYTgxZGNlNjA4NzNjYmIxOGRlYWE1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGYzM2U5ZjlhN2IxMmY3YTViNWIwZjY4ZTJhMGQxMmE4MzMzYTFiZjg0NjBlZGJkNTdjMDE2Y2M1ZjY1NzNkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTkwYWY5ZDgyZjdlYzVlZjNlMTU5NzY1NzQ3ZThhNzU4Yzg3ZjcyY2VlZDM0ODE1Zjg1ZTQyN2ZhZmEyZjlhZCJ9"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        }
+      ]
+    },
+    {
+      "id": "claim_53b1624ff01149cba407d6c116d9d0d9",
+      "statement": "Local eval session hooks are forwarded through a tracing plugin to the Arize harness for Phoenix project major-review-eval, with major_review_eval session annotations connecting case, run and outcome; the CI workflow does not load that plugin.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:a94d0ace2878ef345611da6707d34583f6afecfdc0de3a18fea190fd45ab0753"
+        },
+        {
+          "resource": "repo://major-review/README.md#L119-L135",
+          "version": "repo-lines-v1:sha256:7728600ba0af8fdc1dbb2c7cb0eba98459c04a790dbf556c03b7128a33711628:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZDIwMjA3MDE5NDg5N2ViMmQ3ZTY4NjdlNzViM2I5NGVjNTU3NTljMDQxNzJmMDUzZWEyYTM0ODUwYTNhZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MzIyYWZiZGU2MDM4YzViYjFmNDc3OGZlNzIyYjAyY2ZhODFmZTdhYmVjMTlkNjE0MmNlNGM1ZTIxOGI0ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmMjhiYmM3YTA4MWQ5ZWI1MGM3Zjk5ZDJiOTdmZjE4ZGI0NTJhNWQ5NDkyMmE0MzUxM2NhNzM5ZDY2NDBiNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0MGZhOGYyMmZiOGZjZTJiZTE5NDhiYTZkOTdkMTU1OTA4Y2JjNmUwNDM0ODlkZTBiOWJiODdmY2QzNzliOTIifQ"
+        },
+        {
+          "resource": "repo://major-review/src/eval/phoenix.ts",
+          "version": "repo-file-v1:sha256:16a17feff660c2abd37ec5095f27e8a64264e76ee2483f464c9e0126d9e10f36"
+        },
+        {
+          "resource": "repo://major-review/src/eval/tracing.ts",
+          "version": "repo-file-v1:sha256:ba936801b83c1bfe4f8ca42370eea1d90eac31e57569244f53104fc6b1777c67"
+        },
+        {
+          "resource": "repo://major-review/tracing-plugin/bin/hook.sh",
+          "version": "repo-file-v1:sha256:866fc89e8c4f54eb3b93771ad3ae655b796aac8995ea0ea9bd60f6614327f3f8"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf7f96d288e747ca9b31f706017adc57",
+      "statement": "The eval's --dry-run-tracing disables trace sending but does not suppress Phoenix dataset and experiment API writes.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+        },
+        {
+          "resource": "repo://major-review/src/eval/tracing.ts",
+          "version": "repo-file-v1:sha256:ba936801b83c1bfe4f8ca42370eea1d90eac31e57569244f53104fc6b1777c67"
+        }
+      ]
+    },
+    {
+      "id": "claim_1394e34333a443368bd45420f6a76a1b",
+      "statement": "The eval Phoenix API client prefers PHOENIX_ENDPOINT or PHOENIX_COLLECTOR_ENDPOINT and PHOENIX_API_KEY, falls back to the read-only claude-code harness config, only reuses its key for its own endpoint, and errors if no endpoint is available; it does not hard-code this cluster or use the workload encryption keys as API credentials.",
+      "evidence": [
+        {
+          "resource": "repo://apps/phoenix/externalsecret.yaml",
+          "version": "repo-file-v1:sha256:1bcdf0ec7896b6ab7576bf3cbe7ab5ff8a1d43cb56bf7cdeb25a0edeff95b633"
+        },
+        {
+          "resource": "repo://major-review/src/eval/phoenix.ts#L7-L28",
+          "version": "repo-lines-v1:sha256:17a26190b78762df269fe9ca5b115f8211f9079e8e7ffef5aeeb4f2380d16d18:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjYjMxZTE5ZjlhMmZiMzY3Njc4MjAwZTBhZThiYThhYmFkNzllMTZlMDNiYWQ4NGE5ZjMzYjJlMDExNGM1MzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2ZTc0ODE0M2U4ODA5OGViM2NjMDQzZTQ2ZmZlOWQzZmIzOThkZGY0MmRmNjg1YzE1ZjUxYmVmZGZmNTA2YzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMTliZTRiNjRhMTYxNTRkZDNlMmE1MzY3YmQ4OWE3M2QwZTIzMjNkY2IxZmM0NGYxZTEzYWJjZTZiZWI1YWEifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-29T16:38:31.525Z"
+    "at": "2026-12-06T16:43:56.715Z"
   }
 }

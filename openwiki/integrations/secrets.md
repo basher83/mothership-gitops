@@ -5,7 +5,7 @@ description: How scoped Infisical stores deliver credentials through External Se
 tags: [secrets, infisical, external-secrets, argocd, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-29T16:38:31.525Z
+    at: 2026-12-06T16:43:56.715Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -47,7 +47,7 @@ sources:
     resource: repo://docs/troubleshooting.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
 ---
 
 # Infisical and External Secrets ownership
@@ -104,7 +104,7 @@ The Netdata `remoteRef` entries are authoritative: its source comment uses diffe
 
 [Phoenix's ExternalSecret](../../apps/phoenix/externalsecret.yaml) records a prior failure: chart-generated `PHOENIX_SECRET` used `randAlphaNum` on fresh renders, and rotation during a 5.x → 9.x upgrade made stored PXI provider configuration undecryptable. Persisting the key in Infisical prevents chart rendering from becoming an accidental encryption-key rotation.
 
-[Phoenix chart configuration](../../apps/phoenix/application.yaml) therefore sets `auth.createSecret: false` and injects only `PHOENIX_SECRET` and `PHOENIX_ADMIN_SECRET`. Leaving the chart's default injection list would also demand unused PostgreSQL, SMTP, and initial-admin-password keys, producing `CreateContainerConfigError` when absent. Authentication is explicitly disabled, but the encryption-key requirement remains.
+[Phoenix chart configuration](../../apps/phoenix/application.yaml) therefore sets `auth.createSecret: false` and explicitly limits `auth.secret` to `PHOENIX_SECRET` and `PHOENIX_ADMIN_SECRET`. Leaving the chart's default injection list would also demand unused PostgreSQL, SMTP, and initial-admin-password keys, producing `CreateContainerConfigError` when absent. Authentication is explicitly disabled, but the encryption-key requirement remains.
 
 Preserve the original encryption key alongside encrypted database state when planning upgrades or recovery. Do not replace `PHOENIX_SECRET` merely to resolve a sync error: a healthy pod with a new key does not prove old provider configuration is decryptable. See [Storage and backups](../operations/storage-and-backups.md).
 
@@ -169,4 +169,6 @@ mise run validate:gitops
 
 Check store authentication and scope first, then remote key spelling, ExternalSecret readiness/events, target Secret existence, chart references, and finally consumer behavior. For drift, distinguish default-field noise on the parent from Secret ownership contention in the Helm child. For Phoenix startup errors, check requested key names before changing key material.
 
-The [GitOps validation script](../../scripts/validate-gitops.sh) renders exact-pinned Helm Applications and runs strict `kubeconform` validation with missing schemas ignored. It is useful for chart changes, but does not authenticate to Infisical, reconcile ESO, or test application reload/decryption. Runtime checks remain necessary. The symptom-specific guidance is in [Troubleshooting](../../docs/troubleshooting.md#externalsecret-causes-parent-app-outofsync).
+The [GitOps validation script](../../scripts/validate-gitops.sh) discovers chart-backed Applications under `apps/`, requires exact chart-version pins, and renders them with their configured release name, namespace, `valuesObject`, and optional inline `values`. It handles HTTP(S) chart repositories and OCI sources, including Homarr's GHCR source. Applications using Helm `valueFiles` or `parameters` are rejected rather than silently rendered without those settings. Rendered manifests receive strict `kubeconform` checks with missing schemas ignored.
+
+This is a rendering/schema gate, **not a Secret availability or decryption check**: it does not authenticate to Infisical, reconcile ESO, verify that referenced Secrets and keys exist in the cluster, or test application reload/decryption. Runtime checks remain necessary; see [Validation gates](../testing/validation-gates.md) and the symptom-specific guidance in [Troubleshooting](../../docs/troubleshooting.md#externalsecret-causes-parent-app-outofsync).
