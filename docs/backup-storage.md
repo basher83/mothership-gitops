@@ -127,8 +127,14 @@ ones below so they do not accumulate.
 
 | Snapshot | Volume | Created | Delete after |
 |----------|--------|---------|--------------|
-| `phoenix-pre-v21-20261030` | phoenix-helm-data-pvc | 2026-10-30 | Phoenix 21 stable (target 2026-11-13) |
 | `phoenix-pre-v22-20261130` | phoenix-helm-data-pvc | 2026-11-30 | Phoenix 22 stable |
+| `pre-upgrade-20261207-358661b2` | phoenix-helm-data-pvc | 2026-12-07 | Talos 1.14.7 / K8s 1.36.2 roll stable |
+| `pre-upgrade-20261207-f2cc3a43` | anthropic-oauth-credentials | 2026-12-07 | Talos 1.14.7 / K8s 1.36.2 roll stable |
+
+The two `pre-upgrade-20261207-*` snapshots also have a completed Longhorn
+backup of the same name on the backup target. That backup is an off-cluster
+copy and survives deleting the snapshot; delete it separately
+(`backups.longhorn.io`) only when the restore point is no longer wanted.
 
 ```bash
 kubectl -n longhorn-system delete snapshots.longhorn.io <name>
