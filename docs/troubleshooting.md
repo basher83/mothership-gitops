@@ -5,28 +5,24 @@ mothership-gitops. Omni, the Proxmox provider, machine classes, cluster
 templates, SideroLink, split-horizon DNS, and Talos node substrate issues live
 in `../Omni-Scale`.
 
-## ArgoCD Redis HA Replica Pending
+## ArgoCD Redis HA Replica Pending or Drain Blocked
 
-Symptom: `argocd-redis-ha-server-2` remains Pending and the HAProxy replica may
-also remain Pending.
+Symptom: an `argocd-ha-helm-redis-ha-server-*` or HAProxy pod stays Pending
+with `didn't match pod anti-affinity rules`, or a worker drain hangs on a
+Longhorn volume whose last replica is on the draining node.
 
-The common event looks like this:
+Cause: redis-ha ran three replicas with required pod anti-affinity on Longhorn
+RWO volumes, and only three workers are schedulable (control planes are
+tainted). Draining any worker left its Redis pod with nowhere to go, and
+Longhorn's `block-if-contains-last-replica` drain policy then blocked the
+drain. Seen during the 2026-12-07 Talos roll, cleared live with a temporary
+`offline-replica-rebuilding=true`.
 
-```text
-0/5 nodes are available:
-3 node(s) had untolerated taint {node-role.kubernetes.io/control-plane: },
-2 node(s) didn't match pod anti-affinity rules
-```
-
-Redis HA uses three replicas with pod anti-affinity. If the cluster has three
-tainted control-plane nodes and only two workers, only two schedulable nodes
-exist. The application symptom belongs here, but the fix crosses into
-Omni-Scale because worker capacity is substrate.
-
-The preferred fix is to add a third worker in `../Omni-Scale` by applying the
-appropriate MachineClass and syncing `clusters/talos-prod-01.yaml`. Then let
-ArgoCD reconcile the HA app again. Alternatives are to reduce Redis HA replicas
-or add tolerations, but both weaken the original HA intent.
+Fix: `apps/argocd/ha-upgrade.yaml` sets `redis-ha.enabled: false`, so the
+chart runs a single in-memory Redis Deployment with no PVC and no
+anti-affinity. Redis is a disposable cache for ArgoCD. The fix reaches the
+cluster when the `argocd-ha-helm` gate is promoted; until then the live
+redis-ha StatefulSet still has this failure mode.
 
 ## Application Stuck Progressing
 
@@ -443,17 +439,6 @@ persistence:
   homarrDatabase:        # NOT persistence.database
     enabled: true
     storageClassName: longhorn
-```
-
-**ArgoCD Redis HA** (`argo/argo-cd` with `redis-ha.enabled`) — persistence
-key is `persistentVolume`, not `persistence`:
-
-```yaml
-redis-ha:
-  enabled: true
-  persistentVolume:      # NOT redis-ha.persistence
-    enabled: true
-    storageClass: longhorn
 ```
 
 **Tailscale Operator** (`tailscale/tailscale-operator`) — there is no

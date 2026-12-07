@@ -39,9 +39,6 @@ Current PVC→tier mapping (label these after cluster rebuild):
 | Namespace | PVC | Tier |
 |-----------|-----|------|
 | homarr | homarr-database | critical |
-| argocd | data-argocd-ha-helm-redis-ha-server-0 | important |
-| argocd | data-argocd-ha-helm-redis-ha-server-1 | important |
-| argocd | data-argocd-ha-helm-redis-ha-server-2 | important |
 | netdata | netdata-parent-database | standard |
 | netdata | netdata-parent-alarms | standard |
 | netdata | netdata-k8s-state-varlib | standard |
