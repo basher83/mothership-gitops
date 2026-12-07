@@ -10,6 +10,10 @@ permissions:
   pull-requests: write
   id-token: write
 
+concurrency:
+  group: openwiki-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -64,13 +68,19 @@ jobs:
         if: ${{ !cancelled() }}
         run: rm -f -- openwiki/.run.json
 
+      - name: Discard workflow file changes
+        # Keep the OpenWiki run from rewriting this workflow; GITHUB_TOKEN
+        # cannot push workflow changes and the PR should only carry docs.
+        if: ${{ !cancelled() }}
+        run: git checkout -- .github/workflows/openwiki-update.yml
+
       - name: List OpenWiki update paths
         id: paths
         if: ${{ !cancelled() }}
         # CLAUDE.md is listed only when present: git add fails on a missing path
         # and then stages nothing.
         run: |
-          paths=openwiki,AGENTS.md,.github/workflows/openwiki-update.yml
+          paths=openwiki,AGENTS.md
           if [ -e CLAUDE.md ]; then paths="$paths,CLAUDE.md"; fi
           echo "list=$paths" >> "$GITHUB_OUTPUT"
       - name: Create OpenWiki update pull request
