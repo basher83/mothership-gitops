@@ -24,6 +24,10 @@ spec:
           createDefaultDiskLabeledNodes: true
           backupTarget: "s3://longhorn-backups@us-east-1/"
           backupTargetCredentialSecret: "longhorn-backup-credentials"
+          # Upgrade volume engines to the new default engine image after each
+          # Longhorn upgrade, one engine per node at a time. Also set live on the
+          # Setting resource; see docs/troubleshooting.md (Longhorn engines).
+          concurrentAutomaticEngineUpgradePerNodeLimit: 1
         persistence:
           defaultClass: true
           defaultClassReplicaCount: 2
