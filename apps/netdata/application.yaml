@@ -45,6 +45,22 @@ spec:
             - secretRef:
                 name: netdata-claiming
         child:
+          configs:
+            netdata:
+              # data replaces the chart default string, so it repeats the
+              # chart 3.7.183 child defaults. [plugins] dem = no stops the
+              # DEM plugin's "zero enabled providers" restart loop (#134).
+              data: |
+                [db]
+                  mode = ram
+                [web]
+                  bind to = localhost:19999
+                [health]
+                  enabled = no
+                [ml]
+                  enabled = no
+                [plugins]
+                  dem = no
           claiming:
             enabled: true
             token: ""

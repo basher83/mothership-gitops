@@ -111,6 +111,22 @@ operation.
 The chart instruction is recorded in the
 [Longhorn `1.12.0` values](https://github.com/longhorn/longhorn/blob/v1.12.0/chart/values.yaml).
 
+## Netdata Child DEM Plugin Restarts Every 10 Seconds
+
+Symptom: every `netdata-child` pod logs `discovery pipeline: zero enabled
+providers` from `plugin=dem` about every 10 seconds. Collection still works.
+
+The Netdata Agent v2.13 image (`image.tag: stable`) ships the DEM (Digital
+Experience Monitoring) plugin enabled by default. On the Kubernetes child it
+finds no discovery providers, exits, and the Agent respawns it (#134). The
+parent and `k8s-state` pods are not affected. The repo does not use DEM, so
+`apps/netdata/application.yaml` disables it on children with `[plugins] dem =
+no` in `child.configs.netdata.data`.
+
+That `data` value is a full string override: it replaces the chart's default
+child `netdata.conf`. Re-check the chart's `child.configs.netdata.data`
+default on each chart bump and keep the copied keys in sync.
+
 ## Radar Shows No CPU or Memory Samples While Netdata Is Healthy
 
 Symptom: Radar's Capacity view renders scheduling capacity, but actual usage is
