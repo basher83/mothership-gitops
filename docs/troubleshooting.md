@@ -382,6 +382,25 @@ spec:
 Tailscale Ingress serves on port 443 with automatic TLS and avoids port suffixes
 in browser URLs. First access can be slow while the certificate is provisioned.
 
+## Radar Returns 403 Through Tailscale Ingress
+
+Symptom: after a Radar chart upgrade, `https://radar.tailfb3ea.ts.net` (UI and
+`/mcp`) returns `403`, while in-cluster requests to `radar.radar` still work.
+
+Radar chart 1.18.3 and later (radar PR #2354, DNS-rebinding protection) answers
+`403` to unknown `Host` headers when `auth.mode: none`. Tailscale Ingress
+proxies preserve the original `Host`, and the repo's Ingress lives in
+`apps/radar/ingress.yaml` rather than the chart's `ingress.hosts`, so the
+chart does not allow the tailnet FQDN automatically. List it in
+`allowedHosts` in `apps/radar/application.yaml`:
+
+```yaml
+allowedHosts:
+  - radar.tailfb3ea.ts.net
+```
+
+Use `trustedOrigins` only if a proxy rewrites the `Host` header.
+
 ## Deployment Strategy Change Stuck (ServerSideApply)
 
 Symptom: changing a Deployment's `strategy.type` between `RollingUpdate` and
