@@ -111,9 +111,8 @@ kubectl apply -f https://raw.githubusercontent.com/basher83/mothership-gitops/ma
 # 7. Monitor sync progress
 watch kubectl get applications -n argocd
 
-# 8. After all apps healthy, trigger HA upgrade
-kubectl patch application argocd-ha -n argocd --type merge \
-  -p '{"operation":{"sync":{}}}'
+# 8. After all apps healthy, promote ArgoCD's self-managed install
+#    (argocd-ha auto-syncs; argocd-ha-helm is the manual gate)
 kubectl patch application argocd-ha-helm -n argocd --type merge \
   -p '{"operation":{"sync":{}}}'
 ```

@@ -1,8 +1,11 @@
-# ArgoCD HA Upgrade
-# Sync-wave 99, manual sync required
-# Only trigger after Longhorn is healthy and can provision PVCs
+# ArgoCD self-management (chart release argocd-ha-helm)
+# The parent argocd-ha auto-syncs this Application spec. This Application is
+# the single manual gate: the cluster changes only when it is synced.
 #
-# To trigger: argocd app sync argocd-ha
+# To promote (diff exits 1 when changes exist, so run the steps separately;
+# --prune removes resources the chart stopped rendering, e.g. redis-ha):
+#   argocd app diff argocd-ha-helm
+#   argocd app sync argocd-ha-helm --prune
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -32,18 +35,19 @@ spec:
             enabled: true
             minAvailable: 1
         controller:
-          replicas: 2
+          # One cluster means one shard does all the work; a second replica idles.
+          replicas: 1
         repoServer:
           replicas: 2
           pdb:
             enabled: true
             minAvailable: 1
+        # Redis is a disposable cache (upstream HA docs). redis-ha's required
+        # anti-affinity on 3 replicas, with only 3 schedulable workers and
+        # Longhorn RWO volumes, deadlocked worker drains. The chart's single
+        # in-memory Redis Deployment has no PVC and no anti-affinity.
         redis-ha:
-          enabled: true
-          persistentVolume:
-            enabled: true
-            storageClass: longhorn
-            size: 1Gi
+          enabled: false
         configs:
           params:
             server.insecure: true
