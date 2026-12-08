@@ -12,7 +12,7 @@ spec:
   source:
     repoURL: https://netdata.github.io/helmchart
     chart: netdata
-    targetRevision: 3.7.183
+    targetRevision: 3.7.184
     helm:
       valuesObject:
         image:
