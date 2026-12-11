@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01QHctHBruyND3Q9hMEU2cvm",
+  "agent_id": "a081c004fed95787d",
+  "subagent_type": "general-purpose",
+  "task_description": "Adversarial review of PR 152",
+  "token_usage": {
+    "input_tokens": 40,
+    "cache_creation_tokens": 119129,
+    "cache_read_tokens": 1937164,
+    "output_tokens": 12548,
+    "api_call_count": 20
+  },
+  "started_at": "2026-12-11T10:59:01.405579-05:00",
+  "completed_at": "2026-12-11T11:01:09.769126-05:00"
+}
