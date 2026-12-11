@@ -99,7 +99,8 @@ kubectl label namespace netdata pod-security.kubernetes.io/enforce=privileged
 helm repo add longhorn https://charts.longhorn.io
 helm install longhorn longhorn/longhorn -n longhorn-system --no-hooks
 
-# 5. Install ArgoCD via Helm, from a clone of this repo
+# 5. Install ArgoCD via Helm, from the root of a clone of main (step 6
+#    applies bootstrap.yaml from main, so the versions must match)
 #    Use the release name, chart version and values of the argocd-ha-helm
 #    Application, so the step 8 promotion adopts this install instead of
 #    running a second ArgoCD beside it.
