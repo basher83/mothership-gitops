@@ -103,12 +103,13 @@ helm install longhorn longhorn/longhorn -n longhorn-system --no-hooks
 #    Use the release name, chart version and values of the argocd-ha-helm
 #    Application, so the step 8 promotion adopts this install instead of
 #    running a second ArgoCD beside it. Step 6 tracks remote main, so read
-#    the inputs from the current remote main, not a local branch.
-git fetch origin main && git checkout --detach origin/main
+#    the inputs from origin/main, not from the working tree.
+git fetch origin main
+git show origin/main:apps/argocd/ha-upgrade.yaml > "${TMPDIR:-/tmp}/argocd-app.yaml"
+yq '.spec.source.helm.valuesObject' "${TMPDIR:-/tmp}/argocd-app.yaml" > "${TMPDIR:-/tmp}/argocd-values.yaml"
 helm repo add argo https://argoproj.github.io/argo-helm
-yq '.spec.source.helm.valuesObject' apps/argocd/ha-upgrade.yaml > "${TMPDIR:-/tmp}/argocd-values.yaml"
 helm install argocd-ha-helm argo/argo-cd -n argocd --create-namespace \
-  --version "$(yq '.spec.source.targetRevision' apps/argocd/ha-upgrade.yaml)" \
+  --version "$(yq '.spec.source.targetRevision' "${TMPDIR:-/tmp}/argocd-app.yaml")" \
   -f "${TMPDIR:-/tmp}/argocd-values.yaml"
 
 # 6. Bootstrap app-of-apps
