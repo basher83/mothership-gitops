@@ -136,15 +136,19 @@ never annotated, so ArgoCD can miss it and leave it orphaned; skipping
 
 `anthropic-oauth-proxy` needs care: a plain sync promotes another repo's
 `main`. Sync it at the revision it already runs instead, which writes the
-annotations without promoting anything. Confirm first that the diff at that
-revision is empty (`argocd app diff` exits 0):
+annotations without promoting anything. The last entry in `.status.history`
+is the last successful sync. Confirm first that the diff at that revision is
+empty (`argocd app diff` exits 0):
 
 ```bash
 rev=$(kubectl -n argocd get application anthropic-oauth-proxy \
-  -o jsonpath='{.status.operationState.syncResult.revision}')
+  -o jsonpath='{.status.history[-1:].revision}')
 argocd app diff anthropic-oauth-proxy --revision "$rev"
 argocd app sync anthropic-oauth-proxy --revision "$rev"
 ```
+
+`--revision` leaves `spec.source.targetRevision` at `main`, so the app still
+shows OutOfSync afterwards until the next real promotion.
 
 ## Version Skew
 
