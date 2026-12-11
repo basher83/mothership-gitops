@@ -48,7 +48,7 @@ ServiceAccount the chart creates.
 ### Prerequisites
 
 - `kubectl` configured via Omni proxy
-- `helm` CLI
+- `helm` and `yq` CLIs (both pinned in `mise.toml`)
 - `argocd` CLI (Homebrew) for post-bootstrap inspection and manual sync
   gates; see [ArgoCD CLI](docs/argocd-cli.md)
 - Infisical Universal Auth credentials (Machine Identity)
@@ -99,11 +99,15 @@ kubectl label namespace netdata pod-security.kubernetes.io/enforce=privileged
 helm repo add longhorn https://charts.longhorn.io
 helm install longhorn longhorn/longhorn -n longhorn-system --no-hooks
 
-# 5. Install ArgoCD via Helm
+# 5. Install ArgoCD via Helm, from a clone of this repo
+#    Use the release name, chart version and values of the argocd-ha-helm
+#    Application, so the step 8 promotion adopts this install instead of
+#    running a second ArgoCD beside it.
 helm repo add argo https://argoproj.github.io/argo-helm
-helm install argocd argo/argo-cd -n argocd --create-namespace \
-  --set configs.params."server\.insecure"=true \
-  --set global.networkPolicy.create=false
+yq '.spec.source.helm.valuesObject' apps/argocd/ha-upgrade.yaml > "${TMPDIR:-/tmp}/argocd-values.yaml"
+helm install argocd-ha-helm argo/argo-cd -n argocd --create-namespace \
+  --version "$(yq '.spec.source.targetRevision' apps/argocd/ha-upgrade.yaml)" \
+  -f "${TMPDIR:-/tmp}/argocd-values.yaml"
 
 # 6. Bootstrap app-of-apps
 kubectl apply -f https://raw.githubusercontent.com/basher83/mothership-gitops/main/bootstrap/bootstrap.yaml
