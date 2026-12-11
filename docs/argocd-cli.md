@@ -125,6 +125,31 @@ argocd app diff argocd-ha-helm
 argocd app sync argocd-ha-helm --prune
 ```
 
+After a promotion that moves ArgoCD across a major version, sync every
+Application once without `--prune`, and hold back merges that remove resources
+until those syncs finish. ArgoCD v3 tracks resources with the
+`argocd.argoproj.io/tracking-id` annotation instead of the
+`argocd.argoproj.io/instance` label, and writes the annotation only when it
+syncs. A resource that leaves Git before its Application's first v3 sync is
+never annotated, so ArgoCD can miss it and leave it orphaned; skipping
+`--prune` does not help.
+
+`anthropic-oauth-proxy` needs care: a plain sync promotes another repo's
+`main`. Sync it at the revision it already runs instead, which writes the
+annotations without promoting anything. The last entry in `.status.history`
+is the last successful sync. Confirm first that the diff at that revision is
+empty (`argocd app diff` exits 0):
+
+```bash
+rev=$(kubectl -n argocd get application anthropic-oauth-proxy \
+  -o jsonpath='{.status.history[-1:].revision}')
+argocd app diff anthropic-oauth-proxy --revision "$rev"
+argocd app sync anthropic-oauth-proxy --revision "$rev"
+```
+
+`--revision` leaves `spec.source.targetRevision` at `main`, so the app still
+shows OutOfSync afterwards until the next real promotion.
+
 ## Version Skew
 
 Homebrew tracks the latest `argocd` release, while the server version follows
@@ -133,7 +158,12 @@ major version. `argocd version` reports both when a server session is
 available. Skew matters most in core mode, where the client reads server-side
 ConfigMaps and CRDs directly.
 
-As of 2026-11-07 the Homebrew client is v3.6.1 and the live server is v2.14.11
-(chart `7.9.1`). Git pins `argo-cd` chart `10.14.0`, so the next `argocd-ha-helm`
-promotion is a major ArgoCD v2 → v3 upgrade, not a routine sync. Review the
-upstream upgrade notes before running it.
+As of 2026-12-11 the Homebrew client and the live server are both v3.6.6
+(chart `10.20.9`). The v2.14 → v3.6 promotion ran that day (#94). Before a
+promotion that crosses a major version, review the upstream upgrade notes for
+every minor version in between.
+
+Since v3, ArgoCD no longer stores per-resource health in the Application's
+`.status.resources`; `.status.resourceHealthSource` is `appTree`. Read
+resource health with `argocd app get` (its HEALTH column), not from the
+Application object.

@@ -20,9 +20,12 @@ drain. Seen during the 2026-12-07 Talos roll, cleared live with a temporary
 
 Fix: `apps/argocd/ha-upgrade.yaml` sets `redis-ha.enabled: false`, so the
 chart runs a single in-memory Redis Deployment with no PVC and no
-anti-affinity. Redis is a disposable cache for ArgoCD. The fix reaches the
-cluster when the `argocd-ha-helm` gate is promoted; until then the live
-redis-ha StatefulSet still has this failure mode.
+anti-affinity. Redis is a disposable cache for ArgoCD. The fix reached the
+cluster with the 2026-12-11 `argocd-ha-helm` promotion (#94), which pruned the
+redis-ha StatefulSet. The failure mode returns if redis-ha runs again with
+required anti-affinity on Longhorn RWO volumes across only three schedulable
+workers, whether through a rollback to chart `7.9.1` or by re-enabling
+`redis-ha` on any chart version.
 
 ## Application Stuck Progressing
 
