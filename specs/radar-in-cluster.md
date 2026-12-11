@@ -28,9 +28,10 @@ the repository or authorize future capability expansion.
 - Connect Radar to the in-cluster ArgoCD API with a dedicated, get-only local
   account. Deliver its token through Infisical and External Secrets Operator;
   do not save an admin or personal token through the Radar UI.
-- Use Radar's chart-managed, read-only ServiceAccount permissions. Do not grant
-  Secrets, Helm writes, pod exec, port-forward, self-upgrade, or node-operation
-  permissions.
+- Use Radar's chart-managed, read-only ServiceAccount permissions with broad
+  cluster-wide read, Secrets included (revised 2026-12-11; see RBAC Revision).
+  Do not grant Helm writes, pod exec, port-forward, self-upgrade, node-runtime
+  (`nodes/proxy`), or node-operation permissions.
 - Keep pod-log reads enabled.
 - Persist the timeline with SQLite on Longhorn so pod restarts do not erase
   event history.
@@ -57,8 +58,8 @@ the repository or authorize future capability expansion.
 - Multi-user authentication, per-user impersonation, or new human Kubernetes
   RBAC mappings.
 - Radar Cloud or any outbound cluster-data tunnel.
-- Secret browsing, Helm mutation, workload mutation, pod exec, port-forward,
-  node operations, or self-upgrade through Radar.
+- Helm mutation, workload mutation, pod exec, port-forward, node operations,
+  or self-upgrade through Radar.
 - Installing metrics-server, Prometheus, VictoriaMetrics, OpenCost, Hubble
   Relay, or another telemetry dependency as part of this change.
 - Granting the ArgoCD account permission to sync, update, delete, invoke
@@ -195,15 +196,20 @@ argocd:
 rbac:
   create: true
   helm: false
-  secrets: false
-  viewRBAC: false
-  viewWebhooks: false
+  secrets: true
+  viewRBAC: true
+  viewWebhooks: true
+  viewAdmissionPolicies: true
+  viewNodeRuntime: false
   podExec: false
   podLogs: true
   portForward: false
   selfUpgrade: false
-  traffic: false
-  metrics: false
+  traffic: true
+  metrics: true
+  additionalCrdGroups:
+    - tailscale.com
+    - generators.external-secrets.io
 
 timeline:
   storage: sqlite
@@ -252,6 +258,23 @@ cannot perform the write operations. If `rbac.helm`, `rbac.podExec`,
 `rbac.portForward`, Secrets, node operations, or additional write rules are
 enabled later, the MCP boundary changes and requires a separate reviewed
 change.
+
+### RBAC Revision (2026-12-11)
+
+The operator widened Radar from the original tight scope to broad read. The
+ServiceAccount now reads Secrets cluster-wide, which is the only way Radar's
+no-auth install can list Helm releases (they are `helm.sh/release.v1`
+Secrets). It also reads RBAC objects, CertificateSigningRequests, admission
+webhooks and policies, the metrics.k8s.io API, and the `tailscale.com` and
+`generators.external-secrets.io` groups that no chart flag covers. Anyone who
+reaches Radar over the tailnet, and every MCP caller, can therefore read every
+Secret value in the cluster. The rendered ClusterRole still has no write verb
+except the pre-existing `create` on `selfsubjectaccessreviews`.
+
+`rbac.viewNodeRuntime` and `rbac.crdGroups.all` stay off. Both grant `get` on
+`nodes/proxy`, which reaches the kubelet API and is not a read-only
+permission. Write capabilities stay off until the operator approves them
+separately.
 
 Pod-log access is intentionally retained. Logs can contain application data
 despite Radar's documented redaction, so Tailscale access to Radar also implies
@@ -561,13 +584,15 @@ review before merge.
 
 Each of these is a separate decision and change:
 
-- Add metrics-server **and** enable Radar `rbac.metrics` in the same reviewed
-  change for live CPU and memory widgets. Either half alone is insufficient.
+- Add metrics-server for live CPU and memory widgets. `rbac.metrics` is already
+  on, so the metrics.k8s.io API is the only missing half. On Talos this also
+  needs kubelet serving certificates that metrics-server can verify, a
+  substrate decision for `../Omni-Scale`.
 - Connect Prometheus or VictoriaMetrics to Radar for PromQL and historical
   metrics. Existing Netdata collection does not create that connection.
 - Add OpenCost for cost views.
 - Add Hubble Relay or another supported source for traffic views.
-- Enable Radar RBAC-object visibility, Secrets, or any write capability.
+- Enable any Radar write capability, or `nodes/proxy` reads.
 - Add OIDC or proxy auth if the user population grows beyond the single
   operator or the Tailscale trust boundary changes.
 

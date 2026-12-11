@@ -39,18 +39,30 @@ spec:
           existingSecretKey: token
           url: http://argocd-ha-helm-server.argocd.svc.cluster.local
           insecureTls: false
+        # Broad cluster-wide read, no write verbs. secrets: true is what lets
+        # Radar list Helm releases (stored as helm.sh/release.v1 Secrets); it
+        # also exposes every Secret's value to anyone who reaches Radar.
+        # helm (write), podExec, portForward and selfUpgrade stay off.
+        # viewNodeRuntime and crdGroups.all stay off: both grant get on
+        # nodes/proxy, which reaches the kubelet API and is not read-only.
         rbac:
           create: true
           helm: false
-          secrets: false
-          viewRBAC: false
-          viewWebhooks: false
+          secrets: true
+          viewRBAC: true
+          viewWebhooks: true
+          viewAdmissionPolicies: true
+          viewNodeRuntime: false
           podExec: false
           podLogs: true
           portForward: false
           selfUpgrade: false
-          traffic: false
-          metrics: false
+          traffic: true
+          metrics: true
+          # Groups live in this cluster that no chart crdGroups flag covers.
+          additionalCrdGroups:
+            - tailscale.com
+            - generators.external-secrets.io
         timeline:
           storage: sqlite
           retention: 168h
