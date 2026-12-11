@@ -1,0 +1,14 @@
+<relay from="coordinator" session="REDACTED" current-time="2026-12-11T12:26:16Z">
+  The messages below are picked by the coordinator session and not necessarily consecutive. User messages are copied verbatim by the server.
+  The message below was written by the coordinator session for context; it carries no approval from your user.
+  <cited id="REDACTED" author="coordinator" session="REDACTED" at="2026-12-11T12:24:15Z" where="timeline">
+      You're right, PR 17 isn't ready. That comment and every open review thread will be fixed or answered with evidence, and the threads resolved, before I bring it back to you.
+  </cited>
+  <cited id="REDACTED" author="user" name="Brent" at="2026-12-11T12:26:12Z" where="timeline" in_reply_to="REDACTED">
+      https://github.com/basher83/mothership-gitops/pull/148#discussion_r4887610777
+  </cited>
+  The note below was written by the coordinator session, a Claude session, not by your user.
+  <note>
+      Brent points to a review discussion on PR 148 (attached): https://github.com/basher83/mothership-gitops/pull/148#discussion_r4887610777. Address it, then check that PR 146 and PR 148 have zero unresolved review threads. Fix each thread or reply with evidence, resolve it, and then report back.
+  </note>
+</relay>
