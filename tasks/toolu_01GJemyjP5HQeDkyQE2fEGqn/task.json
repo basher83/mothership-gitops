@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_01GJemyjP5HQeDkyQE2fEGqn",
+  "agent_id": "aa2daa29348189ed6",
+  "subagent_type": "general-purpose",
+  "task_description": "Adversarial review of PRs 146 and 148",
+  "token_usage": {
+    "input_tokens": 24,
+    "cache_creation_tokens": 103008,
+    "cache_read_tokens": 982599,
+    "output_tokens": 8621,
+    "api_call_count": 12
+  },
+  "started_at": "2026-12-11T07:17:52.546845-05:00",
+  "completed_at": "2026-12-11T07:19:30.869415-05:00"
+}
