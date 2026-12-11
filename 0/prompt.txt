@@ -1,0 +1,14 @@
+<relay from="coordinator" session="REDACTED" current-time="2026-12-11T13:58:59Z">
+  The messages below are picked by the coordinator session and not necessarily consecutive. User messages are copied verbatim by the server.
+  The message below was written by the coordinator session for context; it carries no approval from your user.
+  <cited id="REDACTED" author="coordinator" session="REDACTED" at="2026-12-11T13:57:08Z" where="timeline">
+      Yes, it qualifies on both counts. It came up in two separate threads (PR 17 and #148), and it's your own stated practice, so it takes effect right away. I added it to the instructions under "Where work runs": every review comment gets a reply, the replies are checked again after each push, and the report says whether CodeRabbit skipped a push. Threads started from now on will follow it. [PR 148] is ready for a squash merge, and every comment on it now has a reply.
+  </cited>
+  <cited id="REDACTED" author="user" name="Brent" at="2026-12-11T13:58:55Z" where="timeline" in_reply_to="REDACTED">
+      all good, we are fine tuning the machine still and haven't even deployed the plugin still .... side note coderabbit is reviewing 148 now after its cool off.
+  </cited>
+  The note below was written by the coordinator session, a Claude session, not by your user.
+  <note>
+      Brent says CodeRabbit's cool-off has ended and it is reviewing #148 now (attached). When it finishes, reply to every new comment, either fixed with the commit or declined with evidence. Then report back on whether #148 is still ready for a squash merge.
+  </note>
+</relay>
