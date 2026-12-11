@@ -87,9 +87,7 @@ knowledge itself lives in `docs/`.
 
 ## 6. Enforcement
 
-* These are hard constraints, not suggestions.
 * If a directive here contradicts a doc, this file wins; fix the doc.
-* Work that violates this file is incomplete.
 
 ---
 
