@@ -1,0 +1,65 @@
+{
+  "cli_version": "0.13.7",
+  "checkpoint_id": "01M9JW7STYTC0PPKMQQ7AME804",
+  "session_id": "6d1c1846-f7d2-4bb1-8e33-20ea26c07aa6",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-11T15:41:09.718199Z",
+  "branch": "claude/project-thread-eb7a5x",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "docs/argocd-cli.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "b3ef2a5aefea",
+  "checkpoint_transcript_start": 1947,
+  "transcript_lines_at_start": 1947,
+  "compact_transcript_start": 252,
+  "token_usage": {
+    "input_tokens": 10,
+    "cache_creation_tokens": 6631,
+    "cache_read_tokens": 846554,
+    "output_tokens": 3749,
+    "api_call_count": 5,
+    "subagent_tokens": {
+      "input_tokens": 24,
+      "cache_creation_tokens": 147789,
+      "cache_read_tokens": 618687,
+      "output_tokens": 12929,
+      "api_call_count": 11
+    },
+    "subagent_tokens_complete": true
+  },
+  "session_token_usage": {
+    "input_tokens": 420,
+    "cache_creation_tokens": 567862,
+    "cache_read_tokens": 49861861,
+    "output_tokens": 134386,
+    "api_call_count": 209,
+    "subagent_tokens": {
+      "input_tokens": 92,
+      "cache_creation_tokens": 444012,
+      "cache_read_tokens": 3345589,
+      "output_tokens": 37392,
+      "api_call_count": 45
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 253,
+    "layers": {
+      "betterleaks": 0,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 243,
+      "key_context": 10,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 12
+  }
+}
