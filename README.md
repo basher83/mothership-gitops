@@ -103,14 +103,16 @@ helm install longhorn longhorn/longhorn -n longhorn-system --no-hooks
 #    Use the release name, chart version and values of the argocd-ha-helm
 #    Application, so the step 8 promotion adopts this install instead of
 #    running a second ArgoCD beside it. Step 6 tracks remote main, so read
-#    the inputs from origin/main, not from the working tree.
-git fetch origin main
-git show origin/main:apps/argocd/ha-upgrade.yaml > "${TMPDIR:-/tmp}/argocd-app.yaml"
-yq '.spec.source.helm.valuesObject' "${TMPDIR:-/tmp}/argocd-app.yaml" > "${TMPDIR:-/tmp}/argocd-values.yaml"
-helm repo add argo https://argoproj.github.io/argo-helm
-helm install argocd-ha-helm argo/argo-cd -n argocd --create-namespace \
-  --version "$(yq '.spec.source.targetRevision' "${TMPDIR:-/tmp}/argocd-app.yaml")" \
-  -f "${TMPDIR:-/tmp}/argocd-values.yaml"
+#    the inputs from origin/main, not from the working tree. The commands
+#    are chained so a failed fetch stops before installing from a stale
+#    cached origin/main.
+git fetch origin main \
+  && git show origin/main:apps/argocd/ha-upgrade.yaml > "${TMPDIR:-/tmp}/argocd-app.yaml" \
+  && yq '.spec.source.helm.valuesObject' "${TMPDIR:-/tmp}/argocd-app.yaml" > "${TMPDIR:-/tmp}/argocd-values.yaml" \
+  && helm repo add argo https://argoproj.github.io/argo-helm \
+  && helm install argocd-ha-helm argo/argo-cd -n argocd --create-namespace \
+    --version "$(yq '.spec.source.targetRevision' "${TMPDIR:-/tmp}/argocd-app.yaml")" \
+    -f "${TMPDIR:-/tmp}/argocd-values.yaml"
 
 # 6. Bootstrap app-of-apps
 kubectl apply -f https://raw.githubusercontent.com/basher83/mothership-gitops/main/bootstrap/bootstrap.yaml
