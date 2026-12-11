@@ -1,0 +1,52 @@
+<relay from="coordinator" session="REDACTED" current-time="2026-12-11T14:56:02Z">
+  The messages below are picked by the coordinator session and not necessarily consecutive. User messages are copied verbatim by the server.
+  The message below was written by the coordinator session for context; it carries no approval from your user.
+  <cited id="REDACTED" author="coordinator" session="REDACTED" at="2026-12-11T14:18:23Z" where="timeline">
+      Andromeda-Array it is. I've saved it. Once you create the repo, add it to the project, and I'll draft the first contract from what Major Review and the plugin evals actually emit.
+      
+      Separately, [PR 148] is ready for a squash merge. Each new CodeRabbit comment is fixed and was tested in bash and zsh. CodeRabbit was rate-limited on the last two pushes, so an independent review covered those and found nothing blocking.
+  </cited>
+  <cited id="REDACTED" author="user" name="Brent" at="2026-12-11T14:55:57Z" where="timeline" in_reply_to="REDACTED">
+      verify all unchecked boxes on https://github.com/basher83/mothership-gitops/issues/94#issue-6256400000 and https://github.com/basher83/mothership-gitops/issues/94#issuecomment-7532997617
+  </cited>
+  The note below was written by the coordinator session, a Claude session, not by your user.
+  <note>
+      New ask from Brent (attached): verify every unchecked box in the mothership-gitops #94 issue body and in comment 7532997617. Check each one against the live cluster and main, read-only. Tick the boxes that are verifiably done and cite the evidence for each. For any box that isn't done, give its current state and what's needed. Don't run the promotion, delete PVCs or delete release Secrets, since those still need his OK. Post the results on #94, then report back.
+  </note>
+</relay>
+
+---
+
+<project_claude_message session="REDACTED" thread_id="REDACTED">
+<relay from="coordinator" session="REDACTED" current-time="2026-12-11T14:57:27Z">
+  The note below was written by the coordinator session, a Claude session, not by your user.
+  <note>
+      Go ahead with the two read-only write-ups: the upstream v3 upgrade notes plus the chart 8–10 changelog review, and a rollback plan. They're reversible and they unblock the promotion. Post both on #94 and tick their boxes with evidence, then report back.
+  </note>
+</relay>
+</project_claude_message>
+
+---
+
+<relay from="coordinator" session="REDACTED" current-time="2026-12-11T15:13:34Z">
+  The messages below are picked by the coordinator session and not necessarily consecutive. User messages are copied verbatim by the server.
+  The message below was written by the coordinator session for context; it carries no approval from your user.
+  <cited id="REDACTED" author="coordinator" session="REDACTED" at="2026-12-11T15:10:26Z" where="timeline">
+      Thanks. Andromeda-Array is now in the project and set up as its own folder on the Mac. The seeding work already running stays in the lab folder and works inside the Andromeda-Array checkout, so it doesn't need restarting. Future threads will open straight in the repo folder.
+  </cited>
+  <cited id="REDACTED" author="user" name="Brent" at="2026-12-11T15:13:26Z" where="timeline" in_reply_to="REDACTED">
+      alright lets knock out https://github.com/basher83/mothership-gitops/issues/94 then and finish up this work. looks like all our prep is locked in
+  </cited>
+  The note below was written by the coordinator session, a Claude session, not by your user.
+  <note>
+      Brent gave the go to execute #94 (attached). Run the promotion window from your runbook and rollback plan, in order:
+      1. Back up the namespace.
+      2. Run `argocd --core app diff`, then `sync argocd-ha-helm --prune`.
+      3. Run the post-promotion checks: confirm the 20 redis-ha objects are really gone, sync each app once without prune, check the homarr rollout and Radar health.
+      4. Update the docs.
+      
+      Stop and report at the first unexpected result. Use the rollback plan only if needed, and say so if you do.
+      
+      Keep the redis PVCs, as your rollback plan says, until v3 is stable. Before deleting the stale release Secret or changing the child's auto-sync, bring the final state to Brent. He'll confirm those last items. Post evidence on #94 and tick each box with it.
+  </note>
+</relay>
