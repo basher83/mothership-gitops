@@ -99,15 +99,16 @@ kubectl label namespace netdata pod-security.kubernetes.io/enforce=privileged
 helm repo add longhorn https://charts.longhorn.io
 helm install longhorn longhorn/longhorn -n longhorn-system --no-hooks
 
-# 5. Install ArgoCD via Helm, from a clone of this repo
+# 5. Install ArgoCD via Helm, from inside any git checkout
 #    Use the release name, chart version and values of the argocd-ha-helm
 #    Application, so the step 8 promotion adopts this install instead of
-#    running a second ArgoCD beside it. Step 6 tracks remote main, so read
-#    the inputs from origin/main, not from the working tree. The commands
-#    are chained so a failed fetch stops before installing from a stale
-#    cached origin/main.
-git fetch origin main \
-  && git show origin/main:apps/argocd/ha-upgrade.yaml > "${TMPDIR:-/tmp}/argocd-app.yaml" \
+#    running a second ArgoCD beside it. Step 6's root Application tracks
+#    main of the repo URL below, so fetch that URL directly and read the
+#    fetched commit (FETCH_HEAD): not the working tree, not a remote that
+#    may be a fork, not a cached origin/main. The chain stops on any
+#    failure, so a failed fetch never installs.
+git fetch https://github.com/basher83/mothership-gitops.git main \
+  && git show FETCH_HEAD:apps/argocd/ha-upgrade.yaml > "${TMPDIR:-/tmp}/argocd-app.yaml" \
   && yq '.spec.source.helm.valuesObject' "${TMPDIR:-/tmp}/argocd-app.yaml" > "${TMPDIR:-/tmp}/argocd-values.yaml" \
   && helm repo add argo https://argoproj.github.io/argo-helm \
   && helm install argocd-ha-helm argo/argo-cd -n argocd --create-namespace \
