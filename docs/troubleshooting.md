@@ -137,17 +137,12 @@ collecting the same class of telemetry does not automatically connect it to
 Radar. Treat unavailable usage as unknown, not zero; Radar documents this
 separation in its [Capacity guide](https://radarhq.io/docs/features/capacity).
 
-This repository currently sets `rbac.metrics: false` for Radar. The
-2026-08-16 runtime check also found no `metrics.k8s.io` APIService and no
-connected Prometheus service. Installing metrics-server alone would therefore
-remain insufficient because Radar's ServiceAccount would still receive `403`
-responses.
-
-Enabling live CPU and memory widgets is a separate reviewed change that must do
-both of the following:
-
-1. Install and validate metrics-server so `metrics.k8s.io` is available.
-2. Set Radar `rbac.metrics: true` so its ServiceAccount can read that API.
+Radar sets `rbac.metrics: true` (since 2026-12-11), so its ServiceAccount can
+already read `metrics.k8s.io`. A 2026-12-11 check still found no
+`metrics.k8s.io` APIService and no Prometheus or VictoriaMetrics workload, so
+live CPU and memory widgets stay empty until metrics-server is installed and
+validated. On Talos that also needs kubelet serving certificates metrics-server
+can verify, which is a substrate change in `../Omni-Scale`.
 
 Configure Radar's Prometheus integration separately when PromQL or historical
 metrics are wanted. Validate the Metrics API before diagnosing Radar itself:

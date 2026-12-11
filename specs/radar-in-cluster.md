@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Status | Implemented and runtime-validated, including ArgoCD deep diff and cross-restart SQLite retention |
+| Status | Implemented and runtime-validated, including ArgoCD deep diff and cross-restart SQLite retention. The 2026-12-11 RBAC Revision supersedes the original Secret-read exclusions; its runtime evidence is in issue #151 |
 | Created | 2026-08-16 |
 | Scope | Single-cluster, single-operator Radar OSS deployment on `talos-prod-01` |
 
@@ -269,7 +269,9 @@ webhooks and policies, the metrics.k8s.io API, and the `tailscale.com` and
 `generators.external-secrets.io` groups that no chart flag covers. Anyone who
 reaches Radar over the tailnet, and every MCP caller, can therefore read every
 Secret value in the cluster. The rendered ClusterRole still has no write verb
-except the pre-existing `create` on `selfsubjectaccessreviews`.
+except the pre-existing `create` on `selfsubjectaccessreviews`. The Secrets
+flag also renders read on VictoriaMetrics, MetalLB BGPPeer and kagent kinds
+that can hold inline credentials; none of those groups exist on this cluster.
 
 `rbac.viewNodeRuntime` and `rbac.crdGroups.all` stay off. Both grant `get` on
 `nodes/proxy`, which reaches the kubelet API and is not a read-only
@@ -430,6 +432,7 @@ Before publication:
   `/data` volume, and the chart's restricted container security context.
 - The rendered ClusterRole has no Secret read, wildcard writes, pod exec,
   port-forward, or node mutation permissions; pod-log reads are present.
+  (Superseded 2026-12-11: Secret read is now granted; see RBAC Revision.)
 - The local NetworkPolicy selects the rendered Radar pod labels and only the
   observed stable Tailscale ingress proxy labels.
 - The ArgoCD chart renders `accounts.radar: apiKey` and only the selected
@@ -456,7 +459,8 @@ After ArgoCD reconciliation:
    the Tailscale ingress proxy can.
 6. ServiceAccount authorization checks prove `get pods/log` is allowed and
    `get secrets`, `create deployments`, `patch deployments`, pod exec, and
-   port-forward are denied.
+   port-forward are denied. (Superseded 2026-12-11: `get secrets` is now
+   allowed; see RBAC Revision.)
 7. Missing metrics, cost, rightsizing, and traffic integrations degrade
    honestly without making the core UI or MCP server unhealthy.
 8. After the first normal chart rollout or pod replacement, timeline events
