@@ -125,6 +125,14 @@ argocd app diff argocd-ha-helm
 argocd app sync argocd-ha-helm --prune
 ```
 
+After a promotion that moves ArgoCD across a major version, sync every
+Application once without `--prune`. ArgoCD v3 tracks resources with the
+`argocd.argoproj.io/tracking-id` annotation instead of the
+`argocd.argoproj.io/instance` label, and writes the annotation only when it
+syncs. Until then, the first sync that deletes a resource can miss it and leave
+it orphaned. Skip `anthropic-oauth-proxy`: syncing it promotes another repo's
+`main`.
+
 ## Version Skew
 
 Homebrew tracks the latest `argocd` release, while the server version follows
@@ -133,7 +141,12 @@ major version. `argocd version` reports both when a server session is
 available. Skew matters most in core mode, where the client reads server-side
 ConfigMaps and CRDs directly.
 
-As of 2026-11-07 the Homebrew client is v3.6.1 and the live server is v2.14.11
-(chart `7.9.1`). Git pins `argo-cd` chart `10.14.0`, so the next `argocd-ha-helm`
-promotion is a major ArgoCD v2 → v3 upgrade, not a routine sync. Review the
-upstream upgrade notes before running it.
+As of 2026-12-11 the Homebrew client and the live server are both v3.6.6
+(chart `10.20.9`). The v2.14 → v3.6 promotion ran that day (#94). Before a
+promotion that crosses a major version, review the upstream upgrade notes for
+every minor version in between.
+
+Since v3, ArgoCD no longer stores per-resource health in the Application's
+`.status.resources`; `.status.resourceHealthSource` is `appTree`. Read
+resource health with `argocd app get` (its HEALTH column), not from the
+Application object.
