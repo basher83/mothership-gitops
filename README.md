@@ -99,7 +99,7 @@ kubectl label namespace netdata pod-security.kubernetes.io/enforce=privileged
 helm repo add longhorn https://charts.longhorn.io
 helm install longhorn longhorn/longhorn -n longhorn-system --no-hooks
 
-# 5. Install ArgoCD via Helm, from the root of a clone of this repo
+# 5. Install ArgoCD via Helm, from a clone of this repo
 #    Use the release name, chart version and values of the argocd-ha-helm
 #    Application, so the step 8 promotion adopts this install instead of
 #    running a second ArgoCD beside it. Step 6 tracks remote main, so read
@@ -119,13 +119,19 @@ kubectl apply -f https://raw.githubusercontent.com/basher83/mothership-gitops/ma
 watch kubectl get applications -n argocd
 
 # 8. After all apps healthy, promote ArgoCD's self-managed install
-#    (argocd-ha auto-syncs; argocd-ha-helm is the manual gate)
-#    Read the diff before syncing (docs/argocd-cli.md). Changes beyond Argo
-#    CD's own tracking metadata mean main changed the chart inputs after
-#    step 5, or the install drifted.
-argocd app diff argocd-ha-helm
-kubectl patch application argocd-ha-helm -n argocd --type merge \
-  -p '{"operation":{"sync":{}}}'
+#    (argocd-ha auto-syncs; argocd-ha-helm is the manual gate).
+#    --core uses the current kubectl context, so no server login is needed
+#    on a rebuilt cluster; it reads Applications from the context namespace.
+kubectl config set-context --current --namespace=argocd
+#    Run the diff on its own and read it before syncing: everything it
+#    shows will be applied. It exits 1 when changes exist, so a pasted block
+#    would stop here or sync unread.
+argocd --core app diff argocd-ha-helm
+#    Then sync. --prune removes resources the chart no longer renders.
+#    Argo CD now owns the install, but the Helm release record from step 5
+#    stays: never run `helm uninstall argocd-ha-helm`, which would delete
+#    the live Argo CD.
+argocd --core app sync argocd-ha-helm --prune
 ```
 
 ## Recovery
