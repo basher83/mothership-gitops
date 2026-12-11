@@ -99,11 +99,12 @@ kubectl label namespace netdata pod-security.kubernetes.io/enforce=privileged
 helm repo add longhorn https://charts.longhorn.io
 helm install longhorn longhorn/longhorn -n longhorn-system --no-hooks
 
-# 5. Install ArgoCD via Helm, from the root of a clone of main (step 6
-#    applies bootstrap.yaml from main, so the versions must match)
+# 5. Install ArgoCD via Helm, from the root of a clone of this repo
 #    Use the release name, chart version and values of the argocd-ha-helm
 #    Application, so the step 8 promotion adopts this install instead of
-#    running a second ArgoCD beside it.
+#    running a second ArgoCD beside it. Step 6 tracks remote main, so read
+#    the inputs from the current remote main, not a local branch.
+git fetch origin main && git checkout --detach origin/main
 helm repo add argo https://argoproj.github.io/argo-helm
 yq '.spec.source.helm.valuesObject' apps/argocd/ha-upgrade.yaml > "${TMPDIR:-/tmp}/argocd-values.yaml"
 helm install argocd-ha-helm argo/argo-cd -n argocd --create-namespace \
@@ -118,6 +119,10 @@ watch kubectl get applications -n argocd
 
 # 8. After all apps healthy, promote ArgoCD's self-managed install
 #    (argocd-ha auto-syncs; argocd-ha-helm is the manual gate)
+#    Read the diff before syncing (docs/argocd-cli.md). Changes beyond Argo
+#    CD's own tracking metadata mean main changed the chart inputs after
+#    step 5, or the install drifted.
+argocd app diff argocd-ha-helm
 kubectl patch application argocd-ha-helm -n argocd --type merge \
   -p '{"operation":{"sync":{}}}'
 ```
