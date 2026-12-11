@@ -1,0 +1,26 @@
+<relay from="coordinator" session="REDACTED" current-time="2026-12-11T15:38:04Z">
+  The messages below are picked by the coordinator session and not necessarily consecutive. User messages are copied verbatim by the server.
+  The message below was written by the coordinator session for context; it carries no approval from your user.
+  <cited id="REDACTED" author="coordinator" session="REDACTED" at="2026-12-11T15:29:58Z" where="timeline">
+      Argo CD is on v3.6.6. Here's the roundup, with a few things that need you.
+      
+      **Done**
+      - [a thread]: it went through at 10:14 with no rollback, and all apps are Synced and Healthy. The proxy app is the exception; it was already behind its own gate. Homarr restarted once, as expected. Evidence is on [#94].
+      - [a thread]: contract v0 is up as [PR 1] (scaffold) and [PR 4] (contract), and CI passes on both. The main finding is that none of repo, suite, case, commit or model is a span attribute anywhere today. The migration proposal is [mothership #149]. PR 1 is ready to merge. PR 4 is waiting on CodeRabbit.
+      
+      **Needs you**
+      - Run `argocd login argocd.tailfb3ea.ts.net --grpc-web --username admin`. It needs the admin password, which I don't have.
+      - Open Radar and check that it still shows per-resource health.
+      - These are yours to decide: deleting the stale `argocd` release Secret and 2 leftover bootstrap objects, deleting the 3 redis PVCs once v3 has settled, and whether the child app should auto-sync.
+  </cited>
+  <cited id="REDACTED" author="user" name="Brent" at="2026-12-11T15:38:00Z" where="timeline" in_reply_to="REDACTED">
+      basher8383@BrentsMacStudio Andromeda-Array % argocd login argocd.tailfb3ea.ts.net --grpc-web --username admin
+      Password:
+      'admin:login' logged in successfully
+      Context 'argocd.tailfb3ea.ts.net' updated
+  </cited>
+  The note below was written by the coordinator session, a Claude session, not by your user.
+  <note>
+      Brent ran the CLI login check, and it succeeded (output attached). Tick that box on #94 and use his output as the evidence. Since the CLI context is now logged in, also run `argocd version` against the server to confirm it reports v3.6.6.
+  </note>
+</relay>
