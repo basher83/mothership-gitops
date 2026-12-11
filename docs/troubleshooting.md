@@ -22,8 +22,10 @@ Fix: `apps/argocd/ha-upgrade.yaml` sets `redis-ha.enabled: false`, so the
 chart runs a single in-memory Redis Deployment with no PVC and no
 anti-affinity. Redis is a disposable cache for ArgoCD. The fix reached the
 cluster with the 2026-12-11 `argocd-ha-helm` promotion (#94), which pruned the
-redis-ha StatefulSet. Only a rollback to chart `7.9.1` brings this failure
-mode back.
+redis-ha StatefulSet. The failure mode returns if redis-ha runs again with
+required anti-affinity on Longhorn RWO volumes across only three schedulable
+workers, whether through a rollback to chart `7.9.1` or by re-enabling
+`redis-ha` on any chart version.
 
 ## Application Stuck Progressing
 

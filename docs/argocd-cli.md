@@ -126,12 +126,25 @@ argocd app sync argocd-ha-helm --prune
 ```
 
 After a promotion that moves ArgoCD across a major version, sync every
-Application once without `--prune`. ArgoCD v3 tracks resources with the
+Application once without `--prune`, and hold back merges that remove resources
+until those syncs finish. ArgoCD v3 tracks resources with the
 `argocd.argoproj.io/tracking-id` annotation instead of the
 `argocd.argoproj.io/instance` label, and writes the annotation only when it
-syncs. Until then, the first sync that deletes a resource can miss it and leave
-it orphaned. Skip `anthropic-oauth-proxy`: syncing it promotes another repo's
-`main`.
+syncs. A resource that leaves Git before its Application's first v3 sync is
+never annotated, so ArgoCD can miss it and leave it orphaned; skipping
+`--prune` does not help.
+
+`anthropic-oauth-proxy` needs care: a plain sync promotes another repo's
+`main`. Sync it at the revision it already runs instead, which writes the
+annotations without promoting anything. Confirm first that the diff at that
+revision is empty (`argocd app diff` exits 0):
+
+```bash
+rev=$(kubectl -n argocd get application anthropic-oauth-proxy \
+  -o jsonpath='{.status.operationState.syncResult.revision}')
+argocd app diff anthropic-oauth-proxy --revision "$rev"
+argocd app sync anthropic-oauth-proxy --revision "$rev"
+```
 
 ## Version Skew
 
