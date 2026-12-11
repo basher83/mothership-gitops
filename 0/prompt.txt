@@ -1,0 +1,9 @@
+/doctor prompt-audit
+
+---
+
+F1 and F10 agree thats a clean pr for the repo. any other in repo ones i overlooked for a pr?
+
+---
+
+oh i'm having you do the pr lol. go ahead and run those checks
