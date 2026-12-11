@@ -107,10 +107,10 @@ helm install longhorn longhorn/longhorn -n longhorn-system --no-hooks
 #    fetched commit (FETCH_HEAD): not the working tree, not a remote that
 #    may be a fork, not a cached origin/main. The chain stops on any
 #    failure, so a failed fetch never installs.
-git fetch https://github.com/basher83/mothership-gitops.git main \
+git fetch https://github.com/basher83/mothership-gitops.git refs/heads/main \
   && git show FETCH_HEAD:apps/argocd/ha-upgrade.yaml > "${TMPDIR:-/tmp}/argocd-app.yaml" \
   && yq '.spec.source.helm.valuesObject' "${TMPDIR:-/tmp}/argocd-app.yaml" > "${TMPDIR:-/tmp}/argocd-values.yaml" \
-  && helm repo add argo https://argoproj.github.io/argo-helm \
+  && helm repo add --force-update argo https://argoproj.github.io/argo-helm \
   && helm install argocd-ha-helm argo/argo-cd -n argocd --create-namespace \
     --version "$(yq '.spec.source.targetRevision' "${TMPDIR:-/tmp}/argocd-app.yaml")" \
     -f "${TMPDIR:-/tmp}/argocd-values.yaml"
