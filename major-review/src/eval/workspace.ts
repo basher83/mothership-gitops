@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { REPO_ROOT } from "../paths.ts";
+import { REPO, REPO_ROOT } from "../paths.ts";
 import { chartMetadata } from "../reviewer/collect.ts";
 import type { ReviewContext } from "../reviewer/context.ts";
 import { type Case, fixturePath } from "./cases.ts";
@@ -80,7 +80,7 @@ export function buildWorkspace(c: Case): Workspace {
     return {
       dir,
       context: {
-        repository: "basher83/mothership-gitops",
+        repository: REPO,
         pr: { number: c.prNumber, title: c.title, body: readFileSync(fixturePath(c, "pr-body.md"), "utf8") },
         baseSha: `eval-base-${c.id}`,
         headSha: `eval-head-${c.id}`,
