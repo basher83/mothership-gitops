@@ -38,6 +38,7 @@
       "matchPackageNames": ["ghcr.io/homarr-labs/charts/homarr", "netdata", "tailscale-operator"],
       "matchUpdateTypes": ["minor"],
       "groupName": "ArgoCD Charts (Minor, automerge)",
+      "schedule": ["at any time"],
       "automerge": true
     },
     {
