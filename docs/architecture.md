@@ -69,7 +69,8 @@ group sets `schedule: ["at any time"]` to override the Monday window it would
 otherwise inherit from the review group's rule. With `prCreation: not-pending`
 from the shared preset, a branch made inside the window could miss it before
 its checks passed, then sit for a week with no PR while holding one of the
-three Renovate branch slots and rate-limiting every other update.
+three Renovate branch slots. With the other slots taken, every other
+non-security update is rate-limited.
 
 Major Review replaces the Dependency Dashboard checkbox for majors of the
 other charts. Renovate opens the PR with the `major-review` label, and the
