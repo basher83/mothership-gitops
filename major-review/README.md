@@ -126,7 +126,9 @@ workflow does not load the plugin; tracing is an eval concern.
 
 All sessions trace to one Phoenix project, `major-review-eval`. Runs are told
 apart by a session annotation named `major_review_eval`, whose label is the
-case and whose metadata holds the run stamp and the outcome. The harness's
+case and whose metadata holds the run stamp, the outcome, the repository and
+commit the run was built from, and for reviews the reviewer model. Runs before
+that change carry only the stamp and the outcome. The harness's
 `OTEL_RESOURCE_ATTRIBUTES` tagging was tried first and does not reach the
 spans its transcript renderer emits.
 
