@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parse } from "yaml";
-import { REPO, REPO_ROOT } from "../paths.ts";
+import { HEAD_COMMIT, REPO, REPO_ROOT } from "../paths.ts";
 import { chartMetadata } from "../reviewer/collect.ts";
 import type { ReviewContext } from "../reviewer/context.ts";
 import { type Case, fixturePath } from "./cases.ts";
@@ -59,7 +59,7 @@ export function revisionDiff(file: string, base: string, head: string): string {
 export function buildWorkspace(c: Case): Workspace {
   const dir = mkdtempSync(join(tmpdir(), `major-review-${c.id}-`));
   try {
-    const archive = execFileSync("git", ["-C", REPO_ROOT, "archive", "HEAD"], { maxBuffer: 1 << 28 });
+    const archive = execFileSync("git", ["-C", REPO_ROOT, "archive", HEAD_COMMIT], { maxBuffer: 1 << 28 });
     execFileSync("tar", ["-x", "-C", dir], { input: archive });
     rmSync(join(dir, "major-review"), { recursive: true, force: true });
 
