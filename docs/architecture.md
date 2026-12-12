@@ -121,8 +121,10 @@ See `tailscale-networking.md` for ingress and egress patterns.
 
 Radar is a deliberate single-operator exception to application-level ingress
 authentication. Its UI and MCP endpoint share the `radar` Tailscale hostname
-and the chart ServiceAccount: pod logs and cluster resource reads are enabled,
-while Secrets, Helm writes, pod exec, port-forward, and node mutations are not.
+and the chart ServiceAccount: broad cluster-wide read is enabled, including
+Secrets (needed for Radar's Helm release view), RBAC objects, and pod logs,
+while Helm writes, pod exec, port-forward, `nodes/proxy`, and node mutations
+are not. Tailnet access to Radar therefore implies read access to every Secret.
 A NetworkPolicy admits the ClusterIP only from the operator-created Radar
 Ingress proxy, preventing ordinary pods from bypassing Tailscale. The selected
 chart, storage, access, upgrade, and validation contract is recorded in
