@@ -3,6 +3,7 @@ import { addSessionAnnotation, getSession } from "@arizeai/phoenix-client/sessio
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { HEAD_COMMIT, REPO } from "../paths.ts";
 
 const HARNESS_CONFIG = join(homedir(), ".arize/harness/config.json");
 
@@ -37,7 +38,7 @@ export function phoenixClient(): { client: PhoenixClient; endpoint: string } {
 export async function tagSession(
   client: PhoenixClient,
   sessionId: string,
-  tag: { kind: "review" | "hooks-probe"; run: string; subject: string; verdict?: string },
+  tag: { kind: "review" | "hooks-probe"; run: string; subject: string; verdict?: string; model?: string },
 ): Promise<string | undefined> {
   try {
     await addSessionAnnotation({
@@ -49,7 +50,14 @@ export async function tagSession(
         label: tag.subject,
         annotatorKind: "CODE",
         identifier: tag.run,
-        metadata: { kind: tag.kind, run: tag.run, ...(tag.verdict ? { verdict: tag.verdict } : {}) },
+        metadata: {
+          kind: tag.kind,
+          run: tag.run,
+          repo: REPO,
+          commit: HEAD_COMMIT,
+          ...(tag.model ? { model: tag.model } : {}),
+          ...(tag.verdict ? { verdict: tag.verdict } : {}),
+        },
       },
     });
     return undefined;

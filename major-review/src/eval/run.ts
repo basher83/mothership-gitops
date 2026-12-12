@@ -102,7 +102,7 @@ const task = async (example: { input: Record<string, unknown> }) => {
   };
   attempts.push(attempt);
   if (run.sessionId && !tracing.dryRun) {
-    const failed = await tagSession(client, run.sessionId, { kind: "review", run: stamp, subject: c.id, verdict: run.decision.outcome });
+    const failed = await tagSession(client, run.sessionId, { kind: "review", run: stamp, subject: c.id, verdict: run.decision.outcome, model: run.model || undefined });
     if (failed) tagFailures.push(`${attemptId} ${run.sessionId}: ${failed}`);
   }
   console.log(`[${attemptId}] ${run.decision.outcome} ${run.durationSeconds}s $${run.costUsd.toFixed(2)} ${run.decidedByHarness ? "(harness, no model call)" : `session=${run.sessionId}`}`);
