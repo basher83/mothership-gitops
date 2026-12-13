@@ -1,14 +1,16 @@
 ---
 type: operations-guide
-title: Longhorn persistence, backup tiers, and restore safety
+title: Longhorn durability, backup enrollment, and upgrades
 description: How PVCs use Longhorn storage and scheduled MinIO backups over Tailscale, with safeguards for deletion, upgrades, snapshots, and cluster rebuilds. Explains backup tier wiring and the limits of declarative configuration as recovery evidence.
 tags: [storage, longhorn, backups, recovery, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T16:43:56.715Z
+    at: 2026-12-13T23:26:26.653Z
 sources:
   - id: openwiki-source-2840a0ee7f2cb10fc28a2016
     resource: repo://.github/major-review.md
+  - id: openwiki-source-67ed8df8bbceccf748639b1f
+    resource: repo://apps/argocd/ha-upgrade.yaml
   - id: openwiki-source-e99714b8d7455d6ca787a7a0
     resource: repo://apps/external-secrets/clustersecretstore.yaml
   - id: openwiki-source-fe1284d994b28082f8ac7238
@@ -21,6 +23,8 @@ sources:
     resource: repo://apps/longhorn/recurringjobs.yaml
   - id: openwiki-source-0e8d661c9fdd6bf2f78501e0
     resource: repo://apps/longhorn/storageclasses.yaml
+  - id: openwiki-source-d79ebd0d118d70abd0f9ffe5
+    resource: repo://apps/phoenix/application.yaml
   - id: openwiki-source-2c27f199195c739deb177b51
     resource: repo://apps/radar/application.yaml
   - id: openwiki-source-8223aa7ee93a67a7e22499e2
@@ -39,16 +43,16 @@ sources:
     resource: repo://minio-config/longhorn-backups-policy.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
 ---
 
-# Longhorn persistence, backup tiers, and restore safety
+# Longhorn durability, backup enrollment, and upgrades
 
 Longhorn is the persistence substrate; MinIO on TrueNAS is the separate S3 backup destination. Replicas, local snapshots, and off-volume backups solve different problems. A healthy ArgoCD Application or a declared backup schedule is not evidence that a usable recovery point exists.
 
 ## Ownership and persistence path
 
-The parent `longhorn` Application in [apps/root.yaml](../../apps/root.yaml) reconciles `apps/longhorn` at wave 5. It owns local configuration and the nested `longhorn-helm` Application. The nested Application installs chart **1.12.1** in `longhorn-system`, with self-healing enabled and the pre-upgrade checker Job disabled.
+The parent `longhorn` Application in [apps/root.yaml](../../apps/root.yaml) reconciles `apps/longhorn` at wave 5. It owns local configuration and the nested `longhorn-helm` Application. The nested Application installs chart **1.13.0** in `longhorn-system`, with self-healing enabled and the pre-upgrade checker Job disabled.
 
 [Helm settings](../../apps/longhorn/application.yaml) configure two replicas, `/var/lib/longhorn` as the data path, a 10% minimum available storage setting, and default disk creation on labeled nodes. The chart creates the default `longhorn` StorageClass with two replicas. These are desired settings, not proof that two healthy replicas are currently available.
 
@@ -58,15 +62,18 @@ flowchart TD
   SC --> CSI["driver.longhorn.io provisions Longhorn volume"]
   CSI --> Volume["Longhorn volume and replica scheduling"]
   Volume --> Disk["Replica data at /var/lib/longhorn"]
-  SC -. "new-volume recurringJobSelector" .-> Selection["Volume recurring-job membership"]
-  Labels["Labels on existing Longhorn volume"] --> Selection
-  Selection --> Jobs["RecurringJobs: backup tasks"]
+  SC -. "tiered classes only: isGroup true" .-> Selection["Volume labels: short tier or backup-tier group"]
+  Labels["Manual labels on existing Longhorn volume"] --> Selection
+  Selection --> Jobs["One backup job per tier and run"]
   Volume --> Jobs
-  Secrets["Infisical via ESO: S3 credentials and endpoint"] --> Jobs
+  Infisical["Infisical prod /longhorn"] --> ESO["ExternalSecret via infisical-longhorn"]
+  ESO --> Secret["longhorn-backup-credentials: S3 keys and AWS_ENDPOINTS"]
+  Secret -. "credentials and endpoint" .-> Jobs
   Jobs --> Egress["minio-truenas Tailscale egress Service"]
-  Egress --> Minio["TrueNAS MinIO: longhorn-backups bucket"]
+  Egress --> Tailnet["truenas-scale.tailfb3ea.ts.net:9000"]
+  Tailnet --> Minio["TrueNAS MinIO: longhorn-backups bucket"]
 ```
-*Persistence and intended backup flow; the tier selector mismatch below must be checked before relying on automatic scheduling.*
+*Data and credential paths for enrolled volumes: either group alias selects the same tier job over tailnet MinIO connectivity. Verify volume labels and advancing `status.lastBackupAt`; the default `longhorn` class does not enroll backups.*
 
 The [tiered StorageClasses](../../apps/longhorn/storageclasses.yaml) all use `driver.longhorn.io`, two replicas, `ext4`, `staleReplicaTimeout: "2880"`, immediate binding, and volume expansion. Their `fromBackup` value is empty: ordinary provisioning is not a restore request.
 
@@ -76,11 +83,11 @@ For workload context, see [Workload services](../architecture/workload-services.
 
 [RecurringJobs](../../apps/longhorn/recurringjobs.yaml) define the following backup tasks, each with `concurrency: 1`:
 
-| Tier / actual job group | Job name | Cron | Retain count | Nominal history at successful cadence |
+| Group aliases for the same tier | Job name | Cron | Retain count | Nominal history at successful cadence |
 |---|---|---|---|---|
-| `critical` | `backup-critical` | `0 */4 * * *` | 42 | 7 days |
-| `important` | `backup-important` | `0 2 * * *` | 14 | 14 days |
-| `standard` | `backup-standard` | `0 3 * * 0` | 4 | 4 weeks |
+| `critical`, `backup-critical` | `backup-critical` | `0 */4 * * *` | 42 | 7 days |
+| `important`, `backup-important` | `backup-important` | `0 2 * * *` | 14 | 14 days |
+| `standard`, `backup-standard` | `backup-standard` | `0 3 * * 0` | 4 | 4 weeks |
 
 Retention is a **count**, not a guaranteed recovery window. Missed jobs, failed transfers, or an unselected volume invalidate the nominal history. The manifest does not declare a timezone; do not interpret these times as a documented operator-local timezone.
 
@@ -93,13 +100,15 @@ spec:
   storageClassName: longhorn-critical
 ```
 
-**Important wiring discrepancy:** the committed classes use selectors such as:
+The committed classes use group selectors such as:
 
 ```yaml
 recurringJobSelector: '[{"name":"backup-critical","isGroup":true}]'
 ```
 
-But `backup-critical` is the **job name**, while the job's `groups` entry is **`critical`**. The same discrepancy exists for important and standard. Because `isGroup: true` requests a group, the class configuration does not name the declared tier group. The [backup guide](../../docs/backup-storage.md) describes automatic assignment, but the manifests do not establish that it works as intended. Inspect actual volume membership and successful backups, and reconcile the selector/group names in a reviewed change before trusting new-volume automatic coverage.
+With `isGroup: true`, `backup-critical` names a **group**, even though it also happens to be the job name. Each RecurringJob now declares both the short `<tier>` group used by manual labels and the `backup-<tier>` group used by StorageClasses. Both select the same schedule; a volume matching both forms is backed up once per run and needs no duplicate job.
+
+Keep both aliases: existing volumes carry both forms. StorageClass parameters are immutable, so resolve selector compatibility on the RecurringJob side, not by deleting and recreating classes. See the [enrollment explanation](../../docs/backup-storage.md#storageclasses-for-new-volumes).
 
 The default **`longhorn` class has no automatic backup tier**. Merely using Longhorn is not enrollment in recurring backups.
 
@@ -121,10 +130,24 @@ The [rebuild mapping](../../docs/backup-storage.md) calls for:
 | Namespace | PVC | Tier to reapply |
 |---|---|---|
 | `homarr` | `homarr-database` | `critical` |
-| `argocd` | `data-argocd-ha-helm-redis-ha-server-0`, `-1`, `-2` | `important` |
 | `netdata` | `netdata-parent-database`, `netdata-parent-alarms`, `netdata-k8s-state-varlib` | `standard` |
 
-This is an operational assignment list, not evidence of current labels. Re-resolve PVC volume names after a rebuild; do not assume old volume identities or labels survived. Phoenix's `phoenix/phoenix-helm-data-pvc` is documented as having no backup tier. Radar requests `longhorn-standard`, so its intended coverage also depends on resolving the selector discrepancy.
+This is an operational assignment list, not evidence of current labels. Re-resolve PVC volume names after a rebuild; do not assume old volume identities or labels survived. The former ArgoCD Redis HA PVCs are no longer in this mapping: [ArgoCD now disables Redis HA](../../apps/argocd/ha-upgrade.yaml) and uses a disposable in-memory Redis Deployment without a PVC. The [drain incident](../../docs/troubleshooting.md#argocd-redis-ha-replica-pending-or-drain-blocked) explains why; do not reintroduce the old three-volume assignment as a rebuild prerequisite.
+
+Keep application coverage distinct:
+
+- **Phoenix** uses the default `longhorn` class; `phoenix/phoenix-helm-data-pvc` has no scheduled backup tier. Manual migration snapshots and recorded one-off backups do not enroll it in recurring backups.
+- **Radar** requests `longhorn-standard`. Its `backup-standard` group is accepted by the standard RecurringJob alongside `standard`, giving intended weekly enrollment without changing the class.
+
+Verify effective enrollment on the **Longhorn Volume**, not only PVC or StorageClass intent. Inspect `recurring-job-group.longhorn.io/*` labels, then confirm `status.lastBackupAt` advances after the next scheduled run:
+
+```bash
+kubectl -n longhorn-system get volumes.longhorn.io <volume-name> --show-labels
+kubectl -n longhorn-system get volumes.longhorn.io <volume-name> \
+  -o jsonpath='{.status.lastBackupAt}{"\n"}'
+```
+
+An enabled label proves selection intent, not successful transfer or restore readiness.
 
 ## MinIO credentials, connectivity, and permissions
 
@@ -144,7 +167,9 @@ See [Secrets](../integrations/secrets.md) and [Tailscale networking](../integrat
 
 Preserve **`prune: false` on both `longhorn` and `longhorn-helm`**. The parent protects storage-related resources from automated pruning; the nested Application protects chart-owned CRDs and controllers. If a chart stops rendering a CRD, pruning it would delete the custom resources stored under it and destroy storage control-plane state.
 
-This safeguard is narrow:
+This safeguard is narrow. Application-level no-prune, per-resource protection, PV reclaim policy, replicas, snapshots, and off-cluster backups are separate controls, not substitutes:
+
+- `prune: false` is an Application policy, not a per-resource deletion lock. In particular, the chart-owned CRDs are not individually protected from pruning; retain the nested no-prune policy rather than assuming resource annotations make it redundant.
 
 - All three repository-defined tiered StorageClasses explicitly use **`reclaimPolicy: Delete`**. Releasing their PV through PVC deletion can delete the underlying volume; no-prune does not turn them into `Retain` volumes. Inspect the actual PV policy before deleting a claim. The default chart-generated class is not defined in `storageclasses.yaml`; inspect its rendered/live policy rather than assuming protection.
 - No-prune does not block direct Kubernetes or Longhorn deletion, schema migrations, or destructive updates to resources that remain desired.
@@ -174,6 +199,28 @@ argocd app sync longhorn-helm \
   --revision <matching-revision>
 ```
 
+### Controlled volume-engine upgrades
+
+A chart upgrade does not prove that volume engines have converged. Inspect `volumes.longhorn.io` `status.currentImage` and `engineimages.longhorn.io` reference counts. The [engine runbook](../../docs/troubleshooting.md#longhorn-engines-stay-on-old-images-after-an-upgrade) records engines remaining on older images through several chart upgrades.
+
+The chart now declares `concurrentAutomaticEngineUpgradePerNodeLimit: 1`, allowing one automatic engine upgrade per node at a time. The live Longhorn Setting `concurrent-automatic-engine-upgrade-per-node-limit` must also be above `0`; changing Helm `defaultSettings` does **not** establish that an existing installation's Setting changed. Verify it and, when applying this policy to an existing install, set it directly as the runbook requires:
+
+```bash
+kubectl -n longhorn-system patch settings.longhorn.io \
+  concurrent-automatic-engine-upgrade-per-node-limit --type merge -p '{"value":"1"}'
+```
+
+For a deliberate manual upgrade of an attached **V1-engine** volume, select the compatible target image, patch one volume, and wait for healthy robustness and every replica to run that image before moving to the next:
+
+```bash
+kubectl -n longhorn-system patch volumes.longhorn.io <pvc-...> --type merge \
+  -p '{"spec":{"image":"docker.io/longhornio/longhorn-engine:<version>"}}'
+kubectl -n longhorn-system get replicas.longhorn.io -l longhornvolume=<pvc-...> \
+  -o custom-columns=N:.metadata.name,IMG:.status.currentImage,STATE:.status.currentState
+```
+
+The runbook's 2026-12-07 observation of roughly five seconds per upgrade without pod restarts is historical, not a timing or availability guarantee. Delete an old `engineimages.longhorn.io` only after its **`refCount` is `0`**; chart convergence alone is not a cleanup gate.
+
 ### Application schema migrations
 
 Before an upgrade that changes on-disk schema, format, or layout, take a manual Longhorn snapshot and verify readiness. **Reverting a chart version does not revert the database schema.** The documented rollback model is to revert the version bump **and restore the volume from the pre-migration snapshot**, not simply restart the older binary against migrated data.
@@ -184,7 +231,17 @@ Use the authoritative [Pre-Upgrade Snapshots procedure](../../docs/backup-storag
 
 The backup guide describes running-pod snapshots as crash-consistent and acceptable for its SQLite example; this is not a general application-consistency guarantee. For other applications, establish the required quiescing or database backup procedure before changing schema. These manual Snapshot objects are outside ArgoCD management. Record them and remove them only after the upgraded application has run cleanly under normal load.
 
-The guide records **`phoenix-pre-v22-20261130`** for `phoenix-helm-data-pvc`, created **2026-11-30**, with deletion gated on **Phoenix 22 stable**. It also retains the earlier `phoenix-pre-v21-20261030` entry. These are recorded outstanding snapshots, not live readiness checks, restore-test results, or evidence of independent MinIO copies. Check actual snapshot state and compatibility before relying on either recovery point; do not delete one merely because a target date has passed.
+The guide's recorded inventory includes the following dated recovery points, **not a guarantee of current availability**:
+
+| Snapshot | Recorded volume | Created | Recorded cleanup gate |
+|---|---|---|---|
+| `phoenix-pre-v22-20261130` | `phoenix-helm-data-pvc` | 2026-11-30 | Phoenix 22 stable |
+| `pre-upgrade-20261207-358661b2` | `phoenix-helm-data-pvc` | 2026-12-07 | Talos 1.14.7 / K8s 1.36.2 roll stable |
+| `pre-upgrade-20261207-f2cc3a43` | `anthropic-oauth-credentials` | 2026-12-07 | Talos 1.14.7 / K8s 1.36.2 roll stable |
+
+The guide also records completed Longhorn backups of the same names for the two `pre-upgrade-20261207-*` snapshots. Those are off-cluster copies and survive deleting the local snapshots. Delete the corresponding `backups.longhorn.io` separately only when those restore points are no longer wanted. Do not generalize that recorded completion to all snapshots or to current Phoenix recurring coverage.
+
+The older `phoenix-pre-v21-20261030` is no longer listed. Check live `readyToUse`, backup availability, and restore compatibility before relying on any recorded point; the table is neither a live inventory nor a tested restore, and a passed target date alone is not a deletion gate.
 
 The repository documents the snapshot primitive and restore-based rollback requirement, not a complete tested MinIO disaster-recovery procedure. Confirm recovery-point visibility, restore compatibility, and application correctness before declaring recovery complete.
 
@@ -195,8 +252,8 @@ Longhorn instance-manager PDBs selecting one healthy pod with zero allowed volun
 For a storage or backup change, use these focused checks:
 
 1. Run the repository's `mise run ci` gate. [validate-gitops.sh](../../scripts/validate-gitops.sh) renders exact-pinned chart Applications from `apps/` with committed `valuesObject` and inline `values`; floating revisions fail, and Helm `valueFiles` or `parameters` are rejected rather than silently omitted. It runs `helm template` with `--include-crds` and `--skip-tests`, then strict kubeconform validation with missing schemas ignored. The Kubernetes render/schema target defaults to `1.36.0` and can be overridden by `KUBERNETES_VERSION`; it is not a live-cluster discovery result. If `RENDER_DIR` is set, the script also exports per-Application renders for Major Review diffs. None of this proves recurring-job selection, S3 connectivity, admission, runtime health, or restore behavior.
-2. Inspect actual PVC-to-PV-to-Longhorn-volume identities, replica health, and recurring-job membership. In particular, test a newly provisioned tiered PVC after fixing the selector wiring.
-3. Verify ExternalSecret readiness, endpoint configuration, Tailscale egress, and successful backup records at the destination. Do not infer success from the cron declaration.
+2. Inspect actual PVC-to-PV-to-Longhorn-volume identities, replica health, and recurring-job membership. Test a newly provisioned tiered PVC and preserve compatibility for existing short and `backup-<tier>` labels; do not create duplicate jobs.
+3. Verify ExternalSecret readiness, endpoint configuration, Tailscale egress, advancing volume `status.lastBackupAt`, and successful backup records at the destination. Do not infer success from the cron declaration.
 4. After rebuild, reapply the documented existing-volume tier labels and verify new backups. A reconstructed GitOps control plane does not by itself restore workload data.
 5. Validate a restore and application read/write behavior in a safe target before relying on a recovery plan. No restore-test result or guaranteed RPO/RTO is established by these manifests.
 

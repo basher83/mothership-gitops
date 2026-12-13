@@ -5,7 +5,7 @@ description: How scoped Infisical stores deliver credentials through External Se
 tags: [secrets, infisical, external-secrets, argocd, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T16:43:56.715Z
+    at: 2026-12-13T23:26:26.653Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -35,6 +35,8 @@ sources:
     resource: repo://apps/radar/application.yaml
   - id: openwiki-source-43093880452438aeb38f6088
     resource: repo://apps/radar/externalsecret.yaml
+  - id: openwiki-source-fc3a9fe016d902b929474928
+    resource: repo://apps/radar/networkpolicy.yaml
   - id: openwiki-source-8223aa7ee93a67a7e22499e2
     resource: repo://apps/root.yaml
   - id: openwiki-source-69ac02827b3e49059141ba91
@@ -47,7 +49,7 @@ sources:
     resource: repo://docs/troubleshooting.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
 ---
 
 # Infisical and External Secrets ownership
@@ -58,7 +60,7 @@ The ownership rule is **Infisical → External Secrets Operator (ESO) → Kubern
 
 [ClusterSecretStores](../../apps/external-secrets/clustersecretstore.yaml) all use `https://app.infisical.com`, project `mothership-s0-ew`, environment `prod`. Each store fixes a different `secretsPath`, so an ExternalSecret selects a path by choosing its store and then names keys within that scope. These are provider lookup scopes, not evidence of separate Infisical identities or namespace-level authorization: all six stores reference the same bootstrap Secret.
 
-Before the stores can authenticate, create namespace `external-secrets` and securely provision Secret `universal-auth-credentials` there with keys `clientId` and `clientSecret`. Do not commit its contents or expose them in troubleshooting output. The stores explicitly reference that namespace and those keys.
+Before the stores can authenticate, create namespace `external-secrets` and securely provision Secret `universal-auth-credentials` there with keys `clientId` and `clientSecret`. Follow the authoritative [README bootstrap procedure](../../README.md#bootstrap). Do not commit its contents or expose them in troubleshooting output. The stores explicitly reference that namespace and those keys.
 
 ```mermaid
 flowchart TD
@@ -91,7 +93,7 @@ The following are key names and references only, not values. Each row's remote k
 
 | Store and path | Remote key → Kubernetes Secret key | Target Secret and consumer |
 |---|---|---|
-| `infisical-tailscale`, `/tailscale-operator` | `CLIENT_ID` → `client_id`; `CLIENT_SECRET` → `client_secret` | `tailscale-operator/operator-oauth`; [chart configuration](../../apps/tailscale-operator/application.yaml) references `oauth.clientId.existingSecret` and `oauth.clientSecret.existingSecret` |
+| `infisical-tailscale`, `/tailscale-operator` | `CLIENT_ID` → `client_id`; `CLIENT_SECRET` → `client_secret` | `tailscale-operator/operator-oauth`; [chart configuration](../../apps/tailscale-operator/application.yaml) omits `oauth` entirely so the chart mounts this Secret |
 | `infisical-homarr`, `/homarr` | `HOMARR_DB_KEY` → `db-encryption-key` | `homarr/db-encryption`; Homarr database encryption |
 | `infisical-netdata`, `/netdata` | `CLAIMING_TOKEN` → `NETDATA_CLAIM_TOKEN`; `CLAIMING_ROOM` → `NETDATA_CLAIM_ROOMS` | `netdata/netdata-claiming`; [both parent and child](../../apps/netdata/application.yaml) use `envFrom.secretRef` |
 | `infisical-longhorn`, `/longhorn` | `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_ENDPOINTS` → same names | `longhorn-system/longhorn-backup-credentials`; chart `defaultSettings.backupTargetCredentialSecret` |
@@ -99,6 +101,12 @@ The following are key names and references only, not values. Each row's remote k
 | `infisical-radar`, `/radar` | `ARGOCD_TOKEN` → `token` | `radar/radar-argocd-token`; chart `argocd.existingSecret` and `argocd.existingSecretKey` |
 
 The Netdata `remoteRef` entries are authoritative: its source comment uses different names, but the actual lookups are `CLAIMING_TOKEN` and `CLAIMING_ROOM`.
+
+### Tailscale: omit chart Secret generation
+
+The Tailscale chart has **no supported `oauth` existing-Secret key**. Omit the entire `oauth` block so it mounts the ESO-created `operator-oauth`. The [Application comment](../../apps/tailscale-operator/application.yaml) records that the old unsupported existing-Secret configuration rendered a junk Secret and raced ESO on every sync. Do not reintroduce `oauth.clientId.existingSecret` or `oauth.clientSecret.existingSecret`.
+
+The [ExternalSecret target template](../../apps/tailscale-operator/externalsecret.yaml) projects `argocd.argoproj.io/sync-options: Prune=false` onto `operator-oauth`. This protects the ESO-owned Secret from ArgoCD pruning during the historical chart-to-ESO ownership transition, when the chart stopped rendering the same name. It is **not comprehensive deletion protection**: it does not change `creationPolicy: Owner`, prevent direct deletion, or turn ExternalSecret deletion into a safe operation. The child Helm field-ignore rules below are another boundary, not a replacement for omitting chart Secret generation. See [Tailscale networking](tailscale-networking.md).
 
 ### Phoenix: encryption keys are persistent state
 
@@ -110,9 +118,11 @@ Preserve the original encryption key alongside encrypted database state when pla
 
 ### Radar: token delivery is separate from authorization
 
-[Radar](../../apps/radar/application.yaml) reads `radar-argocd-token`, key `token`, and points its ArgoCD integration at `http://argocd-ha-helm-server.argocd.svc.cluster.local`. The [ArgoCD configuration](../../apps/argocd/ha-upgrade.yaml) enables account `radar` with `apiKey` and grants role `radar` only `applications, get, */*`. ESO delivers the token; it does not mint it or define its ArgoCD permissions. The authorization configuration belongs to the manually synced `argocd-ha` / `argocd-ha-helm` stack: refreshing Radar's Secret does not promote an ArgoCD account or policy change through that gate. Radar's `rbac.secrets: false` is a separate Kubernetes access restriction, not the ArgoCD token's authorization policy.
+[Radar](../../apps/radar/application.yaml) reads `radar-argocd-token`, key `token`, and points its ArgoCD integration at `http://argocd-ha-helm-server.argocd.svc.cluster.local`. The [ArgoCD configuration](../../apps/argocd/ha-upgrade.yaml) enables account `radar` with `apiKey` and grants role `radar` only `applications, get, */*`. ESO delivers the token; it does not mint it or define its ArgoCD permissions. The `argocd-ha` parent now auto-syncs the child specification, but **`argocd-ha-helm` remains the single manual promotion gate** for account and policy changes. Refreshing Radar's Secret does not promote those changes.
 
-After rotation, validate an actual Radar-to-ArgoCD read, not just the ExternalSecret status. See [Radar integration](radar.md).
+Separately, Radar's Kubernetes `rbac.secrets` is now **`true`**, enabling broad cluster-wide Secret reads to discover Helm releases stored as `helm.sh/release.v1` Secrets. This also exposes Secret values to anyone who can reach Radar; its `auth.mode: none` and enabled MCP endpoint make the access boundary security-critical. Do not describe Radar as unable to read Secrets just because its ArgoCD token is get-only. The chart keeps Helm writes, pod exec, port forwarding, self-upgrade, and `viewNodeRuntime` disabled; `crdGroups.all` is not enabled, avoiding the `nodes/proxy` access noted in the manifest. These limits do not remove Secret-read exposure.
+
+The [Radar ingress NetworkPolicy](../../apps/radar/networkpolicy.yaml) admits TCP `9280` to Radar pods only from its specifically labeled Tailscale Ingress proxy pods in `tailscale-operator`; this is a network access boundary, not per-user application authorization. Review actual reachability and tailnet access when changing this integration. After rotation, validate an actual Radar-to-ArgoCD read, not just the ExternalSecret status. See [Radar integration](radar.md).
 
 ## Two distinct ArgoCD ownership conflicts
 
@@ -120,7 +130,7 @@ After rotation, validate an actual Radar-to-ArgoCD read, not just the ExternalSe
 
 The repository-directory parent Applications in [apps/root.yaml](../../apps/root.yaml) own the ExternalSecret resources. ESO defaults their `remoteRef` fields to `conversionStrategy: Default`, `decodingStrategy: None`, and `metadataPolicy: None`. These live-only fields can leave the parent `OutOfSync` even when its child Helm Application is synced.
 
-Each secret-consuming parent ignores exactly these fields:
+Each of the six secret-consuming parents—Tailscale, Longhorn, Netdata, Radar, Homarr, and Phoenix—ignores exactly these ExternalSecret fields:
 
 ```yaml
 ignoreDifferences:
@@ -132,7 +142,7 @@ ignoreDifferences:
       - .spec.data[].remoteRef.metadataPolicy
 ```
 
-Use `[]` rather than enumerated JSON pointer indexes: new `spec.data` entries must inherit the rule. Include `RespectIgnoreDifferences=true` in the same Application's `syncPolicy.syncOptions`, so the ignore boundary is respected during synchronization as well as comparison. This is not a reason to ignore all ExternalSecret changes; store references and key mappings remain Git-owned.
+Use `[]` rather than enumerated JSON pointer indexes: new `spec.data` entries must inherit the rule. Include `RespectIgnoreDifferences=true` in the same Application's `syncPolicy.syncOptions`, as all six parents do, so the ignore boundary is respected during synchronization as well as comparison. This is not a reason to ignore all ExternalSecret changes; store references and key mappings remain Git-owned.
 
 ### Child Helm Application: ESO-managed Secret data
 
@@ -149,7 +159,7 @@ ignoreDifferences:
       - /metadata/labels
 ```
 
-Both child Applications also set `RespectIgnoreDifferences=true`. Parent ExternalSecret ignores do not replace these child Secret rules: they apply to different resources at different reconciliation boundaries. Prefer a chart's existing-Secret or disable-secret-creation support; Phoenix's `auth.createSecret: false` explicitly prevents competing chart generation. Do not introduce a broad Secret ignore as a substitute for understanding who creates the object.
+Both child Applications also set `RespectIgnoreDifferences=true`. Parent ExternalSecret ignores do not replace these child Secret rules: they apply to different resources at different reconciliation boundaries. Prefer a chart's supported existing-Secret or disable-secret-creation mechanism; Phoenix's `auth.createSecret: false` explicitly prevents competing chart generation, while Tailscale requires omitting `oauth`. Do not introduce a broad Secret ignore as a substitute for understanding who creates the object.
 
 ## Safe changes and focused checks
 

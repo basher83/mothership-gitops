@@ -1,11 +1,11 @@
 ---
 type: validation guide
-title: Local validation, Fast Gate, and runtime verification gaps
+title: Validation gates and operational proof boundaries
 description: Explains the repository's local and CI checks, the exact-pinned Helm rendering pipeline, and the live security and persistence evidence still needed before promotion.
 tags: [testing, validation, gitops, helm, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T16:43:56.715Z
+    at: 2026-12-13T23:26:26.653Z
 sources:
   - id: openwiki-source-38d785df9609503a781f5a1a
     resource: repo://.github/workflows/eval-check.yml
@@ -23,6 +23,8 @@ sources:
     resource: repo://apps/radar/application.yaml
   - id: openwiki-source-115b2dad781e2a2c5b5a980d
     resource: repo://docs/architecture.md
+  - id: openwiki-source-a6b37dd33dd7684e105183b7
+    resource: repo://docs/backup-storage.md
   - id: openwiki-source-24da63931d7b260f1749f6ef
     resource: repo://docs/troubleshooting.md
   - id: openwiki-source-d4ac1500401a909004e7d206
@@ -45,10 +47,10 @@ sources:
     resource: repo://specs/oauth-proxy-boundary-remediation.md
   - id: openwiki-source-589c4b9f6c1d98a51110564e
     resource: repo://specs/radar-in-cluster.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
 ---
 
-# Local validation, Fast Gate, and runtime verification gaps
+# Validation gates and operational proof boundaries
 
 A green **Fast Gate** means repository hygiene and the supported Helm render/schema checks passed. It is not a deployment, a unit-test suite, or proof that the deployed system enforces its access boundaries. Keep these validation layers distinct:
 
@@ -62,7 +64,7 @@ A green **Fast Gate** means repository hygiene and the supported Helm render/sch
 
 ## Local entrypoints and installed tools
 
-[`mise.toml`](../../mise.toml) requires Mise `2026.8.12` or newer and installs Helm `4.3.2`, kubeconform `0.8.0`, pre-commit `4.7.0`, ripgrep `16.0.0`, and yq `4.54.3`. From the repository, use:
+[`mise.toml`](../../mise.toml) requires Mise `2026.8.12` or newer and installs Helm `4.3.3`, kubeconform `0.8.0`, pre-commit `4.7.0`, ripgrep `16.0.0`, and yq `4.54.3`. From the repository, use:
 
 ```sh
 mise install
@@ -81,7 +83,7 @@ The [pre-commit configuration](../../.pre-commit-config.yaml) checks trailing wh
 
 ## CI and Renovate's status dependency
 
-The [Fast Gate workflow](../../.github/workflows/fast-gate.yml) runs on pull requests and pushes to `main` and `renovate/**`. It has read-only repository contents permission, uses `ubuntu-latest`, and has a ten-minute timeout. It checks out the repository with SHA-pinned `actions/checkout` v7.0.1, installs the Mise tools through SHA-pinned `jdx/mise-action` v5.5.0 with Mise `2026.12.3` and caching, then runs `mise run ci`. A newer run cancels an in-progress run with the same workflow/ref concurrency group.
+The [Fast Gate workflow](../../.github/workflows/fast-gate.yml) runs on pull requests and pushes to `main` and `renovate/**`. It has read-only repository contents permission, uses `ubuntu-latest`, and has a ten-minute timeout. It checks out the repository with SHA-pinned `actions/checkout` v7.0.1, installs the Mise tools through SHA-pinned `jdx/mise-action` v5.6.0 with Mise `2026.12.6` and caching, then runs `mise run ci`. A newer run cancels an in-progress run with the same workflow/ref concurrency group.
 
 The Renovate branch-push trigger is intentional: the inherited `prCreation: not-pending` policy needs a repository-owned result **before** Renovate creates a PR. Renovate automerge depends on this repository's status checks; validating `renovate.json` alone does not validate a proposed chart deployment. The [architecture explanation](../../docs/architecture.md) records this relationship; the external inherited presets are not reproduced in this repository.
 
@@ -89,17 +91,17 @@ The Renovate branch-push trigger is intentional: the inherited `prCreation: not-
 
 ## Eval Check, model evaluation, and merge authority
 
-[Eval Check](../../.github/workflows/eval-check.yml) is a separate **pull-request-only, path-filtered** workflow. It runs when a PR touches `major-review/**`, `.github/major-review.md`, `.github/workflows/major-review.yml`, or `.github/workflows/eval-check.yml`. Its ten-minute `ubuntu-latest` job has read-only contents permission and cancels superseded runs for the same ref. It sets up **Node 24** with npm caching, runs `npm ci` in `major-review`, then `npm run check`. In [package.json](../../major-review/package.json), `check` runs `tsc --noEmit` followed by the Node test runner over `test/*.test.ts`.
+[Eval Check](../../.github/workflows/eval-check.yml) is a separate **pull-request-only, path-filtered** workflow. It runs when a PR touches `major-review/**`, `.github/major-review.md`, `.github/workflows/major-review.yml`, or `.github/workflows/eval-check.yml`. Its ten-minute `ubuntu-latest` job has read-only contents permission and cancels superseded runs for the same ref. It sets up **Node 26** with npm caching, runs `npm ci` in `major-review`, then `npm run check`. In [package.json](../../major-review/package.json), `check` runs `tsc --noEmit` followed by the Node test runner over `test/*.test.ts`.
 
 Locally, `mise run eval:check` installs the package dependencies and runs the same check. It is **not a dependency of `mise run ci`**. The [offline tests](../../major-review/test/offline.test.ts) make no model, gateway, Helm, or Phoenix calls. They check fail-closed merge decisions, rubric/schema agreement and read-only tool declarations, scoring and tool-result accounting, fixture expectations, workspace isolation, prompt data fencing, and tracing-hook registration/tallies. These are deterministic implementation checks; they do not show that a model follows the rubric, that an upstream repository is reachable, or that tracing reached Phoenix.
 
 `mise run eval:major-review` is the separate, usage-spending model-backed eval. It runs the same reviewer on fixture-built contexts with live upstream-note fetching. It does not exercise the live Git/Helm/GitHub context collector, CLI, or workflow shell that comments, labels, waits for required checks, and merges. For prerequisites, case selection, scoring, fixture regeneration, and tracing evidence, see [Major Review evaluation](major-review-evaluation.md).
 
-The [Major Review workflow](../../.github/workflows/major-review.yml), not Eval Check or the local eval, holds merge authority for Renovate PRs receiving the `major-review` label. It renders base/head, invokes the reviewer, and acts on its result. A merge requires a `safe` review with all four checks clear, a posted review comment, passing required checks, no conflicting base-branch change to the reviewed Application, and a head-matched squash merge. Missing or failed review evidence escalates to a human. See [Major Review](../workflows/major-review.md) for that promotion workflow; none of these configured paths is evidence that a live run succeeded.
+The [Major Review workflow](../../.github/workflows/major-review.yml), not Eval Check or the local eval, holds merge authority. It triggers only on `pull_request` events of type `labeled`, and its job requires PR author `renovate[bot]` and the added label `major-review`; remove and re-add that label to request another review. It renders base/head, invokes the reviewer, and acts on its result. A merge requires a `safe` review with all four checks clear, a posted review comment, passing required checks, no conflicting base-branch change to the reviewed Application, and a head-matched squash merge. Missing or failed review evidence escalates to a human. See [Major Review](../workflows/major-review.md) for that promotion workflow; none of these configured paths is evidence that a live run succeeded.
 
 ## Generated-wiki maintenance is a separate workflow
 
-[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs **weekly on Sunday at 08:00 UTC** (`0 8 * * 0`) or manually through `workflow_dispatch`, not on the Fast Gate PR/push triggers. It checks out full history (`fetch-depth: 0`) so `openwiki code --update` can compare against the previously documented commit, connects to the tailnet as `tag:ci` and pings `agents`, sets up Node.js 22, and installs OpenWiki `0.9.0` with Mermaid/jsdom validation dependencies. The update uses the configured OpenAI-compatible endpoint `http://agents.tailfb3ea.ts.net/v1`, the Responses API, and model `gpt-6.1-sol`. Its purpose is to open or refresh a documentation PR on `openwiki/update`, **not to validate cluster health**; unlike Fast Gate's read-only contents permission, it requests contents, pull-request, and OIDC-token write permissions.
+[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs **weekly on Sunday at 08:00 UTC** (`0 8 * * 0`) or manually through `workflow_dispatch`, not on the Fast Gate PR/push triggers. It checks out full history (`fetch-depth: 0`) so `openwiki code --update` can compare against the previously documented commit, connects to the tailnet as `tag:ci` and pings `agents`, sets up Node.js 26, and installs OpenWiki `0.9.0` with Mermaid/jsdom validation dependencies. The update uses the configured OpenAI-compatible endpoint `http://agents.tailfb3ea.ts.net/v1`, the Responses API, and model `gpt-6.1-sol`. Its purpose is to open or refresh a documentation PR on `openwiki/update`, **not to validate cluster health**; unlike Fast Gate's read-only contents permission, it requests contents, pull-request, and OIDC-token write permissions.
 
 The OpenWiki command has `continue-on-error: true` so completed partial progress can still be preserved. Unless cancelled, subsequent steps remove transient `openwiki/.run.json`, collect `openwiki`, `AGENTS.md`, the OpenWiki workflow, and `CLAUDE.md` only if present, then handle the refresh PR. The PR body records the command outcome and explains that merging completed pages after a failure makes that progress the next run's baseline. After PR handling, a final step exits with failure if the OpenWiki command failed: preserving partial work does not turn a failed update green.
 
@@ -195,7 +197,7 @@ This is an all-chart gate, not a changed-chart-only check. An unreachable reposi
 
 ## What a passing gate does not prove
 
-The gate does **not** prove CRD semantics, live admission behavior, Argo reconciliation, external Kustomize validity, or runtime health. It also does not prove that a syntactically valid RBAC rule is safe, a NetworkPolicy selects the real ingress proxy, or SQLite history survives a replacement pod. Local YAML parsing is not a server-side dry-run; chart rendering is not application installation.
+The gate does **not** prove CRD semantics, live admission behavior, Argo reconciliation, external Kustomize validity, access-control enforcement, backup enrollment, or runtime health. For backups, inspect the actual Longhorn volume's `recurring-job-group.longhorn.io/*` labels and confirm `status.lastBackupAt` advances after the next scheduled run; a rendered tiered StorageClass or PVC is not enrollment evidence. See [Backup storage](../../docs/backup-storage.md#storageclasses-for-new-volumes). It also does not prove that a syntactically valid RBAC rule is safe, a NetworkPolicy selects the real ingress proxy, or SQLite history survives a replacement pod. Local YAML parsing is not a server-side dry-run; chart rendering is not application installation.
 
 Keep promotion evidence separate from CI status. For reconciliation and manual-sync boundaries, see [Reconciliation](../architecture/reconciliation.md), [Application changes](../workflows/application-changes.md), and [Bootstrap and triage](../operations/bootstrap-and-triage.md).
 
@@ -209,7 +211,7 @@ Review the actual generated resources, not only schema success:
 
 - One Deployment, a ClusterIP Service on `9280`, one PVC, chart-managed RBAC, and no chart Ingress or HTTPRoute.
 - One replica, `Recreate`, SQLite arguments, `/data` storage, and the restricted container security context.
-- ClusterRole rules with pod-log reads but no Secret reads, wildcard writes, exec, port-forward, or node mutation authority.
+- ClusterRole rules matching the **current broad-read policy**, including Secrets, metrics, and pod logs. Reject workload mutation, wildcard writes, exec, port-forward, node mutation, and `nodes/proxy` access. The documented exception is `create` on `selfsubjectaccessreviews`, not general mutation authority.
 - NetworkPolicy selectors matching rendered workload labels and observed stable Tailscale proxy labels. Namespace and pod selectors must be in the **same** peer item so they are ANDed.
 - ArgoCD's `accounts.radar: apiKey` and Application `get` policy, plus Radar's `secretKeyRef` to `radar-argocd-token/token`, pinned internal HTTP endpoint, and `insecureTls: false`. Never resolve or print the token during validation.
 
@@ -219,11 +221,13 @@ The specification separately requests client-side validation of local resources,
 
 - **Positive access:** an authorized tailnet client loads `https://radar.tailfb3ea.ts.net/`; MCP initializes, lists tools, and completes a read-only call such as `get_dashboard`.
 - **Negative access:** an ordinary nonmatching pod cannot connect to `radar.radar.svc:9280`, while the Tailscale ingress proxy can. UI success alone does not rule out a ClusterIP bypass.
-- **Kubernetes authority:** test the actual Radar ServiceAccount. Pod-log reads must work; Secrets, Deployment create/patch, exec, and port-forward must fail. The dated evidence warns that `kubectl auth can-i --as=...` through the Tailscale API proxy reflected the caller's broader authority. It instead used a short-lived Radar token directly against a port-forwarded API server.
+- **Kubernetes authority:** test the actual Radar ServiceAccount. Pod-log, Secret, and metrics reads are allowed by the current policy; Deployment create/patch, Pod delete, exec, port-forward, and `get nodes/proxy` must be denied. A missing metrics API is distinct from an RBAC denial. The dated evidence warns that `kubectl auth can-i --as=...` through the Tailscale API proxy reflected the caller's broader authority. It instead used a short-lived Radar token directly against a port-forwarded API server.
 - **Separate Argo authority:** verify the dedicated ArgoCD token can get Applications but cannot sync, update, delete, invoke actions, or override. Kubernetes ServiceAccount restrictions do not establish this token's scope. Confirm ESO readiness, Secret key metadata without the value, integration connectivity, and an `argocd-api` canonical diff rather than annotation-only fallback.
 - **Persistence:** verify PVC binding and SQLite diagnostics, then show that pre-replacement timeline events remain after a normal rollout. A Bound PVC alone is insufficient. Do not force an imperative restart solely for this test.
 
-The specification records successful access, deny, RBAC, deep-diff, and cross-restart retention evidence on **2026-08-16**. That is historical evidence, not a permanent guarantee for later chart or policy changes. Missing metrics, cost, and traffic backends are documented degradations, not grounds to expand permissions silently.
+The specification records successful access, deny, RBAC, deep-diff, and cross-restart retention evidence on **2026-08-16**, for the original chart `1.10.0` deployment. Its **2026-12-11 RBAC Revision supersedes the initial Secret and metrics read denials**; do not reuse those denials as current acceptance criteria. The current [Application](../../apps/radar/application.yaml) pins chart `1.23.1` and grants broad cluster-wide reads, including Secret values. With `auth.mode: none`, anyone reaching Radar, including an MCP caller, shares that authority: protecting the ingress and denying ordinary-pod bypass is especially important. `viewNodeRuntime` and `crdGroups.all` remain off because `nodes/proxy` reaches the kubelet API and is not safely read-only.
+
+Dated evidence is not a permanent guarantee for later chart or policy changes. Missing metrics, cost, and traffic backends are documented degradations, not grounds to expand permissions silently; enabling metrics RBAC does not install metrics-server or connect a PromQL backend.
 
 ## Proposed checks are not implemented controls
 

@@ -1,11 +1,11 @@
 ---
 type: integration
-title: Radar UI, MCP, and read-only ArgoCD diffs
-description: Radar's tailnet-only UI and MCP access, independent Kubernetes and ArgoCD authorization boundaries, persistent timeline, and validation contract. Explains deliberately missing telemetry integrations and the separate promotion paths for account policy and Secret-backed configuration.
+title: Radar access, authority, and persistent timeline
+description: Radar's shared tailnet UI and MCP request path, broad cluster-wide read authority including Secret values, separate get-only ArgoCD credential, and SQLite timeline. Explains promotion gates and capability-specific validation.
 tags: [radar, mcp, argocd, tailscale, authorization, observability]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T16:43:56.715Z
+    at: 2026-12-13T23:26:26.653Z
 sources:
   - id: openwiki-source-67ed8df8bbceccf748639b1f
     resource: repo://apps/argocd/ha-upgrade.yaml
@@ -27,10 +27,10 @@ sources:
     resource: repo://renovate.json
   - id: openwiki-source-589c4b9f6c1d98a51110564e
     resource: repo://specs/radar-in-cluster.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
 ---
 
-# Radar UI, MCP, and read-only ArgoCD diffs
+# Radar access, authority, and persistent timeline
 
 Radar is the single-cluster, single-operator Kubernetes UI and MCP server for `talos-prod-01`. It complements `kubectl` and the existing Kubernetes MCP path with curated issues, topology, resource relationships, deduplicated events, filtered pod logs, and change history. Its canonical Git-rendered desired-versus-live diffs use the ArgoCD API, not just Kubernetes annotations.
 
@@ -43,10 +43,10 @@ flowchart TD
     UI["Operator browser: UI /"] --> TS["Tailscale identity and TLS"]
     MCP["Operator MCP client: /mcp"] --> TS
     TS --> PX["Radar Tailscale Ingress proxy"]
-    PX --> NP["NetworkPolicy: TCP 9280"]
-    NP --> RD["Radar ClusterIP and pod"]
-    RD --> SA["Kubernetes ServiceAccount reads"]
-    SA --> KAPI["Kubernetes API and pod logs"]
+    PX --> NP["TCP 9280: namespace AND all stable proxy labels"]
+    NP --> RD["Radar Service and pod: allowed tailnet Host"]
+    RD --> SA["Shared ServiceAccount: broad cluster reads"]
+    SA --> KAPI["Kubernetes API: Secret values, logs, RBAC, CRDs, metrics"]
     RD --> TOKEN["Dedicated get-only ArgoCD token"]
     TOKEN --> ARGO["ArgoCD API: canonical diffs"]
     INF["Infisical /radar/ARGOCD_TOKEN"] --> ESO["External Secrets Operator"]
@@ -55,7 +55,7 @@ flowchart TD
     RD --> DB["SQLite on Longhorn PVC"]
     POD["Ordinary cluster pod"] -.-> DENY["ClusterIP bypass denied"]
 ```
-*UI and MCP share a tailnet entrypoint but use separate Kubernetes and ArgoCD credentials downstream.*
+*Every UI and MCP caller shares broad Kubernetes read authority, including Secret values, and a separate get-only ArgoCD credential; the proxy-only ingress boundary protects both.*
 
 The expected endpoints are:
 
@@ -64,7 +64,7 @@ The expected endpoints are:
 
 Radar deliberately uses `auth.mode: none`: Tailscale device/user authorization and TLS are the external access controls. There is no Radar OIDC, proxy auth, per-user Kubernetes impersonation, or new human RoleBinding. All UI and MCP callers share the process's authority. This is an explicit single-operator exception, not a multi-user authentication design; expanding the audience or changing the tailnet trust boundary requires a separate auth decision. Personal MCP client configuration remains workstation state, outside this repository.
 
-The local [Ingress](../../apps/radar/ingress.yaml) uses class `tailscale`, hostname `radar`, and default backend Service `radar:9280`. Chart Ingress and HTTPRoute creation are disabled. The [NetworkPolicy](../../apps/radar/networkpolicy.yaml) prevents ordinary workloads from bypassing Tailscale via the ClusterIP:
+The local [Ingress](../../apps/radar/ingress.yaml) uses class `tailscale`, hostname `radar`, and default backend Service `radar:9280`. Chart Ingress and HTTPRoute creation are disabled. The proxy preserves `radar.tailfb3ea.ts.net` as the HTTP `Host`, so chart values explicitly include it in `allowedHosts`. Since chart 1.18.3, unknown Hosts receive HTTP 403 when `auth.mode: none`; successful network delivery alone does not prove the Host check passes. This allowlist is not user authentication. The [NetworkPolicy](../../apps/radar/networkpolicy.yaml) prevents ordinary workloads from bypassing Tailscale via the ClusterIP:
 
 - It selects pods with `app.kubernetes.io/name: radar` and `app.kubernetes.io/instance: radar`.
 - Its only allowed peer combines namespace `tailscale-operator` **and** the four proxy labels: `tailscale.com/managed: "true"`, `tailscale.com/parent-resource: radar`, `tailscale.com/parent-resource-ns: radar`, and `tailscale.com/parent-resource-type: ingress`.
@@ -73,11 +73,15 @@ The local [Ingress](../../apps/radar/ingress.yaml) uses class `tailscale`, hostn
 
 The generated proxy `app` UUID is not a stable selector. Recheck operator labels after upgrades. A wrong proxy selector fails closed by making Radar unavailable; do not repair it with a namespace-wide or node-wide allow rule. See [Tailscale networking](tailscale-networking.md).
 
-## Read-only means authorization, not hidden tools
+## Broad reads are not confidentiality restrictions
 
-The [Helm configuration](../../apps/radar/application.yaml) creates chart-managed read-only RBAC, including supported CRD reads such as ArgoCD resources. Pod-log reads stay enabled. Secrets, Helm mutation, RBAC-object and webhook visibility, pod exec, port-forward, self-upgrade, traffic, and metrics permissions are explicitly disabled; workload and node mutation are outside the approved authority. Radar Cloud is disabled too.
+The current [Helm configuration](../../apps/radar/application.yaml) and the spec's **2026-12-11 RBAC Revision** authorize broad cluster-wide reads. **Anyone reaching Radar can read every Secret value in the cluster.** `rbac.secrets: true` enables Helm release discovery because Helm stores releases as `helm.sh/release.v1` Secrets, but it is not limited to Helm Secrets. Non-mutating Kubernetes verbs do not protect confidentiality.
 
-Radar may advertise write MCP tools, but the selected ServiceAccount cannot execute their writes. Enabling additional RBAC flags or adding write rules changes the authority of **every** MCP caller and requires explicit review. Logs can contain application data despite redaction, so tailnet access also confers access to every pod log the ServiceAccount can read.
+Chart-managed RBAC also includes pod logs, RBAC objects, CertificateSigningRequests, admission webhooks and policies, Metrics API reads, and supported CRD groups such as ArgoCD, Cilium, and External Secrets. `additionalCrdGroups` adds `tailscale.com` and `generators.external-secrets.io`; `traffic` and `metrics` permissions are enabled. The revision records no write verbs except the pre-existing `create` on `selfsubjectaccessreviews`, an authorization check rather than a workload mutation. Secret-enabled rules also cover credential-bearing VictoriaMetrics, MetalLB BGPPeer, and kagent kinds; the revision records those API groups as absent, not prohibited forever.
+
+Helm writes (`rbac.helm`), pod exec, port-forward, self-upgrade, and node-runtime access remain disabled; workload and node mutation remain outside the approved authority. Keep both `viewNodeRuntime` and `crdGroups.all` off: either grants `get` on `nodes/proxy`, which reaches the kubelet API and is **not** safely read-only. Radar Cloud is disabled too.
+
+Radar may advertise write MCP tools, but advertising and agent confirmation prompts do not grant write authority. Enabling write rules or `nodes/proxy` changes the authority of **every** caller and requires separate review. Logs can contain application data despite redaction. Neither log access nor Secret reads are scoped to the human caller, and the broad ServiceAccount can read the stored ArgoCD token as a Kubernetes Secret without changing what that token itself may do.
 
 ### Dedicated ArgoCD authority
 
@@ -102,20 +106,20 @@ The chart supplies `RADAR_ARGOCD_TOKEN` from the Secret. Radar reads environment
 
 Parent `radar` is at root sync wave 6, after Tailscale and Longhorn. Its children use wave 0 for NetworkPolicy and ExternalSecret, wave 1 for `radar-helm`, and wave 2 for Ingress. Parent and child use automated sync, prune, and self-heal. The parent ignores ESO-added remote-reference defaults with `RespectIgnoreDifferences=true` to avoid reconciliation churn.
 
-The child Application is named `radar-helm`, but **`releaseName: radar` must remain explicit**: rendered Service, PVC, and instance labels must match the locally owned Ingress and NetworkPolicy. The chart is exactly pinned to `1.10.0`. [Renovate](../../renovate.json) disables Radar automerge at every update level because chart updates can change MCP tools, generated RBAC, and storage behavior. Radar majors additionally require Dependency Dashboard approval and are explicitly excluded from the eligible-chart Major Review merge path; that workflow does not replace Radar's manual review requirement. See [Application changes](../workflows/application-changes.md) for the broader upgrade workflow.
+The child Application is named `radar-helm`, but **`releaseName: radar` must remain explicit**: rendered Service, PVC, and instance labels must match the locally owned Ingress and NetworkPolicy. The chart is exactly pinned to `1.23.1`; the spec's `1.10.0` artifact receipt and original render checks are historical. [Renovate](../../renovate.json) disables Radar automerge at every update level because chart updates can change MCP tools, generated RBAC, and storage behavior. Radar majors additionally require Dependency Dashboard approval and are explicitly excluded from the eligible-chart Major Review merge path; that workflow does not replace Radar's manual review requirement. See [Application changes](../workflows/application-changes.md) for the broader upgrade workflow.
 
 Account policy and consumer configuration have different promotion paths:
 
-1. Publish the ArgoCD account/policy change independently. Both `argocd-ha` and `argocd-ha-helm` are manual-sync safety gates. Inspect unrelated drift, render the account ConfigMaps, and explicitly promote the intended changes without reconciling unrelated HA workload drift blindly.
+1. Publish the ArgoCD account/policy change independently. Parent `argocd-ha` now auto-syncs the `argocd-ha-helm` Application specification, including account-policy values. The child `argocd-ha-helm` remains the **single manual promotion gate** before those values change cluster resources. Render the account ConfigMaps, inspect the child diff and unrelated drift, and manually promote the intended change; do not blindly reconcile unrelated HA workload drift.
 2. Once the account exists, mint the dedicated token and transfer it directly to Infisical.
 3. Publish the store, ExternalSecret, Secret reference, and Radar settings separately. Normal automated reconciliation then delivers the consumer integration.
 4. Validate both credentials and the canonical diff path, not only ArgoCD application health.
 
-The deployment spec's 2026-08-16 account rollout used selective ConfigMap synchronization because the HA child had unrelated workload drift. Its observed ArgoCD chart `7.9.1` is historical: the current repository manifest pins `10.14.0`. Render against the actual selected charts rather than copying historical version assumptions. See [Reconciliation](../architecture/reconciliation.md).
+The deployment spec's instructions to manually sync both parent and child are historical, not the current rollout procedure. Its 2026-08-16 account rollout used selective ConfigMap synchronization because the HA child had unrelated workload drift. Its observed ArgoCD chart `7.9.1` is also historical: the current repository manifest pins `10.20.9`. Render against the actual selected charts rather than copying historical version assumptions. See [Reconciliation](../architecture/reconciliation.md).
 
 ## Persistent timeline
 
-Radar runs one replica with SQLite timeline storage, retention `168h`, and maximum size `800Mi` on a `1Gi` `ReadWriteOnce` PVC using `longhorn-standard`. Seven days is a target bounded by the storage cap, not an unconditional retention guarantee. Chart `1.10.0` renders `Recreate` for this configuration and rejects multiple replicas. The cap leaves room for pruning before the volume fills.
+Radar runs one replica with SQLite timeline storage, retention `168h`, and maximum size `800Mi` on a `1Gi` `ReadWriteOnce` PVC using `longhorn-standard`. Seven days is a target bounded by the storage cap, not an unconditional retention guarantee. The spec's chart `1.10.0` inspection established `Recreate` and rejection of multiple replicas for this configuration; recheck these invariants against the current `1.23.1` render rather than treating the old artifact inspection as current chart proof. The cap leaves room for pruning before the volume fills.
 
 `longhorn-standard` places the replaceable timeline in the weekly, four-week backup tier. If SQLite fails, inspect the PVC, mount, permissions, and diagnostics rather than silently reverting to memory. Reverting a failed chart-version change preserves the persistence configuration; removing the whole application under prune can delete its PVC. Preserve a backup first if the history matters. See [Storage and backups](../operations/storage-and-backups.md).
 
@@ -128,20 +132,20 @@ Radar runs one replica with SQLite timeline storage, retention `168h`, and maxim
 | PromQL and historical metrics | Configured Prometheus-compatible endpoint | Separate from the Metrics API |
 | Cost and traffic | OpenCost and Hubble Relay or another supported source respectively | Separate integrations, not core requirements |
 
-The deployment intentionally does not install metrics-server, Prometheus, VictoriaMetrics, OpenCost, or Hubble Relay. `rbac.metrics: false` is explicit. To enable CPU/memory widgets, install and validate metrics-server **and** enable Radar's metrics RBAC in one reviewed change; either half alone is insufficient. Netdata may independently collect CPU, memory, disk, and cgroup telemetry, but supplies neither a Radar Metrics API nor a configured PromQL connection automatically.
+The deployment intentionally does not install metrics-server, Prometheus, VictoriaMetrics, OpenCost, or Hubble Relay. `rbac.metrics: true` is already explicit, as is `rbac.traffic: true`; permission does not supply an API or telemetry backend. The troubleshooting guide's **2026-12-11** check still found no `metrics.k8s.io` APIService and no Prometheus or VictoriaMetrics workload. Live CPU/memory needs a working, validated Metrics API in addition to the already-enabled RBAC. On Talos, metrics-server also needs verifiable kubelet serving certificates, a substrate concern for `../Omni-Scale`, not a reason to weaken TLS verification. Netdata may independently collect CPU, memory, disk, and cgroup telemetry, but supplies neither a Radar Metrics API nor a configured PromQL connection automatically.
 
-Missing samples can produce `metricsAvailable: false` in MCP `top_resources` and metrics `403` responses without invalidating the scheduling ledger or core UI/MCP health. See [the troubleshooting explanation](../../docs/troubleshooting.md#radar-shows-no-cpu-or-memory-samples-while-netdata-is-healthy).
+Missing samples can produce `metricsAvailable: false` in MCP `top_resources` without invalidating the scheduling ledger or core UI/MCP health. Metrics `403` responses were recorded under the original 2026-08-16 RBAC; with metrics reads now enabled, investigate a fresh denial rather than accepting it as the intended policy. See [the troubleshooting explanation](../../docs/troubleshooting.md#radar-shows-no-cpu-or-memory-samples-while-netdata-is-healthy).
 
 ## Validation contract and historical evidence
 
-The [deployment spec](../../specs/radar-in-cluster.md#verification-and-acceptance-criteria) is the detailed acceptance contract. Before promotion, render the pinned charts and verify one ClusterIP Service, one replica, SQLite arguments and `/data`, PVC, `Recreate`, restricted security context, and no chart Ingress/HTTPRoute. Inspect generated RBAC for log reads and absence of Secrets, exec, port-forward, and mutation authority. Check local policy selectors against rendered labels, the get-only ArgoCD ConfigMaps, and the Secret reference and URL **without resolving the token**. Run schema checks, appropriate server-side Application dry-runs, `pre-commit run --files <exact changed files>`, and `git diff --check`.
+Read the [deployment spec](../../specs/radar-in-cluster.md#verification-and-acceptance-criteria) together with its **2026-12-11 RBAC Revision** and the current chart values. The original Secret-read exclusions and dated metrics denials are superseded, not current acceptance criteria. Before promotion, render the pinned charts and verify one ClusterIP Service, one replica, SQLite arguments and `/data`, PVC, `Recreate`, restricted security context, and no chart Ingress/HTTPRoute. Inspect generated RBAC for the intended broad reads (including Secrets, RBAC, admission, metrics, logs, and selected CRDs), no workload writes, and no exec, port-forward, or `nodes/proxy`; recognize `create selfsubjectaccessreviews` as the documented exception. Check local policy selectors against rendered labels, the tailnet `allowedHosts` value, get-only ArgoCD ConfigMaps, and the Secret reference and URL **without resolving the token**. Run schema checks, appropriate server-side Application dry-runs, `pre-commit run --files <exact changed files>`, and `git diff --check`.
 
 After reconciliation, prove the boundaries separately:
 
 - Parent and child are `Synced`/`Healthy`, the pod is ready, the PVC is bound, and diagnostics show SQLite and its configured bounds.
 - An authorized tailnet client loads the UI, initializes MCP, lists tools, and completes a read such as `get_dashboard`.
 - An ordinary pod cannot reach `radar.radar.svc:9280`, while the selected proxy can.
-- The actual ServiceAccount allows pod-log reads and denies Secrets, Deployment create/patch, exec, and port-forward. The spec warns that `kubectl auth can-i --as=...` through the Tailscale API proxy returned the caller's broader authority; it used a short-lived ServiceAccount token directly against the API instead.
+- The actual ServiceAccount allows the intended cluster-wide reads, including Secrets and pod logs, while denying Deployment create/patch, exec, port-forward, and `nodes/proxy`. Verify metrics authorization separately from whether the Metrics API returns actual samples. Test authorization without dumping Secret values. The spec warns that `kubectl auth can-i --as=...` through the Tailscale API proxy returned the caller's broader authority; it used a short-lived ServiceAccount token directly against the API instead.
 - ESO is Ready and the Secret has the expected key name, the integration connects, and a diff returns the canonical ArgoCD path rather than annotation fallback. Verify Application `get` succeeds and mutation actions fail.
 - A normal rollout preserves earlier timeline events. Do not force an imperative restart just to manufacture this check.
 

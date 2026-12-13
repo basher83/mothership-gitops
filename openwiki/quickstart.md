@@ -1,11 +1,11 @@
 ---
 type: orientation
-title: "Mothership GitOps: orientation and task routing"
-description: "Identify ownership, authoritative entrypoints, and safe local checks for the talos-prod-01 platform and the executable Major Review reviewer. Route application, integration, recovery, review automation, and evaluation tasks to focused guides."
+title: Quickstart and task routing
+description: "Identify ownership, authoritative entrypoints, and safe local checks for the talos-prod-01 platform and the TypeScript Major Review reviewer. Route application, integration, recovery, review automation, evaluation, and generated-wiki tasks to focused guides."
 tags: [gitops, orientation, argocd, task-routing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T16:43:56.715Z
+    at: 2026-12-13T23:26:26.653Z
 sources:
   - id: openwiki-source-38d785df9609503a781f5a1a
     resource: repo://.github/workflows/eval-check.yml
@@ -15,6 +15,8 @@ sources:
     resource: repo://.github/workflows/openwiki-update.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
+  - id: openwiki-source-67ed8df8bbceccf748639b1f
+    resource: repo://apps/argocd/ha-upgrade.yaml
   - id: openwiki-source-8223aa7ee93a67a7e22499e2
     resource: repo://apps/root.yaml
   - id: openwiki-source-0c9c49dabff608a7c4bfef1c
@@ -43,69 +45,69 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
 ---
 
-# Mothership GitOps: orientation and task routing
+# Quickstart and task routing
 
-Mothership GitOps answers **what runs on `talos-prod-01` after the Omni-managed Talos substrate exists**. It owns ArgoCD reconciliation, application manifests, ingress, secrets wiring, Longhorn configuration and backups, monitoring, and dashboards—not cluster provisioning.
+Mothership GitOps owns **what runs on `talos-prod-01` after the Omni-managed Talos substrate exists**: ArgoCD reconciliation, applications, ingress, secrets wiring, storage configuration and backups, monitoring, and dashboards.
 
-**Stop at the substrate boundary.** Cluster templates, machine classes, node requirements, SideroLink, and the rationale for Cilium MTU constraints belong to `../Omni-Scale` ([upstream repository](https://github.com/basher83/Omni-Scale)). If a fix requires node capacity, taints, or machine-class changes, route it there rather than compensating with manifest hacks here. See the [repository boundary](../README.md#repo-boundary).
+**Stop at the substrate boundary.** Cluster templates, machine classes, node requirements, SideroLink, and Cilium MTU rationale belong to `../Omni-Scale` ([upstream repository](https://github.com/basher83/Omni-Scale)). Route capacity, taint, or machine-class fixes there; do not compensate with manifest hacks here. See the [repository boundary](../README.md#repo-boundary).
 
-## Start with the right authority
+## Authorities and change surfaces
 
-OpenWiki is **optional just-in-time context**, not required startup reading. Retrieve only what the task needs; if OpenWiki retrieval tools are unavailable, use this page's links. **Source code and tests are authoritative**; wiki unknowns and review items are verification gaps, not automatic requirements.
+OpenWiki is optional just-in-time context, not required startup reading. Retrieve only what the task needs; if retrieval tools are unavailable, follow this page's links. **Source code and tests are authoritative**; wiki unknowns and review items are verification gaps, not automatic requirements.
 
-- **Working rules:** [AGENTS.md](../AGENTS.md) governs changes and wins if another document contradicts it. Durable operational knowledge belongs in the matching source document under `docs/`.
-- **Installation and rebuilds:** [README bootstrap](../README.md#bootstrap) and [recovery](../README.md#recovery) are the command authority. Follow them directly; this page does not maintain a second bootstrap recipe. Applying the bootstrap manifest alone is not a complete cluster installation: prerequisite CNI, ESO, Longhorn, and non-HA ArgoCD installation comes first.
-- **Reconciliation entrypoint:** [bootstrap/bootstrap.yaml](../bootstrap/bootstrap.yaml) creates the `root` Application in `argocd`, tracking this repository's `main` branch at `apps/`. [apps/root.yaml](../apps/root.yaml) declares the wave-ordered platform Applications; standalone Application YAML in `apps/` is also discovered. This is an App of Apps graph, not one flat Helm release.
-- **Local checks:** [mise.toml](../mise.toml) pins the validation toolchain and defines the hygiene, GitOps validation, and combined CI tasks. The operator `argocd` CLI is installed separately through Homebrew; use the [CLI guide](../docs/argocd-cli.md) for context setup and access modes.
-- **Generated-wiki maintenance:** Update authoritative source/docs first and normally refresh generated pages through the documented automation, not hand edits unless explicitly requested. [OpenWiki Update](../.github/workflows/openwiki-update.yml) is configured for manual dispatch and a weekly schedule, runs `openwiki code --update --print`, and opens or updates an `openwiki/update` pull request. Check the configuration and completed runs before relying on automatic refresh; see the workflow and validation routes below.
+| Responsibility | Authoritative entrypoint |
+|---|---|
+| Working rules | [AGENTS.md](../AGENTS.md) wins over conflicting documents. Put durable operational knowledge in the matching source document under `docs/`. |
+| Installation and recovery | [README bootstrap](../README.md#bootstrap) and [recovery](../README.md#recovery) own the commands. Prerequisite CNI, ESO, Longhorn, and Helm-installed ArgoCD come before applying the root Application; the bootstrap manifest alone is insufficient. Follow the current README, not a separate non-HA installation recipe. |
+| Declarative cluster platform | [bootstrap/bootstrap.yaml](../bootstrap/bootstrap.yaml) creates `root`, tracking this repository's `main` branch at `apps/`. [apps/root.yaml](../apps/root.yaml) declares wave-ordered platform Applications; standalone Application YAML in `apps/` is discovered without another entry in `root.yaml`. |
+| Executable review automation | [major-review/README.md](../major-review/README.md) describes the TypeScript reviewer shared by the Renovate chart-major [workflow](../.github/workflows/major-review.yml) and recorded-case local evaluation. [.github/major-review.md](../.github/major-review.md) is its rubric; [package.json](../major-review/package.json) defines runnable entrypoints. |
+| Local toolchain | [mise.toml](../mise.toml) pins validation tools and defines the checks below. The operator `argocd` CLI is installed and upgraded separately through Homebrew; see the [CLI guide](../docs/argocd-cli.md). |
 
-## Two change surfaces, different checks
-
-The **cluster platform is declarative**: `bootstrap/` and `apps/` describe what ArgoCD reconciles. The **review tooling is executable TypeScript**: [major-review/](../major-review/README.md) contains the reviewer used by the [Major Review workflow](../.github/workflows/major-review.yml) on Renovate chart-major PRs, plus a local evaluation harness that exercises the same reviewer on recorded cases. Its rubric is [.github/major-review.md](../.github/major-review.md); its runnable entrypoints and offline checks are defined in [package.json](../major-review/package.json).
-
-Use GitOps rendering for platform changes, and reviewer typechecks/tests plus targeted evaluation for review-tooling changes. A passing platform gate does not test model-review behavior; a passing local evaluation does not exercise the workflow's live collection and merge steps. Changes to shared inputs such as the renderer can affect both surfaces.
+The platform is declarative; the reviewer and evaluation system are executable TypeScript. Their checks are not interchangeable. The renderer is shared: Major Review renders base and head with `scripts/validate-gitops.sh` and diffs the results, so renderer changes can affect both surfaces.
 
 ## Route by task
 
-| What you need to do | Start here | Why this route matters |
-|---|---|---|
-| Understand sync order, drift, deletion, or a parent/child Application | [Reconciliation and promotion boundaries](architecture/reconciliation.md) | Establish which Application owns the change and whether sync is automated or gated. |
-| Add an app, change Helm values, upgrade, or promote a revision | [Application change workflow](workflows/application-changes.md) | Follow layout, dependency, exact-version, validation, and promotion rules together. |
-| Inspect a failing app, bootstrap, or recover a cluster | [Bootstrap and triage](operations/bootstrap-and-triage.md) | Start with diagnostics and the authoritative README procedure rather than ad hoc live mutations. |
-| Check what local or CI validation proves | [Validation gates](testing/validation-gates.md) | Separate rendering and schema checks from live reconciliation and runtime verification. |
-| Understand or change automated chart-major review, escalation, or merge guards | [Major Review workflow](workflows/major-review.md) | Follow the pinned evidence, reviewer constraints, decision gate, audit comment, and guarded merge rather than treating a model verdict as deployment approval. |
-| Change the reviewer/rubric, add evaluation cases, or inspect Phoenix traces | [Major Review evaluation](testing/major-review-evaluation.md) | Separate offline tests from model-backed scoring, fixture provenance, judge checks, and tracing evidence. |
-| Refresh generated OpenWiki after source changes | [Application change workflow](workflows/application-changes.md), then [validation gates](testing/validation-gates.md) | Use the maintenance automation and review its output rather than treating generated pages as source authority. |
-| Wire credentials or diagnose ExternalSecret drift | [Infisical and External Secrets](integrations/secrets.md) | Follow the credential ownership chain and controller-default handling. |
-| Expose a UI, reach a tailnet service, or diagnose DNS/access | [Tailnet networking](integrations/tailscale-networking.md) | Distinguish ingress, egress, operator mutations, and cluster-internal access boundaries. |
-| Change Radar UI, MCP, or ArgoCD diff access | [Radar integration](integrations/radar.md) | Review its API authorities, access restrictions, persistence, and validation contract. |
-| Change Homarr, Netdata, Phoenix, or proxy configuration | [Workload contracts](architecture/workload-services.md) | Check application-specific coupling and the proxy's external ownership. |
-| Change PVCs, backup tiers, storage versions, or restore data | [Storage and backups](operations/storage-and-backups.md) | Review persistence and deletion hazards before changing storage resources. |
+| Task | Start here |
+|---|---|
+| Understand sync order, ownership, drift, or deletion | [ArgoCD reconciliation](architecture/reconciliation.md) |
+| Add an app, change values, upgrade, or promote | [Application changes](workflows/application-changes.md) |
+| Bootstrap, recover, or diagnose a failing app | [Bootstrap and triage](operations/bootstrap-and-triage.md) |
+| Determine what local checks and CI actually prove | [Validation gates](testing/validation-gates.md) |
+| Change chart-major review, escalation, or merge controls | [Major Review workflow](workflows/major-review.md) |
+| Change the reviewer/rubric, cases, scoring, or Phoenix tracing | [Major Review evaluation](testing/major-review-evaluation.md) |
+| Refresh generated OpenWiki | [Validation gates: maintenance](testing/validation-gates.md) |
+| Wire credentials or diagnose ExternalSecret drift | [Infisical and External Secrets](integrations/secrets.md) |
+| Expose a UI or diagnose tailnet/DNS access | [Tailscale networking](integrations/tailscale-networking.md) |
+| Change Radar UI, MCP, or ArgoCD diff access | [Radar integration](integrations/radar.md) |
+| Change Homarr, Netdata, Phoenix, or the external proxy | [Workload services](architecture/workload-services.md) |
+| Change PVCs, backups, storage versions, or restore data | [Storage and backups](operations/storage-and-backups.md) |
 
-For original policy and historical rationale, consult [source architecture](../docs/architecture.md), [architecture decisions](../docs/adrs/README.md), and [incident reports](../docs/incidents/README.md). The wiki routes and explains; repository manifests, scripts, and source documents remain authoritative.
+For original policy and rationale, use [source architecture](../docs/architecture.md), [ADRs](../docs/adrs/README.md), and [incident reports](../docs/incidents/README.md).
 
-## Shortest safe path
+## Shortest safe platform path
 
-### Inspect without promoting
+1. **Inspect before promoting.** Confirm kubeconfig and ArgoCD contexts, then identify the owning parent and nested chart Application. [Core mode](../docs/argocd-cli.md#two-access-modes) uses Kubernetes identity and bypasses ArgoCD API RBAC; server mode authenticates to ArgoCD and follows its accounts and policies.
+2. **Preserve deliberate gates.** Automated prune and self-heal are the default. `argocd-ha` auto-syncs **only the child specification**; `argocd-ha-helm` is the single manual self-management gate. `anthropic-oauth-proxy` retains its separate cross-repository manual gate. Never enable prune on `longhorn`, `longhorn-helm`, or `coredns-tailscale`.
+3. **Use the [application checklist](../docs/adding-applications.md).** Document sync waves, exact-pin chart versions, and verify keys against the chart's actual `values.yaml`. Web UIs require Tailscale Ingress without public exposure. Secrets flow Infisical → ESO → Secret, never committed values; only the ESO bootstrap credential is manual.
+4. **Keep Git convergent.** Prefer manifests to live mutations. Break-glass actions must be documented and leave Git convergent; keep one concern per commit and update matching source docs for operational caveats. Run `pre-commit run --files <changed>` before committing, then choose the checks below.
+5. **Plan promotion and live verification.** For automatically synced apps, merging is promotion. ArgoCD's install changes only when `argocd-ha-helm` is manually synced; the external proxy also needs manual promotion. Passing CI is not rollout success.
 
-1. Confirm the target kubeconfig and ArgoCD contexts before inspecting `talos-prod-01`. Use the [CLI guide](../docs/argocd-cli.md): **core mode uses Kubernetes identity and bypasses ArgoCD API RBAC**, while server mode authenticates to ArgoCD and follows its accounts and policies. They are not equivalent permission boundaries.
-2. Identify the owning parent and, where present, nested chart Application. Read its source, sync policy, and dependencies through the [reconciliation guide](architecture/reconciliation.md); use [triage](operations/bootstrap-and-triage.md) for symptoms.
-3. Treat sync as promotion, not inspection. Most Applications automatically prune and self-heal. Exceptions are deliberate: `argocd-ha` and `argocd-ha-helm` are both manual gates; `anthropic-oauth-proxy` has a manual cross-repository gate. Do not enable prune on `longhorn`, `longhorn-helm`, or `coredns-tailscale`.
+## Choose the right check
 
-### Change with a bounded rollout
+| Command | Scope and limits |
+|---|---|
+| `mise run validate:gitops` | Exact-pinned Helm rendering and Kubernetes schema validation. |
+| `mise run ci` | Combined hygiene and GitOps gate. Cluster-independent: does not prove CRD semantics, admission, ArgoCD reconciliation, or runtime health. |
+| `mise run eval:check` | Installs Major Review dependencies and runs TypeScript typechecking and offline tests via `npm run check`, without model calls. Separate from `ci`; [Eval Check](../.github/workflows/eval-check.yml) runs it for reviewer, rubric, and review-workflow PR changes. |
+| `mise run eval:major-review` | **Spends Claude usage** and requires signed-in Claude Code, the configured Arize/Phoenix harness, and tailnet access to the decision gateway. Follow the [evaluation guide](testing/major-review-evaluation.md); rerun after rubric or shared-reviewer changes. |
 
-1. Follow the [application workflow](workflows/application-changes.md) and [source checklist](../docs/adding-applications.md). New apps need a documented wave; chart versions must be exact-pinned, and value keys must be checked against the chart's actual `values.yaml`.
-2. Preserve the integration invariants: web UIs require Tailscale Ingress, with no public exposure; secrets flow **Infisical → ESO → Secret**, never committed values. The ESO bootstrap credential is the only manually created secret. Use the integration guides before changing either boundary.
-3. Prefer Git changes to live `kubectl` mutations. Break-glass fixes must follow documented procedures and leave Git convergent. Keep one concern per commit and update the matching source documentation when the change introduces a gotcha or operational caveat.
-4. Run `pre-commit run --files <changed>` before committing. Use `mise run validate:gitops` for exact-pinned Helm rendering and Kubernetes schema validation, or `mise run ci` for the combined hygiene and GitOps gate. See [validation gates](testing/validation-gates.md) for scope: a passing local render does **not** prove CRD semantics, admission behavior, ArgoCD reconciliation, or runtime health.
-5. Review promotion before merging: for auto-synced apps, merging is promotion. ArgoCD HA and the external proxy retain their manual gates. Plan live verification and storage recovery as appropriate rather than interpreting CI success as rollout success.
+**Commit the intended repository context first:** evaluation workspaces use `git archive HEAD` plus fixture contexts, not uncommitted edits. Recorded-case evaluation exercises the shared reviewer, not live Git/Helm/GitHub collection or the workflow shell that comments, labels, waits for checks, and merges. Passing evaluation is not end-to-end workflow verification. The workflow retains merge authority: it requires a merge outcome, a posted audit comment, successful required checks, no intervening base-branch change to the reviewed Application, and a pinned-head merge; other outcomes escalate.
 
-### Change the reviewer or its evaluation
+## Generated-wiki maintenance
 
-1. Start with the [reviewer README](../major-review/README.md) and [Major Review guide](workflows/major-review.md). Keep review logic and the workflow's authority to comment, label, and merge distinct.
-2. Run `mise run eval:check` for TypeScript typechecking and offline tests, with no model calls. This installs the package dependencies and runs `npm run check`; the separate [Eval Check workflow](../.github/workflows/eval-check.yml) runs those checks for reviewer, rubric, and review-workflow changes. It is not part of `mise run ci`.
-3. After changing the rubric or shared reviewer behavior, follow the [evaluation guide](testing/major-review-evaluation.md) before running `mise run eval:major-review`. **This spends Claude usage** and needs the documented authentication, Arize/Phoenix setup, and tailnet decision-gateway access; it is not an offline validation command. Commit the intended code first: evaluation workspaces are built from `git archive HEAD`, not uncommitted edits.
-4. Keep the verification boundary explicit: recorded-context evaluation checks the shared reviewer, not live Git/Helm/GitHub collection or the workflow's commenting and merge shell. Use the [Major Review guide](workflows/major-review.md) for that end-to-end boundary and the [evaluation guide](testing/major-review-evaluation.md) for reports, fixtures, and tracing.
+Update authoritative source/docs first; normally use automation rather than hand-editing generated pages unless explicitly asked. The [OpenWiki Update workflow](../.github/workflows/openwiki-update.yml) supports manual dispatch and runs weekly on Sunday at 08:00 UTC, executing `openwiki code --update --print` and creating or updating `openwiki/update`.
+
+A partial failure **preserves completed pages in the pull request** while still failing the workflow; merging that progress makes it the next run's baseline. Transient `openwiki/.run.json` is removed before PR creation. Check configuration and completed runs before relying on automatic refresh; use [validation gates](testing/validation-gates.md) for maintenance and output-review details.

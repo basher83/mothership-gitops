@@ -5,12 +5,16 @@ description: Follow the authoritative bootstrap and recovery procedure, then dis
 tags: [operations, bootstrap, argocd, troubleshooting, recovery, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-29T16:38:31.525Z
+    at: 2026-12-13T23:26:26.653Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
+  - id: openwiki-source-cb5eccfa5885c550d7c54c72
+    resource: repo://apps/anthropic-oauth-proxy.yaml
   - id: openwiki-source-67ed8df8bbceccf748639b1f
     resource: repo://apps/argocd/ha-upgrade.yaml
+  - id: openwiki-source-8223aa7ee93a67a7e22499e2
+    resource: repo://apps/root.yaml
   - id: openwiki-source-69ac02827b3e49059141ba91
     resource: repo://apps/tailscale-operator/application.yaml
   - id: openwiki-source-0c9c49dabff608a7c4bfef1c
@@ -31,7 +35,7 @@ sources:
     resource: repo://mise.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-29T16:38:31.525Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
 ---
 
 # Bootstrap gates, recovery, and reconciliation triage
@@ -53,12 +57,21 @@ Bootstrap deliberately precedes normal GitOps reconciliation:
 
 The root orchestrates the platform through waves: secrets at 2, Tailscale and ArgoCD ingress at 4, storage at 5, monitoring and Radar at 6, dashboard at 7, the external OAuth proxy at 8, Phoenix at 9, and the HA gate at 99. ExternalSecrets precede their consumers within application stacks. See [the authoritative wave and exception table](../../docs/architecture.md#sync-waves).
 
-**Wave 99 is not permission to upgrade automatically.** Wait for the bootstrap-managed applications to be healthy and Longhorn to be able to provision PVCs. The [HA values](../../apps/argocd/ha-upgrade.yaml) enable Redis HA persistence on the `longhorn` StorageClass. Promotion then has two separately reviewed stages:
+### Adopt the bootstrap install, do not install beside it
 
-1. `argocd-ha` reconciles the wrapper and creates or updates `argocd-ha-helm`.
-2. `argocd-ha-helm` applies the chart and HA values.
+The README's ArgoCD install fetches the canonical repository URL's `refs/heads/main` and reads `apps/argocd/ha-upgrade.yaml` from `FETCH_HEAD`. This matches the repository and branch that `root` will reconcile, rather than trusting a dirty working tree, a fork's remote, or cached `origin/main`. The `&&` chain stops on failure, so a failed fetch cannot fall through into an install. `helm repo add --force-update` refreshes the Argo Helm repository index before installation.
 
-Neither Application has automated sync. Review the diff at each stage using the [CLI gate procedure](../../docs/argocd-cli.md#common-commands); syncing the wrapper does **not** sync the nested chart. Check chart upgrade notes and schedulable capacity before the second stage.
+Bootstrap uses the exact **`argocd-ha-helm` release name**, `argo/argo-cd` chart version, and `valuesObject` extracted from that fetched Application. This lets self-management adopt the existing install instead of starting a second ArgoCD beside it. After adoption, the bootstrap Helm release record remains: **never run `helm uninstall argocd-ha-helm`**, which would delete the live ArgoCD.
+
+### One manual ArgoCD promotion gate
+
+**Wave 99 is not permission to upgrade automatically.** Wait for all bootstrap-managed apps to be healthy. The `argocd-ha` parent **auto-syncs** and delivers the nested `argocd-ha-helm` spec; **only `argocd-ha-helm` is manual**. Syncing the wrapper does not promote the chart. Review chart upgrade notes (every intervening minor when crossing a major), the desired revision, and the rendered diff before promoting the child.
+
+The [current values](../../apps/argocd/ha-upgrade.yaml) disable `redis-ha`: Redis is a disposable, single in-memory cache Deployment with no PVC or anti-affinity, not a persistent Redis HA tier dependent on Longhorn. Server and repo-server each have two replicas; the single controller handles the one cluster.
+
+Follow the [CLI gate procedure](../../docs/argocd-cli.md#common-commands). **Run diff alone, read it, then run sync as a separate action.** Diff exits **1 when changes exist**; do not chain it to sync with `&&` or paste both as an unattended block. For this ArgoCD gate, the reviewed promotion uses `argocd app sync argocd-ha-helm --prune` to remove resources the chart no longer renders, such as the former Redis HA StatefulSet, Deployments, and Services. StatefulSet PVCs remain; any desired deletion is a separate deliberate cleanup. This prune instruction never applies to `longhorn`, `longhorn-helm`, or `coredns-tailscale`.
+
+On a rebuild, the README sets the current kubeconfig context's namespace to `argocd` before using `--core`, avoiding dependence on an ArgoCD server login. For routine use, prefer the dedicated namespaced context described below.
 
 ## Establish access, then inspect without mutating
 
@@ -93,7 +106,29 @@ argocd app diff <app>
 
 These application examples assume server mode. For configured core mode, use the documented prefix `--core --kube-context talos-prod-argocd`. Supplement with read-only Kubernetes inspection of Application status/history, pod events, PVCs, and relevant controller logs. Record the context, desired revision, sync status, health status, and operation phase separately.
 
-The CLI is Homebrew-managed, not pinned in `mise.toml`; the server follows the manually promoted chart. **Version skew is therefore expected to be checked, not guessed.** The CLI guide's **2026-11-07** observation was client v3.6.1 versus live server v2.14.11, while Git pinned chart `10.14.0`. Those are dated observations, not a current version inventory. In particular, a queued gate can represent a major upgrade. Core mode is especially sensitive because it reads server-side ConfigMaps and CRDs directly.
+The CLI is Homebrew-managed, not pinned in `mise.toml`; the server follows the manually promoted chart. **Version skew is therefore expected to be checked, not guessed.** The CLI guide records both client and live server at **v3.6.6**, chart `10.20.9`, on **2026-12-11**, after that day's v2.14 → v3.6 promotion (#94). This is a dated observation, not a guarantee of current versions. Core mode is especially sensitive to skew because it reads server-side ConfigMaps and CRDs directly.
+
+**For v3 resource health, use `argocd app get` and its HEALTH column.** ArgoCD no longer stores per-resource health in Application `.status.resources`; `.status.resourceHealthSource` is `appTree`. Kubernetes inspection still supplies revision and operation-history evidence, but missing resource-health fields there are not a runtime failure.
+
+## Post-major-upgrade tracking transition
+
+After promoting ArgoCD across a major version, **sync every Application once without `--prune` before merging any resource-removing changes**. v3 tracks resources by the `argocd.argoproj.io/tracking-id` annotation rather than the `argocd.argoproj.io/instance` label, and only writes that annotation on sync. If a resource leaves Git before its Application's first v3 sync, ArgoCD can miss it and leave it orphaned. Merely omitting prune does not prevent that omission; the sync-before-removal ordering is essential.
+
+For `anthropic-oauth-proxy`, a plain sync would promote the other repository's `main`. Instead, retrieve the **last successful revision** from the last `.status.history` entry and diff that revision:
+
+```bash
+rev=$(kubectl -n argocd get application anthropic-oauth-proxy \
+  -o jsonpath='{.status.history[-1:].revision}')
+argocd app diff anthropic-oauth-proxy --revision "$rev"
+```
+
+Proceed only after reading the diff and confirming it is empty (exit **0**). Then, as a separate action:
+
+```bash
+argocd app sync anthropic-oauth-proxy --revision "$rev"
+```
+
+This writes tracking annotations without inadvertently promoting `main`. `--revision` does not change `spec.source.targetRevision`, which remains `main`, so the Application still shows `OutOfSync` until the next real promotion. Review other manual gates deliberately as part of the all-Application pass; this migration is not permission to bypass their review or the no-prune exceptions.
 
 ## Triage before requesting a sync
 
@@ -139,13 +174,15 @@ For capacity alerts, missing CPU/memory samples mean **unknown**, not zero. Rada
 
 ### Substrate capacity: stop rather than dilute HA
 
-The documented Redis HA Pending example requires three anti-affine replicas but has only two schedulable workers; three tainted control-plane nodes do not supply worker slots. Hand capacity changes to Omni-Scale. Do not reduce Redis replicas or add tolerations as a manifest workaround. The same boundary applies when resource requests, selectors, taints, or worker availability reveal a machine-class or cluster-template problem.
+The [Redis HA drain incident](../../docs/troubleshooting.md#argocd-redis-ha-replica-pending-or-drain-blocked) is historical, not the current Redis topology. During the **2026-12-07** Talos roll, three Redis HA replicas required anti-affinity and Longhorn RWO volumes across only three schedulable workers; draining one left no placement slot, while Longhorn's last-replica protection blocked the drain. The documented temporary live mitigation was `offline-replica-rebuilding=true`, not a general repair recommendation. Disabling the disposable Redis HA cache reached the cluster in the **2026-12-11** promotion (#94), which pruned the StatefulSet. Rolling back to chart `7.9.1` or re-enabling Redis HA on any chart can reintroduce the failure mode.
+
+For actual capacity, taint, machine-class, or cluster-template changes, hand off to Omni-Scale. Do not add tolerations or dilute workload HA merely to hide insufficient schedulable workers. Diagnose resource requests, selectors, taints, and worker availability before deciding which repository owns the fix.
 
 ## Mutation and recovery guardrails
 
 - Default to committed, convergent desired-state changes. Automated sync normally includes prune and self-heal, so an ad hoc live edit is not a durable repair.
 - **Never enable or request prune** for `longhorn`, `longhorn-helm`, or `coredns-tailscale`. Storage CRD pruning can delete stored custom resources; CoreDNS must survive Application removal.
-- Preserve manual gates for `argocd-ha`, `argocd-ha-helm`, and `anthropic-oauth-proxy`. The last is a cross-repository promotion gate, not an ordinary auto-synced workload.
+- Preserve manual gates for `argocd-ha-helm` and `anthropic-oauth-proxy`. The auto-synced `argocd-ha` parent only delivers the child's spec. The proxy is a cross-repository promotion gate, not an ordinary auto-synced workload.
 - The documented SSA `RollingUpdate` → `Recreate` failure permits a break-glass JSON patch removing stale `rollingUpdate` fields, or a reviewed resource replacement. These are exceptions, not routine repair steps. Keep Git convergent with `rollingUpdate: null`; follow [the exact procedure](../../docs/troubleshooting.md#deployment-strategy-change-stuck-serversideapply).
 - Before promoting manifest changes, run the repository's focused pre-commit checks and relevant `mise run ci` gate. Helm rendering and kubeconform validation are cluster-independent: they do not prove CRD semantics, admission, reconciliation, or runtime health. See [Validation gates](../testing/validation-gates.md).
 

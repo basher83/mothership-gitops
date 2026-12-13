@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:36de8c505b8f2debde94147e30197dfb0f8454bb703987a6517f53dd9d0d4160",
+  "pageVersion": "sha256:b4f9aa237c0611df3bf501bf822dfe555ac37a66159f5773d1ff7eac51f608d3",
   "claims": [
     {
       "id": "claim_555e2a30a8fb4e16bdfe35f8590d8b74",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "version": "repo-file-v1:sha256:b3aa6dac6a17510fcf107fdb046f4b4551535014d48a595c69bbcfa951b4420e"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://apps/radar/application.yaml",
-          "version": "repo-file-v1:sha256:06f592dcd7d163133df6bcbc3a3feaafe5e42819e4febd34c84baf5b4fb3c23a"
+          "version": "repo-file-v1:sha256:500ed98662e76f4b257f10402beff386dc3d9be54957b5ead5cbafad6dd68c39"
         },
         {
           "resource": "repo://apps/radar/ingress.yaml",
@@ -26,7 +26,7 @@
         },
         {
           "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "version": "repo-file-v1:sha256:b3aa6dac6a17510fcf107fdb046f4b4551535014d48a595c69bbcfa951b4420e"
         }
       ]
     },
@@ -40,7 +40,7 @@
         },
         {
           "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "version": "repo-file-v1:sha256:b3aa6dac6a17510fcf107fdb046f4b4551535014d48a595c69bbcfa951b4420e"
         }
       ]
     },
@@ -50,21 +50,21 @@
       "evidence": [
         {
           "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "version": "repo-file-v1:sha256:b3aa6dac6a17510fcf107fdb046f4b4551535014d48a595c69bbcfa951b4420e"
         }
       ]
     },
     {
       "id": "claim_9019b39c12774279bbd93a25e2c7a078",
-      "statement": "Chart-managed read-only Kubernetes RBAC retains pod logs but disables Secrets, Helm, RBAC/webhook visibility, exec, port-forward, self-upgrade, traffic and metrics permissions; advertised write MCP tools confer no write authority and any expansion affects all callers.",
+      "statement": "Radar's current chart values and the spec's 2026-12-11 RBAC revision grant broad cluster-wide reads including every Secret value; enabling Secrets supports Helm release discovery but is not limited to Helm Secrets, so anyone reaching the shared no-auth UI or MCP can read cluster Secrets.",
       "evidence": [
         {
-          "resource": "repo://apps/radar/application.yaml",
-          "version": "repo-file-v1:sha256:06f592dcd7d163133df6bcbc3a3feaafe5e42819e4febd34c84baf5b4fb3c23a"
+          "resource": "repo://apps/radar/application.yaml#L42-L65",
+          "version": "repo-lines-v1:sha256:38779c2c94ee79fa281f44a0e29853d9342bdc1f9fbd64899ef505bd81323c3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMGY1MWE4ZGEzMTFmZGQ0MjIyN2YwNjgxYjQ3MDcwOWNlZTIwOTk4ZWEzOGMzYTUxNjEyOGRkM2QwYzMwNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmYTg0ZWNlMGY2YTEyMTU2NDg0MTk5ZmVmNGY1MTc3NmIzNjEzOGYxNzgwODljNjgzYWQ5ZjU1NTU1ZTg5M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ZDgzNmY1MTg4ZmI5NWU1MjgwMGI4NDY5NTNhYjcyYTNiZjg4OTE2OGE1MjQ1NGU5YzFjY2NkMGRkNTI0MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzOTRmZmQ5N2I5ZmJiZjhjMWMzZGU4MmY4ZjgyZDgzOTIwMDM5NzgzYjIxNDhkZGEyMzZhNmU3ODFhNzM4ODQifQ"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "resource": "repo://specs/radar-in-cluster.md#L276-L290",
+          "version": "repo-lines-v1:sha256:13b8e4bda20ec1744e70fc96695e44366c096655b22c66f92052cb3d20115463:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MGIzNTYyYTc5ZmMyNWQ3ZjU5MDUzMTY5ZGNhMjA5MmViNjZmOGJkOGMzNzM1ZWRmNTc1MGIyOTlhZTU2MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NWJlMmQ5ZTJmZDQ3NjE2YzM4YzE5YWI3MDM1YTE1YzgxNDE3MmM1MzkzZmY2OTI0ZDJkMDRkMjBhMjQ1ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlODRhNjQxZjA1NGM1MjllODc1MTRkNzBlZDM3MzAxMGQxZGZlNjM5YTk3ODlmYTY3NTQ4MDk4NjllZDcxMjMifQ"
         }
       ]
     },
@@ -74,11 +74,11 @@
       "evidence": [
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:8b4b133f71d93c1efe3ec520af3b5e61af54c63448715e1b6e8b96d81efc2b24"
+          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
         },
         {
           "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "version": "repo-file-v1:sha256:b3aa6dac6a17510fcf107fdb046f4b4551535014d48a595c69bbcfa951b4420e"
         }
       ]
     },
@@ -88,11 +88,11 @@
       "evidence": [
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:8b4b133f71d93c1efe3ec520af3b5e61af54c63448715e1b6e8b96d81efc2b24"
+          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
         },
         {
           "resource": "repo://apps/radar/application.yaml",
-          "version": "repo-file-v1:sha256:06f592dcd7d163133df6bcbc3a3feaafe5e42819e4febd34c84baf5b4fb3c23a"
+          "version": "repo-file-v1:sha256:500ed98662e76f4b257f10402beff386dc3d9be54957b5ead5cbafad6dd68c39"
         }
       ]
     },
@@ -106,7 +106,7 @@
         },
         {
           "resource": "repo://apps/radar/application.yaml",
-          "version": "repo-file-v1:sha256:06f592dcd7d163133df6bcbc3a3feaafe5e42819e4febd34c84baf5b4fb3c23a"
+          "version": "repo-file-v1:sha256:500ed98662e76f4b257f10402beff386dc3d9be54957b5ead5cbafad6dd68c39"
         },
         {
           "resource": "repo://apps/radar/externalsecret.yaml",
@@ -114,7 +114,7 @@
         },
         {
           "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "version": "repo-file-v1:sha256:b3aa6dac6a17510fcf107fdb046f4b4551535014d48a595c69bbcfa951b4420e"
         }
       ]
     },
@@ -124,7 +124,7 @@
       "evidence": [
         {
           "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "version": "repo-file-v1:sha256:b3aa6dac6a17510fcf107fdb046f4b4551535014d48a595c69bbcfa951b4420e"
         }
       ]
     },
@@ -134,7 +134,7 @@
       "evidence": [
         {
           "resource": "repo://apps/radar/application.yaml",
-          "version": "repo-file-v1:sha256:06f592dcd7d163133df6bcbc3a3feaafe5e42819e4febd34c84baf5b4fb3c23a"
+          "version": "repo-file-v1:sha256:500ed98662e76f4b257f10402beff386dc3d9be54957b5ead5cbafad6dd68c39"
         },
         {
           "resource": "repo://apps/radar/externalsecret.yaml",
@@ -154,7 +154,7 @@
         },
         {
           "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "version": "repo-file-v1:sha256:b3aa6dac6a17510fcf107fdb046f4b4551535014d48a595c69bbcfa951b4420e"
         }
       ]
     },
@@ -168,17 +168,17 @@
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:ccbf72dbbd01189eec31c1c8f40df5eee29c26a587b6ae48c4cea8bd9b274828"
+          "version": "repo-file-v1:sha256:69a1315369948a641466b34209baf3093aaf6ccd32e3d11a88eb92fd658bf1c0"
         }
       ]
     },
     {
       "id": "claim_dda02d46cf534d72b20ae5c7fc6b868f",
-      "statement": "The Radar chart is exactly pinned to 1.10.0 and requires manual review at every update level with Renovate automerge disabled because tool surface, RBAC and storage changes require review; majors additionally require Dependency Dashboard approval and are excluded from the eligible-chart Major Review merge path.",
+      "statement": "Radar is exactly pinned to chart 1.23.1; Renovate disables automerge at every update level, and Radar majors require Dependency Dashboard approval and are excluded from the eligible-chart Major Review path because chart changes require manual tool-surface, RBAC, and persistence review.",
       "evidence": [
         {
           "resource": "repo://apps/radar/application.yaml#L10-L16",
-          "version": "repo-lines-v1:sha256:b2a327f9e1c1d24e5ee60d99eb177b8a3687fbe277210436bfc8bb329c907625:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJjNDdkNDFiNTIxYjBmZmM5ZThlZTZmNjkxM2JlYWZiZTU5ZjdiNmMyODVkZWRlNTFkOWY4OGUyYmU3NmIzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRiNTU0ZDA3ODVlYWRjYjcyZjlhNDA2NGM3ZTNiNjY0YzQzNTJiOGE0ODBmMmNiYzQ4NDI2NzM4NTUyZjYzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjlhMzk1MzVkODc1NDcxNzE5Y2M2ZDRhNzEzNjA0ZDdhZDFjNjQ1YWMyMjIyYmE4YmRjNzhiZWE0ZTI2YTY4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODExMWU0N2ZlOGEyM2M1NWM3ZTc2Zjk0ZDNiMTBhNmZmYTMzYjIzMWEyMTcxZDE0ODU1ZmRkZDBlYmFiOGUzZSJ9"
+          "version": "repo-lines-v1:sha256:b78de34b49ec7fe42a8cf2bf14f1b4a29e4635ec809bcacfb50b67e53acc38c3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJjNDdkNDFiNTIxYjBmZmM5ZThlZTZmNjkxM2JlYWZiZTU5ZjdiNmMyODVkZWRlNTFkOWY4OGUyYmU3NmIzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRiNTU0ZDA3ODVlYWRjYjcyZjlhNDA2NGM3ZTNiNjY0YzQzNTJiOGE0ODBmMmNiYzQ4NDI2NzM4NTUyZjYzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjlhMzk1MzVkODc1NDcxNzE5Y2M2ZDRhNzEzNjA0ZDdhZDFjNjQ1YWMyMjIyYmE4YmRjNzhiZWE0ZTI2YTY4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODExMWU0N2ZlOGEyM2M1NWM3ZTc2Zjk0ZDNiMTBhNmZmYTMzYjIzMWEyMTcxZDE0ODU1ZmRkZDBlYmFiOGUzZSJ9"
         },
         {
           "resource": "repo://renovate.json#L22-L27",
@@ -186,57 +186,69 @@
         },
         {
           "resource": "repo://renovate.json#L49-L63",
-          "version": "repo-lines-v1:sha256:be8de614f310078e06cf6f4c8daef4033d8677511c242a5b0d2ff616c501bfb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ODBjOWE1NzA0OTVmMTdiN2QzM2JhZDkwOTM2ZDRlNzFjNTJjZWI1ZmEwM2FhOGQ1NzExNzFlNTRjOTAxZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2ZTQ1NzhmN2E5YTBhNGY0ZWRkOWZhZjJlMGU5ZDkwZGE1NDExODZjN2M5YTgwNTlkMzFjYmYzODEwZTlkYTAifQ"
+          "version": "repo-lines-v1:sha256:d32f2c9bda840003225217d43ba6ff57c5da396509f265168d340c8c8f900e41:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4M2UzMmE3ZDVmOGY1MGVlZjQ4NzM1MGVmNmQ0NGNjZDAzZjBjYmRiYzk3MDBjNTM2OWU3NzI5NDM3YzkyOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyMzk1MGYzYzQ2YzY1OTYyZjBkYmI3NjkwNmZiYmRhNzc5NDZhYWQ0NWVlZmU5N2Y2YWJlNzI1NDUzYWFjZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0ZmVjNjIwOTRjYjdjMDNmNWQxMjMwOTkwMDRmZTliOGRhYzM3NWM3NjA5ODg2NDliOWUyOTNjYjYwNmNlMzcifQ"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md#L535-L544",
-          "version": "repo-lines-v1:sha256:8b37421ba9e038652efb5e36191a7aabce950c7587d0faeca3541ee808d378b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2Njk1ZGQ3ZGM1YWQyYTA1ZDAwZGNjMzllOGVjZThkMmMwOGYwMGJhYWZkNDkxYzFmOGUxN2NjYmU3YTI0Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MzA0MDg4MTBjN2QxNDlhOGU1NjY3NDdjYTZkZDg4NTQyMjliNmE0OTNhZDg2YjkwNjcwNDdkN2I4MWFmMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzYzAwOGZmZWI1OTc1N2M4YmE5ODljM2Y0NzYxYTU2ZjJiMDI1MzJiYTQ2Y2ExODMzYzA4NzU5NzFmMTBkOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NmU5NDYzNWYxNDRhMDBjZDZlNTYyNmNlMjg1ZDYxZWE2YjdjYjQ2ODIzNjU0MTEwNGVkYjU5MzQ3YWJkOGMifQ"
+          "resource": "repo://specs/radar-in-cluster.md#L544-L552",
+          "version": "repo-lines-v1:sha256:abc47d3b7a774f7696cabb5d1dd24f8326ec33d9bf1b4a85abf9b3eca85460d7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTcwODQ3NWYzMzk1Yzc3M2I5YTUzOWRlY2VhMTZlNmM2ODQxZGMwNTk4MjIzNDY4Yjg3MDQ1YmFmNjA2NzMwMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGViODFkMzMwODIzOGJhYjYzZDc1ZmU2M2Y0OGY1NTVmOTliNTljOGUyYzFkMTA2NDYzMGZjYmIzMjA4NDEwMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODc4MWY0MzNkMzM2YmFlMGMyZmQwNmRkZTg2Y2ZkYjA4ZjNlMjBjNDIzMWQwZGIzOTM2NzJlZGIyZWUxMTYxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2ZkMWZhZDkyODg3NGRkMjE0NzkwYzcwMWMyYWE5MDc1MzlmMzNhZmFhZmYxOTcwYjIxMTc0MmFlNjA0ODVlMCJ9"
         }
       ]
     },
     {
       "id": "claim_50822368ddda4211a61f6f32dbe105f1",
-      "statement": "ArgoCD account policy promotion is manually gated at both argocd-ha and argocd-ha-helm, preceding token creation and separately published automatically reconciled Radar Secret configuration; unrelated HA drift must be inspected rather than blindly synced.",
+      "statement": "Parent argocd-ha auto-syncs the argocd-ha-helm Application specification, including account-policy values, but the child remains the single manual promotion gate for cluster changes; the spec's two-manual-gate instructions are historical, and account promotion must precede token creation and separately auto-reconciled Radar integration configuration without blindly applying unrelated HA drift.",
       "evidence": [
         {
-          "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:8b4b133f71d93c1efe3ec520af3b5e61af54c63448715e1b6e8b96d81efc2b24"
+          "resource": "repo://apps/argocd/ha-upgrade.yaml#L1-L8",
+          "version": "repo-lines-v1:sha256:aaec84d4c83d42257fd5bffa66db84abb1561277eecd63fa6b097876d50ef277:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGI0ZWNhMzg2MGIyMWY2YjkyZGQ5NDEyOThjYWEyZjJkZDdmNmEzMzZlNGJjNzcxMmIwMzE0YzFiZjI3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhjZGVhZWFmNGJiMzcxNmIwODMwNGNmZjQzOTkyNTMwOTRjYWZmODMzMmM5NmY4ZDk5NDY3MDY1ZDM5Mzc1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhiYzA5YzdlMjFkN2UzYzA4MDkxYjVlMGY5NmY2ZDc4YWM1NDViMjQ1ODhlOTI3MDk0YmMxN2MwY2M4MTAwMSJ9"
         },
         {
-          "resource": "repo://apps/root.yaml#L330-L353",
-          "version": "repo-lines-v1:sha256:1942a8656cc45b674a869bf1608db32e9bdb3692bd8b3fa44ea1ca6efbfcb795:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MWZlOWJhMjRlNTc3ZWRhOGJkM2Y0NzcxZDg0NTQwOGNhZjMwZGY3NmM5ZTJhYWRkYzUwNmJhOTEyNTJhZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyYWJhZTJkNzQyNzYxMDNkYTgxODJmYjgwYzhiYTlhOTc4YThkZjg4NmM0OTllMGE1MTQ3NzVlY2EyNmFhM2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/argocd/ha-upgrade.yaml#L75-L79",
+          "version": "repo-lines-v1:sha256:91b82d370745b5e7d63d5156290f5da4d7988628329677e1ae9b203d583d6852:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA5NzFmZjRiMGExMDFmNmY5MjI0ZGJiNjRiN2M0MDdhMWUyZmFiZjkyODI1MTUwYzA3NGZjZjA0NWRiNjc2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODM4MTZkOTE5ODMwNDllMzA3ZjY1ZDliY2I2NGFiNjNhYzQzMWM3MzBkZTJiNzI3NGRlMzFhMDkyMWFhMTQ2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjg1YjJmNDQ5MTNlMTIxZTU1YzE1YzQ4OWQwODM2MzU3YWY1Y2ZlNjgzNDAwMWVmZmE5NDFmZTNlMjQ4ZjljZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "resource": "repo://apps/root.yaml#L320-L357",
+          "version": "repo-lines-v1:sha256:f0df1ca022df6022323bf764ab86b47ad40f059b48a71fd85916f4765abb8c14:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ODU2YjE3MTViZDdkYmVhZmEyOGVmMTkzYmIwMTJhOTgyODZlMGY4MGUwY2VmY2MyZjYwOGVlMzJiMmIyZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmYTIyYmM3MmUzNzcwMjY2YmI4YmE5MjEzZTE5NGRmNmJjYTg0ZWY5ZDk2MTZmMDJhNjBmMzlmYTNhN2E5NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L414-L437",
+          "version": "repo-lines-v1:sha256:cf6bf16f75660755a7a2a8bada775c4d0665a4b99870912c4dfad2490cc39e08:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNTljZTI5NGUzZDAwODliZmFkYzU0MjUzZmMzNjFiNmQzZTdjYTllN2U5YmQ0NmRiOWRhZTg2MDI4YmI2YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZDc1NjA2MjcyZjI2ZDJkMDZiM2Q0OGNhMTk4MTMzYWQ1OGEyZTZmODVhMDVmOWQwYTgyYjEwMzY1YTJhNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyYzJhYzEzMDJiNTM1M2U5YjNhZDMzZTEzZTZkYTVmYzBiMjYzZGU0YmRmNmZlNjZjZGJjNjE4ZGU0NzY5NDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MWY1ZjkyNjY2Yzc4Mzc2MTgzZWFkZDMzMDkyMTdjNDQ0MDhkNjJkOTFmNTkyMzhiN2MxNTgxMjQ2ZmY4ZDYifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L507-L518",
+          "version": "repo-lines-v1:sha256:4a833154eb09ca3bba1aacdff3bf5a7604574578d80a883b1edff9ca3cd27372:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0M2NiNTk2M2MwNTczN2UyNzc1YjBiMjMxMjZkMDMyM2Y2YzE3NzU0MGE3Mzc5NzIwNjJjNjYyMmU5YWNmNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYTVkMThkYjhjNTNhMWUyYTNjOTdhNmFhNjg3MGRlYWVjZmJjZmMwMmYxNzA1OWEwNWQ3YzVhOTgyOTNkZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhZDIwMzE5MWEzNjcyNzVlZTQ3ZmExMmQxNzgwZTRiMDAxZmVlYTUxZGQ2NjYwMWViNGRmNzVmZjRlNjg0MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwMjJiOWJkNjgzODFkYWQ5YzE0NzIwM2YzMDE5NzY3YmJlNWFjOTJlNjM1YWY3YmQwYzVjN2E3NWE4YzdmMjUifQ"
         }
       ]
     },
     {
       "id": "claim_598903b04a224dc68e1be34f76df3ec7",
-      "statement": "The spec's ArgoCD 7.9.1 observation is dated historical evidence rather than the current repository pin, which is 10.14.0.",
+      "statement": "The spec's 2026-08-16 ArgoCD 7.9.1 observation is historical rather than the current repository pin of 10.20.9; current chart renders must not assume the historical artifact versions.",
       "evidence": [
         {
-          "resource": "repo://apps/argocd/ha-upgrade.yaml#L17-L19",
-          "version": "repo-lines-v1:sha256:00676db8cff4a0e13ced728965ca00924f7920b71907ae4697fce6501489c58b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg4MjEwODEzYjQzOGE3OGYwNjM2NjY1MzNkYzY3OGRjYzFhMWE5MjE5Njg5MmM4N2M0N2E2NjkyY2VmMmM5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTNmZWZkMjViNGI2ZDE3YThiYjhhYjEzZjVmZmYzZDUzZTVlOTNmYjIxOTAxNzBhMDM5NGI1MTViNjA3NDY4NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmMyNTI0MjM1NGI4YmUxM2U0YTY3YTBiZmYzMDUyNmYyZGNlOWY4MGUxZGNhNTJmMGU5MTc0ZjgyNGZmYjI4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhmNWEzNGRiZjYzZTJiYTYwMWJkNzczNDI3OGNlYTcwZjJlMGYzZDkxZmQyMmNiMTk4NzEyMTAyMDliNDQwZiJ9"
+          "resource": "repo://apps/argocd/ha-upgrade.yaml#L19-L22",
+          "version": "repo-lines-v1:sha256:d3fd67fc4bba91587c84d0d837cba8325ad48a774a32e907c2de52962801eeb3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNjNjUwNTI5YzNlM2ZkMzMyMDY0Nzg0Y2VmZWQwNWYwODI4ZTgyZDljYTBjZGZiNjliYjBhZDgyODZkYjIzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUxY2U3OWYxMzU1ZTdiODkyNDAyMTQ1ZDQ1ZjhlYzViMzlmNDk1M2EzMmNkYTZkNGNlODEzZWZlNWZjNTI0NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2YmVlMzkxYTYwNTdiM2MwMTQwN2Q0NzJjODI3NDQzOGY0MzBlMDY1ODgxNGY5MDExZmM1ZGI3MTRlNmQ0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjhmNWEzNGRiZjYzZTJiYTYwMWJkNzczNDI3OGNlYTcwZjJlMGYzZDkxZmQyMmNiMTk4NzEyMTAyMDliNDQwZiJ9"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "resource": "repo://specs/radar-in-cluster.md#L106-L110",
+          "version": "repo-lines-v1:sha256:b9ea186739fbb9b88ef5d8b1f3594095587f8c15765ed7071656e3d283b15b7d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk0ZDg5NWQ4YjZmMDY2YTU3Mzg4MzUzYTBmN2M4YzE5MDBmNGQzYTg2ZGYwYjdjNjM4MWY3Y2YxNDkyOWRmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWE5NWM4YmIxZGQzYzI2YzE3ZTY3ZDEzMmM2MmE3ZGU4ZTcyYWRiZjM0MjhhYzE2NWU1NTUxMmVjYzVlMGUxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzRlZTFiNDQ0MDUyOTBmY2ZhOGRmMmNkOWNjZjAyYjMwNGNjNDMzNWMxOTJiOTEzMTE2MDA4NzlkOWRmMWE1YSJ9"
         }
       ]
     },
     {
       "id": "claim_c3893f762ff44c6380e40da2826b3b46",
-      "statement": "Radar persists SQLite history for a size-bounded 168h target with an 800Mi cap on a 1Gi ReadWriteOnce longhorn-standard PVC; chart 1.10.0 uses Recreate and disallows multiple replicas for this configuration.",
+      "statement": "Radar configures one replica and SQLite timeline retention of 168h bounded by an 800Mi cap on a 1Gi ReadWriteOnce longhorn-standard PVC; the spec's 1.10.0 chart inspection established Recreate and rejection of multiple replicas, which must be rechecked against the current pinned chart rather than assumed from the historical artifact.",
       "evidence": [
         {
-          "resource": "repo://apps/radar/application.yaml",
-          "version": "repo-file-v1:sha256:06f592dcd7d163133df6bcbc3a3feaafe5e42819e4febd34c84baf5b4fb3c23a"
+          "resource": "repo://apps/radar/application.yaml#L14-L18",
+          "version": "repo-lines-v1:sha256:04807010b1c2a27fad94ea7fd458196bb49d75bd1e3a4a3063a9131e996578ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmNmY0YmE2NzFhODFjOWMxZTk3MjQ5ZWFjZmE0ZDk5ZjQxMWM3NWM5Mzk3ODBiZDcxMzU0MjhkZDEwOGFhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYyNmI0Y2FlMjBlYmE3YzMwMjlhYmQxMWE4YWZiZDIxNjIyYzIzODkzMDc3Yjc5NzI1MjBjYzU3ZTlkZGIxZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzBiYTMyMzg2MTYyMjFiMGM0MWIzYzBkMTgzOThhYmE1MmY0OWE2ZTEzZTJjN2I0ZmNiMzNiZDhkNzI5ZDE5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA2NDczNTNlM2RmNDliODA4MDExZDA0YjY0ZTJhMWYzNTNlNjYwYjBkNzdmNTkwZDc3YTU0ZWJhMmMxZGI2OCJ9"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "resource": "repo://apps/radar/application.yaml#L66-L75",
+          "version": "repo-lines-v1:sha256:dc074e8615e2eba88d031e155eda540b6ecad0d4011709033a049358fe063819:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZjE5MmE1ZWU3N2FjM2FkMjVhMzNmNmY1ZjZkZmJhN2EyMWY0OGMzNzkxOTZkMGEzNDE5OWEwNGE4OWI5ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiM2QxOWE4M2VlZmYwMjQwYzVmMGY2ZTY4OTMzYWQzMGFhOGVjMTg0ZmMyYjFlNThhZmNhNmEyODJjOTAxZGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMDMzM2Q1NTdkOWQ5YmEzMWIyZTZhZjZiOGJkMTllZjQ1YzNmZjJlYjExN2U0ZTVmNDQwYzA4M2I1NDQzNTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkOTY5YWYzZGI0MTNkNWEwMzE3YmEyYzlkZGMwN2FmYTE0NzYxZDQwNWEzZDkyMDY5Njg1MWVjZTdhNTNhYWIifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L232-L236",
+          "version": "repo-lines-v1:sha256:961696012583a1990bf26b639568156e9e4b45b82413e67349990d5eee6413a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2YzNGI0M2M5M2Y5NGQ4MzhkMDhiODRkMjkzOWVlZmI0NzU5ZTU1ZTVkOWE2NDQ2YWYzMzIzNWNhMGUzMGEyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU4ZDg2N2Y0OWE0YjkyYTk0M2EwOTU2NzZiNzdhMTU1NDE4ZTkwMzAyYmIwZWQ3NDkzYjMyYjI3OTA0YmJkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDI0NzE3ZmE3OTJhZjNhYzY5ZWM2OGNjMjk1YjRlNTJiNzU5MjI0ZmE4M2RlNTMzNGNiYjllMDRiNzA1YTVmZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzQzNTRkYzAxNmNmMDhmMTBmNDMzMzRkOTZjZDVkZDBjZDQyM2NlMmEzOGQ0ZDA3N2JiZGNkZDRhZjk5OTY2YyJ9"
         }
       ]
     },
@@ -246,7 +258,7 @@
       "evidence": [
         {
           "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "version": "repo-file-v1:sha256:b3aa6dac6a17510fcf107fdb046f4b4551535014d48a595c69bbcfa951b4420e"
         }
       ]
     },
@@ -255,40 +267,52 @@
       "statement": "Scheduling capacity uses allocatable resources and pod requests, independently of Metrics API actual usage and Prometheus-compatible PromQL telemetry; Netdata does not automatically provide either integration and missing usage is unknown rather than zero.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L114-L145",
-          "version": "repo-lines-v1:sha256:68f101947babb854e7c2c3671377226398555f6ed7caeedd1436db0c8ebe5020:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDU2NWUzNmFkNjY4YWRjMGNiMzk3Y2M1ODQ5MmRlOGU1ZTY1YTZkZTRlOWU3ODk1ZTgxM2Q4NTI2MGQ2NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZDgwM2Y3ZDQ5ZTBkNDA0ZWFlNjk5MzYwMzg0YzU0MGNkYmM1ZDBjYWFhMjlmY2JiMGQ3ODlmMWNiMDM4ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhZDUyNDBmZWMwNTNkZjAzZTQ0YzIyZGU3YzZmYTE5YzBkZDEwNjFjMTdjZDkwNmRjOWI4MzY4MGE4ZDUzMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYTVlYzkyNmZlZjNlYWE4OWE5NDFkMTIxNjQ4ZDk3OGI5ZGY0YmY3Njg1MzJiMmUwNjI4YTVjYjQxNzEyZGIifQ"
+          "resource": "repo://docs/troubleshooting.md#L113-L155",
+          "version": "repo-lines-v1:sha256:28ff0bc2a5ff7f6851f2c516c45d840a3f4e925882a9f873919cad445b81393c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MGU2ZTM5Njg5NTgyODJmZWQyMjI0YTkxM2Y2YjkyYjBkNWEwNDU0MmQ2Yzg3YjdjMTcxYTg1OGEwMGQ0MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZDgwM2Y3ZDQ5ZTBkNDA0ZWFlNjk5MzYwMzg0YzU0MGNkYmM1ZDBjYWFhMjlmY2JiMGQ3ODlmMWNiMDM4ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhZDUyNDBmZWMwNTNkZjAzZTQ0YzIyZGU3YzZmYTE5YzBkZDEwNjFjMTdjZDkwNmRjOWI4MzY4MGE4ZDUzMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYTVlYzkyNmZlZjNlYWE4OWE5NDFkMTIxNjQ4ZDk3OGI5ZGY0YmY3Njg1MzJiMmUwNjI4YTVjYjQxNzEyZGIifQ"
         },
         {
           "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "version": "repo-file-v1:sha256:b3aa6dac6a17510fcf107fdb046f4b4551535014d48a595c69bbcfa951b4420e"
         }
       ]
     },
     {
       "id": "claim_c4df22e637da413ab002eb60cf3f20de",
-      "statement": "Radar intentionally adds no metrics-server, Prometheus, VictoriaMetrics, OpenCost or Hubble Relay dependency; live CPU/memory needs both a validated Metrics API and reviewed metrics RBAC, while cost and traffic require separate integrations.",
+      "statement": "Radar adds no metrics-server, Prometheus, VictoriaMetrics, OpenCost, or Hubble Relay dependency; metrics and traffic RBAC are already enabled, but the 2026-12-11 check still found no Metrics API APIService or Prometheus/VictoriaMetrics workload. Live samples require a validated Metrics API, Talos needs verifiable kubelet serving certificates, and PromQL, cost, and traffic need separate integrations.",
       "evidence": [
         {
-          "resource": "repo://apps/radar/application.yaml",
-          "version": "repo-file-v1:sha256:06f592dcd7d163133df6bcbc3a3feaafe5e42819e4febd34c84baf5b4fb3c23a"
+          "resource": "repo://apps/radar/application.yaml#L60-L61",
+          "version": "repo-lines-v1:sha256:8a1f1cc63e88a795f7d211d09157dcc6c5969d373d339d0cd192a31b56a4dab7:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMxM2FiOGI4M2M5ZDc5MTI0ODhhYzViYmZmNGUzNjk1ODViOTkzZDg5MTEyMTEyOWUzMjQzNmJmOGVkYzI0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjAzODc1NjNiYWQwZDRlNDhhOTYxMmQ5NWZjMTc2NGQwMGM5NjI0ZTdmOWUyZjUxNTMzOGM0NjdmMDY1YTg5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzYxYTc3NjI1YWY1YTVlNjY4MTZlYTIzN2M5YzE1YzEwOTAzZmVhNWJkOTA0Y2I1MTE3MjJkYjRkZjQ5YTg5MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDUxZDcxMWRjYjdkNzgzYmQ1N2IxMmQ1YTE1ZjA3MDg4ZDNjMDc3MTAwOTM5NjI4MmEzMDZkZDZhYjgyM2JlYyJ9"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L128-L145",
-          "version": "repo-lines-v1:sha256:b59d1b5d67c1fa82980a6567eb633a3ff64121435d57f0bbabfd428ae8f0ebdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhNGZiN2QwZGJjMmMzYmI2M2E4OTEyNTQ4MjgwYTQ2OWM3ZTNiMDJjZWNmNjIwNDBkYjY1YzQ2YTMwMTQ4MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4ZDgwM2Y3ZDQ5ZTBkNDA0ZWFlNjk5MzYwMzg0YzU0MGNkYmM1ZDBjYWFhMjlmY2JiMGQ3ODlmMWNiMDM4ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMTQ0MTk3NmQ1NTRmMDEzZjIxODI3Yjc3NDRmYmZhMjA4ZDk1OTFkNWE5NDRiYjE5MWM3MDEyN2VkOWE5NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkYTVlYzkyNmZlZjNlYWE4OWE5NDFkMTIxNjQ4ZDk3OGI5ZGY0YmY3Njg1MzJiMmUwNjI4YTVjYjQxNzEyZGIifQ"
+          "resource": "repo://docs/troubleshooting.md#L129-L154",
+          "version": "repo-lines-v1:sha256:b3bb91e7c934ae166f5e500d0e6d1366983dae2be6199bc7618e796c4bb2b033:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDU2NWUzNmFkNjY4YWRjMGNiMzk3Y2M1ODQ5MmRlOGU1ZTY1YTZkZTRlOWU3ODk1ZTgxM2Q4NTI2MGQ2NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMTM2MDdiZWU3YzU3ZTA1ZDQzODA0ZmQ0MGViOTNhMDkxOTA5OWZjMDM3Y2RkMDA0MmRkMGMxNmE5YmFiOGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2MjM2MDUyNWYzOTBlYzk2MWM1N2JiOGVhZjc0NzI1ZWJjYmZmZjI5YTYxMTRhZTJhNjk2Y2FhZTRiMGEwNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5OWVjYzZlMDcwZDg3NDFmYjQwYjAzZjdiYTRjYmFmNzgxMmM3NTJmYTdmMjk2NmMyZjkxNTc4MGJmYmYxZTMifQ"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "resource": "repo://specs/radar-in-cluster.md#L57-L60",
+          "version": "repo-lines-v1:sha256:e747f1f62a509f75b411425989ce1c4e16419d43940afc3349defab907208b84:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzc1Mjk1NmIyNTVkZDZjOTFjYWY0NjhlZjk1MWFlNjQxOWI1Y2E1NmE4M2MxYWI1MmIxNDkwZTBjMTNiZmIwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRjNmE1MTY0MGNlYjAxNjUzMjliOTQyMzdlY2QxMDU5YzAwMzk1NTg0YTlhYzQxNDU2ZTYwMTFlNWZkN2RlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmJkNTc1OGZhZGU2ZGU5ZjEwODI5MDk2OGM4NWZhNGIxMDkxNTM1MDBjYzU4ZmU5Y2FmOGJjYzEwMmI2MDFiMiJ9"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L575-L587",
+          "version": "repo-lines-v1:sha256:dbb8fa4da7e277175bf8fd45e5ab87a39490f16d6d234660080fa816b29fa72b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2ZjI0MWM2NGQyZWVlNzIzNDI5ZTM5YTY4ZjUwNDVhYTdhZjQ1NWFhOWUwZDFiOTJiMDI4MGIyYjYzNjUyZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMDQ3NzQxODZkNGE5MDY5YTk5NjU3N2IwZDVjYTNkNWM4MTA2MjU4OGJlODYxYTYyODMwOTdjN2RjY2FjYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2NmU5NDYzNWYxNDRhMDBjZDZlNTYyNmNlMjg1ZDYxZWE2YjdjYjQ2ODIzNjU0MTEwNGVkYjU5MzQ3YWJkOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyNzMyNjNhZjgxZDg5NzI3YmI3MTcyMWQyNjRkYzg3ZDYwZGMzZGJkZjgzNjkwMWM4MjgxZGY4NTFmM2QyMDIifQ"
         }
       ]
     },
     {
       "id": "claim_4835ab94a5044722a319ceb89abe5178",
-      "statement": "Radar validation requires chart/RBAC/Secret-reference rendering and schema gates plus separate runtime proof of tailnet access, blocked cluster bypass, real ServiceAccount permissions, MCP reads, canonical get-only ArgoCD diffs and retained timeline history; ArgoCD health alone is insufficient.",
+      "statement": "Radar validation combines current pinned-chart, RBAC, Host, Secret-reference and schema checks with separate runtime proof of tailnet access, blocked cluster bypass, actual ServiceAccount broad reads including Secrets and denied mutation/exec/port-forward/nodes-proxy, MCP reads, get-only canonical ArgoCD diffs, and retained SQLite history; original Secret/metrics denials are superseded and ArgoCD health alone proves none of these boundaries.",
       "evidence": [
         {
-          "resource": "repo://specs/radar-in-cluster.md",
-          "version": "repo-file-v1:sha256:518d782ba22b004fc68b70db30966475a1377c56259aa230aa5f564b9dd84cad"
+          "resource": "repo://apps/radar/application.yaml",
+          "version": "repo-file-v1:sha256:500ed98662e76f4b257f10402beff386dc3d9be54957b5ead5cbafad6dd68c39"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L276-L294",
+          "version": "repo-lines-v1:sha256:0caaa3cbe6abc76e96c84f01dd6f22296f599db4f43f57e944b763e6ca19df2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MGIzNTYyYTc5ZmMyNWQ3ZjU5MDUzMTY5ZGNhMjA5MmViNjZmOGJkOGMzNzM1ZWRmNTc1MGIyOTlhZTU2MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNmY4OWEzYWZjZjU5YmJlYTI5MzY1ZTVkZWVmNTZmNjhjNjc0NmJkOTI1MTIzYjJhNDBiMTZjYjRmNzdhOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NWJlMmQ5ZTJmZDQ3NjE2YzM4YzE5YWI3MDM1YTE1YzgxNDE3MmM1MzkzZmY2OTI0ZDJkMDRkMjBhMjQ1ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwMzgzMWZjMTFiNjg4YmU5OTk0NDU0MmNmNGM1ZjYwZjVjMjgxNGYyZTIwODI3OWI0NDgzMTYwNDVhZTkwZGMifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L439-L500",
+          "version": "repo-lines-v1:sha256:989943b6eff4f43e58006239dfecc2593cb67900806822721e5a3866479500c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZDJmZDRmM2ZiMWU2NTE2NGU3NGFhMmVlYjFjMTE5YzNkMjg4ZWQ2OGJmNmE0ZTJiNDM5MGUwMTUxMjdhY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1OTA0MDM1NjUyZWE2NmI2ZGQyN2NmNjFiNTBlODVlODZhMGZmMWExZjk0NWI4YTkzY2UxMzBlZjA5MjMzYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1OWM5YzgyMzY3MTk2MWI4YWMzMGFkNmM2Y2U0ZjIxMTc1YzI4ZTQ5MjUwMGEwNGJhNzBjNmYwZjIwMjhjZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwMWM4Y2M1OGU3MmU2YTA0YjYzMmEyNmVlZDBhYmY0ZDBmOTRjNGZlNjA1MmE1NDQ2YmE3NWM1MDkwY2JkZjEifQ"
         }
       ]
     },
@@ -297,14 +321,88 @@
       "statement": "Historical 2026-08-16 validation recorded successful UI/MCP reads, denied ordinary-pod bypass, canonical argocd-api diffs, unavailable metrics with healthy core functions, and 42 retained pre-replacement changes after a normal rollout; Tailscale-proxied impersonation checks were rejected in favor of direct ServiceAccount-token checks.",
       "evidence": [
         {
-          "resource": "repo://specs/radar-in-cluster.md#L448-L525",
+          "resource": "repo://specs/radar-in-cluster.md#L475-L552",
           "version": "repo-lines-v1:sha256:78e83dea70b5f327717f289e549b3fde361254f1a70339fa60dc5eab2c2b8042:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZmQ2MGM3ODk3NmYyMzQ3NDMwNGY5Zjc5NmZmYjI1ZDdmYmMxOThjMTA5MWIwNzlkZDRiZjg0MTU2ODkyMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYjgxZDMzMDgyMzhiYWI2M2Q3NWZlNjNmNDhmNTU1Zjk5YjU5YzhlMmMxZDEwNjQ2MzBmY2JiMzIwODQxMDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMDcxMmRhODNlNjc3MDhjZjAzZWI3YTA1YTY3MDFlNWYyNDdlNjU1ZjYyZDcwMjViMDFhMWRlZjAwZGFkYWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmZDFmYWQ5Mjg4NzRkZDIxNDc5MGM3MDFjMmFhOTA3NTM5ZjMzYWZhYWZmMTk3MGIyMTE3NDJhZTYwNDg1ZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8d48e6e79264955b5e4cef6b52855c8",
+      "statement": "Radar's read authority includes pod logs, RBAC objects, CertificateSigningRequests, admission webhooks and policies, metrics.k8s.io, chart-supported CRD groups, and additional tailscale.com and generators.external-secrets.io groups; traffic and metrics permission flags are enabled.",
+      "evidence": [
+        {
+          "resource": "repo://apps/radar/application.yaml#L48-L65",
+          "version": "repo-lines-v1:sha256:98bbd48643708b710bf4aa6939dc4482e5c7c3bd0dbe4ce9e3df404a38c156b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0ZWViNjg2ZTZmZWY0ZWIxMmNlNzc4NTcwY2QzYmMzMTE3YjZjYjNhMTliY2M4MjBhMDgwYWFlYTE0YTMyNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmYTg0ZWNlMGY2YTEyMTU2NDg0MTk5ZmVmNGY1MTc3NmIzNjEzOGYxNzgwODljNjgzYWQ5ZjU1NTU1ZTg5M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1NWZlNTVlMmEzYjkyNjI0ZmEzZjQwYTE4NWE0ZjJkZmQ5NGNmZThhZmEzZWI2ZTBjMGRlY2U0YzdkZDE0YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzOTRmZmQ5N2I5ZmJiZjhjMWMzZGU4MmY4ZjgyZDgzOTIwMDM5NzgzYjIxNDhkZGEyMzZhNmU3ODFhNzM4ODQifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L227-L230",
+          "version": "repo-lines-v1:sha256:5e34e344d073a0ddbd239af3e1813321c67b53927f1120ea89d6a2b44106a736:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmYzOWNjZTdmYmY3NTEzYTFlNzViMzg2YWQ0ODc3NjFkNjFlNGQ0ZGUxYjY1Yjk5ZDJmYzgwZjc3ZTc4YjVhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWIwNTRlYTllMWJmNTg0NTQxNGY3MWRjMmFjYmRiYWVhNGQzOTRlYjg4MmMyNDFiNzBhNjFkYzcyNTk1Y2Y5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzBhOTM1OTc3MDRhNzZlM2Q0NjM3NTg3MzYyZDI5NTMzMTE3NzI1YTI4ZTFkMTZkY2JkMDI3NDAwMGE3OTA1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjEzNmEyMjIwZDAyZDZjZGM1YjYxNjQ3YzU5OTNmMTM3OTFlODhhMWViYjM2MDJhMWJmOTRjZTA4NzQxODYyZSJ9"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L276-L290",
+          "version": "repo-lines-v1:sha256:13b8e4bda20ec1744e70fc96695e44366c096655b22c66f92052cb3d20115463:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MGIzNTYyYTc5ZmMyNWQ3ZjU5MDUzMTY5ZGNhMjA5MmViNjZmOGJkOGMzNzM1ZWRmNTc1MGIyOTlhZTU2MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2NWJlMmQ5ZTJmZDQ3NjE2YzM4YzE5YWI3MDM1YTE1YzgxNDE3MmM1MzkzZmY2OTI0ZDJkMDRkMjBhMjQ1ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlODRhNjQxZjA1NGM1MjllODc1MTRkNzBlZDM3MzAxMGQxZGZlNjM5YTk3ODlmYTY3NTQ4MDk4NjllZDcxMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba3595c7fc37488f86ea1b8e96028b2b",
+      "statement": "The 2026-12-11 revision records that Radar's rendered ClusterRole has no write verbs except create on selfsubjectaccessreviews; Helm writes, exec, port-forward, self-upgrade, and node-runtime access remain disabled, and advertised MCP write tools or confirmation prompts do not confer write authority.",
+      "evidence": [
+        {
+          "resource": "repo://apps/radar/application.yaml#L42-L61",
+          "version": "repo-lines-v1:sha256:0db243afe759a222ba6e4240f66139861b20f39d122fc6e8699ae6bb371fe319:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMGY1MWE4ZGEzMTFmZGQ0MjIyN2YwNjgxYjQ3MDcwOWNlZTIwOTk4ZWEzOGMzYTUxNjEyOGRkM2QwYzMwNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMzg3NTYzYmFkMGQ0ZTQ4YTk2MTJkOTVmYzE3NjRkMDBjOTYyNGU3ZjllMmY1MTUzMzhjNDY3ZjA2NWE4OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1ZDgzNmY1MTg4ZmI5NWU1MjgwMGI4NDY5NTNhYjcyYTNiZjg4OTE2OGE1MjQ1NGU5YzFjY2NkMGRkNTI0MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1MWQ3MTFkY2I3ZDc4M2JkNTdiMTJkNWExNWYwNzA4OGQzYzA3NzEwMDkzOTYyODJhMzA2ZGQ2YWI4MjNiZWMifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L265-L294",
+          "version": "repo-lines-v1:sha256:326c3c5043d87f38e43185c3463ebed46f45ab9577e04086b24d6c29280e7891:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4ZjVjNzRjNDAzYzAyMWMxZTkwNDUwMDA4ODIwYmFlNTE3Y2RjNzhlY2NjOGJlM2U1M2Q1OWRhMzAxYTU1OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNmY4OWEzYWZjZjU5YmJlYTI5MzY1ZTVkZWVmNTZmNjhjNjc0NmJkOTI1MTIzYjJhNDBiMTZjYjRmNzdhOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNmMzZWIxN2ZkZjcwNGUyMWQyMWUzZjJiODMzMzMyNjIyODAzYWU3NTA3ZWRmYjAyMTk0Y2RkMDRjZmI4NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwMzgzMWZjMTFiNjg4YmU5OTk0NDU0MmNmNGM1ZjYwZjVjMjgxNGYyZTIwODI3OWI0NDgzMTYwNDVhZTkwZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c01f96d8f27d470a982b666610e545e3",
+      "statement": "Both viewNodeRuntime and crdGroups.all must remain off because either grants get on nodes/proxy, reaching the kubelet API and exceeding safely read-only authority; enabling these or writes requires separate review for all callers.",
+      "evidence": [
+        {
+          "resource": "repo://apps/radar/application.yaml#L45-L47",
+          "version": "repo-lines-v1:sha256:555fe55e2a3b92624fa3f40a185a4f2dfd94cfe8afa3eb6e0c0dece4c7dd14c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVhZjYyNGM3YWUyMzVlNjNhODA3Y2JjZjM3ZjcwMDgxMDViY2E3MTViYTYzODM3MmFkZjUxZjBhYzU2OWQ1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNmZTIwNjI2OGQxYzJmN2ZlMTZkMDFmMzM3ZjQ5MDVkMDA5N2Q5NjE0NDY2NTkzZjRlNDYyOTY3ZTYwOTg5ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDJlMDljMTJlYjgxYWNlMzA4ZmUxMDU5ZjVjZGEyZmUyMDY2MGM0MTBhZjYxOGU0ZjBjN2Q4YzRjMjAwMzM1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGU3YmVkODUyMmExMjdiOTc4Njg3MzYwZDU0ODdmZGIwNGYyNGYxM2UyNWM1NmIzODlmOGFjNjJhZDZmYmJlMSJ9"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L291-L294",
+          "version": "repo-lines-v1:sha256:7c986a5f6bc7fb04858145eb7836d664d0d81b8c1e144c0239fcb5002afbfdd3:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVlY2ExOTE4YTI4YzE2M2E0ODkwN2VlNzJiNDdjZGRmNGZmOTZjMGRhYTE1YTJmMWEzMTMyZDMzZDA5Y2NlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGU2Zjg5YTNhZmNmNTliYmVhMjkzNjVlNWRlZWY1NmY2OGM2NzQ2YmQ5MjUxMjNiMmE0MGIxNmNiNGY3N2E5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFkNjRjYTBlODI3NmNiYTIxMjgyOWQ3NjJmYWExMDMyOTgxMDA2Y2I1OGNmYTU1MjUwMjhkMTk2ZmZjYjRkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjAzODMxZmMxMWI2ODhiZTk5OTQ0NTQyY2Y0YzVmNjBmNWMyODE0ZjJlMjA4Mjc5YjQ0ODMxNjA0NWFlOTBkYyJ9"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L586-L587",
+          "version": "repo-lines-v1:sha256:e5876c3b1ca3e4d4eb045640a131d1bb3bcb647555db3272d693f56fc3676528:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQwNDc3NDE4NmQ0YTkwNjlhOTk2NTc3YjBkNWNhM2Q1YzgxMDYyNTg4YmU4NjFhNjI4MzA5N2M3ZGNjYWNiOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTVkNTczM2RlYjY0ZjE4NjIyYWM4MGRjMzFkMWMzZjQ1NTI2NzNkZjdiYzQxNDQ5ZjUwOGVjYmZjNTQwNzAzYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjI3MzI2M2FmODFkODk3MjdiYjcxNzIxZDI2NGRjODdkNjBkYzNkYmRmODM2OTAxYzgyODFkZjg1MWYzZDIwMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c8781252fb248d1b196bdc2bb4ca7a9",
+      "statement": "Secret-enabled Radar RBAC also reads credential-bearing VictoriaMetrics, MetalLB BGPPeer, and kagent kinds, which the 2026-12-11 revision records as absent API groups rather than permanently excluded permissions.",
+      "evidence": [
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L283-L289",
+          "version": "repo-lines-v1:sha256:be1b1dd69848f731ba858b9927736ef1316a07b9a58ab88026912654ec917258:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJhNTFkNDk4ZjJjN2Y3MDhjMmU4ZGFiN2Y4MzA2MGVkMDc3MmU4NjY0NzdhMGM5NzE3ZmUxMDdjNjJiOTcyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjgzY2JjMDQ1OWZiYTdiYzY5YjcyMDlhYmI1ZDdlNGY0MjEyODgyNjZjNDI2ZTljOTc1NzI3YjljYTU0N2ZhZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU2MTVjZGIzM2QyZDE2OTc1ZTdiZWQxYjljYWRlMGQ4MTNlN2U2Mjk4YjljYjI0MDFjYzZlOTkzYjU0N2ZlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDc2YzkwYzJhMzUzNDRhZjM0MGJmNTRlYzFmYWVkYjM1MzJjZDRiZTk3ZjIzOWNlYTg2N2EwMGNlZTFkYTdkMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3007015b27394c6d82c06bf445496fa4",
+      "statement": "The Tailscale Ingress preserves radar.tailfb3ea.ts.net as Host, so Radar explicitly allowlists that hostname in allowedHosts; chart versions since 1.18.3 reject unknown Hosts with 403 under auth.mode none, independently of successful network reachability.",
+      "evidence": [
+        {
+          "resource": "repo://apps/radar/application.yaml#L26-L32",
+          "version": "repo-lines-v1:sha256:9d27c29a1a2e2303dbdca5108bfce682ec72d21f93d414669cf62f39d7b9cbb2:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWEwM2NjZDY1YTc5MWY5YzZiMDZlMjAxOGNmNzRkNzNlMjg2M2NhNTA5NTZkNGJmYzZjODkxYTY3OWEzNmRiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWRiMDcyMmQwN2ExNGQzOTI0MjY0YTZhMzA4NDRlMGY0MGI2OWZhNzA3MTc0YTAyYmVhOWQ5ZmNmYTE2NzkzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTg4ZDRiY2E4MzAxZGViM2E3ZTk3ZjJmZTdiOWZmNGNjOGZmN2EyNmI0OGY1NGRmMTE2MzA1ZWYyZWQ2N2VkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg4ZjU3ZmQwMjQyYmYwMDQxNjk3NWY4MDI4ODg5Njg4ZGYxODEwNWYyNmUzNzE5MzMzY2UwZGExMTMwMDY2MiJ9"
+        },
+        {
+          "resource": "repo://apps/radar/ingress.yaml",
+          "version": "repo-file-v1:sha256:3067839254b245b28f53b78755e6f59264c84852e53d4a77365d8d5d6283f997"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T16:43:56.715Z"
+    "at": "2026-12-13T23:26:26.653Z"
   }
 }

@@ -1,11 +1,11 @@
 ---
 type: guarded-review-workflow
-title: "Major Review: pinned evidence to guarded merge"
+title: "Major Review evidence, decisions, and merge controls"
 description: "Trace Renovate chart-major updates through deterministic evidence collection, a constrained model review, a fail-closed gate, and audited merge or human escalation. Includes implementation boundaries, operational entrypoints, and testing limits."
 tags: [gitops, renovate, helm, major-review, automation, safety]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T16:43:56.715Z
+    at: 2026-12-13T23:26:26.653Z
 sources:
   - id: openwiki-source-2840a0ee7f2cb10fc28a2016
     resource: repo://.github/major-review.md
@@ -15,6 +15,8 @@ sources:
     resource: repo://.github/workflows/major-review.yml
   - id: openwiki-source-cb5eccfa5885c550d7c54c72
     resource: repo://apps/anthropic-oauth-proxy.yaml
+  - id: openwiki-source-67ed8df8bbceccf748639b1f
+    resource: repo://apps/argocd/ha-upgrade.yaml
   - id: openwiki-source-115b2dad781e2a2c5b5a980d
     resource: repo://docs/architecture.md
   - id: openwiki-source-a6b37dd33dd7684e105183b7
@@ -43,14 +45,14 @@ sources:
     resource: repo://renovate.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
 ---
 
-# Major Review: pinned evidence to guarded merge
+# Major Review evidence, decisions, and merge controls
 
 Major Review replaces routine dashboard approval for eligible Renovate Helm chart-major updates. Its design rule is **the harness decides what the model sees; the model decides what it means**. The model cannot merge. A deterministic gate produces a candidate `merge` or `escalate` outcome, and GitHub Actions independently enforces the promotion conditions.
 
-This matters because merging ordinary Applications into `main` feeds ArgoCD reconciliation. A harmless-looking image change can still migrate a database; reverting Git is not a data rollback. See [Reconciliation](../architecture/reconciliation.md), [Application changes](application-changes.md), and [Storage and backups](../operations/storage-and-backups.md) for deployment and recovery boundaries. The review policy lives in the [rubric](../../.github/major-review.md), not in the model's personal configuration.
+This matters because merging ordinary auto-synced Applications into `main` feeds ArgoCD reconciliation. Major Review is a merge authorization path, not an ArgoCD sync gate: the owning Application's policy still controls deployment. ArgoCD self-management retains the single manual `argocd-ha-helm` gate described in [Reconciliation: promotion gates](../architecture/reconciliation.md#automatic-convergence-and-intentional-promotion-gates). A harmless-looking image change can still migrate a database; reverting Git is not a data rollback. See [Reconciliation](../architecture/reconciliation.md), [Application changes](application-changes.md), and [Storage and backups](../operations/storage-and-backups.md) for deployment and recovery boundaries. The review policy lives in the [rubric](../../.github/major-review.md), not in the model's personal configuration.
 
 ## Evidence → verdict → promotion
 
@@ -85,11 +87,11 @@ flowchart TD
 ```
 *The workflow separates evidence assembly, model interpretation, deterministic eligibility, and guarded promotion; failures route toward human handoff rather than model-driven repair.*
 
-The executable orchestration is [major-review.yml](../../.github/workflows/major-review.yml). It has a 45-minute job timeout, runs on Ubuntu with Node 24 and Mise-provided render tools, and grants content, pull-request, issue, and OIDC permissions. These are **harness/workflow** capabilities, not tools exposed to the reviewer.
+The executable orchestration is [major-review.yml](../../.github/workflows/major-review.yml). It has a 45-minute job timeout, runs on Ubuntu with Node 26 and Mise-provided render tools, and grants content, pull-request, issue, and OIDC permissions. These are **harness/workflow** capabilities, not tools exposed to the reviewer.
 
 ## 1. Trigger only the intended Renovate update
 
-[renovate.json](../../renovate.json) recognizes ArgoCD manifests under `apps/`, pins chart ranges, and adds `major-review` to eligible `major` updates with Renovate's own `automerge: false`. `longhorn`, `external-secrets`, `argo-cd`, and `radar` majors are excluded from this route and remain behind Dependency Dashboard approval. Do not confuse this path with patch automerge or the minor-update groups.
+[renovate.json](../../renovate.json) recognizes ArgoCD manifests under `apps/`, pins chart ranges, and adds `major-review` to eligible `major` updates with Renovate's own `automerge: false`. The chart exclusions and Dashboard-approval routes belong to [Application changes: Renovate policy](application-changes.md#3-understand-renovate-before-approving-an-upgrade); consult that policy rather than treating this reviewer as approval for every major. Do not confuse this path with patch automerge or the minor-update groups.
 
 The workflow listens **only** to `pull_request` events of type `labeled`. Its job additionally requires the PR author to be `renovate[bot]` and the event label to be `major-review`. Opening a PR, pushing another commit, or adding an unrelated label does not initiate a review. To review again after fixing a problem, remove and re-add `major-review`.
 
@@ -171,7 +173,7 @@ Handled harness failures become escalation JSON and exit status 0; **process exi
 
 The `Act on verdict` step uses `if: always()`. It reads the result's outcome and comment; absent/unreadable results or empty comments produce a fallback “no verdict” escalation comment with a run link. It attempts the PR comment before considering a merge.
 
-A candidate `merge` is promoted only if all of these workflow conditions hold, in order:
+A `safe` verdict plus four unique `clear` checks is **necessary but not sufficient** for merge. A candidate `merge` is promoted only if all of these workflow conditions hold, in order:
 
 1. **The audit comment posted successfully.** Comment failure is warned about but must not prevent attempted human handoff. A merge without its posted review is forbidden.
 2. **Required checks succeed within a 15-minute wait**, using `gh pr checks --required --watch --fail-fast` under `timeout`.
@@ -186,7 +188,7 @@ Every non-merge outcome, failed audit post, check timeout/failure, relevant base
 
 Before review, the workflow connects with the Tailscale action using a configured OAuth client identifier, GitHub OIDC audience, and `tag:ci`, and pings the proxy. It directs Anthropic requests through `ANTHROPIC_BASE_URL` and supplies a **non-secret placeholder** in `ANTHROPIC_API_KEY`; the workflow documents that the proxy strips client credentials and injects its own model credential. No real model credential needs to be embedded in this repository.
 
-The repository declares the [proxy Application](../../apps/anthropic-oauth-proxy.yaml), which points at `basher83/tailnet-microservices` and has a manual sync promotion boundary. It does **not** own the proxy implementation. Diagnose deployment/network identity separately from model policy; see [Tailscale networking](../integrations/tailscale-networking.md). If tailnet connection fails, normal step ordering skips Review, and the always-run verdict step attempts the missing-result escalation path. It does not fall back to a public model endpoint.
+The repository declares the [proxy Application](../../apps/anthropic-oauth-proxy.yaml), which points at `basher83/tailnet-microservices` and has a manual sync promotion boundary. It does **not** own the proxy implementation; [Workload services](../architecture/workload-services.md#proxy-ownership-and-authorization-planned-remediation-not-deployed-controls) owns the deployment and authorization boundary. Diagnose deployment/network identity separately from model policy; see [Tailscale networking](../integrations/tailscale-networking.md). If tailnet connection fails, normal step ordering skips Review, and the always-run verdict step attempts the missing-result escalation path. It does not fall back to a public model endpoint.
 
 ## Changing or diagnosing the reviewer
 
@@ -220,7 +222,14 @@ npm run review -- \
   --rendered-diff review/chart.diff
 ```
 
-For a local invocation, provide equivalent repository/PR/SHA arguments, an already produced rendered diff, Git/Helm/`gh` access, and a configured model gateway or credential. The default output is `review/result.json`; `--out` changes it relative to the repository directory. Review the JSON's `reason` and `run.error`/`resultSubtype` alongside the PR comment and Actions logs. Do not diagnose solely from `run.review.verdict` or CLI exit status. For a failed precheck, repair rendering first; for a stale head/base, assemble fresh evidence. Remove and re-add the label to request a fresh workflow review.
+For a local invocation, provide equivalent repository/PR/SHA arguments, an already produced rendered diff, Git/Helm/`gh` access, and a configured model gateway or credential. The default output is `review/result.json`; `--out` changes it relative to the repository directory. Review the JSON's `reason` and `run.error`/`resultSubtype` alongside the PR comment and Actions logs. Do not diagnose solely from `run.review.verdict` or CLI exit status.
+
+For a failed or escalated production review:
+
+1. Verify the PR actually has `needs-human` and assignee `basher83`; a failed GitHub API call can leave the intended handoff incomplete. If the audit comment is missing, use the Actions run to recover the failure context rather than assuming no review was attempted.
+2. Repair the failed boundary: rendering for an empty-diff precheck, collection/metadata for harness failure, tailnet/proxy reachability for gateway failure, or the documented risk and recovery plan for a substantive escalation. Do not turn `unknown` into `clear` simply to unblock promotion.
+3. For moved head or relevant base changes, collect and render fresh evidence. Request a fresh review by **removing and re-adding `major-review`** after the fix; a push or unrelated label does not trigger it. The new run still must pass every promotion guard.
+4. Reconcile human-handoff metadata deliberately. The workflow adds `needs-human` and the assignee on escalation but contains no success-path cleanup of them; their presence alone does not identify the latest review outcome.
 
 Run the no-model gate when changing reviewer code or rubric:
 
@@ -228,7 +237,7 @@ Run the no-model gate when changing reviewer code or rubric:
 mise run eval:check
 ```
 
-Run the live reviewer eval separately when changing interpretation, tools, model, or context policy:
+Run the live reviewer eval separately when changing interpretation, tools, model, or context policy. Phoenix datasets, experiments, and session tracing belong to this local eval; the production review does **not** load its tracing plugin. See [Major Review evaluation](../testing/major-review-evaluation.md) for setup and trace diagnostics, rather than assuming Phoenix eval traces cover Actions reviews:
 
 ```bash
 mise run eval:major-review
