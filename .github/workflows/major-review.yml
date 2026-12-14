@@ -36,10 +36,38 @@ jobs:
     timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
+      # Every gh call resolves the repository even when checkout was skipped.
+      GH_REPO: ${{ github.repository }}
       PR: ${{ github.event.pull_request.number }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
+      # Renovate can send the `major-review` label twice within seconds, with
+      # no removal between, and each event starts a run; the concurrency group
+      # only queues the second behind the first (#167). A label cycle is the
+      # first `major-review` labeled event after the last removal. Each review
+      # comment carries its cycle's event id, and a run skips when its cycle
+      # already has one. Removing and re-adding the label starts a new cycle,
+      # so it still reruns the review.
+      - name: Skip a duplicate label event
+        id: dedupe
+        run: |
+          gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/issues/${PR}/timeline" > /tmp/timeline.json
+          cycle="$(jq -r '[.[][] | select((.event == "labeled" or .event == "unlabeled") and .label.name == "major-review")]
+            | ([to_entries[] | select(.value.event == "unlabeled") | .key] | max // -1) as $removed
+            | .[$removed + 1:] | map(select(.event == "labeled")) | first | .id // empty' /tmp/timeline.json)"
+          if [[ -z "${cycle}" ]]; then
+            echo "::error::The major-review label is not on PR ${PR}; it was removed after this run was queued"
+            exit 1
+          fi
+          echo "cycle=${cycle}" >> "${GITHUB_OUTPUT}"
+          reviews="$(jq --arg marker "<!-- major-review cycle=${cycle} -->" '[.[][] | select(.event == "commented" and .user.login == "github-actions[bot]" and (.body | startswith($marker)))] | length' /tmp/timeline.json)"
+          if (( reviews > 0 )); then
+            echo "::notice::Label cycle ${cycle} already has a review. Skipping."
+            echo "skip=true" >> "${GITHUB_OUTPUT}"
+          fi
+
       - name: Check out repository
+        if: steps.dedupe.outputs.skip != 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The reviewed head, not the merge ref, so the rendered diff, the
@@ -48,6 +76,7 @@ jobs:
           fetch-depth: 0
 
       - name: Install Mise tools
+        if: steps.dedupe.outputs.skip != 'true'
         uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
         with:
           version: 2026.12.6
@@ -56,6 +85,7 @@ jobs:
       # Base is merge-base(base SHA, head SHA), the same commit the reviewer's
       # Git range starts from (major-review/src/reviewer/collect.ts).
       - name: Render chart diff
+        if: steps.dedupe.outputs.skip != 'true'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
@@ -67,6 +97,7 @@ jobs:
           wc -l review/chart.diff
 
       - name: Set up Node
+        if: steps.dedupe.outputs.skip != 'true'
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
@@ -77,6 +108,7 @@ jobs:
       # injects the Claude Max credential. No model credential lives in this
       # repository.
       - name: Connect to tailnet
+        if: steps.dedupe.outputs.skip != 'true'
         uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
         with:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
@@ -88,6 +120,7 @@ jobs:
       # diff, Chart.yaml at both versions, the pull request text) and hands it
       # to a reviewer with read-only tools. See major-review/README.md.
       - name: Review
+        if: steps.dedupe.outputs.skip != 'true'
         working-directory: major-review
         env:
           ANTHROPIC_BASE_URL: https://anthropic-oauth-proxy.tailfb3ea.ts.net
@@ -106,15 +139,21 @@ jobs:
             --rendered-diff review/chart.diff
 
       - name: Act on verdict
-        if: always()
+        if: always() && steps.dedupe.outputs.skip != 'true'
         env:
+          CYCLE: ${{ steps.dedupe.outputs.cycle }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           BASE_REF: ${{ github.base_ref }}
         run: |
           mkdir -p review
           outcome="$(jq -r '.outcome // empty' review/result.json 2>/dev/null || true)"
           jq -r '.comment // empty' review/result.json > review/comment.md 2>/dev/null || true
-          if [[ ! -s review/comment.md ]]; then
+          if [[ -s review/comment.md ]]; then
+            # Only a real verdict carries the marker, so a duplicate run for
+            # the same label cycle skips, while a re-run after a failed run
+            # reviews again.
+            sed -i "1i <!-- major-review cycle=${CYCLE} -->" review/comment.md
+          else
             echo "Major Review produced no verdict (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Escalating." > review/comment.md
           fi
           # A failed comment must not stop the handoff; a merge needs the review posted.
