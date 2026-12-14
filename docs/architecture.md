@@ -85,10 +85,11 @@ PR after the required checks pass, unless the base branch has changed the
 same Application since the reviewed commits. Any other outcome, including a
 failed tailnet connection or a failed run, labels the PR `needs-human` and
 assigns it to the operator. To rerun a review, remove and re-add the label.
-Renovate can apply the label twice within seconds, which starts two runs. A
-run skips itself when a review comment (marked `<!-- major-review -->`) was
-already posted after the latest `major-review` label event, so one label
-event yields one review.
+Renovate can apply the label twice within seconds, with no removal between,
+which starts two runs. A label cycle is the first `major-review` labeled event
+after the label's last removal. Each review comment starts with a
+`<!-- major-review cycle=<event id> -->` marker, and a run skips itself when
+its cycle already has a review, so each cycle yields one review.
 The reviewer reaches Anthropic through the tailnet `anthropic-oauth-proxy`
 (tag `tag:ci`, the `TS_OAUTH_CLIENT_ID` and `TS_AUDIENCE` secrets), so the
 repository holds no model credential.

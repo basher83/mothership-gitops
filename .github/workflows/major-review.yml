@@ -41,23 +41,28 @@ jobs:
       PR: ${{ github.event.pull_request.number }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
     steps:
-      # Renovate can send the `major-review` label twice within seconds, and
-      # each event starts a run; the concurrency group only queues the second
-      # behind the first (#167). Skip a run when a review comment was posted
-      # after the latest `major-review` label event. Removing and re-adding
-      # the label is a newer event, so it still reruns the review.
+      # Renovate can send the `major-review` label twice within seconds, with
+      # no removal between, and each event starts a run; the concurrency group
+      # only queues the second behind the first (#167). A label cycle is the
+      # first `major-review` labeled event after the last removal. Each review
+      # comment carries its cycle's event id, and a run skips when its cycle
+      # already has one. Removing and re-adding the label starts a new cycle,
+      # so it still reruns the review.
       - name: Skip a duplicate label event
         id: dedupe
         run: |
           gh api --paginate --slurp "repos/${GITHUB_REPOSITORY}/issues/${PR}/timeline" > /tmp/timeline.json
-          labeled="$(jq -r '[.[][] | select(.event == "labeled" and .label.name == "major-review") | .created_at] | max // empty' /tmp/timeline.json)"
-          if [[ -z "${labeled}" ]]; then
+          cycle="$(jq -r '[.[][] | select((.event == "labeled" or .event == "unlabeled") and .label.name == "major-review")]
+            | ([to_entries[] | select(.value.event == "unlabeled") | .key] | max // -1) as $removed
+            | .[$removed + 1:] | map(select(.event == "labeled")) | first | .id // empty' /tmp/timeline.json)"
+          if [[ -z "${cycle}" ]]; then
             echo "::error::No major-review label event on PR ${PR}"
             exit 1
           fi
-          reviews="$(jq --arg since "${labeled}" '[.[][] | select(.event == "commented" and .user.login == "github-actions[bot]" and .created_at > $since and (.body | startswith("<!-- major-review -->")))] | length' /tmp/timeline.json)"
+          echo "cycle=${cycle}" >> "${GITHUB_OUTPUT}"
+          reviews="$(jq --arg marker "<!-- major-review cycle=${cycle} -->" '[.[][] | select(.event == "commented" and .user.login == "github-actions[bot]" and (.body | startswith($marker)))] | length' /tmp/timeline.json)"
           if (( reviews > 0 )); then
-            echo "::notice::A review was already posted after the major-review label event at ${labeled}. Skipping."
+            echo "::notice::Label cycle ${cycle} already has a review. Skipping."
             echo "skip=true" >> "${GITHUB_OUTPUT}"
           fi
 
@@ -136,6 +141,7 @@ jobs:
       - name: Act on verdict
         if: always() && steps.dedupe.outputs.skip != 'true'
         env:
+          CYCLE: ${{ steps.dedupe.outputs.cycle }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           BASE_REF: ${{ github.base_ref }}
         run: |
@@ -145,8 +151,8 @@ jobs:
           if [[ ! -s review/comment.md ]]; then
             echo "Major Review produced no verdict (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Escalating." > review/comment.md
           fi
-          # The marker lets a duplicate run for the same label event skip.
-          sed -i '1i <!-- major-review -->' review/comment.md
+          # The marker lets a duplicate run for the same label cycle skip.
+          sed -i "1i <!-- major-review cycle=${CYCLE} -->" review/comment.md
           # A failed comment must not stop the handoff; a merge needs the review posted.
           comment() { gh pr comment "${PR}" "$@" || { echo "::warning::Could not comment on the PR"; return 1; }; }
           posted=true
