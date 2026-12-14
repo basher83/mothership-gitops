@@ -1,11 +1,11 @@
 ---
 type: networking-integration
-title: Tailnet ingress, egress, DNS, and access boundaries
-description: How Tailscale exposes cluster UIs, connects workloads to tailnet hosts, and gives CI access to the OAuth proxy. Covers DNS ownership and the independent tailnet, Kubernetes API, and cluster-internal access boundaries.
+title: Tailnet ingress, egress, DNS, and CI access
+description: How Tailscale exposes cluster UIs, connects pods to tailnet hosts through DNS, and joins CI runners to distinct model endpoints. Covers operator credential ownership and the independent application, Kubernetes administration, and cluster-internal authorization boundaries.
 tags: [tailscale, networking, dns, gitops, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T16:43:56.715Z
+    at: 2026-12-13T23:26:26.653Z
 sources:
   - id: openwiki-source-84f5c24d0ac40db4ba785af6
     resource: repo://.github/workflows/major-review.yml
@@ -53,26 +53,30 @@ sources:
     resource: repo://docs/troubleshooting.md
   - id: openwiki-source-834565b1458868597c1e31a0
     resource: repo://major-review/README.md
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
   - id: openwiki-source-b4432958d311f87ee678cc22
     resource: repo://specs/oauth-proxy-boundary-remediation.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
 ---
 
-# Tailnet ingress, egress, DNS, and access boundaries
+# Tailnet ingress, egress, DNS, and CI access
 
 Application networking has two directions: **ingress** gives tailnet users HTTPS access to cluster applications; **egress** lets cluster workloads reach hosts on the tailnet. DNS connects the egress pieces, while NetworkPolicy closes a different boundary: direct access from other cluster pods. The operator's Kubernetes API proxy is a separate administration path, not an application access control.
 
 All web UIs **must use Tailscale Ingress, with no public exposure**. That requirement is not a claim that backend ClusterIPs are inaccessible inside Kubernetes. An application relying on the tailnet as its user-access boundary also needs an explicit internal access policy. These are repository requirements in [AGENTS.md](../../AGENTS.md) and the [networking guide](../../docs/tailscale-networking.md).
 
-This repository owns application-facing manifests. Talos/Omni provisioning, SideroLink, and the Cilium MTU rationale belong to [Omni-Scale](https://github.com/basher83/Omni-Scale), not this page. See also [Workload services](../architecture/workload-services.md) for application structure.
+This repository owns application-facing manifests. Talos/Omni provisioning, SideroLink, and the Cilium MTU rationale belong to [Omni-Scale](https://github.com/basher83/Omni-Scale), not this page. The platform integration dependency remains mandatory: bootstrap Cilium with `MTU=1450` as specified in the [bootstrap source](../../README.md#deploy); do not omit that override. See also [Workload services](../architecture/workload-services.md) for application structure.
 
 ## Operator and reconciliation responsibilities
 
-The [operator Application](../../apps/tailscale-operator/application.yaml) installs the Tailscale Helm chart, currently pinned to `1.104.7`, in `tailscale-operator`. It consumes the `operator-oauth` Secret keys `client_id` and `client_secret`, sets hostname `talos-prod-operator`, and enables authenticated Kubernetes API proxy mode with `apiServerProxyConfig.mode: "true"`. Its automated sync uses prune, self-heal, server-side apply, and `RespectIgnoreDifferences=true`.
+The [operator Application](../../apps/tailscale-operator/application.yaml) installs the Tailscale Helm chart, currently pinned to `1.106.4`, in `tailscale-operator`. It consumes the precreated `operator-oauth` Secret keys `client_id` and `client_secret`, sets hostname `talos-prod-operator`, and enables authenticated Kubernetes API proxy mode with `apiServerProxyConfig.mode: "true"`. Its automated sync uses prune, self-heal, server-side apply, and `RespectIgnoreDifferences=true`.
 
-The [ExternalSecret](../../apps/tailscale-operator/externalsecret.yaml) materializes `operator-oauth` from `CLIENT_ID` and `CLIENT_SECRET` through the `infisical-tailscale` ClusterSecretStore, with a `1h` refresh interval. The chart Application ignores that Secret's `/data`, annotations, and labels, respecting those ignores during sync rather than fighting ESO ownership. See [Secrets](secrets.md) and [Reconciliation](../architecture/reconciliation.md) for the ownership model.
+The [ExternalSecret](../../apps/tailscale-operator/externalsecret.yaml) materializes `operator-oauth` from `CLIENT_ID` and `CLIENT_SECRET` through the `infisical-tailscale` ClusterSecretStore, with a `1h` refresh interval. It runs at sync wave `0`, before the chart at wave `1`, and uses `creationPolicy: Owner`. Its target template adds `argocd.argoproj.io/sync-options: Prune=false` to protect the ESO-owned Secret from pruning after the chart stops rendering its former same-named Secret.
+
+**Omit the Helm `oauth` block entirely.** The chart has no `oauth.*.existingSecret` support: those credential values are plain strings, and inserting an `existingSecret` map produced a junk chart-owned Secret that raced ESO (#95). With no `oauth` block, the chart mounts the precreated Secret instead. The chart Application also ignores that Secret's `/data`, annotations, and labels, respecting those ignores during sync. These protections complement each other: ignore rules are not a substitute for preventing duplicate Secret rendering or accidental pruning. See the [chart-value trap](../../docs/troubleshooting.md#helm-chart-value-gotchas), [Secrets](secrets.md), and [Reconciliation](../architecture/reconciliation.md).
 
 Proxy pods need privileged networking. The [namespace manifest](../../apps/tailscale-operator/namespace.yaml) therefore sets the Pod Security `enforce`, `audit`, and `warn` labels to `privileged`. A proxy creation error mentioning a baseline PodSecurity violation should lead here before debugging application endpoints.
 
@@ -82,9 +86,11 @@ Git declares Ingress resources, annotated egress Services, and DNS configuration
 
 The authenticated API server proxy is a standing **secondary `kubectl` path**, not application ingress or workload egress. Omni remains the primary Kubernetes access path and authoritative lifecycle plane; the Tailscale proxy supplies independent Kubernetes API access only. A working proxy does not prove application ingress, Omni recovery, or Talos administration works.
 
-Use [Bootstrap and triage: establish access](../operations/bootstrap-and-triage.md#establish-access-then-inspect-without-mutating) for recovery-access checks and context selection. [ADR-002](../../docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md) defines the accepted API-access boundary; its external tailnet authorization must be revalidated before recovery relies on it. Do not infer application authorization or internal ClusterIP isolation from this proxy setting.
+Use [Bootstrap and triage: establish access](../operations/bootstrap-and-triage.md#establish-access-then-inspect-without-mutating) for recovery-access checks and context selection. [ADR-002](../../docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md) defines the accepted API-access boundary. It records a **2026-07-30 live check**, not a current guarantee: an externally managed grant allowed `autogroup:member` to reach `tag:k8s-operator` and impersonate `system:masters`, with a matching Kubernetes ClusterRoleBinding giving those identities cluster-admin. That is intentionally broad and must be revisited before expanding the tailnet population.
 
-## CI: join the tailnet, then call the OAuth proxy
+Revalidate the live grant, tag ownership, impersonation group, matching Kubernetes binding, and an actual secondary-context API request before relying on recovery access. Record the verification date. The Helm mode alone proves neither the current external policy nor recovery readiness. Do not infer application authorization or internal ClusterIP isolation from this proxy setting.
+
+## CI: join the tailnet, then use the workflow's model route
 
 [Major Review](../workflows/major-review.md) uses a runner-to-tailnet path, not the workload egress path below. Its [workflow](../../.github/workflows/major-review.yml) grants `id-token: write` and connects with `tailscale/github-action` using GitHub OIDC: `oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}`, `audience: ${{ secrets.TS_AUDIENCE }}`, and `tags: tag:ci`. The connection step pings `anthropic-oauth-proxy` before running the reviewer.
 
@@ -106,7 +112,21 @@ sequenceDiagram
 
 The review step sets `ANTHROPIC_BASE_URL=https://anthropic-oauth-proxy.tailfb3ea.ts.net` and `ANTHROPIC_API_KEY=proxy-placeholder`. The placeholder is not a model credential: the proxy replaces client credentials with its own. A failed tailnet connection prevents the normal review and falls through to the workflow's always-run verdict handling, which escalates a missing verdict to a human rather than treating it as safe.
 
-[OpenWiki Update](../../.github/workflows/openwiki-update.yml) uses the same OIDC inputs and `tag:ci`, but pings `agents` and calls `http://agents.tailfb3ea.ts.net/v1` for its provider. Do not substitute that endpoint or protocol for Major Review's HTTPS OAuth-proxy endpoint.
+[OpenWiki Update](../../.github/workflows/openwiki-update.yml) uses the same OIDC inputs and `tag:ci`, but pings `agents` and calls `http://agents.tailfb3ea.ts.net/v1` for its provider. It configures `OPENWIKI_PROVIDER=openai-compatible`, `OPENAI_COMPATIBLE_API_KEY="-"`, and `OPENWIKI_OPENAI_COMPATIBLE_USE_RESPONSES_API="true"`; the workflow identifies the model route as OpenAI API via Aperture. This is the agents gateway route, not Major Review's Anthropic OAuth proxy. The `-` value is not Major Review's `proxy-placeholder`, and these workflows do not demonstrate identical downstream model credentials. Do not substitute one endpoint or protocol for the other.
+
+```mermaid
+sequenceDiagram
+    participant WikiRunner as OpenWiki runner
+    participant GitHub as GitHub OIDC
+    participant Tailnet as Tailscale
+    participant Agents as Agents gateway
+    WikiRunner->>GitHub: Request identity token with configured audience
+    WikiRunner->>Tailnet: Connect using OIDC and OAuth client ID as tag:ci
+    WikiRunner->>Agents: Ping agents
+    WikiRunner->>Agents: HTTP OpenAI-compatible Responses requests
+    Agents-->>WikiRunner: Model responses
+```
+*OpenWiki joins the same CI tailnet but calls the agents gateway over the workflow's configured HTTP route, separately from Major Review's HTTPS OAuth-proxy route.*
 
 These GitHub OIDC inputs are separate from the in-cluster `operator-oauth` Secret's `client_id` and `client_secret`. Neither CI workflow configures a Kubernetes kubeconfig or uses the operator's API server proxy for these model calls. A CI tailnet connection is not a Kubernetes administration grant, and a successful ping is not proof of HTTPS, model access, or the live ACL's intended scope.
 
@@ -139,6 +159,8 @@ Do not replace this with `tailscale.com/expose` on a Service for browser UIs. Se
 ## Tailnet exposure is not ClusterIP isolation
 
 [Radar](radar.md) makes the security distinction concrete: its [Helm values](../../apps/radar/application.yaml) use `auth.mode: none`, enable MCP, and expose a ClusterIP Service on `9280`. Its [Ingress](../../apps/radar/ingress.yaml) routes both UI and MCP traffic to that Service. An ordinary pod calling the backend directly would avoid the tailnet ingress path unless a separate control blocks it.
+
+Radar also allows `radar.tailfb3ea.ts.net` in `allowedHosts`: Tailscale Ingress preserves the incoming tailnet Host header, and Radar's unauthenticated mode rejects unknown hosts with HTTP 403. This host-header check is necessary for working ingress, but is not a substitute for user authentication or NetworkPolicy.
 
 The [Radar NetworkPolicy](../../apps/radar/networkpolicy.yaml) selects pods with both `app.kubernetes.io/name: radar` and `app.kubernetes.io/instance: radar`. It permits ingress on TCP `9280` from this single combined peer:
 
@@ -219,7 +241,10 @@ Use these checks when introducing an ingress, adding an egress host, or upgradin
 | Check | Expected boundary or behavior |
 | --- | --- |
 | Access the UI by its tailnet hostname | HTTPS on 443 reaches the configured backend; allow time for initial TLS provisioning. |
+| Render the operator chart before upgrading | No chart-owned `operator-oauth` Secret is emitted, the deployment mounts the precreated Secret, and the ESO target retains `Prune=false`. |
 | Inspect operator proxy creation failures | PodSecurity labels permit privileged proxy networking. |
+| Radar returns HTTP 403 through ingress | The preserved Host matches `allowedHosts`; do not disable network isolation to fix a host-header rejection. |
+| Validate secondary Kubernetes API access | Dated live evidence covers external grants, impersonation/RBAC, and a working secondary context, not just the Helm mode. |
 | Inspect an egress Service after reconciliation | `externalName` is operator-populated rather than `placeholder`, without ArgoCD fighting the mutation. |
 | Resolve the real target FQDN from a workload pod | CoreDNS forwards tailnet queries to the current nameserver IP. |
 | Connect using the real HTTPS FQDN | Connectivity and SNI both work, not just DNS resolution. |
@@ -227,4 +252,4 @@ Use these checks when introducing an ingress, adding an egress host, or upgradin
 | After an operator upgrade | Radar proxy labels still match the combined namespace/pod selector. |
 | Test Radar through ingress and from an ordinary cluster pod | The tailnet path succeeds while direct backend access from the ordinary pod is denied. |
 
-The repository's [GitOps validator](../../scripts/validate-gitops.sh) selects local Applications with `spec.source.chart`, renders exact-pinned Helm charts, and schema-checks their output with kubeconform, allowing missing schemas. It does **not traverse external Kustomize sources**, including `tailnet-microservices/k8s` behind the OAuth-proxy Application. A green chart render therefore does not validate that external workload's network controls. Nor does rendering prove live tailnet DNS, ACL enforcement, operator-generated labels, TLS, or NetworkPolicy connectivity. In particular, the `1.104.7` chart pin does not prove live Radar proxy-label compatibility. Use [Validation gates](../testing/validation-gates.md), [Bootstrap and triage](../operations/bootstrap-and-triage.md), and the [source networking guide](../../docs/tailscale-networking.md) alongside these focused checks.
+The repository's [GitOps validator](../../scripts/validate-gitops.sh) selects local Applications with `spec.source.chart`, renders exact-pinned Helm charts, and schema-checks their output with kubeconform, allowing missing schemas. It does **not traverse external Kustomize sources**, including `tailnet-microservices/k8s` behind the OAuth-proxy Application. A green chart render therefore does not validate that external workload's network controls. Nor does rendering prove live tailnet DNS, ACL enforcement, operator-generated labels, TLS, or NetworkPolicy connectivity. In particular, the `1.106.4` chart pin does not prove live Radar proxy-label compatibility. Use [Validation gates](../testing/validation-gates.md), [Bootstrap and triage](../operations/bootstrap-and-triage.md), and the [source networking guide](../../docs/tailscale-networking.md) alongside these focused checks.

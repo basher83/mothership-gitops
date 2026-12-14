@@ -5,7 +5,7 @@ description: Plan application layout, dependencies, exact Helm chart pins, valid
 tags: [gitops, applications, helm, renovation, deployment, rollback]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-06T16:43:56.715Z
+    at: 2026-12-13T23:26:26.653Z
 sources:
   - id: openwiki-source-2840a0ee7f2cb10fc28a2016
     resource: repo://.github/major-review.md
@@ -51,7 +51,7 @@ sources:
     resource: repo://renovate.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-06T16:43:56.715Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
 ---
 
 # Add, upgrade, and promote applications safely
@@ -77,20 +77,24 @@ flowchart TD
     Validate --> ReviewPath{"Eligible chart major?"}
     ReviewPath -->|Yes| Review["Major Review and required checks"]
     Review --> Verdict{"All four checks clear and safe?"}
-    Verdict -->|Yes| Merge["Merge Git change"]
-    Verdict -->|No or failed| Human["Human review and any pre-upgrade snapshot"]
-    Human --> Merge
+    Verdict -->|Yes| Ready{"Persistent-data migration?"}
+    Verdict -->|No or failed| Human["Human review"]
+    Human --> Ready
     ReviewPath -->|No| Approval["Normal review or Dashboard approval as required"]
-    Approval --> Merge
+    Approval --> Ready
+    Ready -->|Yes| Snapshot["Verify snapshot and restore plan before deployment"]
+    Ready -->|No| Merge["Merge Git change"]
+    Snapshot --> Merge
     Merge --> Policy{"Deployment policy"}
     Policy -->|Automated| Auto["ArgoCD reconciles on merge"]
-    Policy -->|ArgoCD HA| HA["Check Longhorn then sync both HA gates"]
+    Policy -->|ArgoCD self-management| Wrapper["Parent auto-syncs child Application spec"]
+    Wrapper --> HA["Diff then manually sync argocd-ha-helm"]
     Policy -->|Cross-repo proxy| Proxy["Validate upstream revision then manually sync proxy"]
     Auto --> Observe["Verify sync health and application behavior"]
     HA --> Observe
     Proxy --> Observe
 ```
-The workflow separates application discovery, chart validation, and the deliberate deployment gates; the proxy's upstream merge can also change its desired state without a change in this repository.
+Merge promotes auto-synced workloads, but ArgoCD's automated wrapper only advances the child spec; `argocd-ha-helm` is its sole manual gate. The proxy has a separate cross-repository gate, and migrations require snapshot/restore readiness before deployment.
 
 ## 1. Choose layout and order dependencies
 
@@ -98,7 +102,7 @@ The workflow separates application discovery, chart validation, and the delibera
 
 **Use a standalone Application when there are no local supporting resources.** Create `apps/<app-name>.yaml`. The root Application discovers YAML directly under `apps/`, so no extra Application entry in `root.yaml` is needed. The standalone Application still needs its wave annotation and a wave-comment update. [anthropic-oauth-proxy.yaml](../../apps/anthropic-oauth-proxy.yaml) is the representative external-source case: it pulls `tailnet-microservices` `main`, path `k8s`, through Kustomize rather than maintaining local resource copies.
 
-Order by dependencies, not just by the next unused number. The current outer waves are ESO **2**, Tailscale and ArgoCD ingress **4**, Longhorn **5**, Netdata and Radar **6**, Homarr **7**, proxy **8**, Phoenix **9**, and manually promoted ArgoCD HA **99**. Nested waves also matter: ESO installs its controller and CRDs before stores, and Tailscale orders DNSConfig, operator, and CoreDNS changes. See [reconciliation](../architecture/reconciliation.md) and the authoritative [architecture policy](../../docs/architecture.md).
+Order by dependencies, not just by the next unused number. The current outer waves are ESO **2**, Tailscale and ArgoCD ingress **4**, Longhorn **5**, Netdata and Radar **6**, Homarr **7**, proxy **8**, Phoenix **9**, and ArgoCD self-management **99** (automated parent, manually promoted child). Nested waves also matter: ESO installs its controller and CRDs before stores, and Tailscale orders DNSConfig, operator, and CoreDNS changes. See [reconciliation](../architecture/reconciliation.md) and the authoritative [architecture policy](../../docs/architecture.md).
 
 ### Required integration checklist
 
@@ -116,7 +120,7 @@ ignoreDifferences:
       - .spec.data[].remoteRef.metadataPolicy
 ```
 
-- **Persistent data:** use Longhorn `ReadWriteOnce` PVCs. Select `longhorn-critical`, `longhorn-important`, or `longhorn-standard` when data needs scheduled backup; the default `longhorn` class has **no automatic backups**. Existing volumes require tier labels on the Longhorn volume, not merely on the PVC. See [storage and backups](../operations/storage-and-backups.md).
+- **Persistent data:** use Longhorn `ReadWriteOnce` PVCs. Select `longhorn-critical`, `longhorn-important`, or `longhorn-standard` when data needs scheduled backup; the default `longhorn` class has **no automatic backups**. Existing volumes require tier labels on the Longhorn volume, not merely on the PVC. Verify the volume's `recurring-job-group.longhorn.io/*` label and that `status.lastBackupAt` advances after the next scheduled run; selecting a tier alone is not proof of a completed backup. See [storage and backups](../operations/storage-and-backups.md).
 
 ## 2. Select an exact chart and inspect its values
 
@@ -148,7 +152,9 @@ Do not expect Major Review to approve this migration automatically. Its collecto
 | `radar` | Review | Monday review group | Dependency Dashboard approval |
 | `longhorn`, `external-secrets`, `argo-cd` | Review | Monday review group | Dependency Dashboard approval |
 
-The general minor group is `ArgoCD Charts (Minor)`, scheduled `before 5am on Monday`. The three formerly floating charts override the group name with `ArgoCD Charts (Minor, automerge)` and enable automerge; they retain the matching minor schedule. Their 3-day release-age rule applies beyond just patches. Separating the groups matters because a grouped PR only automerges when every update in it is automergeable; reviewed minors must not block the automerge subset.
+The general minor group is `ArgoCD Charts (Minor)`, scheduled `before 5am on Monday`. The later rule for Homarr, Netdata, and Tailscale Operator overrides **both** the group name with `ArgoCD Charts (Minor, automerge)` **and** the schedule with `["at any time"]`, and enables automerge. They do **not** retain the Monday window. A subsequent package-specific rule adds `minimumReleaseAge: "3 days"` without restricting update types, so removing the weekly window does not remove the age buffer. Separating the groups matters because a grouped PR only automerges when every update in it is automergeable; reviewed minors must not block the automerge subset.
+
+The architecture doc records why the explicit schedule override matters: with inherited `prCreation: not-pending`, a branch created during the Monday window could finish checks after the window closes, wait a week for a PR, and occupy one of three Renovate branch slots. Treat that as documented policy context, not evidence of other uninspected shared-preset settings.
 
 Radar disables Renovate automerge at every level because upgrades couple its UI, MCP surface, ClusterRole, and SQLite behavior. The final storage/secrets/ArgoCD review exception also disables automerge at every level. Storage and secrets are transitive dependencies, while ArgoCD must not silently advance Git ahead of its manual deployment gate. Their majors, plus Radar majors, retain Dependency Dashboard approval. Dashboard approval permits the update PR; it is not deployment approval and does not itself sync an Application. Shared presets can contribute other defaults; the local file is not a complete copy of inherited policy.
 
@@ -191,7 +197,7 @@ For normal automated Applications, merge is the promotion step: ArgoCD reconcile
 
 Preserve these exceptions at the correct layer:
 
-- **ArgoCD HA:** neither `argocd-ha` nor nested `argocd-ha-helm` has automated sync. Merging an `argo-cd` bump only changes Git. Verify Longhorn is healthy and can provision PVCs, then manually sync the parent and nested chart gate. Syncing only the parent is not a substitute for promoting the nested chart.
+- **ArgoCD self-management:** `argocd-ha` **auto-syncs** and only delivers the nested `argocd-ha-helm` Application spec. Merging an `argo-cd` version or values change advances that wrapper, not ArgoCD's running install. The child has no automated sync and is the **sole manual promotion gate**; do not add another parent gate or enable child auto-sync. Review live dependencies first, including Longhorn health and PVC provisioning if the proposed change needs persistent storage. Then run `argocd app diff argocd-ha-helm` and `argocd app sync argocd-ha-helm --prune` separately: diff exits 1 when changes exist, so do not chain them with `&&`. The explicit prune removes resources the new chart stops rendering.
 - **Cross-repository proxy:** `anthropic-oauth-proxy` tracks another repo's `main`, but has no automated sync. An upstream merge changes desired source, not the live deployment. Its documented upstream CI does not gate manifest validity, so inspect the intended source and rendered manifests before manually syncing. Preserve that promotion gate rather than enabling auto-sync for convenience.
 - **Deletion-sensitive resources:** keep `prune: false` on both `longhorn` and `longhorn-helm`, and on `coredns-tailscale`. Parent and child flags are not interchangeable: pruning chart-owned storage CRDs could delete their stored custom resources. CoreDNS retains self-heal so lifecycle overwrites of tailnet forwarding can be repaired.
 

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:175ab21cdb68afb1f98e7016cf210c680d01c0bbe7e560c5382b795843a298c1",
+  "pageVersion": "sha256:74a3ad224cc71e6b2c953da4fae698451c8086e722f24c51e1598909d324cb58",
   "claims": [
     {
       "id": "claim_b79a841106c246728a2f3a6356e68058",
-      "statement": "mise.toml requires Mise 2026.8.12 or newer and pins Helm 4.3.2, kubeconform 0.8.0, pre-commit 4.7.0, ripgrep 16.0.0, and yq 4.54.3; ci depends on hygiene and validate:gitops, while validate:renovate runs only the Renovate schema hook. The task configuration specifies no fixed two-job limit.",
+      "statement": "mise.toml requires Mise 2026.8.12 or newer and pins Helm 4.3.3, kubeconform 0.8.0, pre-commit 4.7.0, ripgrep 16.0.0, and yq 4.54.3; ci depends on hygiene and validate:gitops, while validate:renovate runs only the Renovate schema hook. The task configuration specifies no fixed two-job limit.",
       "evidence": [
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
         }
       ]
     },
@@ -22,17 +22,17 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
         }
       ]
     },
     {
       "id": "claim_98b31fa236d945ffbbb38ab2004dd332",
-      "statement": "Fast Gate runs mise run ci on pull requests and pushes to main and renovate/** with read-only contents, a ten-minute ubuntu-latest job, SHA-pinned checkout v7.0.1 and mise-action v5.5.0, Mise 2026.12.3 with caching, and cancellation of superseded workflow/ref runs.",
+      "statement": "Fast Gate runs mise run ci on pull requests and pushes to main and renovate/** with read-only contents, a ten-minute ubuntu-latest job, SHA-pinned checkout v7.0.1 and mise-action v5.6.0, Mise 2026.12.6 with caching, and cancellation of superseded workflow/ref runs.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/fast-gate.yml",
-          "version": "repo-file-v1:sha256:4044959b862cac284504f0b13f5a1b9535bffc9ae536b87faf57d999426e5d18"
+          "version": "repo-file-v1:sha256:035f6880dd6c3489ef8641de133977c46cde995b5ad81dfe0c9b27d1efdc377f"
         }
       ]
     },
@@ -41,7 +41,7 @@
       "statement": "Renovate automerge relies on repository-owned Fast Gate results, and renovate branch pushes provide status before PR creation under inherited prCreation: not-pending.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L97-L112",
+          "resource": "repo://docs/architecture.md#L102-L117",
           "version": "repo-lines-v1:sha256:26b7f2bef21fd6d0786ea209ef2ae04f5c70852f4c7ee319704dced13961b3c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTJjNWQ4NmYxNWM3ODRiMDM3NTFiN2M4MmViZDdkMTc3NzBkM2NmNjk0ZjRlMjkyOTc0MDY3NWQ5NGEwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNDcyMzlmZTgwYTY2ZjNlOTRjODc0NzhhYmFjODE3MWIyYzRhOGM2NGJlNjNmMmRjMzg3ODRjNDI2OTdiNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
         }
       ]
@@ -52,10 +52,10 @@
       "evidence": [
         {
           "resource": "repo://renovate.json",
-          "version": "repo-file-v1:sha256:b8e3f89e2b0ba1ca0a52358ac91e9969cea5beba297a5761af8e337311e4e6c0"
+          "version": "repo-file-v1:sha256:501311736430630f815a2f0211c14a365638c47e77558f9426fe7ffbc75493fb"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md#L533-L541",
+          "resource": "repo://specs/radar-in-cluster.md#L560-L568",
           "version": "repo-lines-v1:sha256:c3fa68aca441e289617d7c34976b93d35ea0ba0f753a7c68dca193de850e276b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE2YTYyMzlmZTkyMTk5OTkzNzhkN2EzZWNlYzhlNzkzNTNhYzQ0ODVhMWZhMDI0YWM0YjZmMzcyZGE0OTQ5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdlNzg5N2ZlNDVlMWY5NzY2ZTIxOTAwNjQ5Y2Q5NWE0M2NiN2I4Y2JhYjVkZWNmOTAyOTRiOWU1YmYyOTE0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzU0ZjQzYjFkZTUxMDQ1MDUzZTM1NGM4YjFjZjJkNmQ4MmYxNzdiNzgyYzUzNGZhZjczMDM2NjU3Yjc5NjZkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzlmMDY3NmRlOWJlYjlhNjQxMTU5M2M3NzlmN2ViNmNlMzk3Nzg4MDFiNTdlZDY0MDhjMzZhZWQ4MzExYjZlNyJ9"
         }
       ]
@@ -147,7 +147,7 @@
       "statement": "The cluster-independent gate does not establish CRD semantics, admission behavior, Argo reconciliation, external Kustomize validity, or runtime health.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L97-L112",
+          "resource": "repo://docs/architecture.md#L102-L117",
           "version": "repo-lines-v1:sha256:26b7f2bef21fd6d0786ea209ef2ae04f5c70852f4c7ee319704dced13961b3c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTJjNWQ4NmYxNWM3ODRiMDM3NTFiN2M4MmViZDdkMTc3NzBkM2NmNjk0ZjRlMjkyOTc0MDY3NWQ5NGEwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNDcyMzlmZTgwYTY2ZjNlOTRjODc0NzhhYmFjODE3MWIyYzRhOGM2NGJlNjNmMmRjMzg3ODRjNDI2OTdiNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
         },
         {
@@ -162,10 +162,10 @@
       "evidence": [
         {
           "resource": "repo://apps/radar/application.yaml",
-          "version": "repo-file-v1:sha256:06f592dcd7d163133df6bcbc3a3feaafe5e42819e4febd34c84baf5b4fb3c23a"
+          "version": "repo-file-v1:sha256:500ed98662e76f4b257f10402beff386dc3d9be54957b5ead5cbafad6dd68c39"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md#L145-L150",
+          "resource": "repo://specs/radar-in-cluster.md#L146-L151",
           "version": "repo-lines-v1:sha256:7b9de5cd0a552f4d2ff023d7ba2fb1a1131b900a976f46b4dc519b85e63001d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE5ZjcyZjA4M2YyMzVhNzI5YzM0MWQzMDNiYjgzZjkxYzdlNjhkZGFhOTY5YWQ1OTFhYjQ2MWExMWY3Y2E4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E0ODRiODg5M2RhM2YzNzIzNjA4NDJmMzM1ZTgwYjNjNGNiZmJlNGFjZjNkOGE5MzE5MjM3NmQ2MTkxMDAxYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRjMGViZWI1ODZiMWRiZDkwMDEyMDIwODAyNWVlZTZhOTBmZjYwNzIxMWZhMjk1NmU5ZGI3ZjJmNWQ1NDk5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFlMGY1NDJkNTc2ZmYyZmE4NDk0ZGZlZGI1YmM1YjEzOGQ3NDllZjM2OWE1NmUwNGZlOGQyNTI3NDUxNmM1MCJ9"
         }
       ]
@@ -175,18 +175,26 @@
       "statement": "Radar's pre-publication acceptance contract requires inspecting rendered workload, storage, RBAC, NetworkPolicy selectors, Argo account policy, and Secret references in addition to client-side and server-side checks.",
       "evidence": [
         {
-          "resource": "repo://specs/radar-in-cluster.md#L402-L429",
-          "version": "repo-lines-v1:sha256:cef1b08311656f8c750bad527845ad88fdedfa07756fa1325286f591c6cfa691:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MzQwNmJiNjQyMmYwNTAyNjJlNmQyZWZkODE0N2NmYmM5MjNjOTFmNjVjYTFjOTQ5MTk4NTY1OWQ2YzQ5NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3MWIyNDA2NzdlNzU1MDA4NzJiZDNjM2Q3Y2JlOWIwY2Q4OTgzYWNiODdiZDdiNGQ2YzdiODk2YTQyY2MyYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZTFlZDczOGYzY2Y1M2FlNTRiYjU0NjQ4YzQ3M2YzYmNmNTRmMGZmMDA2MzI2MjNmNTAzNmU4Mzg0YzJhZTgifQ"
+          "resource": "repo://specs/radar-in-cluster.md#L427-L455",
+          "version": "repo-lines-v1:sha256:d224b5db8b399b3887e48fc01fc6f504e6e8e9d8721dc1078e5ad2516ea16645:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MzQwNmJiNjQyMmYwNTAyNjJlNmQyZWZkODE0N2NmYmM5MjNjOTFmNjVjYTFjOTQ5MTk4NTY1OWQ2YzQ5NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3MWIyNDA2NzdlNzU1MDA4NzJiZDNjM2Q3Y2JlOWIwY2Q4OTgzYWNiODdiZDdiNGQ2YzdiODk2YTQyY2MyYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3ZTFlZDczOGYzY2Y1M2FlNTRiYjU0NjQ4YzQ3M2YzYmNmNTRmMGZmMDA2MzI2MjNmNTAzNmU4Mzg0YzJhZTgifQ"
         }
       ]
     },
     {
       "id": "claim_94f4b865256445cab9d3935b2e4dba84",
-      "statement": "Radar acceptance requires positive tailnet UI and MCP tests together with negative ordinary-pod ClusterIP access tests and direct checks of allowed pod-log reads and denied Kubernetes mutation and sensitive permissions.",
+      "statement": "Radar acceptance requires positive tailnet UI and MCP tests and denied ordinary-pod ClusterIP access; ServiceAccount checks must allow pod-log, Secret, and metrics reads under the revised broad-read policy while denying Deployment create/patch, Pod delete, exec, port-forward, and nodes/proxy access rather than repeating superseded Secret/metrics denials.",
       "evidence": [
         {
-          "resource": "repo://specs/radar-in-cluster.md#L431-L448",
-          "version": "repo-lines-v1:sha256:8a952ec4a86b8945a8856b6a913f33883495b57c30f20d49cd5f2570a3cc096c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMWEyMWMyNTM1ZTM2ZjJhZmExNzM0Y2MyYzI4YjA5ZDQ1Y2I3ODhjMzQ4Mzk4NzM3ZjExYjM2NjY3Mzc4MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjZmQ2MGM3ODk3NmYyMzQ3NDMwNGY5Zjc5NmZmYjI1ZDdmYmMxOThjMTA5MWIwNzlkZDRiZjg0MTU2ODkyMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmOWJiZmYyNDliZTRkNTIwN2MyZmZhMWRhNGIxZTcxZWM5ZThkOThkYzk0NmY2MjIyMTQ5YTE0M2Q4MGRiMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyZjcxNWEzNGU5NDc4OGQ1ZmU0MGNiYWYwNzk4MmEyZjVmOGE1ZjcyYjFmMDMyOTE2YzFlNjk3N2FhNTAyZTgifQ"
+          "resource": "repo://apps/radar/application.yaml#L43-L68",
+          "version": "repo-lines-v1:sha256:72211e0e3df744725be18381bce7a019b40c418dd68d35b2846262d3328be04d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0OTE3ZTc0MDljM2EzOGM5YmVlYjJhYjRhNzg2M2RhMDhhZWE1OTYyNWI0NDI1NGU5NTJmMDk4NmMxOTg1MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MWFmNjEyZTIwYjMxMWU3NTNmNWI0OTk2YmU2OGUxYzNmOTVlYzk3ZTZhYWMwOGQ5MzEzM2FhYTAxODZhN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjYWY3MzA5OWZhYWIxMTAyMzA4MTcwODAxYmVlMjc5NTgwOWFjMTY3YzJmOGMxMmMzNzVkNjQ4Y2Q2OTIyODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2ZmQ4YjQ5MGVjOWJhYzQ1M2YxMmM5OGUzZWVjZGYwZTQ3OGNhMmJiMmZhZDA1ZWJjZmQ4YjYyYThjZWUwOWYifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L238-L279",
+          "version": "repo-lines-v1:sha256:56e351f2aa54f0fc23dd478703ac6e5823f4d00f8791a9118b9bcaea2b05eaaf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNTVkNzYyZTllOTNkZjAwYTU4ZGU1ZGE1YjA5YzBmZTU1MGI2NjdiMzYwMmE5OGM5ZjNhZjA4NTllZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NjIxZTNjZWE1MjVkYjUyODU4ZWQzNjZkYWE2YmE4ODY5ZTA4NzM1ODQ1MGUyODE4NDg0YzJlMTU1NzUyNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNTI5YjkyZmFmOThjOTcxNjdiYjgwOWFjNGMxZWRmZWY2MTM0OWFjMDQ5MzUxMzNkODAzYTdhZDVmYmQ3N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1NjE1Y2RiMzNkMmQxNjk3NWU3YmVkMWI5Y2FkZTBkODEzZTdlNjI5OGI5Y2IyNDAxY2M2ZTk5M2I1NDdmZWQifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L432-L497",
+          "version": "repo-lines-v1:sha256:539e0b783a867b4f649c93bedf136aaa4bea47652bd2792906246eab6bd9dbeb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlZjY0ZDhlOWE4MDhiODIwMDMxOTQ4NDZmZDRhNjE1OTI3ZDk4OGI2NGU5ZWRmMDQ2ZTg2ZTVjNTM4M2MyMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5Y2UyZDkxNzMxOTA3MjY4Yjk5MzZkY2Q5YmJlYjNlZGNmYTQ3MWZlZWM4ZWIwYWYzMzA0MDFlYjRlZjFjZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMGM2MDBjYjlkNjg1MDU2MTlmMjE0YjRiNWUxOGQxY2NiYzcxOTdjNGE5NDIzZGEyZTAzNGE1ODNkYzA1MzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlNDdlODc0MmJkMTg0MDc5Yjc2ZDRiNzQ4NzllYWIzMjBhYTAxZDRjNmY2ZWIxZDY3MDExMzc4NWE3NTBkYzkifQ"
         }
       ]
     },
@@ -195,7 +203,7 @@
       "statement": "Radar's dated runtime verification used a short-lived ServiceAccount token directly because impersonation checks through the Tailscale API proxy reflected the caller's broader authority and were invalid evidence for the pod identity.",
       "evidence": [
         {
-          "resource": "repo://specs/radar-in-cluster.md#L477-L483",
+          "resource": "repo://specs/radar-in-cluster.md#L504-L510",
           "version": "repo-lines-v1:sha256:bdc020225005e67b9dde2bc59ab37a35adde0e753148f0061a5550f66dac1593:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmVkMzRlZWE0NzM5NWExZDZjYjc2M2IyOGVkZTFhYjg4ZTk5MjZkMzlhMGI2ZWQ4NTEwMGJjZDY1MDkwNDNjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBiMjYxNWVlODZkOGM1NTIzN2JjZTE4YmRhNDRmNGY4ZDZhZWI0YjdjMjg0ZWRhOWI4MTU3Mzg2ODAyMDc2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTAxYzhjYzU4ZTcyZTZhMDRiNjMyYTI2ZWVkMGFiZjRkMGY5NGM0ZmU2MDUyYTU0NDZiYTc1YzUwOTBjYmRmMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjlmZjA0OTQwNjlmOWVhODI5OWY5YjYwNDgxMjA1MTIyMGM4YjczYmZkMGNiYTc4NThiMmZiZjJhMjE5MmQyMCJ9"
         }
       ]
@@ -205,15 +213,15 @@
       "statement": "Radar's ArgoCD token is a separate get-only authorization boundary from its Kubernetes ServiceAccount; acceptance verifies ESO/Secret metadata, connectivity, denied mutation authority, and canonical Argo API diff behavior without exposing token values.",
       "evidence": [
         {
-          "resource": "repo://specs/radar-in-cluster.md#L283-L320",
+          "resource": "repo://specs/radar-in-cluster.md#L308-L345",
           "version": "repo-lines-v1:sha256:87613a0a1eda0da73852824dc52f397d312dda7ba48050e859b46e1f3a0b7655:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjZDhjOWUyZGE0ODMxZGVjMzUzNDE2ODc0ZGI4MzVhMTc3ZTM5NmQ2Njg5NDBjMzE4Yzg5YTNkODkwNWZlY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyMGYwOWIxYTQzNTVhNjlkZDBlNjkzNzRhZmY2MjE0NTk3ZGY4YzJiZDlkZGRhZGM4N2QwZTI2MzJhMTAyOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2MzQ5NzhkZjhmYmExNWI2ODE4ZmZjMWUxMjJjZTdjNmY1OWY2ZDQzMjYwYjlhM2M1NGIzOTk0MWYzNTUwZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NDAxYjVhZjFjZTY5ZDZiY2VhZGU4YWM4ZTIyMTAxMjdkMGZhNzY3ZmFlNWRjYjg4ZWM2ODAwMmNlYTBiOTgifQ"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md#L449-L459",
+          "resource": "repo://specs/radar-in-cluster.md#L476-L486",
           "version": "repo-lines-v1:sha256:42157e37f2e00a4b3a7ea9e085bf6a8c12f21849a030a84be10d0b7b8543f25d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMGU5YTI5ZDMwOTE4NzBkYTQ2Y2MwNGVjMTYyYjNlMGIzY2QxZjI4Yjc4NGU1N2MyZTA2ZGY2NzJkNTFkMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMmUwZmZjMWQ1OWYxYTg5MGFiY2JkNjFjYzZjYWZkNDc1NWFjOWEzMGM4YzE4M2UyYTc2MTE2NWJiZTYyODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2ODlhMjE0NWM4NGI2M2I5NTQ1YWEzZWE3N2Q4MjRmZTIwY2IyZjIwMzI3NTA2NWZhNTViYzcwYTc2NzNmYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhYzYzODU0YmY1YjlmNTgzYzAyMmEwMmMyODlkM2Y2N2JmMmYwMzNiNDVhMzUyNjZiNjdkZjhlZWU0M2I2YjAifQ"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md#L509-L531",
+          "resource": "repo://specs/radar-in-cluster.md#L536-L558",
           "version": "repo-lines-v1:sha256:805bcfb1f81d4b8ffb4b395bffdbbb6011b1ead04568fffa0f9d2dd4c55ff33b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMDcyODQ0ZjExZmRjNzM0ZGRmOGQ1NGRkNjU3ZTIzMWUyMTljYTExYzk2YTJmOGNjMmQyZDgyYjBjYWYzOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMDFiMGM5MjhjODliNzU5MGJhOWExZDRlMDcwYjBhZTcxN2Y0NTQ5NmYzYjFiZjU4NGQxMjZlMDc5MjIwNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMDAyOWQ2ZGNjYzZmZTRkNTMxM2UxOGQxMGI1NjAwYjhlM2Y3OWFhNGZmOWQyMTZhOTNmODBjNTNhZjE1MDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzYzAwOGZmZWI1OTc1N2M4YmE5ODljM2Y0NzYxYTU2ZjJiMDI1MzJiYTQ2Y2ExODMzYzA4NzU5NzFmMTBkOWYifQ"
         }
       ]
@@ -223,8 +231,8 @@
       "statement": "Radar persistence acceptance requires pre-restart events to survive a normal pod replacement, not just a Bound PVC; the specification records cross-restart SQLite retention and access/security evidence dated 2026-08-16.",
       "evidence": [
         {
-          "resource": "repo://specs/radar-in-cluster.md#L431-L497",
-          "version": "repo-lines-v1:sha256:1287a799047bbab537719b29d84f57da16e7661298ff1edd1216c720d0a96d00:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMWEyMWMyNTM1ZTM2ZjJhZmExNzM0Y2MyYzI4YjA5ZDQ1Y2I3ODhjMzQ4Mzk4NzM3ZjExYjM2NjY3Mzc4MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYWRjMjFlOTJhZDliMDg1MmNiZTY0NTA3MGYyMDlhMmYwNzQ1ZmZkNDhjNmUxNjVmZTQ0OTlhMGZjNmI2NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmOWJiZmYyNDliZTRkNTIwN2MyZmZhMWRhNGIxZTcxZWM5ZThkOThkYzk0NmY2MjIyMTQ5YTE0M2Q4MGRiMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyNjhiNTc3MzI0N2U4OTkxZWY0OWM5M2Q1ZjQ3NzQwMzk1MTdhMDI3ZDhmNzY1ZWFmZDMwMmIzNjYzYTBmNDIifQ"
+          "resource": "repo://specs/radar-in-cluster.md#L457-L524",
+          "version": "repo-lines-v1:sha256:677dcf97b0ae82af852c52872890c0735efc35dbd7fd38bd8b1f91c5fff71d47:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMWEyMWMyNTM1ZTM2ZjJhZmExNzM0Y2MyYzI4YjA5ZDQ1Y2I3ODhjMzQ4Mzk4NzM3ZjExYjM2NjY3Mzc4MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhYWRjMjFlOTJhZDliMDg1MmNiZTY0NTA3MGYyMDlhMmYwNzQ1ZmZkNDhjNmUxNjVmZTQ0OTlhMGZjNmI2NTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmOWJiZmYyNDliZTRkNTIwN2MyZmZhMWRhNGIxZTcxZWM5ZThkOThkYzk0NmY2MjIyMTQ5YTE0M2Q4MGRiMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyNjhiNTc3MzI0N2U4OTkxZWY0OWM5M2Q1ZjQ3NzQwMzk1MTdhMDI3ZDhmNzY1ZWFmZDMwMmIzNjYzYTBmNDIifQ"
         }
       ]
     },
@@ -262,17 +270,17 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:32df2112e5d5f43ce51afcc73705b4c2163d2a505b68054be506c107c386a585"
+          "version": "repo-file-v1:sha256:40c2595cb21008474f1b0ae989f20d63b23771107c8b602bbdda40f80c1867e4"
         }
       ]
     },
     {
       "id": "claim_95a9b4a90062401386357726c37773bb",
-      "statement": "OpenWiki Update sets up Node.js 22 and OpenWiki 0.9.0 with Mermaid/jsdom validation dependencies, and runs openwiki code --update --print using the OpenAI-compatible endpoint http://agents.tailfb3ea.ts.net/v1, Responses API, and model gpt-6.1-sol.",
+      "statement": "OpenWiki Update sets up Node.js 26 and OpenWiki 0.9.0 with Mermaid/jsdom validation dependencies, and runs openwiki code --update --print using the OpenAI-compatible endpoint http://agents.tailfb3ea.ts.net/v1, Responses API, and model gpt-6.1-sol.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L32-L63",
-          "version": "repo-lines-v1:sha256:171fa9bdf46b8867c66296a0e3d3b1ccd1c25d33ff2242042d56d7c18328c5e9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OWM4ODBmNjJkNDIyNTM4YmNhODRjYjU1ZWNlOGZlMTBlOTY1OGIwNjExMTVjM2ZhYmNkYzdiM2JlY2Y0NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3MmEzNzIzNmJmNzgxOGVmYWVkY2I5NDhlMmI3ZmZjNzE5OWVlOWM3N2ZjNzdhZDk5N2RlOTU3NjljZjQwNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmZTVjYTdmYmJkMTk5YTZhZDgyZGU1MmY0ZWE2NDMxODVmNjM1MGE4MGJhNTJkNWFkN2VlYTMyNTY3NzUwYzYifQ"
+          "version": "repo-lines-v1:sha256:3d915b9a0c11cfaf77b14b2ec2690c615449252b8b01a5f144eea84cfe15a5d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3OWM4ODBmNjJkNDIyNTM4YmNhODRjYjU1ZWNlOGZlMTBlOTY1OGIwNjExMTVjM2ZhYmNkYzdiM2JlY2Y0NDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3MmEzNzIzNmJmNzgxOGVmYWVkY2I5NDhlMmI3ZmZjNzE5OWVlOWM3N2ZjNzdhZDk5N2RlOTU3NjljZjQwNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmZTVjYTdmYmJkMTk5YTZhZDgyZGU1MmY0ZWE2NDMxODVmNjM1MGE4MGJhNTJkNWFkN2VlYTMyNTY3NzUwYzYifQ"
         }
       ]
     },
@@ -282,7 +290,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L41-L97",
-          "version": "repo-lines-v1:sha256:fc3aa4771fac5af6b96d199cb9c6e78472870c8fc40f323a275e17bd96c60bd8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NmEwOTU4OGJmZDQ1MGFlYWU2ZWQ3ODJkYjQ5OWJjMDU0YzIzYzEwZTZlMjQ5ZTU3YWNhM2JmNmMwM2IzOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:9930ffa62220fd3722db4f7ce10c909d9e8ecbb8f765f2f169aec573ea0c7e6d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NmEwOTU4OGJmZDQ1MGFlYWU2ZWQ3ODJkYjQ5OWJjMDU0YzIzYzEwZTZlMjQ5ZTU3YWNhM2JmNmMwM2IzOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -291,18 +299,18 @@
       "statement": "Repository agent guidance treats source code and tests as authoritative and requires checking maintenance configuration and completed runs before relying on automatic OpenWiki updates; configured automation alone is not completed-run evidence.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L105-L113",
+          "resource": "repo://AGENTS.md#L104-L112",
           "version": "repo-lines-v1:sha256:425c30aacdddab09711a14fafb88d66712a6a3eaaf819c55a45619be290996df:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFmZjgwOGViZDlhMGFkZjE3ZjczYjEzMzU4OTgzNmI5MTVjYWUzYjllYzg5MjAxM2FjMjczNzQ0OWYzMDcwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNjYzRhNzEwYmYzMWEyN2Q3MTk2MDRmYTdkYTEyZWJhNGY5MTY4ZTZjYzRkOWY4NmQ4YjJjOTE5NTYzYzRjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA4OWRmOTNmOGJhNTdhNGRkYmZkOGYwMTM5NjJjMzk3OGNlNGRiNjgxOTljNGRhNjY2NjQ5YjA5OTZjZWRhOSJ9"
         }
       ]
     },
     {
       "id": "claim_bb505ddc46fd4abc8de9eead2b9734b7",
-      "statement": "Eval Check is a pull-request-only workflow filtered to major-review/**, the reviewer rubric, Major Review workflow, and its own workflow; its read-only ten-minute ubuntu-latest job cancels superseded ref runs, sets up Node 24 with npm caching, and runs npm ci and npm run check in major-review.",
+      "statement": "Eval Check is a pull-request-only workflow filtered to major-review/**, the reviewer rubric, Major Review workflow, and its own workflow; its read-only ten-minute ubuntu-latest job cancels superseded ref runs, sets up Node 26 with npm caching, and runs npm ci and npm run check in major-review.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/eval-check.yml",
-          "version": "repo-file-v1:sha256:dc45efd1a282ec092681d85f0809a20199830b152ba1db93998370da8c694ed3"
+          "version": "repo-file-v1:sha256:5880bb392e408c4e491b2d37a4510a3cb77f3ec3677341a7e8580cad26c935fa"
         }
       ]
     },
@@ -312,11 +320,11 @@
       "evidence": [
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:456de3516d8aa869dfcca3711f94e3448aacf63a33d60ed31862fee098a13373"
+          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
         }
       ]
     },
@@ -336,11 +344,11 @@
       "evidence": [
         {
           "resource": "repo://major-review/README.md",
-          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+          "version": "repo-file-v1:sha256:c431eb51e96ce73f8082beede9247f5e57d4bc6625e26407ce81e95a6dc5c424"
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
         }
       ]
     },
@@ -350,7 +358,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:a94d0ace2878ef345611da6707d34583f6afecfdc0de3a18fea190fd45ab0753"
+          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
         },
         {
           "resource": "repo://major-review/src/reviewer/gate.ts",
@@ -384,7 +392,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:456de3516d8aa869dfcca3711f94e3448aacf63a33d60ed31862fee098a13373"
+          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
         },
         {
           "resource": "repo://major-review/scripts/build-fixtures.sh",
@@ -401,7 +409,7 @@
       "statement": "Because GitOps validation renders every selected pinned chart and aborts on render failure, an unreachable chart repository can fail unrelated branches and main; the documented Homarr HTTP-index remedy is to verify OCI artifact equivalence, switch to a scheme-less OCI repoURL, and update Renovate matchPackageNames to registry-qualified names.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L424-L442",
+          "resource": "repo://docs/troubleshooting.md#L492-L510",
           "version": "repo-lines-v1:sha256:71cffbbb345d9dac7bcae4cef9f3a6a9541db791a64d76b879737854705c33a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNDlmNDJmMDMzMTYwYTY1MmY4MDM5MWU1NmVhYjc4N2U2ZDNmZjc5NjM4M2IxNTQzMTI5NTMwYWQyNWY1MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMWNkMTI4MGI4NGQ3MzI5YzQ0NzkyYzVjZTQ0ZjE3MjIxMmNjOTEyZmEwMmVjYzI0YzExNTg1NjNiNGRkNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NDM3MmM4OTFhNGYwZTBhOGI4NDU5MzY4MGQ3YzZjMTI4YjllOTE0NmVkYjE0YzcwMzQ4OWQyNmZmMDAzNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -409,10 +417,80 @@
           "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
         }
       ]
+    },
+    {
+      "id": "claim_861309cbcb6846738bf450df81761f54",
+      "statement": "Major Review triggers only for pull_request labeled events, and its job requires author renovate[bot] and the added major-review label; removing and re-adding that label requests another review.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L9-L27",
+          "version": "repo-lines-v1:sha256:5188dbe1c3cb2c41c49b847061b60c6c6d6672bf75dc21dc2c949287b74ba605:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMDhiZDRkMDg2MjhjYTdlMTBmNzQ0Yzk4ZmExNDNmZDhlZjI4MGYwZDNmMzVjNGNjODRmNTU4M2U3MWY2MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwODI2ODcwNWY3OTIyYWIyMmQwMTk4YWE3NzlkYTY1MzkwZjBjNTQyZGRiNzM5MWQ4YmNiZjY1M2RhMDFmZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MTJjNTYwZjlkMzBiMDM1NTkwZDFlNTcwNWY4MTMxMThhOWIyMDNhNGI4ZDFkMmIyZTNhODRhYzJlOWZkOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bdab81870de431caff943ce7b3d4147",
+      "statement": "Render/schema success does not establish backup enrollment: Longhorn enrollment must be checked on the actual volume through recurring-job-group.longhorn.io/* labels and advancement of status.lastBackupAt after the scheduled run, not inferred from a tiered StorageClass or PVC manifest.",
+      "evidence": [
+        {
+          "resource": "repo://docs/backup-storage.md#L60-L82",
+          "version": "repo-lines-v1:sha256:041a6b649090ac98c851afd8cfa0fd73ca229f82c2f56b65d489a4d2d9781dbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYWE0NzJlNzdhYWEyYTcxM2M0NDM3NDFlY2Q2OTZlODk1NDg3ZTdlMmQ1ODliODUwM2YxZmJlMGU0MGJlMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmOTg3ODQ0MDUyNWE1YmY1YmJkMmIzMDdjNjZmNDQ0NGQyOGVmZmYwZmY2MDgyZDMzNjkyNWZlNDU4Mjk2Y2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNDIwYjYzNjgzMGI5YWQzYzllNmQxMGFlZTQwMmQyODc1OTk2NzhkMjNmNjhhZWU0MWI2NGQ3OTZiMTEzMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmMmEyMDVmMzg2MjcwZDg2ZWQzOWYzYzc1YTU2NzA4MGFkZjRiMmViZGM0ZTA4NjYwYWQ2Y2IzYzI4YTk1NzQifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh",
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
+        }
+      ]
+    },
+    {
+      "id": "claim_6061d39c0b6d4023aaf5b1619bffc680",
+      "statement": "Radar's current Application pins chart 1.23.1 with auth.mode none and broad cluster-wide read permissions including Secrets; the 2026-12-11 RBAC revision supersedes original Secret and metrics read denials, and anyone reaching Radar or its MCP endpoint can access the ServiceAccount's Secret-read authority.",
+      "evidence": [
+        {
+          "resource": "repo://apps/radar/application.yaml#L14-L68",
+          "version": "repo-lines-v1:sha256:49cc30406854b6b5ddb8ae20e1170e10d6c3cd1ce142047fa65e60b5fd116f8e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZjZmNGJhNjcxYTgxYzljMWU5NzI0OWVhY2ZhNGQ5OWY0MTFjNzVjOTM5NzgwYmQ3MTM1NDI4ZGQxMDhhYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MWFmNjEyZTIwYjMxMWU3NTNmNWI0OTk2YmU2OGUxYzNmOTVlYzk3ZTZhYWMwOGQ5MzEzM2FhYTAxODZhN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwYmEzMjM4NjE2MjIxYjBjNDFiM2MwZDE4Mzk4YWJhNTJmNDlhNmUxM2UyYzdiNGZjYjMzYmQ4ZDcyOWQxOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2ZmQ4YjQ5MGVjOWJhYzQ1M2YxMmM5OGUzZWVjZGYwZTQ3OGNhMmJiMmZhZDA1ZWJjZmQ4YjYyYThjZWUwOWYifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L247-L272",
+          "version": "repo-lines-v1:sha256:f94efc644762617df826ed99bbdbe1862e44b67e8303782cc8e3e2d710bcba18:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNTYzMzJlZGEyODViZGM5ZDcxYzcwMDA0Y2NlODFhN2E0MDQ2MGU3ZjQ1Y2FhZmEzNTBlN2VjYjc2MmEwM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNTkwZTkyYzg3OWNjZWM4MmFlNTYwZjRjNDdmYzU2MjdlNmM3NmZjYmE3MDk3ODEyNWMzY2VkYTUxZjdjNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMjNjOTU0NmVhNzU3NzUzYzMxMzk4MzdlMzI5N2MyYjZkYjk3NmRmYzExM2JlNGJkN2YwZTZhZWNlODQ5NTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2NWJlMmQ5ZTJmZDQ3NjE2YzM4YzE5YWI3MDM1YTE1YzgxNDE3MmM1MzkzZmY2OTI0ZDJkMDRkMjBhMjQ1ZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e74529bc37fc47a7a383db1d133be78e",
+      "statement": "Radar's read-oriented RBAC contract excludes workload writes, exec, port-forward, node mutations, and nodes/proxy, while allowing create on selfsubjectaccessreviews; viewNodeRuntime and crdGroups.all remain disabled because nodes/proxy reaches the kubelet API and is not safely read-only.",
+      "evidence": [
+        {
+          "resource": "repo://apps/radar/application.yaml#L43-L68",
+          "version": "repo-lines-v1:sha256:72211e0e3df744725be18381bce7a019b40c418dd68d35b2846262d3328be04d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0OTE3ZTc0MDljM2EzOGM5YmVlYjJhYjRhNzg2M2RhMDhhZWE1OTYyNWI0NDI1NGU5NTJmMDk4NmMxOTg1MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2MWFmNjEyZTIwYjMxMWU3NTNmNWI0OTk2YmU2OGUxYzNmOTVlYzk3ZTZhYWMwOGQ5MzEzM2FhYTAxODZhN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjYWY3MzA5OWZhYWIxMTAyMzA4MTcwODAxYmVlMjc5NTgwOWFjMTY3YzJmOGMxMmMzNzVkNjQ4Y2Q2OTIyODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2ZmQ4YjQ5MGVjOWJhYzQ1M2YxMmM5OGUzZWVjZGYwZTQ3OGNhMmJiMmZhZDA1ZWJjZmQ4YjYyYThjZWUwOWYifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L257-L279",
+          "version": "repo-lines-v1:sha256:c0cf9f3c06032cb8d5374ab111b80cf8714bca47328c64c078bdb8b5ed18cd7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWRkMTQ1ZGFhMWRjMTZkZmVkMmI4ZDI4YmIyNzg3NmIyZjgzMjIzZGFhZDA2NGQ0MzFlN2UxMjA1M2MxZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NjIxZTNjZWE1MjVkYjUyODU4ZWQzNjZkYWE2YmE4ODY5ZTA4NzM1ODQ1MGUyODE4NDg0YzJlMTU1NzUyNjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlODJlNjU2ZWU3ZGE5MDBlYzBjMDc3OThjNzBhMDNhMjIzNWJlMWZlMDQ2ZGY1ZGFjZWNkZjM0YjcwYjNjYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1NjE1Y2RiMzNkMmQxNjk3NWU3YmVkMWI5Y2FkZTBkODEzZTdlNjI5OGI5Y2IyNDAxY2M2ZTk5M2I1NDdmZWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b8428c41e9ea4127901034199c51afcd",
+      "statement": "Radar metrics RBAC authorization does not install the metrics.k8s.io API or provide a PromQL backend; missing metrics, cost, and traffic integrations can degrade independently of the core UI and MCP server.",
+      "evidence": [
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L450-L451",
+          "version": "repo-lines-v1:sha256:cfb971f0b6d88d8d998afd24ff820e384b3b0e4757587e66237ab6962dcc3475:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDUyYzI4YTRmZjQ5N2I1ZTI4MjZmMzU1N2QyZGIwZjBlMjQwNjBhYTU0YzcwYmEzNzU5MWJkMTNmMzMxMTYzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDM1YWQzYzkyZGZkMjc4YjZjZTZjNTQzMDQ3ZDYxMmJhMTRlZjBhODJkNTE3YmZhN2E0NWIzMTRkYzVhMWFlZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzUyNDJkOWI3NDU5NTJlMzI1YWVhNmYyYmI3Y2U0M2YxZTEwMWZmZWVlNmFiZjU2ZTZmYWI0NTQ2YmYxZTVjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQ4ZmI0NzU0OWE4NWI2MTJjZDhiODNkMzI2Yjk4OGI0MjFiNDYxMWExYzA3OGUxODBjOTdjODU0NmM2NmVmMSJ9"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L583-L594",
+          "version": "repo-lines-v1:sha256:93168d8581ded91c681a82c4c81350514d98a32562f043a352747cda48565d51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2YzhjMGI0Yjc0MzQwOTA4MzBhNGJmYmQ0MzExODgzMjE3OGNhMmQ2M2Q1ODg1NjBkNWIyYzdkYWM4N2UwNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YmY5ZmE0MzY4OGIzZDgwZDM3NWY5NGI2NjkyNGY2MWI3ZTE2NmMyMDJlZGU2NjkwNzllMWI0ZDM4Nzk0MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3ZGY2NzVlMGViYmQ4MTI0ZGE2ZmM2YjU0NTQyYWIwMDQzMDRkOTFhNTEyYzk3YzhhOTg4ZjZmMzQxMjdkYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlNWM5ZDBmNmE5MmMzZTFhZTJiMmU2M2QxNTU2ZGYzMDRlNDY4OGIyMjlkMDYxMzU4NWNhNDdhM2M3MWM0OTAifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L93-L100",
+          "version": "repo-lines-v1:sha256:24daf7b3dfc8b2f6e4188d833580944fdb9f507a9079aa1c7ba0f6c2b79b05a9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE5MGEyNDljNWU4ODU2MTUxYjE3Y2VjY2YwNjM2NTAyYWQzYTY0YjdjNDg2YzM0ZWFiZmQzNTFjMTBhYTM2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODZiYmY1NDcwOGE3OTY5NDIxMWJkNzFlOWU0YzJkMmExZWZhZmY2NTljMTdhNmFjYzBhOTVkYzY1YmNlMWNhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjUyZmRjNjU5YmQ2NWI3MWQxMTBiNWVmNzg1Y2U3NWEyYjk4NWVlOGM4N2MwYWM4MjlhNjE0MGY0MTgxZjFjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA5NDg3YTllNmRiZmZiMmY1Y2ZmOTRiZTBlODg2ZmJmZGFmYzc2ZGM3YmM5ZTc2NWVkMjdkNGQ0MTc3ZTQ3MCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T16:43:56.715Z"
+    "at": "2026-12-13T23:26:26.653Z"
   }
 }

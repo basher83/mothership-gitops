@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f7a097d5cab4fde713c3673da8a73eed8a2b53e3f0fc998338d10873b23fce82",
+  "pageVersion": "sha256:4a9c26179de0642031458ecfcd98ae2a93418c20b081e9b07c3c3144124669c1",
   "claims": [
     {
       "id": "claim_a781ccba108249408936bdfac457e210",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://major-review/src/eval/run.ts",
-          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
         },
         {
           "resource": "repo://major-review/src/eval/workspace.ts",
-          "version": "repo-file-v1:sha256:0eee9ef183b20dea1408d8098dc62d98fe35ecb830b6af208cf5853c8be6f061"
+          "version": "repo-file-v1:sha256:5477edd9141e9e99ca47794ace9dc86f2710c4338b4c2b82b9a76457aa0ab017"
         },
         {
           "resource": "repo://major-review/src/reviewer/cli.ts",
@@ -26,11 +26,19 @@
     },
     {
       "id": "claim_9e7a2b0f514340b38ff1c2a1ec6d8093",
-      "statement": "Eval reviewer workspaces are temporary git archive HEAD trees with major-review removed to hide expected answers; the Application revision and rendered diff are installed per case, and archived file changes must be committed to appear.",
+      "statement": "Eval captures HEAD_COMMIT once via git rev-parse HEAD at paths.ts module initialization and reuses it both for every git archive workspace and Phoenix session provenance; workspaces remove answer-bearing major-review content, install the case Application revision and rendered diff, and require committed changes for archived files to appear.",
       "evidence": [
         {
+          "resource": "repo://major-review/src/eval/phoenix.ts",
+          "version": "repo-file-v1:sha256:56e9997922285066aeb03d8757e4aaa88bafc1ce5a8e2117dea982d23e0de63d"
+        },
+        {
           "resource": "repo://major-review/src/eval/workspace.ts",
-          "version": "repo-file-v1:sha256:0eee9ef183b20dea1408d8098dc62d98fe35ecb830b6af208cf5853c8be6f061"
+          "version": "repo-file-v1:sha256:5477edd9141e9e99ca47794ace9dc86f2710c4338b4c2b82b9a76457aa0ab017"
+        },
+        {
+          "resource": "repo://major-review/src/paths.ts",
+          "version": "repo-file-v1:sha256:4e31b94a7313e92d92099d11827b85b80514026f0f850f43b90ca88c548208f7"
         }
       ]
     },
@@ -40,7 +48,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/README.md",
-          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+          "version": "repo-file-v1:sha256:c431eb51e96ce73f8082beede9247f5e57d4bc6625e26407ce81e95a6dc5c424"
         },
         {
           "resource": "repo://major-review/src/reviewer/agent.ts",
@@ -82,15 +90,15 @@
     },
     {
       "id": "claim_df3697b1f2354136b2c947ca9b96308f",
-      "statement": "mise run eval:check installs dependencies and runs typecheck plus offline tests without models; Eval Check runs npm run check on relevant PR paths using Node 24, whereas the package requires Node >=22.15.",
+      "statement": "mise run eval:check installs dependencies and runs typecheck plus offline tests without models; Eval Check runs npm run check on relevant PR paths using Node 26, whereas the package requires Node >=22.15.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/eval-check.yml",
-          "version": "repo-file-v1:sha256:dc45efd1a282ec092681d85f0809a20199830b152ba1db93998370da8c694ed3"
+          "version": "repo-file-v1:sha256:5880bb392e408c4e491b2d37a4510a3cb77f3ec3677341a7e8580cad26c935fa"
         },
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:456de3516d8aa869dfcca3711f94e3448aacf63a33d60ed31862fee098a13373"
+          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
         },
         {
           "resource": "repo://major-review/test/offline.test.ts",
@@ -98,7 +106,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
         }
       ]
     },
@@ -108,19 +116,19 @@
       "evidence": [
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:984dd527988b25989a87f1d2cd38f4c9641edd4f294fc23f97654a14e6132c9e"
+          "version": "repo-file-v1:sha256:3b0ebd04c332f82c011b7a6efbeade8e1f50b207d25a243b4f3826963a639010"
         },
         {
           "resource": "repo://major-review/README.md",
-          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+          "version": "repo-file-v1:sha256:c431eb51e96ce73f8082beede9247f5e57d4bc6625e26407ce81e95a6dc5c424"
         },
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:456de3516d8aa869dfcca3711f94e3448aacf63a33d60ed31862fee098a13373"
+          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:59320b80227eb38b672f689ac2e8d7d282e1876bf2d38b390f547df863664d0a"
+          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
         }
       ]
     },
@@ -158,7 +166,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/README.md",
-          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+          "version": "repo-file-v1:sha256:c431eb51e96ce73f8082beede9247f5e57d4bc6625e26407ce81e95a6dc5c424"
         },
         {
           "resource": "repo://major-review/cases/cases.json",
@@ -172,7 +180,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/README.md",
-          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+          "version": "repo-file-v1:sha256:c431eb51e96ce73f8082beede9247f5e57d4bc6625e26407ce81e95a6dc5c424"
         },
         {
           "resource": "repo://major-review/scripts/build-fixtures.sh",
@@ -194,7 +202,7 @@
         },
         {
           "resource": "repo://major-review/src/eval/workspace.ts",
-          "version": "repo-file-v1:sha256:0eee9ef183b20dea1408d8098dc62d98fe35ecb830b6af208cf5853c8be6f061"
+          "version": "repo-file-v1:sha256:5477edd9141e9e99ca47794ace9dc86f2710c4338b4c2b82b9a76457aa0ab017"
         }
       ]
     },
@@ -204,11 +212,11 @@
       "evidence": [
         {
           "resource": "repo://major-review/README.md",
-          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+          "version": "repo-file-v1:sha256:c431eb51e96ce73f8082beede9247f5e57d4bc6625e26407ce81e95a6dc5c424"
         },
         {
           "resource": "repo://major-review/src/eval/run.ts",
-          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
         }
       ]
     },
@@ -240,7 +248,7 @@
         },
         {
           "resource": "repo://major-review/src/eval/run.ts",
-          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
         }
       ]
     },
@@ -250,7 +258,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/src/eval/phoenix.ts",
-          "version": "repo-file-v1:sha256:16a17feff660c2abd37ec5095f27e8a64264e76ee2483f464c9e0126d9e10f36"
+          "version": "repo-file-v1:sha256:56e9997922285066aeb03d8757e4aaa88bafc1ce5a8e2117dea982d23e0de63d"
         }
       ]
     },
@@ -264,7 +272,7 @@
         },
         {
           "resource": "repo://major-review/src/eval/run.ts",
-          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
         }
       ]
     },
@@ -292,7 +300,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/src/eval/run.ts",
-          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
         }
       ]
     },
@@ -302,11 +310,11 @@
       "evidence": [
         {
           "resource": "repo://major-review/README.md",
-          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+          "version": "repo-file-v1:sha256:c431eb51e96ce73f8082beede9247f5e57d4bc6625e26407ce81e95a6dc5c424"
         },
         {
           "resource": "repo://major-review/src/eval/run.ts",
-          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
         }
       ]
     },
@@ -316,11 +324,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:a94d0ace2878ef345611da6707d34583f6afecfdc0de3a18fea190fd45ab0753"
+          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
         },
         {
           "resource": "repo://major-review/README.md",
-          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+          "version": "repo-file-v1:sha256:c431eb51e96ce73f8082beede9247f5e57d4bc6625e26407ce81e95a6dc5c424"
         },
         {
           "resource": "repo://major-review/src/eval/tracing.ts",
@@ -330,7 +338,7 @@
     },
     {
       "id": "claim_7017c341a32b4c2bb0f1707af9127191",
-      "statement": "Eval and probe sessions are annotated as major_review_eval with case/scenario label, run identifier and metadata, because OTEL_RESOURCE_ATTRIBUTES did not reach harness transcript-rendered spans; annotation failures and trace lookup failures are reported as best-effort diagnostics.",
+      "statement": "Review and hooks-probe sessions receive a CODE annotation named major_review_eval with subject as label, run stamp as identifier, and metadata kind, run, repo (REPO), and commit (HEAD_COMMIT); reviews additionally supply the gate outcome as verdict and optionally the model reported by the SDK, while probes omit model and verdict. This substitutes for OTEL_RESOURCE_ATTRIBUTES that did not reach transcript-rendered spans; tagging failures and trace lookup failures are reported as nonfatal diagnostics.",
       "evidence": [
         {
           "resource": "repo://major-review/src/eval/hooks-probe.ts",
@@ -338,11 +346,19 @@
         },
         {
           "resource": "repo://major-review/src/eval/phoenix.ts",
-          "version": "repo-file-v1:sha256:16a17feff660c2abd37ec5095f27e8a64264e76ee2483f464c9e0126d9e10f36"
+          "version": "repo-file-v1:sha256:56e9997922285066aeb03d8757e4aaa88bafc1ce5a8e2117dea982d23e0de63d"
         },
         {
           "resource": "repo://major-review/src/eval/run.ts",
-          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
+        },
+        {
+          "resource": "repo://major-review/src/paths.ts",
+          "version": "repo-file-v1:sha256:4e31b94a7313e92d92099d11827b85b80514026f0f850f43b90ca88c548208f7"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/agent.ts",
+          "version": "repo-file-v1:sha256:ac066ea0080c5872e256b86256996550e3efb463e4ec79c42d15be138e18169f"
         }
       ]
     },
@@ -352,7 +368,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/README.md",
-          "version": "repo-file-v1:sha256:25624b05ee110a9eee90d26f1ad80d903e8f6709b7c7e6427fb0f7ab9181f31d"
+          "version": "repo-file-v1:sha256:c431eb51e96ce73f8082beede9247f5e57d4bc6625e26407ce81e95a6dc5c424"
         },
         {
           "resource": "repo://major-review/src/eval/hooks.ts",
@@ -370,7 +386,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/src/eval/run.ts",
-          "version": "repo-file-v1:sha256:26f67ff41e96104a21626c3eb245213eee688ccafb9057df917c61fb7c3b4892"
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
         },
         {
           "resource": "repo://major-review/src/eval/tracing.ts",
@@ -401,7 +417,7 @@
       "statement": "The README reports version-specific coverage of 14/16 command hooks on Claude Code 2.1.332 without an execution date: StopFailure reached the callback but not the command hook before exit, while PermissionDenied was not emitted because the auto classifier allowed the request.",
       "evidence": [
         {
-          "resource": "repo://major-review/README.md#L139-L147",
+          "resource": "repo://major-review/README.md#L141-L149",
           "version": "repo-lines-v1:sha256:87274cea10f39c315d3e460510f6488b0334dd86ddc96512375458cb9b23f714:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQwZmE4ZjIyZmI4ZmNlMmJlMTk0OGJhNmQ5N2QxNTU5MDhjYmM2ZTA0MzQ4OWRlMGI5YmI4N2ZjZDM3OWI5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzllMjY5ZjY2NWM0MDRiNTIxNThhNDU5YTAxMzg1OWY0MTRhNmFjZjk4ODBkMDkwNWQwYjMzZTY4MDhmNTY1MSJ9"
         }
       ]
@@ -426,21 +442,125 @@
         },
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:a94d0ace2878ef345611da6707d34583f6afecfdc0de3a18fea190fd45ab0753"
+          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
         },
         {
-          "resource": "repo://major-review/README.md#L148-L155",
+          "resource": "repo://major-review/README.md#L150-L157",
           "version": "repo-lines-v1:sha256:2a3e6121cf2b8d5c5406c8ec9ce82729ccc02e348a68a3f50fd4e25373ff6305:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjU2NGM2ZGIyMDUxODJmOTJkNWFlNDVjY2FiZTU4OWJhMmFmMjM4MGY4ODM5YzNiNDNiN2JkZmYwZjRiOWIxNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWIyN2M5NGM0OWEzOTcyYjAzYmFkNGE1NTYwMmM3ZDhiYzQwZGZiZDExNmM5MmM5MTUyMzJjZWMwNDBkN2MyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjYyOTk0NzM3M2RlNzk4MTJmMGNiNzdlMzc4MTkyODliZTMzMTM3ZTZjMWUwZDYwNDkxYzE1M2QzYmVlM2RmMSJ9"
         },
         {
           "resource": "repo://major-review/src/eval/workspace.ts",
-          "version": "repo-file-v1:sha256:0eee9ef183b20dea1408d8098dc62d98fe35ecb830b6af208cf5853c8be6f061"
+          "version": "repo-file-v1:sha256:5477edd9141e9e99ca47794ace9dc86f2710c4338b4c2b82b9a76457aa0ab017"
+        }
+      ]
+    },
+    {
+      "id": "claim_15ded7672da346c59bd70e196befe65d",
+      "statement": "Eval reviewer workspaces are removed in finally after runReviewer unless --keep-workspaces prints and retains them; buildWorkspace independently removes partial workspaces on construction failure even when retention was requested.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/run.ts#L83-L99",
+          "version": "repo-lines-v1:sha256:28c8a67a46bf96c1d3641e0d5065de01fa5bf756a33d3b1599f6905764019e89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwYTliNjNjYjdjZDNlYzExMWM5MWYzODdlMjg0MzlkZjg1NGZmOGI1MGRmNWQyZjIwNmYwZjVmMzNkMjM4NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NGE1YTQ3ZmU3ZGMxOWUyNzJiYzAzMGNjNmFiYTRlNmQ5ODkyYjI0ZTZhMmJmMWJkYzEyMDMwMDY5MjUzNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiOGVhZDUyNTUyNWRiNmMyZGI2YTY4M2YxODc5Zjk4MDUyNWZiZGY3OWI0MmY4ZDRiZDg3ZWQwZTIwZTg4MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkOWI2ZGRkODBiNjI0ODBmNWZlNmQ3MTM4NzQwMmE3MGEwYzlmYzRmMjkwZjdlZTgzM2YxYTcyNzI0MjNjMWIifQ"
+        },
+        {
+          "resource": "repo://major-review/src/eval/workspace.ts#L58-L103",
+          "version": "repo-lines-v1:sha256:28334733cd9e75e4ca6889063a78a60176e3ece140d2d68cf8dd713454653890:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNGZmMmUyZWU0NzNmODhkMDgwYzAyZWNjM2FkNWUwMmJhOTZhOWNmNGFkNGE5MmM2NzU3Mjg0YmNkNmY0NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4fa701187d2f464aa08619597a7b5b4e",
+      "statement": "The run stamp identifies reports, the experiment name, and session annotation identifier, while Phoenix experiment-run IDs relate evaluations to task outputs, local caseId#counter attempt IDs key scores, and SDK session IDs join attempts to hooks and traces; experiment metadata records the requested reviewer model but attempts and review annotations use the SDK-reported model.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/phoenix.ts",
+          "version": "repo-file-v1:sha256:56e9997922285066aeb03d8757e4aaa88bafc1ce5a8e2117dea982d23e0de63d"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/agent.ts#L145-L149",
+          "version": "repo-lines-v1:sha256:8b65c9e9956a9eea90253f161c1cc1df44e33d319a983078f7560ab186220bdc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg2Nzg4OTBjMGUxYWVjNzhhNjJlZTIzNTBmMTVkYTQ2MGM0MTYwMTU4MjRlOWE2YmJkOGRlZjM4N2UzNjlmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJmMjY2YzIxOWNjY2IxYjFkMDMyYzE4ZjQ2ODYzYTQzYWJkOTA3YTc5MjA0OTg4YWUxOGYxNjJkZGI4ODcyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTIzODUzNGQ0MjNmYTg4MmQzOGIwNTczOWUzOTJiODFiNjc2NDQwMjZmODc2MzRlYTlkZDdkOTdkZjhmNTc2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTAzMTYxMjViOGExNTczMDllYTgyNDM5MGIwMzAyMWYyY2Y0NGY0MzM4MjMzZjkyNzU4MWJmZjYzNjlkMzBiMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7e620c256ffc4b3e915a543427d73910",
+      "statement": "Review session tagging requires a session ID and non-dry-run tracing; hooks-probe first looks up traces and skips tagging on zero traces, and its temporary scenario workspaces are not archived review checkouts.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/hooks-probe.ts#L109-L200",
+          "version": "repo-lines-v1:sha256:51ea1ba3a274b124465738a768b80e5a81e5e1080114f5149a48b450bbe3de72:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNGQ0M2U3YTcwY2MyYTYwMTMxY2Y1NzUyOTk0MWYyMGNjOTQzOWUzODJjYmNmOGI2ZGJmYTE3NjE2YThjMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MmI0ZTA0ZDRiMjA5NjFiM2M3ZDY4MjVlMzhmZDM2NWM2NWM1NzlhNmI0NzFhZTA4Yzc3NWY0NWMwYjk4ODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkOGNmZWU3YmRkNjUxYTExMGY5NTEzZDczODg2MzUzM2ZlYjkwMTNiNDJkNzE1YTg5NDE2ODZlNDMxNDZmZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts#L100-L108",
+          "version": "repo-lines-v1:sha256:82e12155a5dd8a66cbc1b9c33221c9e0240563911bf20a4958458f2e76bf3752:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjhiZDFkNWM5NDA1YTE4ZGI0ZDRiYTcwNzZkNzc4ZGNhMTE5ZTJjMTE2NTZkMTgxMzYxMGQ3YTg0Yzg1ZDQ2ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NiYmJjNmRjOTQzMmVlODU0YTI2Njc5ZDc5ODg4ZjBkOGE0NWIxZDUzNmI1M2VjNWVkNTc1MjcyYTQxZjFkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDMxM2VjMzVhNmMxOTNlMjU1YmM1NTVlYjFiNjQ5MTEzMWEyM2E3MmZkMDIzOGI2YjA4NThlZTBmNmMzZTg5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTg0MjQ2NjBlYTgyODc4OTU2MGFkNzg4YTc5ZTA5Mjk0MDEzNTJhMjEyOTEwOWQwMWVmZDU4YTBmNzUzODZhNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_898ee29980f143c19557c11e77525f38",
+      "statement": "Earlier major_review_eval annotations are documented as carrying only the stamp and outcome rather than the newer repository, commit, and reported reviewer model; absent metadata cannot establish those provenance facts.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md#L130-L137",
+          "version": "repo-lines-v1:sha256:612ff532966edf16eccfcf26c6d835c358a3d2f87834449c9c8013f5ba05e31a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1MWQ4ZDYwN2U4ZTg5MjFhNDQ1ZTY2ZTMyZDM5MTNjZGQyOGZlNjJmM2Y2MGI2MGY1N2Q5NmEzNzliMGFiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTkzMjJhZmJkZTYwMzhjNWJiMWY0Nzc4ZmU3MjJiMDJjZmE4MWZlN2FiZWMxOWQ2MTQyY2U0YzVlMjE4YjRkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzVjZTVlZmVjMDQ0NDk5ZTczNmU0YTY2Y2MwNWYyY2RkNGQ1N2MwNGNlNmRlMzQ4MDdiN2VhZGY5MDhiNDQzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTQwZmE4ZjIyZmI4ZmNlMmJlMTk0OGJhNmQ5N2QxNTU5MDhjYmM2ZTA0MzQ4OWRlMGI5YmI4N2ZjZDM3OWI5MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c80248e5ce1c4291861297f73911ff8f",
+      "statement": "The annotation commit is not a dirty-working-tree fingerprint: archived reviewer checkout files use HEAD_COMMIT, but the eval runner, rubric, and fixtures execute or are read from local paths; synthetic eval-base/eval-head context SHAs are not the captured provenance commit.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/package.json",
+          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
+        },
+        {
+          "resource": "repo://major-review/src/eval/cases.ts",
+          "version": "repo-file-v1:sha256:272cc66ccc08012357b99f721e195e066ef4704e4b6ca35e5bae3ce778ae5ae0"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts#L83-L94",
+          "version": "repo-lines-v1:sha256:d65504ba6d4b432f7a946b124b73931d9bedf837abfb550e98c65a45f2e0b361:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwYTliNjNjYjdjZDNlYzExMWM5MWYzODdlMjg0MzlkZjg1NGZmOGI1MGRmNWQyZjIwNmYwZjVmMzNkMjM4NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyY2IwYjg4NWMzNzkzMmEyYjBhMjFiNTgwYjZjZTE1OWI1YmQ5YjEyMDg2ZDFmOGE2ODQwN2UyNGUxYmUwMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiOGVhZDUyNTUyNWRiNmMyZGI2YTY4M2YxODc5Zjk4MDUyNWZiZGY3OWI0MmY4ZDRiZDg3ZWQwZTIwZTg4MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYzJlMDk5YTA2ZjFjOTMzMWE2ODU0MDkwN2M2ZGY3NTYwOGZjYTNiM2M0NTZlNjk2YTUwYmQ4NGI5MGExMTIifQ"
+        },
+        {
+          "resource": "repo://major-review/src/eval/workspace.ts",
+          "version": "repo-file-v1:sha256:5477edd9141e9e99ca47794ace9dc86f2710c4338b4c2b82b9a76457aa0ab017"
+        },
+        {
+          "resource": "repo://major-review/src/paths.ts",
+          "version": "repo-file-v1:sha256:4e31b94a7313e92d92099d11827b85b80514026f0f850f43b90ca88c548208f7"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/agent.ts#L128-L144",
+          "version": "repo-lines-v1:sha256:d0bd7f2d13eecf27a34c5bc0908af4bf9357cdd10efeb591491cb015e89c2e33:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0OWExNzdhNWM3MmU5Y2NkNDlhYjllZjUxMDcyOWFmZjY5M2YwNWVkOTcwMjNjODhmY2NkNDRjZWJlMjc4MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwODgyNWQ1NmI4N2VlNDE5MmFhMTY1MGE5NmY1MGJkMjUzMGE2Zjk5MWFhMTA2MTdmNTJlNjU5MTQzYjUyODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5M2UxOGNhYjRhNThiZDkyM2IwOGY1MzQ3NzdjYWY4MzBhNjU3YWFiOWY3NDg4NWM0YzA1NWFjYzBhYjgxYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlYjRhY2FmMDgxNTM1NGE5NDUyMDMxMDY2YjUzOGEyMjA5MTVlZWY0YmZhZmQ5YzQ5NWQ5NmNhODUwYzliZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_af731e18549947f091385bffff074bd4",
+      "statement": "Offline tests cover workspace answer removal, scoring, tool results, payload fencing, and hook registration/tally boundaries but do not call tagSession, assert its repo/commit/model payload, test Phoenix credential precedence, or execute the experiment runner's incomplete-attempt and reporting paths; these tests do not establish focused coverage of annotation provenance or Phoenix integration.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/phoenix.ts",
+          "version": "repo-file-v1:sha256:56e9997922285066aeb03d8757e4aaa88bafc1ce5a8e2117dea982d23e0de63d"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T16:43:56.715Z"
+    "at": "2026-12-13T23:26:26.653Z"
   }
 }

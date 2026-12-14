@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ce34798d0772a78ccd6befa5952bce1da29c1ae8f7edf31f912af67ef1a0886c",
+  "pageVersion": "sha256:bc6a9ea1dd4679b106f43971e43a7e3bf10f3e129102bbae8a6dd0cea26c3799",
   "claims": [
     {
       "id": "claim_1f34b56d41f84634a2c3799e5ea2928d",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:c22d80885547301b76872c7b2f4748d19cf49bd8ef72612e2996cffc55213d27"
+          "version": "repo-file-v1:sha256:55270866f70eb4bffa5f87e72ffa618997443aa1603b0319b83f55d5728b438a"
         }
       ]
     },
@@ -28,15 +28,19 @@
     },
     {
       "id": "claim_6e2d724ec27446588bbd3f6b21a58885",
-      "statement": "Application dependency ordering places ESO at wave 2, Tailscale at 4, Longhorn at 5, Netdata and Radar at 6, Homarr at 7, proxy at 8, Phoenix at 9, and manual ArgoCD HA at 99, with nested waves for controller, stores, and DNS dependencies.",
+      "statement": "Outer dependency waves place ESO at 2, Tailscale and ArgoCD ingress at 4, Longhorn at 5, Netdata and Radar at 6, Homarr at 7, proxy at 8, Phoenix at 9, and ArgoCD self-management at 99; the wave-99 parent auto-syncs while its child is manually promoted, and nested waves order ESO controller/stores and Tailscale DNS/operator/CoreDNS dependencies.",
       "evidence": [
         {
           "resource": "repo://apps/root.yaml#L1-L19",
-          "version": "repo-lines-v1:sha256:5ae6f3ff912f3c866de76cb94fce06be27ae5a215f723bd3899ae877be4e9f83:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjdlYWE0N2YwNzllODg2MzI5YWFhM2U2OGJmMTM4NzE0Y2M4YzE4MDAzNjk3NzU0MzJmY2ZkN2NiZDM2ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkOTg3MmZhYjA0ZjkzNWM0MWM0ZmM3OGUwOTc1ZTdhMTg5ZDE5ZGVjNTNmYTMzZDI4NDM1ZjgxMWNhZTUwYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YmMwOWM3ZTIxZDdlM2MwODA5MWI1ZTBmOTZmNmQ3OGFjNTQ1YjI0NTg4ZTkyNzA5NGJjMTdjMGNjODEwMDEifQ"
+          "version": "repo-lines-v1:sha256:b9b2cd3d31838e74abf9cfedeb8694659214404cb9ddd7d1bb25455cecd4ca7e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjdlYWE0N2YwNzllODg2MzI5YWFhM2U2OGJmMTM4NzE0Y2M4YzE4MDAzNjk3NzU0MzJmY2ZkN2NiZDM2ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNDk1YjQ2ZTkxNzM4OWEwMTJhODhjYzJiNDc1YzU0ZDVlMzFmM2JkMmM1NzIwMmY0MTg0MjI2Y2IxZDdmMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YmMwOWM3ZTIxZDdlM2MwODA5MWI1ZTBmOTZmNmQ3OGFjNTQ1YjI0NTg4ZTkyNzA5NGJjMTdjMGNjODEwMDEifQ"
         },
         {
-          "resource": "repo://docs/architecture.md#L13-L33",
-          "version": "repo-lines-v1:sha256:f16e75c7be4643e851ed41071c5a7e5b32dbedd3126ddc04f9a7dc7afe925174:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNTVmZGVlZjFmNWY5YmEwYmI1OGI4MjNiNGVkYjRjNWQ5OWJkM2RlZTVhMjJkYzM1YWFlYTYwOWJiZjAwYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxNmE5NTQzZjg3NzI1ZWM4ODQxZGU3MmRkZmI0MDZkMTViNmE3MDhiZTA0NWI1MTJjMzI3MTI1YjQ4YzA3YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNzQwNmYxZmFlOGYyNjZjMjYzYmU1OWZjYjg0Y2U2ZGZmOGJkMWQ4NDM0MzM5YzZjNjc4MjlmOGNhMmViMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhZjIwYWMxNjdiZDhkYjFkNzM1OWRlMmMyY2VlNDBmYWUzNTFmMjRlYTY2ZWM5ZjRlYzMzYmUxMTAwNjhjNjcifQ"
+          "resource": "repo://apps/root.yaml#L331-L357",
+          "version": "repo-lines-v1:sha256:6914468d8727a3cbdd5d64e23d49b7289ec573936d8f131d729781f447df5b33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZjMxOTJjNjVhY2Y0OGZhMzY5YmQzODcxYzcyMTViZmYyYWY5OGUyMzhlNTUxZDBlNjEyOTM4NTI3MWViZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/architecture.md#L13-L43",
+          "version": "repo-lines-v1:sha256:f179796bc3ec9ac6ea69bf91f4f7102b7acf9d68b9abc0a647e511c965460b37:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNTVmZGVlZjFmNWY5YmEwYmI1OGI4MjNiNGVkYjRjNWQ5OWJkM2RlZTVhMjJkYzM1YWFlYTYwOWJiZjAwYmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NjNiOWU1ZjQwN2NmYjZjZDM3YmQyMjQyYTBlNDZlYmRmOWY4ZDlhZTdiYWJhNDI2NmZjMjQ2MjEwMmU1ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxNzQwNmYxZmFlOGYyNjZjMjYzYmU1OWZjYjg0Y2U2ZGZmOGJkMWQ4NDM0MzM5YzZjNjc4MjlmOGNhMmViMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0MWRmYzRiMzY3NTlmY2E1ZmM2YmE0MTA2NmUxNjY1NmY3ZDQzN2ZkM2MzMjFjYWI2Y2JlZTM3NTI2NDMyMTMifQ"
         }
       ]
     },
@@ -88,15 +92,15 @@
     },
     {
       "id": "claim_700e2c43e37f4a349e305214bcead40b",
-      "statement": "Longhorn is the default ReadWriteOnce storage provider; tiered classes enable recurring backups while default longhorn has no automatic backups, and existing-volume tier labels must be applied to Longhorn volumes rather than PVCs.",
+      "statement": "Longhorn provides default ReadWriteOnce storage; tiered classes enroll new volumes in recurring backups while default longhorn has none. Existing-volume tier labels belong on Longhorn volumes, not PVCs, and enrollment should be checked through the volume recurring-job-group label and advancing status.lastBackupAt after the scheduled run.",
       "evidence": [
         {
           "resource": "repo://docs/adding-applications.md#L112-L117",
           "version": "repo-lines-v1:sha256:73f59d198016dad976045e0e1b7ab77e12421d9083f70e6735f750925b197a50:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk4ZWE4MDEyZTk4NWY0MzM2NjM4ZGMxZDA3OTY1ZjI0MTFiNjc5NDJkZjA2NDU0NWI3MzU4ZDMyZjgwYWM3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRjNjcxMDM4M2YyNDQ4ZmZkZTlhMjUzYTVjZTBiYmYyMmY0ZjlkYTkzZWNjNGNjYjIyYzU2NmU1YTQ1NTA4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M4NDZhNTdlOTIxNjIwMTc2ODQzYzM2Y2Y4ZDEwNGQ1NTcwNDM1ZDZjYTkyYzFiN2Y5MGFkNzU4ZDg1MTk0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWNkNzFiNWRmN2Y3ZmVmN2Y1OTA4MGU5Y2I0MGY5MDU3MDkwNDU5NWExNWQ3NWU0YmE3MTc1NmM0OTM1YTI4ZCJ9"
         },
         {
-          "resource": "repo://docs/backup-storage.md#L48-L80",
-          "version": "repo-lines-v1:sha256:4b2711e6d4c12687e944b89f1a1a6abb6a76abef83ed4ef1c8302bf50260da48:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3OTlhOTQ5YzM3NzYzMjgxMTJlOTMzOWM1NjgwNzJiZWU3MTVhZDA2MWIxMzE1MThkZjhmZjZkMzEwZjJkZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNmJkNWE2ZTA3OWE4ZDFlN2RlZDFlY2QxOTk2YmIyZWZjYjI1ZTBkMzdkMTRlOGJmNTY0ZGZmNDNkMmYyMzMifQ"
+          "resource": "repo://docs/backup-storage.md#L48-L83",
+          "version": "repo-lines-v1:sha256:233461dc9e1b9ae717f56197b2b9482a56a804fe0234d815f1e7d71502e95c3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZTA3NmYwZTRiOTQ0NzI3M2YzMmYyYmJjOGM3YjYzMmZhYzVjYWU1YjU0Yzg4YmIzOTlmNmQyNzZhZjE1MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4NTM3NDIxNzRmMmU0MjUzMmQ3MjZiOTg0YWVkYzg5MGIzMGRmMWQxOGMwMDhmMTFkMzk1MDkzNzJjMDBkY2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0N2JlYWIwMDYzNTBjNGIxMWQyNjNkMzc0MmFjNzMxZWNiNGUxOWJiZDgxYmYxYWY3ZWM1MmUyNDc1OTkxN2MifQ"
         }
       ]
     },
@@ -105,11 +109,11 @@
       "statement": "Chart Applications must exact-pin targetRevision; ranges can resolve different versions between validation and deployment and bypass upgrade PRs, so converting a range requires checking the live version to avoid accidental downgrade.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L52-L126",
-          "version": "repo-lines-v1:sha256:bf5c84d2b2a9d7a10a544125d3da5ed48d0933bf0c306c1b24f2a722ba607277:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOGZmNDIzNTk1MTQzZjY0M2UyOWFlNzIwZGI4MTI2ZWRiYWYxMjhhZTNjZTMxZjNkNzk1YmY4YTdkYTdkMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZjcyN2JjYWFhNTUxYWI1ODU1YTUwYTAyY2I5N2MyNzc2OTcwMWJjMzFlZjRmYjFiODk1OWYyMzg4NTQwZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmYTk0Mjk0NGQyYTNmMmMwZTMyMjYzZTcwZGMyOTRlOTk1ZjUwOGZjZjc5OTMwOTljOTlkYWQ2MWZiOWJkNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyYTdhN2JmNjliYmEzMDUyOTViNGRkMzRkMmMyYmM3ZTdjZmZmNDU2YjM1NTc5YTZmOTM4MTQyZTQxNTBmNjEifQ"
+          "resource": "repo://docs/architecture.md#L51-L133",
+          "version": "repo-lines-v1:sha256:b497db6e269cb410584c93bb374eaab70dbb7d1901d0348eaf7ed9cad431e76f:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOGZmNDIzNTk1MTQzZjY0M2UyOWFlNzIwZGI4MTI2ZWRiYWYxMjhhZTNjZTMxZjNkNzk1YmY4YTdkYTdkMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4OTI5N2UzZDVmMGExNjgxYzExY2M1OTNjZGNmOTRhNDk0M2ZmZDJiYzE5MTkwMGZkMmRiM2U1ZGYxOWM0NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmYTk0Mjk0NGQyYTNmMmMwZTMyMjYzZTcwZGMyOTRlOTk1ZjUwOGZjZjc5OTMwOTljOTlkYWQ2MWZiOWJkNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyYTdhN2JmNjliYmEzMDUyOTViNGRkMzRkMmMyYmM3ZTdjZmZmNDU2YjM1NTc5YTZmOTM4MTQyZTQxNTBmNjEifQ"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L52-L82",
+          "resource": "repo://docs/troubleshooting.md#L51-L81",
           "version": "repo-lines-v1:sha256:f713c0517eb53c24d5837b555d41e33fc525b7e10da1009c91dd1d9ef2ff4226:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxODJiOWIzYTRlNWIyNWQ5MDg4NDNiZTBlYWUzNmNlNzI2NWEyZjZiY2FlYzcwY2EwMzJiOWMxYWUyZDc2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNWJiNDg4MzNmMzNhYmVmM2IwY2U5MDZhMWJkNWM5YjBiNGFjMWM0NDkwYWY1ODc4NGEwZmU5Y2EwMjJkMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2YzA3MzA1YTFhZTc4NmQzMzE3NGI0ZWRjNDRhMmU4NmQ1ZTRiNjQ1OTM4NzQ2ZDFjMjljMmQxZWVlNmNiNjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkNjMzYmRjNDg0OTk5MGY3NWU2MTcxNmJlNDA0ZWY1ZDkzMDEzMzgyNDcxYWQzZGY2NTJlMjQ5ZWI4ZTA2MzIifQ"
         },
         {
@@ -124,7 +128,7 @@
       "evidence": [
         {
           "resource": "repo://renovate.json",
-          "version": "repo-file-v1:sha256:b8e3f89e2b0ba1ca0a52358ac91e9969cea5beba297a5761af8e337311e4e6c0"
+          "version": "repo-file-v1:sha256:501311736430630f815a2f0211c14a365638c47e77558f9426fe7ffbc75493fb"
         }
       ]
     },
@@ -133,26 +137,30 @@
       "statement": "Renovate generally automerges chart patches, while Radar, Longhorn, external-secrets, and argo-cd require review at every level; minors use the Monday review group except the separate Homarr, Netdata, and Tailscale Operator minor automerge group. Eligible ArgoCD chart majors receive major-review with Renovate automerge disabled, while longhorn, external-secrets, argo-cd, and radar majors retain Dependency Dashboard approval.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L52-L100",
-          "version": "repo-lines-v1:sha256:f18ee2db83ce7cd0992946675af842134ba9aa0908fedc95544b13ad60442790:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOGZmNDIzNTk1MTQzZjY0M2UyOWFlNzIwZGI4MTI2ZWRiYWYxMjhhZTNjZTMxZjNkNzk1YmY4YTdkYTdkMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4N2NlMDk2ZjkyOWU0YzI4ZGU5ZjRiZTRhMzZjZDMxODg4M2U1MDg0YTc4MDI1NTY4ZmEwYWVkNjVhOWExYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmYTk0Mjk0NGQyYTNmMmMwZTMyMjYzZTcwZGMyOTRlOTk1ZjUwOGZjZjc5OTMwOTljOTlkYWQ2MWZiOWJkNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYzQyN2ExZWM5MGEwZDAyY2Y1YmU1YmZiYjI3YjlmOWQ5Mjk2NmZlZjBhZWMyYTlmZDY2NDIwYzIxYWJlMzMifQ"
+          "resource": "repo://docs/architecture.md#L51-L105",
+          "version": "repo-lines-v1:sha256:f20618c4298b47f63f7af49acaa860f19862b8ef7b3acd30d75b16094f8601ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOGZmNDIzNTk1MTQzZjY0M2UyOWFlNzIwZGI4MTI2ZWRiYWYxMjhhZTNjZTMxZjNkNzk1YmY4YTdkYTdkMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4N2NlMDk2ZjkyOWU0YzI4ZGU5ZjRiZTRhMzZjZDMxODg4M2U1MDg0YTc4MDI1NTY4ZmEwYWVkNjVhOWExYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFmYTk0Mjk0NGQyYTNmMmMwZTMyMjYzZTcwZGMyOTRlOTk1ZjUwOGZjZjc5OTMwOTljOTlkYWQ2MWZiOWJkNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYzQyN2ExZWM5MGEwZDAyY2Y1YmU1YmZiYjI3YjlmOWQ5Mjk2NmZlZjBhZWMyYTlmZDY2NDIwYzIxYWJlMzMifQ"
         },
         {
           "resource": "repo://renovate.json",
-          "version": "repo-file-v1:sha256:b8e3f89e2b0ba1ca0a52358ac91e9969cea5beba297a5761af8e337311e4e6c0"
+          "version": "repo-file-v1:sha256:501311736430630f815a2f0211c14a365638c47e77558f9426fe7ffbc75493fb"
         }
       ]
     },
     {
       "id": "claim_b77e1a71d0eb4ed490a26cb91cb3a009",
-      "statement": "The formerly floating charts ghcr.io/homarr-labs/charts/homarr, netdata, and tailscale-operator have a three-day minimum release age and a separate minor automerge group that retains the Monday schedule, preventing reviewed minors from blocking grouped automerge. Storage and secrets are transitive dependencies, Radar couples UI, MCP, RBAC and SQLite behavior, and ArgoCD retains its manual deployment gate, motivating their review exceptions.",
+      "statement": "Homarr (ghcr.io/homarr-labs/charts/homarr), Netdata, and Tailscale Operator have a three-day minimum release age without an update-type restriction; their later minor-automerge rule explicitly overrides the Monday reviewed-minor group's name and schedule with ArgoCD Charts (Minor, automerge) and at any time, keeping reviewed minors from blocking their grouped automerge. Storage/secrets dependencies, Radar's coupled UI/MCP/RBAC/SQLite behavior, and ArgoCD's manual child gate motivate review exceptions.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L58-L100",
-          "version": "repo-lines-v1:sha256:0d5c7b8a156a0ccba1c44d1e797685645229e634e90b5d8521aa09c58500adaf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MmI3NjE0N2MwMWFjZmNiZmI0YWZhNzhlYjZmNWNjZjQwZjc0MmZlMTVmNWE1ODYzZGM0MjJhNWZjNWZkZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4N2NlMDk2ZjkyOWU0YzI4ZGU5ZjRiZTRhMzZjZDMxODg4M2U1MDg0YTc4MDI1NTY4ZmEwYWVkNjVhOWExYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmNjQ1M2RhZTk5M2IzYWQzOGRkYWE3OWFlNDdiNGY2YTljMmUwNDE5ZWUzZDIxZGZlMjE0YjQyYmRlN2E5N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYzQyN2ExZWM5MGEwZDAyY2Y1YmU1YmZiYjI3YjlmOWQ5Mjk2NmZlZjBhZWMyYTlmZDY2NDIwYzIxYWJlMzMifQ"
+          "resource": "repo://docs/architecture.md#L58-L74",
+          "version": "repo-lines-v1:sha256:6bb46916cd701dbec725bdcea9be84784fe0863119e0ea8528d866d8c5c0082c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YWQ1NzlkNzQ5NGRiOTZiNGNlM2UwNGU4MzNiZmJiNjE0ZWY2M2U3NDVjMzk1NmFjZDUzNjY5NDJlNzk1MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwNmI3ZGUzNDQ1YmYyMjIxN2UyMjlkMzg5OWQyYjQyMjI2M2Y0OTgyNWRiOTJlY2VmMTFkNzNkOGNiZjU3MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiYjI1MWM4ZGQ1YTRhYzM0N2NmODgwZDVkZjdkMTAwYTZiOTViNGZmMDc3OWI3NzJhOGFjYjUwODM0NGQ3MTcifQ"
         },
         {
-          "resource": "repo://renovate.json",
-          "version": "repo-file-v1:sha256:b8e3f89e2b0ba1ca0a52358ac91e9969cea5beba297a5761af8e337311e4e6c0"
+          "resource": "repo://docs/architecture.md#L97-L101",
+          "version": "repo-lines-v1:sha256:af19979468e880628927f64e8974ffcfef3dc73db8381fb1522da8c64f96873a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg4MDlhMDM5ZGVmODJkNDdiM2ZlOGU3MWU4MmQzODdiMTFjMmZhYzQ5MmQ2ZjJkMmI0NjNmYTQ0OWI1OTRmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzMyZGMxMWIzMjM4YjUxZjA1MGJiYzQ5NGViYTIwYWY2OTEwOThmNDNlMWMxZGZlOWYxYzhjYjkyNDgxZWIyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzE2ZWFlYzRmNzQ1YWNlYzc2MTA3MTJhOWRjZjBiMDA4ZjhhZjA1NDdmYzQ1MTUxMGFkZDBjZThlMmRlMDhiZCJ9"
+        },
+        {
+          "resource": "repo://renovate.json#L22-L70",
+          "version": "repo-lines-v1:sha256:8ecfeffd474617d51067a0fb5909bd6507caccaf45358c3945918b5d7b918bcd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2ZTc2MWFmZGQ3YThiMDBlMmNmOWE4ODM4MGUyZGFlMzQ0ZWYwZmFjOWQxZDcwYzg1MjBjMTVjNDI4NGZlNTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxMTc5NWZmMWYyNmFmNzI5MThhMzQ5YTc0OTdmM2Q1ZWU5MjlhMzIwMWFhMDIzODczM2Y1YzI2ZTdiNWEzNDkifQ"
         }
       ]
     },
@@ -165,7 +173,7 @@
           "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
         },
         {
-          "resource": "repo://docs/architecture.md#L107-L120",
+          "resource": "repo://docs/architecture.md#L112-L125",
           "version": "repo-lines-v1:sha256:3106eefc2edc99c2a6be6d2007d7875ddaddac029504a9ea4603c81e5b3c9d1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MThhZmYzMjE1ZDg2NDZiMzlkMTExOTg4MWMyYWQ3MjMwM2MyZGJjZDg5ODcwNDQ5OTk1MGM3M2UwMDMzMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZGU3ZWQ2YmRmNTE5Y2RiZGY3NzU5MzA5NzU2OTAzYzI2ODQwOWE5MWJkOWIwMjYyYjg1NWRhMDU3NTVlMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkNDJjMTc5M2FlOThhNGM5MmU1NjZlMzgxZjEzN2Q1NzNiMDk2YTI5ZDhhYjk3NzdiNzVkMmQ4NjAyNGEwNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYmUzMjI5MTEyZGJiNzE4NzcwNGE0ZGYxYWIyZjQ1OGI0MGFiMjM3OWFiNmMxN2RhNzA3NjliZDVlNTM5Y2UifQ"
         },
         {
@@ -180,14 +188,14 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/fast-gate.yml",
-          "version": "repo-file-v1:sha256:4044959b862cac284504f0b13f5a1b9535bffc9ae536b87faf57d999426e5d18"
+          "version": "repo-file-v1:sha256:035f6880dd6c3489ef8641de133977c46cde995b5ad81dfe0c9b27d1efdc377f"
         },
         {
           "resource": "repo://.pre-commit-config.yaml",
           "version": "repo-file-v1:sha256:d35e9a674d1e6b873b795517892197256fbc29d5c780da083c508e7abf3c4324"
         },
         {
-          "resource": "repo://docs/architecture.md#L107-L120",
+          "resource": "repo://docs/architecture.md#L112-L125",
           "version": "repo-lines-v1:sha256:3106eefc2edc99c2a6be6d2007d7875ddaddac029504a9ea4603c81e5b3c9d1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MThhZmYzMjE1ZDg2NDZiMzlkMTExOTg4MWMyYWQ3MjMwM2MyZGJjZDg5ODcwNDQ5OTk1MGM3M2UwMDMzMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZGU3ZWQ2YmRmNTE5Y2RiZGY3NzU5MzA5NzU2OTAzYzI2ODQwOWE5MWJkOWIwMjYyYjg1NWRhMDU3NTVlMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkNDJjMTc5M2FlOThhNGM5MmU1NjZlMzgxZjEzN2Q1NzNiMDk2YTI5ZDhhYjk3NzdiNzVkMmQ4NjAyNGEwNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYmUzMjI5MTEyZGJiNzE4NzcwNGE0ZGYxYWIyZjQ1OGI0MGFiMjM3OWFiNmMxN2RhNzA3NjliZDVlNTM5Y2UifQ"
         },
         {
@@ -198,19 +206,19 @@
     },
     {
       "id": "claim_e5249fc667c846aab22822173ba64b36",
-      "statement": "Normal Application merge promotes through automated prune/self-heal reconciliation, but ArgoCD HA requires manual sync of both parent and nested chart after Longhorn health and PVC provisioning are verified.",
+      "statement": "Merging normally auto-synced Application changes promotes them through reconciliation, but the argocd-ha parent only auto-syncs the argocd-ha-helm Application spec: chart-version or values changes do not deploy ArgoCD itself until that child, the sole manual ArgoCD promotion gate, is synced.",
       "evidence": [
         {
+          "resource": "repo://AGENTS.md#L50-L63",
+          "version": "repo-lines-v1:sha256:8d95aafdf033857c00aa02cc2ea7860d004ca68c67c1103bda68ae67e7ccc04e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMjYyOTIxZTFkNjhiNDNhNGNiMmE2MDZmNGU5MjdiNDViMGNkNTkxODI4M2Q3OTkxMjY5ZmFlY2QxYWI5OGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlZmZhYjMzNDIwNWU4NmQ0NzM5YTMyNTBiNWQ4MjIwNDQzZjA3ZDI3YTBkNTYyMDQzMjgyNzBlZmJjMTE3ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MWRhOGJmZDkyYWVkMDI0N2I5NGU4MmRmN2IwYWYwYzQwNzNiMDE4MmJhNWFhMGUzOWViMzUxOGE3ZjgzNzAifQ"
+        },
+        {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:8b4b133f71d93c1efe3ec520af3b5e61af54c63448715e1b6e8b96d81efc2b24"
+          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
         },
         {
-          "resource": "repo://docs/architecture.md#L35-L50",
-          "version": "repo-lines-v1:sha256:90d76a235354765b034ba257eb034521383571912d955a9a12312a5ea79dc01b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDdhMzQ0MjU0ZjUxYjczMjcyYmIyYzlkMjE1NmM5ZThhOWViMDE5OTNlZThkMzNlMWZkYjkzNjRkYmIyODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMTdiZjBjMjQ4YjBhZDQ3MDg3ZDhlOTNlMWEwNzEyYjliZWYxNmViNWE2Yzk4NTQ3MzhiMDQ5ZWQ3ZWI4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2OTQ4YWE1N2RjNmMyMzliNmY2NzcxNWU5ZjhjYzIyZTEzNjQwNzljNjBkYzhiYTJhMjE4MDM1OGRmNzJkYzIifQ"
-        },
-        {
-          "resource": "repo://docs/architecture.md#L102-L105",
-          "version": "repo-lines-v1:sha256:19f55a34bbe8f6edc12e808805b7aad84df1f2b561fe13d72a0ab2628be4e59a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFlOTUzZGU4ZDAzMzk1MzAzYjNkNzY2MWJkN2MxZTFmYjdjODk4MGNhMWM5NmVmYmE0MGM5MmYxNTdiOWZkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA3ODVlMjdhNTc3MGY1ZWJmMjI4OTRlNmE5YjBlMjUwYzQ5Mzk0NjE0ODc3MjQ2Y2EyMTkyN2M5YmRjYWFjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU2MjkzNDM2NmNhYTY2YjQ0MzBhNmQ0ZmUwNWUwNmMyMzIyYzJiOWIxNDIwNjY2YTk2NmNkYzMzOWU2MTQxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTU4MThjZDA1ZjZkYjU3MTg2NWE4ZjNmODA2NmRhZGJhNTRlZWYyOWNhZGQ0ZDY1NmRmZGQzNGZiMzhiMDE5OCJ9"
+          "resource": "repo://apps/root.yaml#L331-L357",
+          "version": "repo-lines-v1:sha256:6914468d8727a3cbdd5d64e23d49b7289ec573936d8f131d729781f447df5b33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZjMxOTJjNjVhY2Y0OGZhMzY5YmQzODcxYzcyMTViZmYyYWY5OGUyMzhlNTUxZDBlNjEyOTM4NTI3MWViZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -223,8 +231,8 @@
           "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
         },
         {
-          "resource": "repo://docs/architecture.md#L41-L48",
-          "version": "repo-lines-v1:sha256:0e46c7521cf4f276a20c50ad9977e4fe90a8c3957dcc3467a43c380a371878b0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiMDY4MmJjNWVlYzZhZjdkMTMzMGM4ZDJiOWZkM2E0YTUwYTU4OTFiYzVhY2RjMzFmOGRhMDZlMjMwOGRlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQ3NmIzNzg0YzRiMGU0Y2Y5ZGVmY2RlOWZiOWNlOTQzOTRhYTc2MTIzODcyYThhMDBjNDExMTUwZDkwMTMxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZhOTQyOTQ0ZDJhM2YyYzBlMzIyNjNlNzBkYzI5NGU5OTVmNTA4ZmNmNzk5MzA5OWM5OWRhZDYxZmI5YmQ0OSJ9"
+          "resource": "repo://docs/architecture.md#L41-L47",
+          "version": "repo-lines-v1:sha256:2ee20df7300d0a7c3ed953dfa08b2e8a4b32ce7317f5d5b37e83ffa57fad39a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiMDY4MmJjNWVlYzZhZjdkMTMzMGM4ZDJiOWZkM2E0YTUwYTU4OTFiYzVhY2RjMzFmOGRhMDZlMjMwOGRlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQ3NmIzNzg0YzRiMGU0Y2Y5ZGVmY2RlOWZiOWNlOTQzOTRhYTc2MTIzODcyYThhMDBjNDExMTUwZDkwMTMxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZhOTQyOTQ0ZDJhM2YyYzBlMzIyNjNlNzBkYzI5NGU5OTVmNTA4ZmNmNzk5MzA5OWM5OWRhZDYxZmI5YmQ0OSJ9"
         }
       ]
     },
@@ -233,12 +241,12 @@
       "statement": "Pruning must remain disabled on both Longhorn parent and nested chart Applications and on coredns-tailscale; chart CRD pruning threatens stored custom resources, while CoreDNS self-heal repairs lifecycle overwrites without deleting its ConfigMap on app removal.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L50-L60",
-          "version": "repo-lines-v1:sha256:612aa803032ca6f7ba82f5a89ea8b5246fd8f342439d81e11da4bc6b2a191176:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4NTMzYzYzMzJiOTEzNjY5M2M1NmY5MmE1YmNkNDdkNGUyYjBiZWQzMDRmZDZlMWI5YTBlMWUzNzYxYzUyNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlZmZhYjMzNDIwNWU4NmQ0NzM5YTMyNTBiNWQ4MjIwNDQzZjA3ZDI3YTBkNTYyMDQzMjgyNzBlZmJjMTE3ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNDUxODZkMDYwYzE0MjY1ZDk3ZjRlOTFiOGVhMTM3ODBjNDYwNTIyMjlkYTQ3YzBlM2Q4NzkyZGUyNzQ0NjIifQ"
+          "resource": "repo://AGENTS.md#L50-L61",
+          "version": "repo-lines-v1:sha256:081141533824c1e547ecef5d1d5ec87a9a8a3cc63ea1cae060b16a6eac9108cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4NTMzYzYzMzJiOTEzNjY5M2M1NmY5MmE1YmNkNDdkNGUyYjBiZWQzMDRmZDZlMWI5YTBlMWUzNzYxYzUyNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlZmZhYjMzNDIwNWU4NmQ0NzM5YTMyNTBiNWQ4MjIwNDQzZjA3ZDI3YTBkNTYyMDQzMjgyNzBlZmJjMTE3ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEyNDUxODZkMDYwYzE0MjY1ZDk3ZjRlOTFiOGVhMTM3ODBjNDYwNTIyMjlkYTQ3YzBlM2Q4NzkyZGUyNzQ0NjIifQ"
         },
         {
-          "resource": "repo://docs/architecture.md#L41-L48",
-          "version": "repo-lines-v1:sha256:0e46c7521cf4f276a20c50ad9977e4fe90a8c3957dcc3467a43c380a371878b0:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiMDY4MmJjNWVlYzZhZjdkMTMzMGM4ZDJiOWZkM2E0YTUwYTU4OTFiYzVhY2RjMzFmOGRhMDZlMjMwOGRlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQ3NmIzNzg0YzRiMGU0Y2Y5ZGVmY2RlOWZiOWNlOTQzOTRhYTc2MTIzODcyYThhMDBjNDExMTUwZDkwMTMxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZhOTQyOTQ0ZDJhM2YyYzBlMzIyNjNlNzBkYzI5NGU5OTVmNTA4ZmNmNzk5MzA5OWM5OWRhZDYxZmI5YmQ0OSJ9"
+          "resource": "repo://docs/architecture.md#L41-L47",
+          "version": "repo-lines-v1:sha256:2ee20df7300d0a7c3ed953dfa08b2e8a4b32ce7317f5d5b37e83ffa57fad39a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiMDY4MmJjNWVlYzZhZjdkMTMzMGM4ZDJiOWZkM2E0YTUwYTU4OTFiYzVhY2RjMzFmOGRhMDZlMjMwOGRlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQ3NmIzNzg0YzRiMGU0Y2Y5ZGVmY2RlOWZiOWNlOTQzOTRhYTc2MTIzODcyYThhMDBjNDExMTUwZDkwMTMxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZhOTQyOTQ0ZDJhM2YyYzBlMzIyNjNlNzBkYzI5NGU5OTVmNTA4ZmNmNzk5MzA5OWM5OWRhZDYxZmI5YmQ0OSJ9"
         }
       ]
     },
@@ -251,8 +259,8 @@
           "version": "repo-lines-v1:sha256:2e1fed0489d15666cd4cd8987722663b048e6ae33d42efce921cf779b5900396:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY1M2MyMjU3MDBhN2E3YWZjOGZjZDA1ZDlhYzM4NjZlMGUwZmU3YjBiNzMwNjdhNjRmZDgxNzY5NzIwYTk3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2M3NGI4ZGQ1ZjExZDBiMzdiNjM3MTdlODQ3ZDM1Y2E1ODdlNmI0NjljNTRlMjE4ZTc2OWUyMjBhYjU5Y2E3YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZjZjRkYmI3NjNjOWYzZTBhNjhmODgwOWJkODVlMTU3ZWZjZWFkYjgxMzhiOTFlMDkyOWRmNzYzY2I2MGE3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVlNmE0ZThhNzYyNjE1NGRlYTllZGI1MWZjMmE1ZTJjMjdiMzY2ZWY3NmJkMzJmMjRiM2YxZjFmN2JiMjE1ZSJ9"
         },
         {
-          "resource": "repo://docs/backup-storage.md#L85-L126",
-          "version": "repo-lines-v1:sha256:a477775192c30b1dffa3dc674b497a2b5e975939b4489415f344f74a341bb5dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZjI2ZGRjNzY2NDM2YjM0ZGY1NGUxNTNjMzIyMTE0MmQ2ZDgwYWFkNDAyMjI1YzI2MDc0NzI1ZWE0MjY2ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNDMyMzE0ZGZkMTU2NTA4Y2VlZjg2Mjk4NjZkNjU2NDUwZWVlYmJiOGIyMjIxMDM4ZmJlNDkxOTE4ZTc3NGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MmFmNjllNmFhODdjNmE3NmU2Nzg1M2IwNjI3YTAyMTUwYTZlMzBlYzA5M2FjNWNjY2U2YWM3MWZlZWJlYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjZGI1ZjNjOTNjM2E2MjcyODA5MDM3NDE2MGI5MmM2ZTM2OGFiMTI5MmY5MjM5YTA5NjRkOGU2YmYxM2U4OGEifQ"
+          "resource": "repo://docs/backup-storage.md#L95-L142",
+          "version": "repo-lines-v1:sha256:991129793358f40711fadcf56589132de52cb5b7b62a92d9e459474a4bdd691b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZjI2ZGRjNzY2NDM2YjM0ZGY1NGUxNTNjMzIyMTE0MmQ2ZDgwYWFkNDAyMjI1YzI2MDc0NzI1ZWE0MjY2ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNDMyMzE0ZGZkMTU2NTA4Y2VlZjg2Mjk4NjZkNjU2NDUwZWVlYmJiOGIyMjIxMDM4ZmJlNDkxOTE4ZTc3NGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1MmFmNjllNmFhODdjNmE3NmU2Nzg1M2IwNjI3YTAyMTUwYTZlMzBlYzA5M2FjNWNjY2U2YWM3MWZlZWJlYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjZGI1ZjNjOTNjM2E2MjcyODA5MDM3NDE2MGI5MmM2ZTM2OGFiMTI5MmY5MjM5YTA5NjRkOGU2YmYxM2U4OGEifQ"
         }
       ]
     },
@@ -265,7 +273,7 @@
           "version": "repo-lines-v1:sha256:f745df9a9ce6c6a5832aa400f1a5e1d71a5d9a8292d9352a0f4f755dfd8e5fb7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZjEzNGJkOGRmM2YzNTg0YjU4YzE5N2ViNTgyYzZhYWNmY2RhMjRkZDZmNDhmYjVjZDRjYTUyNWRkNmRmMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxMWFiMjYzNTM3YmM4YTAwMDEwMzg0YzMwZDM4ZjQ3Yzg5OGRlZWVmMDQyNDllMTQ5ZGM2MGQyZjFlMDNhZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3MTIxMGRjZDA2NjE3YTdjMTRjYWM1YTJjZTU2NzJjZDlmNzdkYjhkYWE3YjRlY2YyMTc0ZGQ2OWUxNThlNWIifQ"
         },
         {
-          "resource": "repo://AGENTS.md#L97-L113",
+          "resource": "repo://AGENTS.md#L96-L112",
           "version": "repo-lines-v1:sha256:8bfa3b835af08db8d4e6d79cccf855f63418f909eb44edc589a7bd99037461e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNTdkNzdkZjk4ZjhkYjVlNWRjMmQ1ZDJlNDQ1ZDBmOTBmOWRlOWE2M2FlYWQ1OTNhNDJlYjAxYTU2MWMzZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZmY4MDhlYmQ5YTBhZGYxN2Y3M2IxMzM1ODk4MzZiOTE1Y2FlM2I5ZWM4OTIwMTNhYzI3Mzc0NDlmMzA3MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMGVjYWUzODc0OGM2NWU0M2I5NDAyYjg1NmRkZjRkMTViODY2MDZjN2EwNTc0YTZlZjRkZWE5Mjc1YTQ2NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwODlkZjkzZjhiYTU3YTRkZGJmZDhmMDEzOTYyYzM5NzhjZTRkYjY4MTk5YzRkYTY2NjY0OWIwOTk2Y2VkYTkifQ"
         }
       ]
@@ -280,7 +288,7 @@
         },
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L43-L97",
-          "version": "repo-lines-v1:sha256:dbbd380da7d97094091e74a5bb9984b484a9211c76304897eb7c886a4033c5b2:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZGZjMjAyNTY4YmExODk0Y2I5NjNlNjU1NTQyMjhmNGY5ZjEwN2I0NmE2ZjQ5NTM0ZjBlYjI5ZjVkYTE1NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhZWY5NzAzNzYzMjZlM2QxZDE1Yjc1ZDVmOTJkYWFiMzlhMTA1NTdiZTdlMzkwYzRhYjM4MzY1OGZmZTkzZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:b1e6a566b88a554544b7e80f098f6f7d6c0dd9f48153bba391df60ad0ab6a2f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZGZjMjAyNTY4YmExODk0Y2I5NjNlNjU1NTQyMjhmNGY5ZjEwN2I0NmE2ZjQ5NTM0ZjBlYjI5ZjVkYTE1NjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhZWY5NzAzNzYzMjZlM2QxZDE1Yjc1ZDVmOTJkYWFiMzlhMTA1NTdiZTdlMzkwYzRhYjM4MzY1OGZmZTkzZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -290,10 +298,10 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/fast-gate.yml",
-          "version": "repo-file-v1:sha256:4044959b862cac284504f0b13f5a1b9535bffc9ae536b87faf57d999426e5d18"
+          "version": "repo-file-v1:sha256:035f6880dd6c3489ef8641de133977c46cde995b5ad81dfe0c9b27d1efdc377f"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L424-L442",
+          "resource": "repo://docs/troubleshooting.md#L492-L510",
           "version": "repo-lines-v1:sha256:71cffbbb345d9dac7bcae4cef9f3a6a9541db791a64d76b879737854705c33a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNDlmNDJmMDMzMTYwYTY1MmY4MDM5MWU1NmVhYjc4N2U2ZDNmZjc5NjM4M2IxNTQzMTI5NTMwYWQyNWY1MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMWNkMTI4MGI4NGQ3MzI5YzQ0NzkyYzVjZTQ0ZjE3MjIxMmNjOTEyZmEwMmVjYzI0YzExNTg1NjNiNGRkNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NDM3MmM4OTFhNGYwZTBhOGI4NDU5MzY4MGQ3YzZjMTI4YjllOTE0NmVkYjE0YzcwMzQ4OWQyNmZmMDAzNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -311,7 +319,7 @@
           "version": "repo-lines-v1:sha256:d418e9ac854ea88775afdfc38ca46b7b4edbb35e2dbaf65b9d217ddf86682599:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNjNjUwNTI5YzNlM2ZkMzMyMDY0Nzg0Y2VmZWQwNWYwODI4ZTgyZDljYTBjZGZiNjliYjBhZDgyODZkYjIzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzgzNTE3YWYxOGI5NWU4OTdhYjJlMzE2YzA1NjMyNDZkODcxY2ZlYjkzOTMyNTg3YWM4YTY1YzhhNjQ1NjFkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2YmVlMzkxYTYwNTdiM2MwMTQwN2Q0NzJjODI3NDQzOGY0MzBlMDY1ODgxNGY5MDExZmM1ZGI3MTRlNmQ0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzRhZTA1ZjliYmQ2ZDAxMDljODEwYzU2NzM0ZjU0M2Q1MWJmNTNlY2Y0Yzk1YTdlMGI2NmIxOTg4MjMxZWIzNSJ9"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L435-L442",
+          "resource": "repo://docs/troubleshooting.md#L503-L510",
           "version": "repo-lines-v1:sha256:87f6de6846d73003cd25b87ce2224144ecf8025057f35e24810b06b38c9a190c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJjY2ExZTEyY2Q2ODYxZDE0OTU4YzQ3OTJjZjIxN2Q0Y2QxNjRlNGM1YWExODYxYTdjY2MxMjFhYzM3OTJjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzExY2QxMjgwYjg0ZDczMjljNDQ3OTJjNWNlNDRmMTcyMjEyY2M5MTJmYTAyZWNjMjRjMTE1ODU2M2I0ZGQ0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQxNDQ5ZDVhZDVkNGQyOTM2NjFhZDI5YmNkZjM0ODI1Njg2ZmMxODE2YjEwN2YzYjA4NmNlMzg4YjM1YWI1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
@@ -329,12 +337,12 @@
           "version": "repo-lines-v1:sha256:d418e9ac854ea88775afdfc38ca46b7b4edbb35e2dbaf65b9d217ddf86682599:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNjNjUwNTI5YzNlM2ZkMzMyMDY0Nzg0Y2VmZWQwNWYwODI4ZTgyZDljYTBjZGZiNjliYjBhZDgyODZkYjIzMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzgzNTE3YWYxOGI5NWU4OTdhYjJlMzE2YzA1NjMyNDZkODcxY2ZlYjkzOTMyNTg3YWM4YTY1YzhhNjQ1NjFkOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA2YmVlMzkxYTYwNTdiM2MwMTQwN2Q0NzJjODI3NDQzOGY0MzBlMDY1ODgxNGY5MDExZmM1ZGI3MTRlNmQ0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzRhZTA1ZjliYmQ2ZDAxMDljODEwYzU2NzM0ZjU0M2Q1MWJmNTNlY2Y0Yzk1YTdlMGI2NmIxOTg4MjMxZWIzNSJ9"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L435-L442",
+          "resource": "repo://docs/troubleshooting.md#L503-L510",
           "version": "repo-lines-v1:sha256:87f6de6846d73003cd25b87ce2224144ecf8025057f35e24810b06b38c9a190c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJjY2ExZTEyY2Q2ODYxZDE0OTU4YzQ3OTJjZjIxN2Q0Y2QxNjRlNGM1YWExODYxYTdjY2MxMjFhYzM3OTJjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzExY2QxMjgwYjg0ZDczMjljNDQ3OTJjNWNlNDRmMTcyMjEyY2M5MTJmYTAyZWNjMjRjMTE1ODU2M2I0ZGQ0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQxNDQ5ZDVhZDVkNGQyOTM2NjFhZDI5YmNkZjM0ODI1Njg2ZmMxODE2YjEwN2YzYjA4NmNlMzg4YjM1YWI1MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://renovate.json#L35-L48",
-          "version": "repo-lines-v1:sha256:b22e21a9c52e74aa18499ab49fd0f55e0f65f30b08591e7f8b0d7eae1cbdc6c3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlYzA4YWE3M2NhZDk5ZDJhMmIzNTE5N2E3NmNlZjViYzdhYjQ3NmM5ODk4Y2E5ZmM5Mjk2ZTYxYTI2OWFjYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwYmIxYzRhMTc3NGFhY2RlYTdiMTMwMWVhNjhiYWJiMTFjYzJkZWUwODc3YjY1YTRjMDI4ZmY0ZjcxYmY0MTMifQ"
+          "resource": "repo://renovate.json#L35-L49",
+          "version": "repo-lines-v1:sha256:711e2a3034071f573a27c747f017d170972b557d0563ec0ea5f56cd87b49f2f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlYzA4YWE3M2NhZDk5ZDJhMmIzNTE5N2E3NmNlZjViYzdhYjQ3NmM5ODk4Y2E5ZmM5Mjk2ZTYxYTI2OWFjYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwYmIxYzRhMTc3NGFhY2RlYTdiMTMwMWVhNjhiYWJiMTFjYzJkZWUwODc3YjY1YTRjMDI4ZmY0ZjcxYmY0MTMifQ"
         }
       ]
     },
@@ -362,7 +370,7 @@
         },
         {
           "resource": "repo://.github/workflows/major-review.yml#L9-L101",
-          "version": "repo-lines-v1:sha256:71a646829b7901284455611f6da3e2b7c3462fc4db3cccaafb2fa884564cec93:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NjdiNDZhY2FkMWEwZDUyZjBkNjE1Zjk2NTRhOTM2MzI0OGUyM2I4OGI2MDg4YjY4ZGVmNzU3OGQ3MmRjODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwODI2ODcwNWY3OTIyYWIyMmQwMTk4YWE3NzlkYTY1MzkwZjBjNTQyZGRiNzM5MWQ4YmNiZjY1M2RhMDFmZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNmI0YTg5ZDc4MDhhOTBkN2EzMDE0YTBjZWJjZWJiY2UxNTMxOTcwNTZlMjY2NDA5Y2IxOTRhZGQ0NDg4NGUifQ"
+          "version": "repo-lines-v1:sha256:738e197072821d435b7bf51d6042d075de859e5087d9cbb0b227d1e29aa57f64:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NjdiNDZhY2FkMWEwZDUyZjBkNjE1Zjk2NTRhOTM2MzI0OGUyM2I4OGI2MDg4YjY4ZGVmNzU3OGQ3MmRjODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwODI2ODcwNWY3OTIyYWIyMmQwMTk4YWE3NzlkYTY1MzkwZjBjNTQyZGRiNzM5MWQ4YmNiZjY1M2RhMDFmZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwNmI0YTg5ZDc4MDhhOTBkN2EzMDE0YTBjZWJjZWJiY2UxNTMxOTcwNTZlMjY2NDA5Y2IxOTRhZGQ0NDg4NGUifQ"
         },
         {
           "resource": "repo://major-review/src/reviewer/collect.ts",
@@ -394,19 +402,23 @@
     },
     {
       "id": "claim_a48595e888f641e1aad1c4eaa76f3622",
-      "statement": "Major Review replaces Dashboard approval for eligible majors but does not add an ArgoCD deployment gate: its successful merge promotes auto-synced Applications, while argo-cd merges still only update Git until both manual HA gates are synced.",
+      "statement": "Major Review replaces Dashboard approval for eligible chart majors without adding an ArgoCD deployment gate: a successful review-driven merge promotes auto-synced Applications, while argo-cd remains excluded from that path and its merged spec is delivered by the automated parent without crossing the manual argocd-ha-helm child gate.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L151-L154",
-          "version": "repo-lines-v1:sha256:6202f5a06262b84e50ddb19d2a39cd5a8f4a0b55ba91c4f40061687e76aa048e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlhOGIxN2MzMjU0YjlkNDg1MWM4NjI2ODgxZDAzOGYxMGFmNzU5MWI4NzIzNGUzNzI3YjdkZWQ3MDMzYjZmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODVhNWIwNzQzMDJiNDJjNjQwY2Y2NzQ5NTZlYjFjNjM0ZWQzMjIyNzliOWEwMjc4OTVkZDlmYTAyYmY1MjEwMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzI4ZjAxZmRlMjgwNzUwZTgxZDg1ZmYzMzk3ODU1ZTEzMjQzYWUyMzBjN2RlNjk0YWMwZDAzZjg4MjZkYzQxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmY1NTk3OWNlNzMwMjAzM2U2YjJmZDdkODhmNTM3YTNiOGUwOTFlYTMwNWM4MTFmZmExMjc0YmY1NzY0ZWE1ZSJ9"
+          "resource": "repo://apps/argocd/ha-upgrade.yaml#L1-L8",
+          "version": "repo-lines-v1:sha256:aaec84d4c83d42257fd5bffa66db84abb1561277eecd63fa6b097876d50ef277:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGI0ZWNhMzg2MGIyMWY2YjkyZGQ5NDEyOThjYWEyZjJkZDdmNmEzMzZlNGJjNzcxMmIwMzE0YzFiZjI3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhjZGVhZWFmNGJiMzcxNmIwODMwNGNmZjQzOTkyNTMwOTRjYWZmODMzMmM5NmY4ZDk5NDY3MDY1ZDM5Mzc1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhiYzA5YzdlMjFkN2UzYzA4MDkxYjVlMGY5NmY2ZDc4YWM1NDViMjQ1ODhlOTI3MDk0YmMxN2MwY2M4MTAwMSJ9"
         },
         {
-          "resource": "repo://docs/architecture.md#L75-L100",
-          "version": "repo-lines-v1:sha256:4ab504498e0a344b2e9bbe372e10d84e46eef893a73029b9c4a2b20ba367291d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkM2M2Y2RmNGU2MjI1NzNjMWViZjIzODA5ZGUxMGM0NDAxZDYwNGNiNjM2MjU0MmQ3NjY5MmYxZmIzMDU2YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4N2NlMDk2ZjkyOWU0YzI4ZGU5ZjRiZTRhMzZjZDMxODg4M2U1MDg0YTc4MDI1NTY4ZmEwYWVkNjVhOWExYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyZjJjOTFiMGYxNjVmNGNjMDI5NmI3NWRiYjJhMTEwMDY5ZWI1NjEzMzgzMGQwNGViNjNkNmJkYjQ5NjlmZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYzQyN2ExZWM5MGEwZDAyY2Y1YmU1YmZiYjI3YjlmOWQ5Mjk2NmZlZjBhZWMyYTlmZDY2NDIwYzIxYWJlMzMifQ"
+          "resource": "repo://apps/root.yaml#L331-L357",
+          "version": "repo-lines-v1:sha256:6914468d8727a3cbdd5d64e23d49b7289ec573936d8f131d729781f447df5b33:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZjMxOTJjNjVhY2Y0OGZhMzY5YmQzODcxYzcyMTViZmYyYWY5OGUyMzhlNTUxZDBlNjEyOTM4NTI3MWViZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://renovate.json#L49-L70",
-          "version": "repo-lines-v1:sha256:99b984e3a8cad257ce5d67f5b7697463b9532330b3aaf1f20514cbf9f7cd3423:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ODBjOWE1NzA0OTVmMTdiN2QzM2JhZDkwOTM2ZDRlNzFjNTJjZWI1ZmEwM2FhOGQ1NzExNzFlNTRjOTAxZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNjAwMDc5OTE4YjdmMGU1OTcxYjkyMzkyMmFmOTMzNTU3ZjgxN2M1NWM2OWNlN2RiMjkzMzUwNmYzOWNkMWMifQ"
+          "resource": "repo://docs/architecture.md#L76-L101",
+          "version": "repo-lines-v1:sha256:46096c2439102592d4dc140dba74f35dbacf209c0a13e66122320b6e4b5eb50e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlOWRkMzE5MGI2MjY4MjczMDE1MDg3M2IwODZiZTQ3MWVjY2JjY2NlNzdmYzlhMDQ1MzM4MjJkODdjYWIzNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhZDc1MDViYTkwZGRjMDA1MDJmY2FlMDhmY2JiMGYxMWI3NjdmNjhkMTRhMTI3MTVmNWQxNzdlNDc4OWM1ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNmVhZWM0Zjc0NWFjZWM3NjEwNzEyYTlkY2YwYjAwOGY4YWYwNTQ3ZmM0NTE1MTBhZGQwY2U4ZTJkZTA4YmQifQ"
+        },
+        {
+          "resource": "repo://renovate.json#L50-L70",
+          "version": "repo-lines-v1:sha256:312748bb7c91554373c5003f187bfecd9122125c6f7fbe025b30ef0295f72f38:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ODBjOWE1NzA0OTVmMTdiN2QzM2JhZDkwOTM2ZDRlNzFjNTJjZWI1ZmEwM2FhOGQ1NzExNzFlNTRjOTAxZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxMTc5NWZmMWYyNmFmNzI5MThhMzQ5YTc0OTdmM2Q1ZWU5MjlhMzIwMWFhMDIzODczM2Y1YzI2ZTdiNWEzNDkifQ"
         }
       ]
     },
@@ -415,11 +427,11 @@
       "statement": "Changes to the Major Review rubric or reviewer require rerunning mise run eval:major-review; mise run eval:check performs offline typechecking and tests without model calls, while the fixture-based eval does not exercise the live collector, CLI, or workflow shell handoff and merge steps.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L91-L95",
-          "version": "repo-lines-v1:sha256:ce4cfbb9ea67f91e8b53afd8909ba72c14b6150896fe9e7df180654a75fddd01:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg3NTFiNDA5MTZhZWMxMWZiMmMxZTIxMDYxMTYyYzQyODljZWJjNjVjNDk3YWQzMDM4NWFiYzg0NGQ5MTA1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZmMzQ2OWFhMzcxMDM0ZmI1ODVmZDkwYjRjOGMyMmE3ZDFkNmIzZmU1NWY2ZDgxYjhhZDYwMjBiMmIxMGI1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZhODAzOTJiZTM1Yjc2NGU0ZTVjM2IxN2I2ZDI5NGRhZThhZjA1ZDg1MmE3M2RiMWU1NTJjZmYzYTA0NjViYSJ9"
+          "resource": "repo://docs/architecture.md#L96-L100",
+          "version": "repo-lines-v1:sha256:57c7ec310d8f82f8886679703d65e95d81c275d14051704e5db8b13b1517d64c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDg3NTFiNDA5MTZhZWMxMWZiMmMxZTIxMDYxMTYyYzQyODljZWJjNjVjNDk3YWQzMDM4NWFiYzg0NGQ5MTA1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZmMzQ2OWFhMzcxMDM0ZmI1ODVmZDkwYjRjOGMyMmE3ZDFkNmIzZmU1NWY2ZDgxYjhhZDYwMjBiMmIxMGI1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZhODAzOTJiZTM1Yjc2NGU0ZTVjM2IxN2I2ZDI5NGRhZThhZjA1ZDg1MmE3M2RiMWU1NTJjZmYzYTA0NjViYSJ9"
         },
         {
-          "resource": "repo://major-review/README.md#L148-L164",
+          "resource": "repo://major-review/README.md#L150-L166",
           "version": "repo-lines-v1:sha256:5d77174a5c0e73361a24ea062baf1598f7bfca6714b867a8786ffbb318b7aed0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1NjRjNmRiMjA1MTgyZjkyZDVhZTQ1Y2NhYmU1ODliYTJhZjIzODBmODgzOWMzYjQzYjdiZGZmMGY0YjliMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMTBiZWFmNzgxMzVjMTBmYTZiOTc2NTkzMGU4YWUzYWRhMWY0OWIzOGU3NTM2MDhiOWJiN2JkYjMyODk4ZDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliMjdjOTRjNDlhMzk3MmIwM2JhZDRhNTU2MDJjN2Q4YmM0MGRmYmQxMTZjOTJjOTE1MjMyY2VjMDQwZDdjMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -427,10 +439,34 @@
           "version": "repo-lines-v1:sha256:7d4aca0d5d6259c9c5f9240274ef9b932380a4e9b2c5ecf624d8e8ad4c488fba:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIyZWRlNzIzOTJiNTZiNWYxODc4OTZjNzQ2ZTcwZTc4NjA1MWMwM2NjOWU5MDhmZWNkNDhlOGZiMTk0YmVlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA5ODBkM2QzNTM3Zjg2ZGU4ODBkM2ExNTQwMzhlMzUwMzNjOWNiZWU1YWNhNDAxYzkwYTE3ZWUzMGY0MzBkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI1NWZjZjhmM2RlYmI3MWIzNTZkODc5MDU2YjVjYzQxZjhiMzc0NjU0YjY5MzU1YjAzZmIyNzQ4MDg0ZDdhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_61cf75423e4c4dc59a5f5ddb02029b7e",
+      "statement": "The architecture policy documents that inherited prCreation: not-pending could leave a Monday-created Renovate branch waiting a week for PR creation after checks finish outside the window, occupying one of three branch slots; the minor-automerge group's explicit at-any-time override avoids that scheduling trap.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture.md#L65-L74",
+          "version": "repo-lines-v1:sha256:ac896fc8c820b55a5d595f4e8dd422d08cf5d4c2f7879970895233ca7c3d7dd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyODU1ODYyNGNhZDg5MDFjZTU2OTdlMDRhM2MzY2ViYjQ5OTAwNWE1Nzk2MmUxYmY0OTNiYmVmM2Q4YTg5OTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmZjM0NzkyOTRmYTE4ODY3NGNiNTBkZDc2MjMzZTAyMTgyY2EyMWQyYTA2OWE4ODMzOTZkY2UzYTBiYzc2ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiYjI1MWM4ZGQ1YTRhYzM0N2NmODgwZDVkZjdkMTAwYTZiOTViNGZmMDc3OWI3NzJhOGFjYjUwODM0NGQ3MTcifQ"
+        },
+        {
+          "resource": "repo://renovate.json#L29-L42",
+          "version": "repo-lines-v1:sha256:f84675c7e9ec42ea26683d762fe10d0c42ea6147f73418906ec840ae5f595483:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYTliNDBhODFjZjJhODNjYmRkNDM4NWIyMTg4MTIyZmZkMzJjMzBiZTU3MTQ4OTcxZWFiODM1ZGZhOTI1Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZTFjYzgwNjUwZTA2ZmM1ODk0NmZjNjA1ZGM5N2Y0YTZkYjllOWM0YTA5Y2Y4YjFjYTkyZDJkYjY4MjlkMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YzYxYzgzMjg0YmVjMTQzOWE0YWRhOWNkODhjOGI5NzhhYjlmZDI2OTMyNTYyNjc4NGViMTlhYTFjNjNlNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlOTQ3Y2E0MzZiOWQ0NTQ4MjY4MDQ4ZGQ1ZmU2NDRhOGI3OTg5OWQwYWQyN2Y1Mzk4MDg4YjNjNzI5NWQ1NmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f34f5913220644cb9fbed3ece424d1ec",
+      "statement": "ArgoCD self-management promotion is documented as separate argocd app diff argocd-ha-helm and argocd app sync argocd-ha-helm --prune commands: diff exits 1 when differences exist, and explicit pruning removes resources the chart stops rendering.",
+      "evidence": [
+        {
+          "resource": "repo://apps/argocd/ha-upgrade.yaml#L1-L8",
+          "version": "repo-lines-v1:sha256:aaec84d4c83d42257fd5bffa66db84abb1561277eecd63fa6b097876d50ef277:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGI0ZWNhMzg2MGIyMWY2YjkyZGQ5NDEyOThjYWEyZjJkZDdmNmEzMzZlNGJjNzcxMmIwMzE0YzFiZjI3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhjZGVhZWFmNGJiMzcxNmIwODMwNGNmZjQzOTkyNTMwOTRjYWZmODMzMmM5NmY4ZDk5NDY3MDY1ZDM5Mzc1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhiYzA5YzdlMjFkN2UzYzA4MDkxYjVlMGY5NmY2ZDc4YWM1NDViMjQ1ODhlOTI3MDk0YmMxN2MwY2M4MTAwMSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-06T16:43:56.715Z"
+    "at": "2026-12-13T23:26:26.653Z"
   }
 }
