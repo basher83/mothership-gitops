@@ -148,11 +148,14 @@ jobs:
           mkdir -p review
           outcome="$(jq -r '.outcome // empty' review/result.json 2>/dev/null || true)"
           jq -r '.comment // empty' review/result.json > review/comment.md 2>/dev/null || true
-          if [[ ! -s review/comment.md ]]; then
+          if [[ -s review/comment.md ]]; then
+            # Only a real verdict carries the marker, so a duplicate run for
+            # the same label cycle skips, while a re-run after a failed run
+            # reviews again.
+            sed -i "1i <!-- major-review cycle=${CYCLE} -->" review/comment.md
+          else
             echo "Major Review produced no verdict (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Escalating." > review/comment.md
           fi
-          # The marker lets a duplicate run for the same label cycle skip.
-          sed -i "1i <!-- major-review cycle=${CYCLE} -->" review/comment.md
           # A failed comment must not stop the handoff; a merge needs the review posted.
           comment() { gh pr comment "${PR}" "$@" || { echo "::warning::Could not comment on the PR"; return 1; }; }
           posted=true
