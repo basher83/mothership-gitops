@@ -55,14 +55,20 @@ kubeconfig:
    controller reconciles.
    1. Revert the merge commit on `main`, so the auto-syncing parent
       `argocd-ha` delivers the last good spec too.
-   2. Clear any operation the controller left in progress, then set the live
-      child Application to the last good spec:
+   2. Clear any operation left in progress on both Applications. A sync of
+      the parent resumes against the Git revision it already resolved, so it
+      would reapply the bad child spec. Then set the live child Application
+      to the last good spec:
 
       ```bash
+      for app in argocd-ha argocd-ha-helm; do
+        if [ -n "$(kubectl -n argocd get application "$app" -o jsonpath='{.operation}')" ]; then
+          kubectl -n argocd patch application "$app" --type json \
+            -p '[{"op":"remove","path":"/operation"}]'
+        fi
+      done
       GOOD=<last good commit>
       git show "$GOOD":apps/argocd/ha-upgrade.yaml > /tmp/argocd-app.yaml
-      kubectl -n argocd patch application argocd-ha-helm --type json \
-        -p '[{"op":"remove","path":"/operation"}]' || true  # no-op if none
       kubectl apply --server-side --force-conflicts -f /tmp/argocd-app.yaml
       ```
 
