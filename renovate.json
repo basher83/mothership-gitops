@@ -7,6 +7,9 @@
   "argocd": {
     "managerFilePatterns": ["/^apps/.*\\.ya?ml$/"]
   },
+  "lockFileMaintenance": {
+    "prCreation": "immediate"
+  },
   "packageRules": [
     {
       "description": "Backstop: pin any ArgoCD-managed chart range; validate:gitops rejects ranges",
