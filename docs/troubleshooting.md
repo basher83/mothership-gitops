@@ -27,6 +27,91 @@ required anti-affinity on Longhorn RWO volumes across only three schedulable
 workers, whether through a rollback to chart `7.9.1` or by re-enabling
 `redis-ha` on any chart version.
 
+## ArgoCD Broken After an argocd-ha-helm Sync
+
+Symptom: after an `argo-cd` change merges, the application controller or
+repo-server crash-loops, or every Application goes `Unknown`.
+
+Cause: `argocd-ha-helm` auto-syncs ArgoCD's own install, so the merge deployed
+the change. A controller that cannot run cannot sync itself back, and upstream
+does not allow `argocd app rollback` on an auto-synced Application.
+
+Before merging a risky `argo-cd` change, export ArgoCD's state. The file holds
+secrets, so write it outside the checkout with owner-only permissions:
+
+```bash
+(umask 077 && argocd admin export -n argocd > "$HOME/argocd-export-$(date +%Y%m%d%H%M).yaml")
+```
+
+Fix forward first: most breakage is config that a new commit fixes while
+ArgoCD still runs. Otherwise, from a workstation with a cluster-admin
+kubeconfig:
+
+1. **ArgoCD can still sync:** revert the merge commit on `main`. Auto-sync
+   applies the revert; there is no diff step in between.
+2. **ArgoCD cannot sync:** make Git and the live `argocd-ha-helm`
+   Application want the last good revision *before* ArgoCD runs again.
+   Otherwise self-heal redeploys the bad revision as soon as the restored
+   controller reconciles.
+   1. Revert every bad change to `apps/argocd/ha-upgrade.yaml` on `main`,
+      including any failed fix-forward, so the auto-syncing parent
+      `argocd-ha` delivers the last good spec too. The block below refuses
+      to run until `main` matches the last good spec.
+   2. Stop the application controller, clear any operation left in progress
+      on both Applications, then set the live child Application to the last
+      good spec. A running sync keeps the state it already loaded, so the
+      controller must be down first. A sync of the parent resumes against the
+      Git revision it already resolved, so it would reapply the bad child
+      spec. The block stops on the first failed command:
+
+      ```bash
+      GOOD=<last good commit>
+      (
+        set -euo pipefail
+        git fetch origin main
+        git show "$GOOD":apps/argocd/ha-upgrade.yaml > /tmp/argocd-app.yaml
+        git show origin/main:apps/argocd/ha-upgrade.yaml | diff -u /tmp/argocd-app.yaml -
+        # StatefulSet by default; a Deployment if dynamicClusterDistribution is on
+        kubectl -n argocd scale statefulset,deployment \
+          -l app.kubernetes.io/name=argocd-application-controller --replicas=0
+        kubectl -n argocd wait --for=delete pod \
+          -l app.kubernetes.io/name=argocd-application-controller --timeout=180s
+        for app in argocd-ha argocd-ha-helm; do
+          op=$(kubectl -n argocd get application "$app" -o jsonpath='{.operation}')
+          if [ -n "$op" ]; then
+            kubectl -n argocd patch application "$app" --type json \
+              -p '[{"op":"remove","path":"/operation"}]'
+          fi
+        done
+        kubectl apply --server-side --force-conflicts -f /tmp/argocd-app.yaml
+      )
+      ```
+
+   3. Apply the last good render directly. It restores the controller's
+      replica count, so ArgoCD starts again only now:
+
+      ```bash
+      yq '.spec.source.helm.valuesObject' /tmp/argocd-app.yaml > /tmp/argocd-values.yaml
+      helm template argocd-ha-helm argo-cd --repo https://argoproj.github.io/argo-helm \
+        --version "$(yq '.spec.source.targetRevision' /tmp/argocd-app.yaml)" \
+        -n argocd -f /tmp/argocd-values.yaml \
+        | kubectl apply --server-side --force-conflicts -n argocd -f -
+      ```
+
+   4. Check that `argocd --core app get argocd-ha-helm` reports the last good
+      chart version, Synced and Healthy, and that every pod in
+      `kubectl -n argocd get pods` is Running and Ready, apart from Job pods
+      that show Completed. Synced alone does not prove the components work.
+
+   Delete objects that only the bad revision rendered (diff the two
+   `helm template` outputs). Across a major version, also check the tracking
+   method: v3 tracks by annotation, v2 by label.
+3. **Last resort:** `argocd admin import -n argocd - < "$HOME/argocd-export-….yaml"`.
+
+Never run `helm uninstall argocd-ha-helm`: it deletes the live ArgoCD. The
+worked rollback plan for the v2→v3 promotion is on
+[#94](https://github.com/basher83/mothership-gitops/issues/94).
+
 ## Application Stuck Progressing
 
 Symptom: an ArgoCD Application stays in `Progressing`.
