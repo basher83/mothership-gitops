@@ -71,6 +71,12 @@ its checks passed, then sit for a week with no PR while holding one of the
 three Renovate branch slots. With the other slots taken, every other
 non-security update is rate-limited.
 
+Lock file maintenance has the same trap: its weekly window ends before 4am on
+Monday, so with `prCreation: not-pending` its branch could sit "Awaiting
+Schedule" with no PR all week, holding a slot. `renovate.json` sets
+`lockFileMaintenance.prCreation: immediate`, so the PR opens inside the window
+and the run is kept (#156).
+
 Major Review replaces the Dependency Dashboard checkbox for majors of the
 other charts. Renovate opens the PR with the `major-review` label, and the
 `Major Review` workflow renders the chart at both revisions and runs the
