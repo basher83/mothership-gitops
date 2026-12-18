@@ -1,11 +1,10 @@
 # ArgoCD self-management (chart release argocd-ha-helm)
-# The parent argocd-ha auto-syncs this Application spec. This Application is
-# the single manual gate: the cluster changes only when it is synced.
-#
-# To promote (diff exits 1 when changes exist, so run the steps separately;
-# --prune removes resources the chart stopped rendering, e.g. redis-ha):
-#   argocd app diff argocd-ha-helm
-#   argocd app sync argocd-ha-helm --prune
+# The parent argocd-ha auto-syncs this Application spec, and this Application
+# auto-syncs with prune and self-heal, as upstream's self-managed example does.
+# Merging a change here restarts ArgoCD itself, so argo-cd updates never
+# auto-merge: a human merges at a time they can watch the rollout.
+# Recovery from a sync that breaks ArgoCD is kubectl or helm from the Mac
+# (README Recovery); a broken controller cannot sync itself back.
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -74,6 +73,8 @@ spec:
     server: https://kubernetes.default.svc
     namespace: argocd
   syncPolicy:
-    # No automated sync - manual trigger required
+    automated:
+      prune: true
+      selfHeal: true
     syncOptions:
       - ServerSideApply=true

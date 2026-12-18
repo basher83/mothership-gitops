@@ -16,7 +16,7 @@
 #   7: Homarr (homelab dashboard)
 #   8: Anthropic OAuth Proxy (Kustomize from tailnet-microservices)
 #   9: Phoenix (LLM observability eval backend)
-#   99: ArgoCD self-management (parent auto-syncs; argocd-ha-helm is the manual gate)
+#   99: ArgoCD self-management (argocd-ha and argocd-ha-helm both auto-sync)
 ---
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -348,8 +348,8 @@ spec:
     server: https://kubernetes.default.svc
     namespace: argocd
   syncPolicy:
-    # Delivers only the argocd-ha-helm Application spec. That child stays
-    # manual and is the single promotion gate (docs/architecture.md).
+    # Delivers only the argocd-ha-helm Application spec. That child also
+    # auto-syncs; argo-cd updates never auto-merge (docs/architecture.md).
     automated:
       prune: true
       selfHeal: true

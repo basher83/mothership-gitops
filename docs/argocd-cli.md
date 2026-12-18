@@ -83,11 +83,8 @@ saved context still exists but needs `argocd relogin`.
 
 The server's external URL (`argocd-cm` `url`) comes from the chart's
 `global.domain` value, which `apps/argocd/ha-upgrade.yaml` sets to the
-Tailscale hostname. Until that value is promoted through the `argocd-ha-helm`
-gate, the live value stays at the chart default, `https://argocd.example.com`.
-CLI login works either way. Links ArgoCD generates for itself, such as
-notification links and any future SSO redirect URIs, are only correct after
-promotion.
+Tailscale hostname. `argocd-ha-helm` auto-syncs, so the live value follows
+Git once the change is merged and synced. CLI login works either way.
 
 The `radar` local account is API-key only with `applications, get`. It exists
 for Radar's Git-rendered diffs and is not an operator login; see
@@ -110,22 +107,14 @@ Before running `argocd app sync`, check the sync policy exceptions in
 [`architecture.md`](architecture.md). Never pass `--prune` to `longhorn`,
 `longhorn-helm`, or `coredns-tailscale`.
 
-The manual gates (`argocd-ha-helm`, `anthropic-oauth-proxy`) are promoted
-with `argocd app sync`. Run `argocd app diff` first and read the result,
-because these gates exist precisely so a human reviews the change. The parent
-`argocd-ha` auto-syncs the `argocd-ha-helm` spec from Git, so promoting
-ArgoCD itself takes one sync. `argocd-ha-helm` has no automated prune, so pass
-`--prune` to remove resources the chart stopped rendering (for example the
-redis-ha StatefulSet, Deployments and Services once `redis-ha.enabled` is
-false). Pruning leaves StatefulSet PVCs in place; delete those separately if
-wanted:
+The manual gate (`anthropic-oauth-proxy`) is promoted with `argocd app sync`.
+Run `argocd app diff` first and read the result, because the gate exists
+precisely so a human reviews the change. ArgoCD's own install,
+`argocd-ha-helm`, auto-syncs with prune and self-heal: merging an `argo-cd`
+change is its promotion. Pruning leaves StatefulSet PVCs in place; delete
+those separately if wanted.
 
-```bash
-argocd app diff argocd-ha-helm
-argocd app sync argocd-ha-helm --prune
-```
-
-After a promotion that moves ArgoCD across a major version, sync every
+After a merge that moves ArgoCD across a major version, sync every
 Application once without `--prune`, and hold back merges that remove resources
 until those syncs finish. ArgoCD v3 tracks resources with the
 `argocd.argoproj.io/tracking-id` annotation instead of the
@@ -153,7 +142,7 @@ shows OutOfSync afterwards until the next real promotion.
 ## Version Skew
 
 Homebrew tracks the latest `argocd` release, while the server version follows
-the chart behind the manual `argocd-ha-helm` gate. The two can drift apart by a
+the chart that `argocd-ha-helm` syncs from Git. The two can drift apart by a
 major version. `argocd version` reports both when a server session is
 available. Skew matters most in core mode, where the client reads server-side
 ConfigMaps and CRDs directly.

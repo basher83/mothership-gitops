@@ -63,7 +63,7 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "Substrate charts (storage, secrets) and argo-cd (merge does not deploy past the manual argocd-ha gate): no automerge at any level",
+      "description": "Substrate charts (storage, secrets) and argo-cd (merge restarts ArgoCD itself through argocd-ha-helm auto-sync): no automerge at any level",
       "matchManagers": ["argocd"],
       "matchPackageNames": ["longhorn", "external-secrets", "argo-cd"],
       "automerge": false

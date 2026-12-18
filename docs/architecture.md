@@ -39,7 +39,6 @@ plus `ServerSideApply=true`. Deviations are deliberate:
 
 | Application | Deviation | Reason |
 |---|---|---|
-| `argocd-ha-helm` (nested, parent `argocd-ha` wave 99) | No automated sync | Single promotion gate for ArgoCD's own install. The parent auto-syncs and only delivers this Application's spec; a bad ArgoCD sync can break the controller that would repair it, so a human runs `argocd app diff` then `argocd app sync` |
 | `longhorn` | `prune: false` | Pruning storage resources risks data deletion |
 | `longhorn-helm` (nested) | `prune: false` | Chart-owned CRDs and controllers — a chart revision that stops rendering a CRD would make it prune-eligible, and CRD deletion removes all CRs stored under it, taking down the storage control plane |
 | `coredns-tailscale` | `prune: false`, `selfHeal: true` | ConfigMap must survive app removal; self-heal restores ts.net forwarding after Talos lifecycle events overwrite CoreDNS |
@@ -101,10 +100,14 @@ directory (see `major-review/README.md`). Rerun it with
 `mise run eval:major-review` after changing `.github/major-review.md` or
 anything under `major-review/src/reviewer/`.
 
-For auto-synced Applications, merging the PR is the promotion step. `argo-cd`
-is the exception: merging only updates Git, and the cluster changes when the
-manual `argocd-ha-helm` gate is synced. It therefore never
-auto-merges, so Git cannot silently run ahead of the gate.
+For auto-synced Applications, merging the PR is the promotion step. That
+includes `argo-cd`: `argocd-ha-helm` auto-syncs (with its parent `argocd-ha`),
+so merging restarts ArgoCD itself. `argo-cd` therefore never auto-merges, and
+a human merges at a time they can watch the rollout. If a sync breaks the
+controller, nothing can sync it back; recovery is kubectl or helm from the Mac.
+The manual sync gate was removed on 2026-12-18 (#94): Renovate approval and
+the human merge already decide every `argo-cd` change, and the gate had let Git
+run 107 days ahead of the cluster.
 
 Renovate automerge relies on the repository-owned `Fast Gate` workflow. Its
 `mise run ci` task preserves the pre-commit hygiene and YAML checks, validates
@@ -148,7 +151,7 @@ only `applications get`. Its dedicated token flows from Infisical `/radar`
 through ESO into the Radar Deployment and is pinned to the plain-HTTP
 `argocd-ha-helm-server` cluster Service. The token grants no sync or mutation
 authority and does not expand the chart ServiceAccount. Account and policy
-changes inherit the manual `argocd-ha-helm` promotion gate;
+changes deploy when merged, through `argocd-ha-helm`'s automated sync;
 the Secret-backed Radar configuration follows Radar's normal automated sync.
 
 Tailscale exposure does not make every cluster-internal route authorized. For
