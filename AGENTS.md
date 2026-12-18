@@ -55,9 +55,9 @@ knowledge itself lives in `docs/`.
 * Default is automated sync with prune and self-heal. Deviations are
   deliberate and documented in `docs/architecture.md`.
 * Do NOT enable prune on `longhorn`, `longhorn-helm`, or `coredns-tailscale`.
-* Do NOT enable automerge for `argo-cd` updates. `argocd-ha-helm`
-  auto-syncs, so merging restarts ArgoCD itself; a human merges when they
-  can watch it.
+* Do NOT enable automerge for `argo-cd` updates, and do not merge an
+  `argo-cd` PR without the operator's go-ahead. `argocd-ha-helm` auto-syncs,
+  so the merge restarts ArgoCD itself.
 * Do NOT add automated sync to `anthropic-oauth-proxy` — it tracks another
   repo's main branch; the manual gate is the cross-repo promotion step.
 * Adding a new sync policy deviation requires a documented reason in

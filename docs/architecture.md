@@ -110,10 +110,10 @@ For auto-synced Applications, merging the PR is the promotion step. That
 includes `argo-cd`: `argocd-ha-helm` auto-syncs (with its parent `argocd-ha`),
 so merging restarts ArgoCD itself. `argo-cd` therefore never auto-merges, and
 a human merges at a time they can watch the rollout. If a sync breaks the
-controller, nothing can sync it back; recovery is kubectl or helm from the Mac.
-The manual sync gate was removed on 2026-12-18 (#94): Renovate approval and
-the human merge already decide every `argo-cd` change, and the gate had let Git
-run 107 days ahead of the cluster.
+controller, nothing can sync it back: follow "ArgoCD Broken After an
+argocd-ha-helm Sync" in [`troubleshooting.md`](troubleshooting.md). Why there
+is no separate manual sync gate is recorded on
+[#94](https://github.com/basher83/mothership-gitops/issues/94).
 
 Renovate automerge relies on the repository-owned `Fast Gate` workflow. Its
 `mise run ci` task preserves the pre-commit hygiene and YAML checks, validates

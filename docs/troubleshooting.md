@@ -27,6 +27,51 @@ required anti-affinity on Longhorn RWO volumes across only three schedulable
 workers, whether through a rollback to chart `7.9.1` or by re-enabling
 `redis-ha` on any chart version.
 
+## ArgoCD Broken After an argocd-ha-helm Sync
+
+Symptom: after an `argo-cd` change merges, the application controller or
+repo-server crash-loops, or every Application goes `Unknown`.
+
+Cause: `argocd-ha-helm` auto-syncs ArgoCD's own install, so the merge deployed
+the change. A controller that cannot run cannot sync itself back, and upstream
+does not allow `argocd app rollback` on an auto-synced Application.
+
+Before merging a risky `argo-cd` change, export ArgoCD's state. The file holds
+secrets, so keep it out of Git:
+
+```bash
+argocd admin export -n argocd > argocd-export-$(date +%Y%m%d%H%M).yaml
+```
+
+Fix forward first: most breakage is config that a new commit fixes while
+ArgoCD still runs. Otherwise, from a workstation with a cluster-admin
+kubeconfig:
+
+1. **ArgoCD can still sync:** revert the merge commit on `main`. Auto-sync
+   applies the revert; there is no diff step in between.
+2. **ArgoCD cannot sync:** render the last good revision of
+   `apps/argocd/ha-upgrade.yaml` and apply it directly, then revert in Git so
+   auto-sync agrees with what you applied:
+
+   ```bash
+   GOOD=<last good commit>
+   git show "$GOOD":apps/argocd/ha-upgrade.yaml > /tmp/argocd-app.yaml
+   yq '.spec.source.helm.valuesObject' /tmp/argocd-app.yaml > /tmp/argocd-values.yaml
+   helm template argocd-ha-helm argo-cd --repo https://argoproj.github.io/argo-helm \
+     --version "$(yq '.spec.source.targetRevision' /tmp/argocd-app.yaml)" \
+     -n argocd -f /tmp/argocd-values.yaml \
+     | kubectl apply --server-side --force-conflicts -n argocd -f -
+   ```
+
+   Delete objects that only the bad revision rendered (diff the two
+   `helm template` outputs). Across a major version, also check the tracking
+   method: v3 tracks by annotation, v2 by label.
+3. **Last resort:** `argocd admin import -n argocd < argocd-export-….yaml`.
+
+Never run `helm uninstall argocd-ha-helm`: it deletes the live ArgoCD. The
+worked rollback plan for the v2→v3 promotion is on
+[#94](https://github.com/basher83/mothership-gitops/issues/94).
+
 ## Application Stuck Progressing
 
 Symptom: an ArgoCD Application stays in `Progressing`.

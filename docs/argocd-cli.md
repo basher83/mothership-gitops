@@ -84,7 +84,7 @@ saved context still exists but needs `argocd relogin`.
 The server's external URL (`argocd-cm` `url`) comes from the chart's
 `global.domain` value, which `apps/argocd/ha-upgrade.yaml` sets to the
 Tailscale hostname. `argocd-ha-helm` auto-syncs, so the live value follows
-Git once the change is merged and synced. CLI login works either way.
+Git once the change is merged and synced. CLI login does not depend on it.
 
 The `radar` local account is API-key only with `applications, get`. It exists
 for Radar's Git-rendered diffs and is not an operator login; see
@@ -111,8 +111,9 @@ The manual gate (`anthropic-oauth-proxy`) is promoted with `argocd app sync`.
 Run `argocd app diff` first and read the result, because the gate exists
 precisely so a human reviews the change. ArgoCD's own install,
 `argocd-ha-helm`, auto-syncs with prune and self-heal: merging an `argo-cd`
-change is its promotion. Pruning leaves StatefulSet PVCs in place; delete
-those separately if wanted.
+change is its promotion. When a chart update stops rendering a StatefulSet,
+its prune leaves the StatefulSet's PVCs in place; delete those separately if
+wanted.
 
 After a merge that moves ArgoCD across a major version, sync every
 Application once without `--prune`, and hold back merges that remove resources

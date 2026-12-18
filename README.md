@@ -49,8 +49,8 @@ ServiceAccount the chart creates.
 
 - `kubectl` configured via Omni proxy
 - `helm` and `yq` CLIs (both pinned in `mise.toml`)
-- `argocd` CLI (Homebrew) for post-bootstrap inspection and manual sync
-  gates; see [ArgoCD CLI](docs/argocd-cli.md)
+- `argocd` CLI (Homebrew) for post-bootstrap inspection and the manual
+  `anthropic-oauth-proxy` sync gate; see [ArgoCD CLI](docs/argocd-cli.md)
 - Infisical Universal Auth credentials (Machine Identity)
 
 ### Deploy
@@ -149,7 +149,7 @@ bootstrap/
   bootstrap.yaml        # Entry point (ArgoCD + root app)
 apps/
   root.yaml             # App of Apps orchestrator
-  argocd/               # HA upgrade (wave 99, manual)
+  argocd/               # ArgoCD self-management (wave 99, auto-sync)
   argocd-ingress/       # Tailscale Ingress for ArgoCD (wave 4)
   external-secrets/     # ESO + ClusterSecretStores (root wave 2, child waves 1-2)
   tailscale-operator/   # Tailscale Operator (wave 4)
@@ -177,8 +177,8 @@ docs/
   egress-to-tailnet patterns
 - [Radar Deployment Specification](specs/radar-in-cluster.md) - Access,
   persistence, MCP, and validation contract
-- [ArgoCD CLI](docs/argocd-cli.md) - Core vs server mode, login, manual
-  sync gates, version skew
+- [ArgoCD CLI](docs/argocd-cli.md) - Core vs server mode, login, the manual
+  sync gate, version skew
 - [Backup Storage](docs/backup-storage.md) - Longhorn backup tiers, MinIO S3
 - [Troubleshooting](docs/troubleshooting.md) - ArgoCD, ESO, Tailscale
   Ingress, SSA, and Helm chart gotchas
