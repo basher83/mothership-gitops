@@ -34,7 +34,7 @@ then ArgoCD reconciles:
 7. Homarr (homelab dashboard)
 8. Anthropic OAuth Proxy (tailnet-microservices Kustomize)
 9. Phoenix (LLM observability eval backend)
-10. ArgoCD HA upgrade (manual trigger)
+10. ArgoCD self-management (auto-sync; merge is the promotion)
 
 All web UIs exposed via Tailscale Ingress (no public exposure).
 

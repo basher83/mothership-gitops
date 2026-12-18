@@ -26,7 +26,7 @@ Wave 6:  Netdata (monitoring) + Radar (Kubernetes UI and MCP)
 Wave 7:  Homarr (dashboard)
 Wave 8:  Anthropic OAuth Proxy (Kustomize from tailnet-microservices)
 Wave 9:  Phoenix (LLM observability eval backend)
-Wave 99: ArgoCD HA upgrade (manual sync)
+Wave 99: ArgoCD self-management (auto-sync; merge is the promotion)
 ```
 
 Within a wave, ExternalSecrets use `sync-wave: "0"` so secrets exist before
