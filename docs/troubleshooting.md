@@ -55,24 +55,34 @@ kubeconfig:
    controller reconciles.
    1. Revert the merge commit on `main`, so the auto-syncing parent
       `argocd-ha` delivers the last good spec too.
-   2. Clear any operation left in progress on both Applications. A sync of
-      the parent resumes against the Git revision it already resolved, so it
-      would reapply the bad child spec. Then set the live child Application
-      to the last good spec:
+   2. Stop the application controller, clear any operation left in progress
+      on both Applications, then set the live child Application to the last
+      good spec. A running sync keeps the state it already loaded, so the
+      controller must be down first. A sync of the parent resumes against the
+      Git revision it already resolved, so it would reapply the bad child
+      spec. The block stops on the first failed command:
 
       ```bash
-      for app in argocd-ha argocd-ha-helm; do
-        if [ -n "$(kubectl -n argocd get application "$app" -o jsonpath='{.operation}')" ]; then
-          kubectl -n argocd patch application "$app" --type json \
-            -p '[{"op":"remove","path":"/operation"}]'
-        fi
-      done
       GOOD=<last good commit>
       git show "$GOOD":apps/argocd/ha-upgrade.yaml > /tmp/argocd-app.yaml
-      kubectl apply --server-side --force-conflicts -f /tmp/argocd-app.yaml
+      (
+        set -euo pipefail
+        kubectl -n argocd scale statefulset argocd-ha-helm-application-controller --replicas=0
+        kubectl -n argocd wait --for=delete pod \
+          -l app.kubernetes.io/name=argocd-application-controller --timeout=180s
+        for app in argocd-ha argocd-ha-helm; do
+          op=$(kubectl -n argocd get application "$app" -o jsonpath='{.operation}')
+          if [ -n "$op" ]; then
+            kubectl -n argocd patch application "$app" --type json \
+              -p '[{"op":"remove","path":"/operation"}]'
+          fi
+        done
+        kubectl apply --server-side --force-conflicts -f /tmp/argocd-app.yaml
+      )
       ```
 
-   3. Apply the last good render directly:
+   3. Apply the last good render directly. It restores the controller's
+      replica count, so ArgoCD starts again only now:
 
       ```bash
       yq '.spec.source.helm.valuesObject' /tmp/argocd-app.yaml > /tmp/argocd-values.yaml
