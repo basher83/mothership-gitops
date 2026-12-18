@@ -37,10 +37,10 @@ the change. A controller that cannot run cannot sync itself back, and upstream
 does not allow `argocd app rollback` on an auto-synced Application.
 
 Before merging a risky `argo-cd` change, export ArgoCD's state. The file holds
-secrets, so keep it out of Git:
+secrets, so write it outside the checkout with owner-only permissions:
 
 ```bash
-argocd admin export -n argocd > argocd-export-$(date +%Y%m%d%H%M).yaml
+(umask 077 && argocd admin export -n argocd > "$HOME/argocd-export-$(date +%Y%m%d%H%M).yaml")
 ```
 
 Fix forward first: most breakage is config that a new commit fixes while
@@ -49,24 +49,40 @@ kubeconfig:
 
 1. **ArgoCD can still sync:** revert the merge commit on `main`. Auto-sync
    applies the revert; there is no diff step in between.
-2. **ArgoCD cannot sync:** render the last good revision of
-   `apps/argocd/ha-upgrade.yaml` and apply it directly, then revert in Git so
-   auto-sync agrees with what you applied:
+2. **ArgoCD cannot sync:** make Git and the live `argocd-ha-helm`
+   Application want the last good revision *before* ArgoCD runs again.
+   Otherwise self-heal redeploys the bad revision as soon as the restored
+   controller reconciles.
+   1. Revert the merge commit on `main`, so the auto-syncing parent
+      `argocd-ha` delivers the last good spec too.
+   2. Clear any operation the controller left in progress, then set the live
+      child Application to the last good spec:
 
-   ```bash
-   GOOD=<last good commit>
-   git show "$GOOD":apps/argocd/ha-upgrade.yaml > /tmp/argocd-app.yaml
-   yq '.spec.source.helm.valuesObject' /tmp/argocd-app.yaml > /tmp/argocd-values.yaml
-   helm template argocd-ha-helm argo-cd --repo https://argoproj.github.io/argo-helm \
-     --version "$(yq '.spec.source.targetRevision' /tmp/argocd-app.yaml)" \
-     -n argocd -f /tmp/argocd-values.yaml \
-     | kubectl apply --server-side --force-conflicts -n argocd -f -
-   ```
+      ```bash
+      GOOD=<last good commit>
+      git show "$GOOD":apps/argocd/ha-upgrade.yaml > /tmp/argocd-app.yaml
+      kubectl -n argocd patch application argocd-ha-helm --type json \
+        -p '[{"op":"remove","path":"/operation"}]' || true  # no-op if none
+      kubectl apply --server-side --force-conflicts -f /tmp/argocd-app.yaml
+      ```
+
+   3. Apply the last good render directly:
+
+      ```bash
+      yq '.spec.source.helm.valuesObject' /tmp/argocd-app.yaml > /tmp/argocd-values.yaml
+      helm template argocd-ha-helm argo-cd --repo https://argoproj.github.io/argo-helm \
+        --version "$(yq '.spec.source.targetRevision' /tmp/argocd-app.yaml)" \
+        -n argocd -f /tmp/argocd-values.yaml \
+        | kubectl apply --server-side --force-conflicts -n argocd -f -
+      ```
+
+   4. Check that `argocd --core app get argocd-ha-helm` reports the last good
+      chart version and Synced.
 
    Delete objects that only the bad revision rendered (diff the two
    `helm template` outputs). Across a major version, also check the tracking
    method: v3 tracks by annotation, v2 by label.
-3. **Last resort:** `argocd admin import -n argocd < argocd-export-….yaml`.
+3. **Last resort:** `argocd admin import -n argocd - < "$HOME/argocd-export-….yaml"`.
 
 Never run `helm uninstall argocd-ha-helm`: it deletes the live ArgoCD. The
 worked rollback plan for the v2→v3 promotion is on
