@@ -71,7 +71,9 @@ kubeconfig:
         git fetch origin main
         git show "$GOOD":apps/argocd/ha-upgrade.yaml > /tmp/argocd-app.yaml
         git show origin/main:apps/argocd/ha-upgrade.yaml | diff -u /tmp/argocd-app.yaml -
-        kubectl -n argocd scale statefulset argocd-ha-helm-application-controller --replicas=0
+        # StatefulSet by default; a Deployment if dynamicClusterDistribution is on
+        kubectl -n argocd scale statefulset,deployment \
+          -l app.kubernetes.io/name=argocd-application-controller --replicas=0
         kubectl -n argocd wait --for=delete pod \
           -l app.kubernetes.io/name=argocd-application-controller --timeout=180s
         for app in argocd-ha argocd-ha-helm; do
@@ -98,8 +100,8 @@ kubeconfig:
 
    4. Check that `argocd --core app get argocd-ha-helm` reports the last good
       chart version, Synced and Healthy, and that every pod in
-      `kubectl -n argocd get pods` is Running and Ready. Synced alone does
-      not prove the components work.
+      `kubectl -n argocd get pods` is Running and Ready, apart from Job pods
+      that show Completed. Synced alone does not prove the components work.
 
    Delete objects that only the bad revision rendered (diff the two
    `helm template` outputs). Across a major version, also check the tracking
