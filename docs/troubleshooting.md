@@ -53,8 +53,10 @@ kubeconfig:
    Application want the last good revision *before* ArgoCD runs again.
    Otherwise self-heal redeploys the bad revision as soon as the restored
    controller reconciles.
-   1. Revert the merge commit on `main`, so the auto-syncing parent
-      `argocd-ha` delivers the last good spec too.
+   1. Revert every bad change to `apps/argocd/ha-upgrade.yaml` on `main`,
+      including any failed fix-forward, so the auto-syncing parent
+      `argocd-ha` delivers the last good spec too. The block below refuses
+      to run until `main` matches the last good spec.
    2. Stop the application controller, clear any operation left in progress
       on both Applications, then set the live child Application to the last
       good spec. A running sync keeps the state it already loaded, so the
@@ -64,9 +66,11 @@ kubeconfig:
 
       ```bash
       GOOD=<last good commit>
-      git show "$GOOD":apps/argocd/ha-upgrade.yaml > /tmp/argocd-app.yaml
       (
         set -euo pipefail
+        git fetch origin main
+        git show "$GOOD":apps/argocd/ha-upgrade.yaml > /tmp/argocd-app.yaml
+        git show origin/main:apps/argocd/ha-upgrade.yaml | diff -u /tmp/argocd-app.yaml -
         kubectl -n argocd scale statefulset argocd-ha-helm-application-controller --replicas=0
         kubectl -n argocd wait --for=delete pod \
           -l app.kubernetes.io/name=argocd-application-controller --timeout=180s
@@ -93,7 +97,9 @@ kubeconfig:
       ```
 
    4. Check that `argocd --core app get argocd-ha-helm` reports the last good
-      chart version and Synced.
+      chart version, Synced and Healthy, and that every pod in
+      `kubectl -n argocd get pods` is Running and Ready. Synced alone does
+      not prove the components work.
 
    Delete objects that only the bad revision rendered (diff the two
    `helm template` outputs). Across a major version, also check the tracking
