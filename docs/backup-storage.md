@@ -42,6 +42,8 @@ Current PVC→tier mapping (label these after cluster rebuild):
 | netdata | netdata-parent-database | standard |
 | netdata | netdata-parent-alarms | standard |
 | netdata | netdata-k8s-state-varlib | standard |
+| phoenix | phoenix-helm-data-pvc | critical |
+| anthropic-oauth-proxy | anthropic-oauth-credentials | important |
 
 ### Labeling Existing Volumes
 
@@ -94,8 +96,7 @@ Take a manual Longhorn snapshot before any upgrade that migrates an app's
 on-disk schema (for example, a Phoenix major on its single SQLite database).
 Reverting the chart in Git does not undo a migration. Rollback means reverting
 the bump and restoring the volume from the snapshot. This matters most for
-volumes with no backup tier, such as `phoenix/phoenix-helm-data-pvc`, where
-the snapshot is the only copy.
+volumes with no backup tier, where the snapshot is the only copy.
 
 Major Review (`docs/architecture.md`) escalates every major that migrates
 persistent data, because it runs in CI and cannot confirm that a snapshot or a
@@ -127,10 +128,12 @@ ones below so they do not accumulate.
 | `phoenix-pre-v22-20261130` | phoenix-helm-data-pvc | 2026-11-30 | Phoenix 22 stable |
 | `pre-upgrade-20261207-358661b2` | phoenix-helm-data-pvc | 2026-12-07 | Talos 1.14.7 / K8s 1.36.2 roll stable |
 | `pre-upgrade-20261207-f2cc3a43` | anthropic-oauth-credentials | 2026-12-07 | Talos 1.14.7 / K8s 1.36.2 roll stable |
+| `phoenix-pre-v23-20261219` | phoenix-helm-data-pvc | 2026-12-19 | Phoenix 23 stable |
 
-The two `pre-upgrade-20261207-*` snapshots also have a completed Longhorn
-backup of the same name on the backup target. That backup is an off-cluster
-copy and survives deleting the snapshot; delete it separately
+The two `pre-upgrade-20261207-*` snapshots and `phoenix-pre-v23-20261219`
+also have a completed Longhorn backup of the same name on the backup target.
+That backup is an off-cluster copy and survives deleting the snapshot; delete
+it separately
 (`backups.longhorn.io`) only when the restore point is no longer wanted.
 
 ```bash
