@@ -46,7 +46,10 @@ creates it once. Check whether it exists before using it:
 kubectl config get-contexts talos-prod-argocd
 ```
 
-If that reports `context talos-prod-argocd not found`, create it:
+Run the block below if that reports `context talos-prod-argocd not found`, or
+if the context exists but its `NAMESPACE` column is not `argocd`. On an
+existing context, `set-context` overwrites the cluster, user and namespace, so
+the same block repairs it:
 
 ```bash
 SRC=talos-prod-operator.tailfb3ea.ts.net
