@@ -39,6 +39,18 @@ user entry but sets `namespace: argocd`. Do not add the namespace to
 regenerating it would drop the setting. A namespace on the shared context
 would also change the default for every `kubectl` command.
 
+`talos-prod-argocd` is not shipped with any kubeconfig: each workstation
+creates it once. Check whether it exists before using it:
+
+```bash
+kubectl config get-contexts talos-prod-argocd
+```
+
+Run the block below if that reports `context talos-prod-argocd not found`, or
+if the context exists but its `NAMESPACE` column is not `argocd`. On an
+existing context, `set-context` overwrites the cluster, user and namespace, so
+the same block repairs it:
+
 ```bash
 SRC=talos-prod-operator.tailfb3ea.ts.net
 kubectl config set-context talos-prod-argocd \
@@ -93,7 +105,8 @@ for Radar's Git-rendered diffs and is not an operator login; see
 ## Common Commands
 
 The examples below use server mode. In core mode, prefix each with
-`--core --kube-context talos-prod-argocd`.
+`--core --kube-context talos-prod-argocd`, after creating that context as
+described under [Core Mode](#core-mode).
 
 ```bash
 argocd app list
