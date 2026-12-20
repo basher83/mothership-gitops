@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:dfec0b74d943240615e6bcd1474721ce0cde8f911cbb8a5a5c1571fdd224b7a6",
+  "pageVersion": "sha256:22c329bd860f7465038be7f52fd97a128c982c9aa5f1fede4c06bb1066a3e44c",
   "claims": [
     {
       "id": "claim_f407575ce8ba4cb1b264a50e83259eea",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:55270866f70eb4bffa5f87e72ffa618997443aa1603b0319b83f55d5728b438a"
+          "version": "repo-file-v1:sha256:e9f459e14f802d2dd77486e82fecb13af441b166a8a39429c8961aabeefee008"
         },
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "version": "repo-file-v1:sha256:a4f29cd6b3cef7bc19978f0b20a3377646047908097f9dba3d12dace7cf82aaf"
         }
       ]
     },
@@ -32,7 +32,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "version": "repo-file-v1:sha256:a4f29cd6b3cef7bc19978f0b20a3377646047908097f9dba3d12dace7cf82aaf"
         }
       ]
     },
@@ -62,29 +62,33 @@
     },
     {
       "id": "claim_adf3a6b653bf46c9b4b91c2414e9bf79",
-      "statement": "Platform reconciliation orders secrets at wave 2, networking at 4, Longhorn at 5, monitoring/Radar at 6, Homarr at 7, proxy at 8, Phoenix at 9 and manual ArgoCD HA at 99, with ExternalSecrets ordered before consumers.",
+      "statement": "Platform reconciliation orders secrets at wave 2, networking at 4, Longhorn at 5, monitoring/Radar at 6, Homarr at 7, proxy at 8, Phoenix at 9 and automated ArgoCD self-management at 99, with ExternalSecrets ordered before consumers.",
       "evidence": [
         {
           "resource": "repo://docs/architecture.md#L14-L35",
-          "version": "repo-lines-v1:sha256:85f3ab9b61200d5db287e3970543a6c5181214e8797423337ef348dad6aa5f8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDdhMzQ0MjU0ZjUxYjczMjcyYmIyYzlkMjE1NmM5ZThhOWViMDE5OTNlZThkMzNlMWZkYjkzNjRkYmIyODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwZjEzMWQ1ZmQ4ZDJiN2VmNDVlZGE5ODI0YzA4ZmQ0N2Y3YzA3YWZjN2Y3MzE2MjI0ODQ5NGJlMDFmMjMxNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjZTNmYmY3ZmJlZTZkOWFlZDc5NjcwZDRhNGRjNjJiMGFjMDUwY2Y3MjE0Yzk5MzljMmIwYWZlODZkNDYyYTQifQ"
+          "version": "repo-lines-v1:sha256:94696547072a4d0deedd60deda9b9b1e396a66dd723ea0509413a162a7bf37bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDdhMzQ0MjU0ZjUxYjczMjcyYmIyYzlkMjE1NmM5ZThhOWViMDE5OTNlZThkMzNlMWZkYjkzNjRkYmIyODQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwZjEzMWQ1ZmQ4ZDJiN2VmNDVlZGE5ODI0YzA4ZmQ0N2Y3YzA3YWZjN2Y3MzE2MjI0ODQ5NGJlMDFmMjMxNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjZTNmYmY3ZmJlZTZkOWFlZDc5NjcwZDRhNGRjNjJiMGFjMDUwY2Y3MjE0Yzk5MzljMmIwYWZlODZkNDYyYTQifQ"
         }
       ]
     },
     {
       "id": "claim_b166325d0fb341e6aa0e7fa1c5966cba",
-      "statement": "After bootstrap applications are healthy, ArgoCD promotion has one manual gate: argocd-ha auto-syncs the argocd-ha-helm Application spec, while the child chart changes only on a reviewed manual sync.",
+      "statement": "Both argocd-ha and argocd-ha-helm auto-sync with prune and self-heal: the parent delivers the child spec and the child reconciles the chart, so merging an argo-cd change is promotion and can restart ArgoCD. ArgoCD updates must not automerge or merge without operator approval, and a human must watch the rollout.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "resource": "repo://AGENTS.md#L48-L60",
+          "version": "repo-lines-v1:sha256:b45844f7a6267a15a76429bca525833be7befe343bd5b4fe0d84edeb9c5b7d01:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OWQwNTY3ZTVkZThmYzcxYjRhZmI3OGI3OTQ0YTI0ZTRhNGVhZmMwMGIxYzkyYTcyYzU5MWU3YjU2NzVmMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NWMzMWExNzhkNTM3NDEwM2M4MTdkZjFjYWZiMzE1MDJlNGRiNmVlMTU1NGQ3MjY4MzFiZWRjODBlZDJmOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkM2FiOGI2MTNmOTZkOGFlNjRjYTFjN2Y3NmE4MTIwZGM1Y2E2ZjQxNjAxZTQzMjdlMDViZDBhMjRmZWI1MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNjliYTIzNTNkZjQ3N2FlMDRlNjQzNzMzZjIzMTdiN2I3ZGRmNzBkNWI4YjE1MDUzZGIzNjdmYmVhNDQyZTkifQ"
         },
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
-          "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "resource": "repo://apps/root.yaml#L331-L357",
+          "version": "repo-lines-v1:sha256:b680b9e71b3230e322f9557fac258903658d1a61519a3b3cab563982bb6d9116:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZjMxOTJjNjVhY2Y0OGZhMzY5YmQzODcxYzcyMTViZmYyYWY5OGUyMzhlNTUxZDBlNjEyOTM4NTI3MWViZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/architecture.md#L112-L120",
+          "version": "repo-lines-v1:sha256:f97dee6bc2d9136a630e848b9b0a278e8129f22fe89ecdefec860f98a7e1c754:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JiYjNjYTI5NWNiMjI0MTgzOTgyMjRlOWZjNzFkYWY2N2E2YmRlNWJkMzBhNGVlNmEwMTFlNWRmYTZkNTVjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWIyMjdlMWZkMDA5NmQyZDM2ODc1ZWQ0NzAyNjI3YjZjN2YwYTljZjU0NzRkYzI5NTc2NTg3ZjVjNjZhM2E5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWMwNjdkMzdmMzEyNmZkYzk5OGQ0ZjE1Y2I5NGNhMzAyMDE1NjliODVmMjBmNzk1ZjJjY2M1Zjg1MzAwMDM0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ3MDlhM2M5MzJhOTMyYmVmOTRjNzBkN2UwOTU4YjgzNzkyNjViYzEzMjA4ODU4NWY3OWY1YjM1MDc3MTk1NiJ9"
         }
       ]
     },
@@ -107,8 +111,8 @@
       "statement": "ArgoCD core mode uses kubeconfig authority and bypasses ArgoCD server RBAC; it needs an argocd-namespaced dedicated context rather than modifying the generated Tailscale context.",
       "evidence": [
         {
-          "resource": "repo://docs/argocd-cli.md#L10-L62",
-          "version": "repo-lines-v1:sha256:320f3f9752595968a881389c6178f4e7fe1ebd7277a3d33eb833196fb2d2049b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMDE1YWZlY2I5ODY1M2RjYWM5MTI1NmVlZTZlZWU1ZmE2ZWFiMTY4NzcxN2NkZDg3YjMzYjRiYmQwMjQyNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZjg1OWU3MmUxZmMwNjk3NTc2OWNiODdlZmE1ZDk3OTA3ZDNlMTRiZmE2NDQ1NzJmOTFiMDJlNGZkOTE2MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0OWU2MzMyMzQ0ODYzOWI0ZmQwNzhlYTU5ZmFlNzMwMjY4NzYxNzQzYmZlZGZmYzE2MDYzMGYwMWZhODQ3MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1OWZjZWM2ZDhmODJkN2IyNDliN2QzYjQ3NGQ5MDNiMzVkOTI2MDBkZDBjYjNjZWNmZmE4NzljNjY1M2EwZGUifQ"
+          "resource": "repo://docs/argocd-cli.md#L10-L74",
+          "version": "repo-lines-v1:sha256:1366f09406cbde18ce0e5c7da048d99afb36e50648b0d185fbd9bf172717565f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMDE1YWZlY2I5ODY1M2RjYWM5MTI1NmVlZTZlZWU1ZmE2ZWFiMTY4NzcxN2NkZDg3YjMzYjRiYmQwMjQyNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZjg1OWU3MmUxZmMwNjk3NTc2OWNiODdlZmE1ZDk3OTA3ZDNlMTRiZmE2NDQ1NzJmOTFiMDJlNGZkOTE2MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0OWU2MzMyMzQ0ODYzOWI0ZmQwNzhlYTU5ZmFlNzMwMjY4NzYxNzQzYmZlZGZmYzE2MDYzMGYwMWZhODQ3MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1OWZjZWM2ZDhmODJkN2IyNDliN2QzYjQ3NGQ5MDNiMzVkOTI2MDBkZDBjYjNjZWNmZmE4NzljNjY1M2EwZGUifQ"
         }
       ]
     },
@@ -117,22 +121,26 @@
       "statement": "Server-mode CLI access uses ArgoCD authentication and gRPC-web over Tailscale TLS termination to an insecure backend; expired sessions need reauthentication, and Radar's applications-get API account is not an operator login.",
       "evidence": [
         {
-          "resource": "repo://apps/argocd/ha-upgrade.yaml#L51-L72",
+          "resource": "repo://apps/argocd/ha-upgrade.yaml#L50-L71",
           "version": "repo-lines-v1:sha256:1067c5542132267324b646fd33f2ce1ce689097c502c37de2e55203d70cd2950:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5ODEzOGMwMGUxNDJjZDYxNzFkMjZhZjViMDBmZTRkYzliNjQ2M2JiMGZmMWE5MGIxZDFlYzcxYzBlYzk4YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiOTNkNmRkZTBjNzdkODczZTUzNzA3Mjg0ZDRiNWI0NmMzMmIxZDljZDUzNDkyNmI5M2NmMmJlZDVhMjNlZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjMzg2OTFlMmQzODY3NTgyN2UxZGJkMDczZTRiMDYyOThhMDRhODM3YzVhMTEyYjFiNGNmYjEyZGY1ZTA3NDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYWI5Mzg5MTQyN2U4YjZlZjA5NWFjYzc1Mjg3M2ZhMjU3NGJjOTVmMDg1NmI1YWI0MmI3YTZhNDRkMzRlMWEifQ"
         },
         {
-          "resource": "repo://docs/argocd-cli.md#L64-L95",
-          "version": "repo-lines-v1:sha256:7d4cb3683d2a334bb564b0e752f55d6b276b6897b8260336d721e2925a229938:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYzE4ZmRjYTk0NGFmYWYwNzM4YzM3NmQwMjU3NGMxYjViNTliYjM3OWFkZTkwNWYwNjNhNzA1NzY5N2YzMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmODhmMzhiNzI2MGQ4NjQ4ZTVhNWJhNzlmYTRiZmRmZTBiMWQxNjM0MTAxZDIxNGY2OTI0MDFlNGY5YWU4YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwOWQ2MWZjYjVhOTBkNmUzY2NjZDhjNjgwM2VkMzBjMzEwNDI5YWI0NWY2MTAwNDBkM2JhNjFhYWVkZDU1NmEifQ"
+          "resource": "repo://docs/argocd-cli.md#L76-L104",
+          "version": "repo-lines-v1:sha256:b682cbd2dba567251f4a954ce41889f44667fcc160f49dbb6a7bfff21f6b87ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYzE4ZmRjYTk0NGFmYWYwNzM4YzM3NmQwMjU3NGMxYjViNTliYjM3OWFkZTkwNWYwNjNhNzA1NzY5N2YzMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmODhmMzhiNzI2MGQ4NjQ4ZTVhNWJhNzlmYTRiZmRmZTBiMWQxNjM0MTAxZDIxNGY2OTI0MDFlNGY5YWU4YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwOWQ2MWZjYjVhOTBkNmUzY2NjZDhjNjgwM2VkMzBjMzEwNDI5YWI0NWY2MTAwNDBkM2JhNjFhYWVkZDU1NmEifQ"
         }
       ]
     },
     {
       "id": "claim_0c2ba3e4ce0b4552a8d79ac16aa7314d",
-      "statement": "The Homebrew CLI and manually gated ArgoCD server can diverge, especially affecting core mode; the CLI guide's dated 2026-12-11 observation records both at v3.6.6 on chart 10.20.9 after the v2.14 to v3.6 promotion, and calls for reviewing every intervening minor's upgrade notes before major promotion.",
+      "statement": "The Homebrew-managed ArgoCD CLI is not repository-pinned and can diverge from the server chart auto-synced from Git, especially affecting core mode. The CLI guide's 2026-12-11 v3.6.6/chart 10.20.9 observation is historical, and major upgrades require reviewing every intervening minor's upgrade notes.",
       "evidence": [
         {
-          "resource": "repo://docs/argocd-cli.md",
-          "version": "repo-file-v1:sha256:e3d13c3e3019224f9a3451a6874a0e9bdda1c571da6c161f62cabf8508330afe"
+          "resource": "repo://docs/argocd-cli.md#L150-L172",
+          "version": "repo-lines-v1:sha256:07e58ccff3f2ff89de57d217e1746fc2e3f00b2c09ca40127f7e69cb8a75ec49:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMDY3N2IzZWYxODlmZTk2MWU2NzM2OWYzNDc0NmY5ODZmNWZkY2NlNjg0ODU5NGZlZWE0ZjYzOGFiN2E2ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhODQyNTQ2NjlkY2Y0ZDhkZTJkZDExYTcyNjY4YzU1NWUyNzVkNWY2YjhhZjc1NjIyN2FiMmQ2MmU1MDdkNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzZiY2UyZDM0OTc2Mjg2NTI4MTQ4MmNhZmFlNTUwNDgwYWE5NmFjOTg5MWY1MGZlZDEyM2ZjZGYwZjJlNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://mise.toml#L3-L8",
+          "version": "repo-lines-v1:sha256:31f56dbba99fb79acf9ed3adef5dfcd13a755f9ef7ae5fc0751cb38315a7c112:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgyNmJlYTA1ZmU1MGE3M2E2NDVkOGZiMTJkYzI4MmYyNTM2MzQ0MzI2NmQ5MDE3MzcyZWFmODg0NTk0NjM0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRkMDlkMTAzNjU4ZjNmMjQwNGVmZDZmOWI1NGQyZTFiNTIwYWUwODhjZGVmMjBiZTY4ZmY2OTVlNDczMjBjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTdkM2Y5OTI3Yzc4MGIyYWQ5OGQzZDA5NmVmMWJmNzAzZjhiYjA1NGUxMzYyYWRhYzNhYzY2NjVhZjc3NTVhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUyMzZlNjVhNjQyZDliMjNjMjQzZWZmMDMyYTcyZjg4MTk0OTg5ODI1NWVkYzNhMWYyZjM2YTJmOGQ4NjZiOCJ9"
         }
       ]
     },
@@ -142,11 +150,11 @@
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:55270866f70eb4bffa5f87e72ffa618997443aa1603b0319b83f55d5728b438a"
+          "version": "repo-file-v1:sha256:e9f459e14f802d2dd77486e82fecb13af441b166a8a39429c8961aabeefee008"
         },
         {
           "resource": "repo://docs/argocd-cli.md",
-          "version": "repo-file-v1:sha256:e3d13c3e3019224f9a3451a6874a0e9bdda1c571da6c161f62cabf8508330afe"
+          "version": "repo-file-v1:sha256:793ef84483b4df9c62367aeb2a52746cc7713ce4d79d2e81075c9743c49ad372"
         }
       ]
     },
@@ -155,7 +163,7 @@
       "statement": "Longhorn desired pins can accidentally request downgrades against newer live releases; the August 16, 2026 case established the downgrade trigger but not the lost hook error, and recovery updates Git forward, disables the pre-upgrade checker and preserves both no-prune policies.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L50-L82",
+          "resource": "repo://docs/troubleshooting.md#L135-L167",
           "version": "repo-lines-v1:sha256:21522d2b3007b6baad02ca263d4ba4726b83c169ce76f9a5a98151e95fe3d939:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4NTIxMjY0YjE0YTg5ZWNlMThhNjM2NjdhNmQ0ZGExM2Y4YjllYTY5MWE5MmMwOWYwMGFjM2M1MmUyMzU1YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2MzI3ZTdhMGI1YjVmN2UyYmUxZjIyODUwYmI2Y2YxOGVjODlmNTJkYTU4NTBmNzMwZmE3YmFlZTdmYzY4YWUifQ"
         }
       ]
@@ -165,7 +173,7 @@
       "statement": "Synced and Healthy Applications can retain Failed operation history and Radar alerts; after verifying convergence the documented Longhorn remedy is one no-prune matching-revision sync, with a Kubernetes operation request fallback and verification of Succeeded.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L84-L111",
+          "resource": "repo://docs/troubleshooting.md#L169-L196",
           "version": "repo-lines-v1:sha256:547f9897a2505864953c29460b37225a6f8cb056e5ae634db733adfbe194948e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MjYyZDU3ZWFhYmJmYWZiODkxOTQ0OWViNjQxYzg3OTlkZDQ3NGQ5NjA3NTc4Y2MzMDJiNjM0YTliNThlODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNGI5NTE5ZDkyNGM2MDhhMGVhYmJmMmI0MWYyYWI3NjE2ZmYzNWI3YzBmZmNlNDc0M2UxYzI5ZjIxMmE2YzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhMWZjM2RhMzFlZWEzNGEzNTRlOTQ5NDk2MjU1M2JlYjIxNTc5ZjQyY2IwYmE0NGY5OGU5OGUwYWI4NTExYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiZjUxMTBjMmZhN2RlYTFlMzA0ZmEyZTNmMmNhNjBlMDE2YTc3NzgxNTllOTExODBlMDY0YzY5MDBhOTkyNTcifQ"
         }
       ]
@@ -179,7 +187,7 @@
           "version": "repo-lines-v1:sha256:619509c6b73c19c883580742c306ad896deaef06ad246df5877fa80ba95feebd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMjU2MmMzNTBmOTBmOTE3NjkwNjAzNDQwOTBiZWU3MDNjMDFjZDgzNmU0MDY4NzM1NzA0MWVmY2I0NjUxMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzMGI0ZTFmMzA3ODEzYjMxZjhlZTY4ZmFiYzBlNmZhMjRiNGZiODRhY2E2NWE1ZTQzNzg5NGJhZGY0ZjFkOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MjAzMTRiMjgxZTA5ZWM2ODA3NjU1ZGIzNTliNWU4MTU5YjE2N2M0NWRjZDVkNzA5NTQ3NmNmMmJlYTk3NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNzhlYTc3MjAwZjY5ZWEwMTJhMjNlY2ZkMDdkMWJiZGEyMzQ2NWQ2MDQ1NzQ0MzNhOWQ4MWMyZTNiOWVhZTEifQ"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L279-L339",
+          "resource": "repo://docs/troubleshooting.md#L364-L424",
           "version": "repo-lines-v1:sha256:c8e19f0433283d0f71e5dd0777b5a6f0f5246e7f7616a532bdaa6664949dec6b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljOGE4YTdjYWFkMGFmNWFjYTUxOTRjNDZlMDI4NmQ0NzFhMzIzMWFhN2FhNDhkZDA3MGM3OTMyMTI5YzkyZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyNGI0MmIxZmNhYjQwYTliZGVmODMyODVlYzI5MTkzMmNkMmNlMjc2NDUwM2VhOWJkNjcyODllYjRjMWI1MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyNmMyZDQ4MzBjZGRhOGY3NjI0ZmNlNTVjZTkxZTI3YjYyOWE0YTk4NmJkOGZhOTkxOTE2MzNkODU5NTcyMmYifQ"
         }
       ]
@@ -189,7 +197,7 @@
       "statement": "The August 16, 2026 Radar generation-churn investigation associated missing CRD status subresources with status-write generation changes; generation-only labels do not justify syncing or rollback without spec and desired/live inspection.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L254-L277",
+          "resource": "repo://docs/troubleshooting.md#L339-L362",
           "version": "repo-lines-v1:sha256:f2f09a215a7eb31da6025b58e7a79de084f0fd03c8a3f7491dd19b8e6fb3aa43:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMTBiY2QyMDA5OTQ3M2ZjMmNkOWY0YzZkYjIxZjA4NTM5NjU0MDBmODZjMDRlZTY3ZGY5M2Q1MTIyOWRjNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmZWI0YzkwNjAzOWFiMWY5OTViYTE4NzRjMjVjMmFlNGMwZjdmOTVlMDc3ZGY2Y2NjMmFlMjQ1NGQ1YWNkYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZGI0ZmIwNDJmODZhN2IwNzU3N2VjZGQ4M2YwNmEwZmQ5NWU0M2UwNGIxYWFjODBiOWQ3Y2JhMWNiZDhiNzIifQ"
         }
       ]
@@ -199,7 +207,7 @@
       "statement": "Progressing applications commonly have unresolved ingress health or unschedulable pods; unused chart ingress should be disabled in favor of local Tailscale Ingress, while machine capacity issues belong to Omni-Scale.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L32-L48",
+          "resource": "repo://docs/troubleshooting.md#L117-L133",
           "version": "repo-lines-v1:sha256:b52382565b9c0638d934feb12d4c30e721d9cd8d0af0fc0f8386cb5e1bc55d11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMzE5ZDU2ZjVlYzcwNWQ1MjBiNWM3NmFjYmMyODZiNTlmNGJlNmNlYmYzNWUzNWQwMWZkOGNhNzA2ZDI3M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMDRiNWJkZjFmMTY5MzFjMjVjYzRlZTQ0MzQ4MWU0MjZjMjZmZWJjODZmMGE0NWViOTdlYWRiNWNjYWMzYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1YjkyNjY2NmE4Y2RiMWFlMDQ0MmM4ZmE0NWY5ZTk0NTU2MWQwNzM1NWNmNjk3MmFhNDUzMmU0YjFjNjMxY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxYzEzOTljODM0ZGNkMTM1MzljY2IzNjBjY2Q4ZTk4NGE2YjExM2M3ZGI2M2FmZmVkZTQ4NmFiODFjY2RhNGYifQ"
         }
       ]
@@ -214,7 +222,7 @@
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:69a1315369948a641466b34209baf3093aaf6ccd32e3d11a88eb92fd658bf1c0"
+          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
         }
       ]
     },
@@ -234,7 +242,7 @@
       "evidence": [
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:69a1315369948a641466b34209baf3093aaf6ccd32e3d11a88eb92fd658bf1c0"
+          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
         }
       ]
     },
@@ -243,7 +251,7 @@
       "statement": "Longhorn instance-manager PDBs allowing zero voluntary disruptions protect attached volumes and should not be weakened as a generic alert fix; maintenance requires health checks and controlled drain procedures.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L167-L183",
+          "resource": "repo://docs/troubleshooting.md#L252-L268",
           "version": "repo-lines-v1:sha256:30966d0049d5ba1e54b5e2da9254b2244daaf087e9676272a1738b239e9e4e6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2M2RkYTFkOTc5NzE1NDg5YjIxYmU3NzE0OGQ0NmJjNDJkZDhjN2JjYjMyYjY3Yzg2ZTk2NjcxMDY0ZDQyNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0OGQwMjJmZDlmZGRjMjlkNzQ0MjdmYjlmNjgxMzhlMDI3M2JhMmJjNGJiN2FhNTdiMTEwN2ZiOGNlY2Y3NDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1ZmVkZTZmNWI1NTNlMmUwM2NjOTZmMDFiYjNlYjcwZDI1N2JkNTU5ODk4MWNhZGRiYmJiNzc2ZDAzYzI4YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmMjE3MDg4YjVhMGQ1OTI0MjZjMjM0ZDY5MWFkNGVlMTUxYzJjNjkwN2NjMTQ0OTAwZmQ1NzUzMGM5MjcxMmMifQ"
         }
       ]
@@ -254,11 +262,11 @@
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:55270866f70eb4bffa5f87e72ffa618997443aa1603b0319b83f55d5728b438a"
+          "version": "repo-file-v1:sha256:e9f459e14f802d2dd77486e82fecb13af441b166a8a39429c8961aabeefee008"
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:69a1315369948a641466b34209baf3093aaf6ccd32e3d11a88eb92fd658bf1c0"
+          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
         }
       ]
     },
@@ -268,25 +276,25 @@
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:55270866f70eb4bffa5f87e72ffa618997443aa1603b0319b83f55d5728b438a"
+          "version": "repo-file-v1:sha256:e9f459e14f802d2dd77486e82fecb13af441b166a8a39429c8961aabeefee008"
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:69a1315369948a641466b34209baf3093aaf6ccd32e3d11a88eb92fd658bf1c0"
+          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
         }
       ]
     },
     {
       "id": "claim_744a3d60bb0849d587601ee892c0a307",
-      "statement": "Automated prune/self-heal is the default, but Longhorn parent and child and CoreDNS disable prune; argocd-ha-helm and the cross-repo anthropic-oauth-proxy retain manual promotion gates, while argocd-ha automatically delivers its child's spec.",
+      "statement": "Automated prune/self-heal is the default, but Longhorn parent and child and coredns-tailscale disable prune; anthropic-oauth-proxy alone retains the documented manual cross-repository promotion gate because it tracks another repository's main.",
       "evidence": [
         {
-          "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "resource": "repo://apps/anthropic-oauth-proxy.yaml",
+          "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
         },
         {
-          "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:3b0ebd04c332f82c011b7a6efbeade8e1f50b207d25a243b4f3826963a639010"
+          "resource": "repo://docs/architecture.md#L36-L46",
+          "version": "repo-lines-v1:sha256:c1a46e92aa9b74192410c54df53bb55dc5c763e41731a68f7ffdacd184ff8914:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YjU4ZGJjMDVlYWE5NjNjY2QwOTdmYjMzNTYwYTQwNmVlYzVlOTk3YWNlNmQyOGU2ZmU5NjE0N2VkOTAwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmYTk0Mjk0NGQyYTNmMmMwZTMyMjYzZTcwZGMyOTRlOTk1ZjUwOGZjZjc5OTMwOTljOTlkYWQ2MWZiOWJkNDkifQ"
         }
       ]
     },
@@ -299,7 +307,7 @@
           "version": "repo-lines-v1:sha256:c97598925fea28c00e80bd3f657f60bad92ab17a204edd9f8ca679afd68b2154:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM0NGFjNTU3NThhODVlZDcxMzUwODNmOWQ0MGRlZjM0NGU0YzczMTI2MjI4OTY0YmNlZmQ3YWMzZTI0MDA1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwN2IwOTM2ZTU3Zjg1M2ZiNWQ2MDI2NGQwZGQzNTNiNWFmZTliNmE1MDg5YjgyOWVkMjllN2E2ZWJiODRmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQyNWU1OWY0M2M5OWUzNDI3ZGQwYzg3YWZmOTcyNzdmNmI5ZmU5MTlmNDAyZDg4YzgxYmZhMmFjZGU4ZmMyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDE0NGVmNTY0NmU3NGViYTc2MTc1NzFkMjdlODIyYWI1YTA5ODA2NzViM2JhNGY0ZGZiOTU3M2Q5MTBmNDFmZiJ9"
         },
         {
-          "resource": "repo://docs/architecture.md#L107-L121",
+          "resource": "repo://docs/architecture.md#L123-L137",
           "version": "repo-lines-v1:sha256:2ac4e810f07af2326e9a60b0e0de6035e61d1f927f538049fa54688e7f768d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZTk1M2RlOGQwMzM5NTMwM2IzZDc2NjFiZDdjMWUxZmI3Yzg5ODBjYTFjOTZlZmJhNDBjOTJmMTU3YjlmZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyM2M4N2Q3MzVjMWZkOGI2NzA0YzVlYTQ1NDVmZTIzYTliYzVjNTNmZGFhYWMyOTk4MjU3NGJkNGVkZDM1Y2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NjI5MzQzNjZjYWE2NmI0NDMwYTZkNGZlMDVlMDZjMjMyMmMyYjliMTQyMDY2NmE5NjZjZGMzMzllNjE0MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNjNjMTBiMTg1MGYxYjY1YWU2NTYwNzdjYjk4NmQ5NjcxZTIxZjU2NjA2OTNhODE2NTAwZDczNzI3ZTU2OWQifQ"
         },
         {
@@ -362,7 +370,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "version": "repo-file-v1:sha256:a4f29cd6b3cef7bc19978f0b20a3377646047908097f9dba3d12dace7cf82aaf"
         }
       ]
     },
@@ -372,7 +380,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "version": "repo-file-v1:sha256:a4f29cd6b3cef7bc19978f0b20a3377646047908097f9dba3d12dace7cf82aaf"
         }
       ]
     },
@@ -382,39 +390,39 @@
       "evidence": [
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:69a1315369948a641466b34209baf3093aaf6ccd32e3d11a88eb92fd658bf1c0"
+          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
         }
       ]
     },
     {
       "id": "claim_340a4d79f09a4b98932ddd71102bb924",
-      "statement": "Operators must run and read the ArgoCD gate diff separately from sync because diff exits 1 when changes exist; the argocd-ha-helm promotion uses --prune to remove resources no longer rendered, but StatefulSet PVC deletion is a separate action and the Longhorn/CoreDNS no-prune exceptions remain intact.",
+      "statement": "When ArgoCD's self-managed chart stops rendering a StatefulSet, automated prune leaves its PVCs in place; deleting those PVCs is a separate deliberate cleanup and does not change the Longhorn/CoreDNS no-prune exceptions.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "resource": "repo://docs/architecture.md#L36-L46",
+          "version": "repo-lines-v1:sha256:c1a46e92aa9b74192410c54df53bb55dc5c763e41731a68f7ffdacd184ff8914:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YjU4ZGJjMDVlYWE5NjNjY2QwOTdmYjMzNTYwYTQwNmVlYzVlOTk3YWNlNmQyOGU2ZmU5NjE0N2VkOTAwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmYTk0Mjk0NGQyYTNmMmMwZTMyMjYzZTcwZGMyOTRlOTk1ZjUwOGZjZjc5OTMwOTljOTlkYWQ2MWZiOWJkNDkifQ"
         },
         {
-          "resource": "repo://docs/argocd-cli.md",
-          "version": "repo-file-v1:sha256:e3d13c3e3019224f9a3451a6874a0e9bdda1c571da6c161f62cabf8508330afe"
+          "resource": "repo://docs/argocd-cli.md#L118-L125",
+          "version": "repo-lines-v1:sha256:4a89a8d7386e931af74d0a55b0426de903438f6c859457df5cd710bd1d908d84:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U0MjNkMDdjMWIyNGY1OTAxYTIxNGRiYTRiZmFiNWVlZjdhMzNkYmYyNWVmN2E4NDdiOGY2NWQ3ZmY3Zjc5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjMzZDAyZTBlMGI4OWJhNzkwZTg0ZTBkMDAwNmNhYWQ0NjQxYjc4MTEwZTI4NDAzM2VjNjU5NmRhNzg0YWY1ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZhNDkxN2M1MmNiZTUzNGM4ZmIyZmJlOGQ2OWY0MmRhYmFkNzM4ZDRkOTgzNmE0OGNhMzI4NmIwYzAyMDA3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjc5M2FlMTYxODgzNjYzODcyNjNhNDE2NzA5YTgyYWE5NzE2ZDE5YzQzMTI0NTllNTQyODViYjdlYTRlYzkxMyJ9"
         }
       ]
     },
     {
       "id": "claim_20d94e1575d8458d8bddfc3509178fa4",
-      "statement": "The rebuild procedure sets the current kubeconfig context namespace to argocd for --core promotion without a server login; routine core-mode access instead uses a dedicated argocd-namespaced context.",
+      "statement": "The README rebuild procedure sets the current kubeconfig context namespace to argocd for core-mode adoption inspection without a server login; routine core-mode access instead selects a dedicated argocd-namespaced context.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "resource": "repo://README.md#L128-L140",
+          "version": "repo-lines-v1:sha256:b6acebbca6e7488feba2d67c6628646660015bdd9e3d3b1086d379c6c564f6f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyNjYwNTI3OGFhYWQwNDA5ZmNjODE1NWM1NTJjYzBjZTc3Yjc0MzNhNzg1ZjEyZDIwZGEyN2VlZDAzMGQ2ZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiMTdjOWUxODdjY2IzYzhlYzg2ZGE1YjdmNTM3OGM3MzI0N2ZlNjBiZjVkMWFhMDU2YmIyYzE4Mjc5ZmYyYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0MWE3NzNiOTZkYjI1OTVlZTViODIxODI2OTMyZmM0NzRjYzNlMDlmYWU0NGNlYTgwMTExOGJhZDE3ZWZjZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NjUzYmFiYmNlNWVkMWU2M2NlYmYxZmM0M2U5YmRkMjJiOWY4Zjk1NzdmNDczMzEyMDBhOGZiYjFlYjUzYmIifQ"
         },
         {
-          "resource": "repo://docs/argocd-cli.md",
-          "version": "repo-file-v1:sha256:e3d13c3e3019224f9a3451a6874a0e9bdda1c571da6c161f62cabf8508330afe"
+          "resource": "repo://docs/argocd-cli.md#L24-L72",
+          "version": "repo-lines-v1:sha256:eeb720cd6343a6885779c27a8f6ad5bf8e8cfe0bdbc3f4de0a35ab71032843fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwOTE5MGFhYWNkZjExMWY4MmZiNWQ3OWNiMzc0MTdmZWJjMWUwMWZiN2ZhMmM3ZTQ3YmExNzkzNDJhMDk4ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExOTgwNjEwNmM0ZWE2MDYxODc5OWNiMDAxMGUzMGJlMDhlNWJjMDRkNDA0MjRmZWQ2YzMwMzVhMzIwOGUzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMGE2MDRlMDk3NTk3ZWFiZmFhMTQzYjgzNzdjOGUxNjc3NGI3NzBjNGY1MjY2NmUyZjE3YTdmMGRhZDdjZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmODhmMzhiNzI2MGQ4NjQ4ZTVhNWJhNzlmYTRiZmRmZTBiMWQxNjM0MTAxZDIxNGY2OTI0MDFlNGY5YWU4YzMifQ"
         }
       ]
     },
@@ -424,7 +432,7 @@
       "evidence": [
         {
           "resource": "repo://docs/argocd-cli.md",
-          "version": "repo-file-v1:sha256:e3d13c3e3019224f9a3451a6874a0e9bdda1c571da6c161f62cabf8508330afe"
+          "version": "repo-file-v1:sha256:793ef84483b4df9c62367aeb2a52746cc7713ce4d79d2e81075c9743c49ad372"
         }
       ]
     },
@@ -438,7 +446,7 @@
         },
         {
           "resource": "repo://docs/argocd-cli.md",
-          "version": "repo-file-v1:sha256:e3d13c3e3019224f9a3451a6874a0e9bdda1c571da6c161f62cabf8508330afe"
+          "version": "repo-file-v1:sha256:793ef84483b4df9c62367aeb2a52746cc7713ce4d79d2e81075c9743c49ad372"
         }
       ]
     },
@@ -448,13 +456,77 @@
       "evidence": [
         {
           "resource": "repo://docs/argocd-cli.md",
-          "version": "repo-file-v1:sha256:e3d13c3e3019224f9a3451a6874a0e9bdda1c571da6c161f62cabf8508330afe"
+          "version": "repo-file-v1:sha256:793ef84483b4df9c62367aeb2a52746cc7713ce4d79d2e81075c9743c49ad372"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e771c8b53474444bb1cb7469faa6638",
+      "statement": "talos-prod-argocd is created once per workstation rather than shipped in kubeconfig; the documented set-context block creates it or repairs an incorrect namespace by replacing cluster, user and namespace from a source context. Kubernetes contexts are distinct from ArgoCD CLI contexts stored in ~/.config/argocd/config.",
+      "evidence": [
+        {
+          "resource": "repo://docs/argocd-cli.md#L8-L72",
+          "version": "repo-lines-v1:sha256:d3c102337a003c620f19b1dae6679426f5b127c2ae351a9b08912821b347d4c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyNzc3MTQyMTljNmZlZDY3OTA5NGU2MGM0ODZhZGZkOWYyMGEzZTU5ZGMwNmNkMjlhYThlZWI4NzRkODczNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExOTgwNjEwNmM0ZWE2MDYxODc5OWNiMDAxMGUzMGJlMDhlNWJjMDRkNDA0MjRmZWQ2YzMwMzVhMzIwOGUzZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4YzMxYzEwYjg1MWY5ZTBhODY5MTk0ZjBjMTYzNjliMTZiOTk5ZjI2Y2VmMjYxYzJlNDg1OWRhNWEzNzk0NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmODhmMzhiNzI2MGQ4NjQ4ZTVhNWJhNzlmYTRiZmRmZTBiMWQxNjM0MTAxZDIxNGY2OTI0MDFlNGY5YWU4YzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c97326a65eca4dfe8dbf1acf8cc156c9",
+      "statement": "argocd-ha-helm retries failed syncs five times with exponential backoff starting at 5s, factor 2 and maximum 3m, addressing transient self-replacement failures that automated sync would not otherwise reattempt at the same commit.",
+      "evidence": [
+        {
+          "resource": "repo://apps/argocd/ha-upgrade.yaml#L74-L89",
+          "version": "repo-lines-v1:sha256:b79ebf1e0e7b10ec2793b53e88dd9d92367a1d18976d9c28a0ee6450549792d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwOTcxZmY0YjBhMTAxZjZmOTIyNGRiYjY0YjdjNDA3YTFlMmZhYmY5MjgyNTE1MGMwNzRmY2YwNDVkYjY3NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NWIyZjQ0OTEzZTEyMWU1NWMxNWM0ODlkMDgzNjM1N2FmNWNmZTY4MzQwMDFlZmZhOTQxZmUzZTI0OGY5Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_047f1a0acc4c46788c95aaba47376b1e",
+      "statement": "Before a risky ArgoCD change, the recovery runbook requires a secret-bearing state export outside the checkout with owner-only permissions using umask 077; state import is a last-resort recovery step.",
+      "evidence": [
+        {
+          "resource": "repo://docs/troubleshooting.md#L107-L111",
+          "version": "repo-lines-v1:sha256:92125b02813df6548f350b0f84e86e2b2ae8e0b917ed30f3475053c21f5e580e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlkOTNiY2IyMmNjYzU0NGNlYmQyNTUwYzkwZTc4MjE3NGY3ODA2ZTA4YTI0MDY0OWMyZjE1YjJhMzEwNTczZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVhMWZmM2U1NGQwYTk2ZWU3ZmY1MzUzNGFjODBjYzNlYTAyYWFlODkyMDU3MTJhNmU1YjVhZTMxZmNjY2JiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjg3MWY1Y2YzOWFmYThhNDczOGM5OGU2MTcyOWFkMzk5NTM1NjFmMTYxNTMyN2MxNDIwZDYwM2IwOTlmZTkwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmJlOTA5ODlkMWExODQ0Mzg0M2NiZDFiZTE0NTc5NzJlYWNlMmVlMWIxZmZiMzJiMjk0ZTUxNzQxYmEyZWZmMSJ9"
+        },
+        {
+          "resource": "repo://docs/troubleshooting.md#L38-L44",
+          "version": "repo-lines-v1:sha256:6e4c9b0f998033f3b476c60c165769cf1b9b3641581a06bd77448848925ccec0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDdjMDZjNTYxZDVjMzI3MzQzNjg1MjY4YTQ2YjMzOTFmMzk5OGVlZTg5MGQyYmU1MWYwZDIxY2M0YTUzYWU2ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTI4NWM0NjEzZjI2MWM1Zjk5ODZjNDcyMGU1MWMzYjNlMjRkODc1ZjY5NGUyMzBkZTNhNjI1ZmU3YmE5NGI2YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODQ1YjgyN2U0NGUzYmEwZTU1MzIxMmY0Y2EwYzQ4YjAwNWZmYTI2ZGY5NjhlYjgyNWE3NTdiYjE4NDA1NTc3ZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a93976904ca43e4bde1cc8916424904",
+      "statement": "For broken self-managed ArgoCD, prefer fix-forward while it can run; if it can still sync, revert the bad merge on main and let auto-sync apply it without an intervening diff gate. ArgoCD app rollback is unsupported for an auto-synced Application.",
+      "evidence": [
+        {
+          "resource": "repo://docs/troubleshooting.md#L30-L52",
+          "version": "repo-lines-v1:sha256:9857ec868d45c3940ee23ece87bbcb2ef966a50d4951e0473d1802e8959db24d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNTlhMjlkOWE4M2IzNWM3N2Q3ZjE3ZGE2MWFlNjlmYzA0NzU1MjJkOGY4ZjI2ZGFmNGI4ODJiZGM4YmE1OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMTFjY2I2OTc1Y2YxMmM3MDY3YWFlMjM0MWUxZWUzNzcwNjQ1M2IxMTZkNjE0MDNlYzM4MWY1YzMyZTJjNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlYTZkMWZjOTFmMDhhYWM4ZGQzZGM0ZjU0ZThhOTg5ZmExNjE2Y2QyN2ZkZGI2YTYwYjIwZDY5ZDExMWJjMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzZDQyOGZmZjQ5ZDYwODllZjA1MzhiNzdkZmFkZGI1NmU2NDFiNTQ2NzBjMjI0YWNhMzc4NGU0YzQ0YzIxN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_422d8db5969547348cd289d19173e18f",
+      "statement": "Controller-down recovery requires reverting all bad child-spec changes and failed fix-forwards on main to the last-good spec, stopping the controller and waiting for its pods to disappear, clearing operations on both argocd-ha and argocd-ha-helm, and applying the last-good child spec before restoring the controller via its exact-version Helm render. Running operations retain loaded state, including an old parent's resolved Git revision, and premature restoration can let self-heal redeploy the fault.",
+      "evidence": [
+        {
+          "resource": "repo://docs/troubleshooting.md#L53-L99",
+          "version": "repo-lines-v1:sha256:9d6502538f35c358109d3e34174929cbdab670786eee0be05f67835f44f3f913:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZTU4NWEzYzk5OWY4YjkxNDc2MzI3ZWE0ZDE4OWQ2YTk5MjgxYTMzYjdkNTIxNjI5OGZmYzRmMWJkNzI3YjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3MDg5ZGVjOGYwMTlhMmNhNTExZGU2MmNkNjBjYjMwMjc0OTA1Yzk0NTA5M2VkOTdhNDE4ZGM2YzY1MTgwMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhYmFlNmZiNjg0MWUwZWE4NzQwZGEyYzJmZjgyZDhmZjk0MmZjNGQ1NGM2ZjRkZDNmZTkxNTFjYjcwMzQxNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjZGYwZGIzMDhhZjU3MzQzMWFlNTFmYmRjMzU3ODIzZmM3ZjU1ZWQyODNiNjgxMmU4Mzk2NzQwMDZiZjQ1Y2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dfdcdaf65d8b4da888a1bc29994ffd76",
+      "statement": "ArgoCD recovery verification requires the last-good chart, Synced and Healthy, plus Running and Ready component pods except completed Jobs; Synced alone does not prove runtime function. Objects rendered only by the bad revision require separate cleanup, and major-version recovery must account for annotation-versus-label resource tracking.",
+      "evidence": [
+        {
+          "resource": "repo://docs/troubleshooting.md#L100-L109",
+          "version": "repo-lines-v1:sha256:5f93564cb7ff5deb72a65eb77e1e68e91c6a7f3314cc2830be91d90ee37499f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MDA1YTA0YmMzNDAxNWJjNjEyYTIwNTg0Y2YxMGY1Mzk5MjA3MjlhYzU1NDczM2RmZWE5MTgzNDNlOTI2MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxNmJmNTMxNzUwMGQyMGM3MzVkNDhhNWVjMTdmZmJkZjE1MTcxNDEwMDBkYzE1MGI1YjY0Mjg4NWU0ZmI1NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlODQyYzJhMjRkMzg1MWZiYzY3MDEzY2JkNTIyMThlYTFkMTNlYjJiODBjYzk2N2Q3M2U0YTg1MDM2YzA2ZjcifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-13T23:26:26.653Z"
+    "at": "2026-12-20T14:00:37.064Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:732895cbc7221da7f3c4374b7a6bc885f5be0d767f26e1e39c7af9a11a33bc80",
+  "pageVersion": "sha256:d0fafe547340808eb70e49cef94018baa5c4bb07b865b75390b2879eb5870bfb",
   "claims": [
     {
       "id": "claim_ca0b979edb4d47f5a953f0241c66d293",
@@ -35,8 +35,8 @@
       "statement": "Bootstrap requires CNI, ESO, Longhorn, and Helm-installed ArgoCD before applying the root Application; the current README supplies the authoritative installation procedure rather than the bootstrap manifest alone or a separate non-HA recipe.",
       "evidence": [
         {
-          "resource": "repo://README.md#L43-L139",
-          "version": "repo-lines-v1:sha256:bb4f1308d575bcd7726f4848e827b302973d02954a16ba6c71c1d8a4391406b4:eyJzZWxlY3RlZExpbmVDb3VudCI6OTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNWYyMGRkYTViMjM5NWFiNTEyOWIyNjdlZWZmYTU0YmIyNTUyNDQ0OWYyMGQ5MTBjMTAwYzg1OGIwNjFhMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYmI2ZDUyOTMwYTdhZDY0ZjFkYTliMTRiZjNhZWY1N2E1NjE2YzZkNmFlNjIwYTY3NzZjYWU0M2EzMTdlZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1NzE2Zjg1OGQxMmQwZWIyNWI1NTliZGM4MDNiZGE1ZGZkOTA4YmJmOGYzZjk0OTQ1ZTgwMWU4Y2EyZDE2YjUifQ"
+          "resource": "repo://README.md#L43-L134",
+          "version": "repo-lines-v1:sha256:2c155564a2228310303e1af01d2c8780cbd130bfbec04e17d06ec3b63367c69d:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmNWYyMGRkYTViMjM5NWFiNTEyOWIyNjdlZWZmYTU0YmIyNTUyNDQ0OWYyMGQ5MTBjMTAwYzg1OGIwNjFhMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkYmI2ZDUyOTMwYTdhZDY0ZjFkYTliMTRiZjNhZWY1N2E1NjE2YzZkNmFlNjIwYTY3NzZjYWU0M2EzMTdlZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1NzE2Zjg1OGQxMmQwZWIyNWI1NTliZGM4MDNiZGE1ZGZkOTA4YmJmOGYzZjk0OTQ1ZTgwMWU4Y2EyZDE2YjUifQ"
         }
       ]
     },
@@ -45,16 +45,16 @@
       "statement": "bootstrap/bootstrap.yaml creates the root ArgoCD Application tracking this repository's main branch at apps/; apps/root.yaml declares wave-ordered platform Applications, and standalone Applications in apps/ are discovered without an entry in root.yaml.",
       "evidence": [
         {
-          "resource": "repo://apps/root.yaml#L332-L357",
-          "version": "repo-lines-v1:sha256:a41e86bc50b6fd5efddc699783d91c2af8d3d91db08d7f9412413eacccdd25bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZGQ2ZjNmYjFhYzFkYTljMTA5YTBjNTcyNzg4NDE0ZDNmMTMwMGI5OGM5NGRiMjUxOGMwYzY4Nzg2OTllNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NWIxY2FhZmViMTQwYmI2YzU4MjA1MTVlNzA5YzgzMzM5YWZkZDcyMTFiM2IxMzQ2ZDhmMmU1YzE3ZDhiNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/root.yaml",
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
         },
         {
-          "resource": "repo://bootstrap/bootstrap.yaml#L18-L39",
-          "version": "repo-lines-v1:sha256:d7856bba1bf3aa9039511c2cf1ca281ba9d71634bf876b09c51628cd52c8510a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZGQ2ZjNmYjFhYzFkYTljMTA5YTBjNTcyNzg4NDE0ZDNmMTMwMGI5OGM5NGRiMjUxOGMwYzY4Nzg2OTllNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ODU2YjE3MTViZDdkYmVhZmEyOGVmMTkzYmIwMTJhOTgyODZlMGY4MGUwY2VmY2MyZjYwOGVlMzJiMmIyZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4ZDAwMjZkNWIwZjhhNDJmNTAxMDQ2ZGNmNjAyZTkxNzM4MmY1YTY5M2NjNGRlMmQ1MGE3ZGJhMmQyN2E3YTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://bootstrap/bootstrap.yaml",
+          "version": "repo-file-v1:sha256:68f4f2166ec7b4deea017a2df69c3942db42647502861ff9fa135146884fefa7"
         },
         {
-          "resource": "repo://docs/adding-applications.md#L6-L33",
-          "version": "repo-lines-v1:sha256:4515e6e6442ac9064141717a72e580c537db8fab432e4156068dfcab2192cc0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmMjM1ZWRiYTBhMDEwZDUyYzVhMzM5M2RjZmMwMzkyNTk2NTM3ODY1ZmQ3YmM0NThlYTM4OTg5OGQ5M2EyNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ODAyZDgzZmFiNDc5YzMyZTA4MWFmZTJkY2U3ZWRmYmU2ZmRhZWQ5OGFlOGFhMTJiNmM5M2EwM2QxODljNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwY2VjZDI5NGU5MDNkOGE1OGRkYmNmZjRhODA4MzM0OTY0NDA5ZThhMTc1ZTYyMzJlZGZkYzBlOTNkYWU1MGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YjRkYjhlYzc0MWI1NzU5ZjE5OTMyMDA3N2RkMWIyMjIwMmNkODgzNTY4YWNmMjc2Mjg5NmJlNmUzMjE0NjIifQ"
+          "resource": "repo://docs/adding-applications.md",
+          "version": "repo-file-v1:sha256:2d9e4e731adb3bda71a203c25387e47e89646f1d4d4d131e782125903dc18f19"
         }
       ]
     },
@@ -68,7 +68,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
         }
       ]
     },
@@ -84,23 +84,27 @@
     },
     {
       "id": "claim_5c40b1a5a94f40959df5417309c39417",
-      "statement": "Automated sync with prune and self-heal is the default; argocd-ha automatically delivers the child specification while argocd-ha-helm remains the single manual ArgoCD self-management gate. anthropic-oauth-proxy has a separate manual cross-repository gate, and prune must remain disabled for longhorn, longhorn-helm, and coredns-tailscale.",
+      "statement": "Automated sync with prune and self-heal is the default; both argocd-ha and argocd-ha-helm auto-sync, with the parent delivering the child specification and the child reconciling the ArgoCD installation. anthropic-oauth-proxy remains a manual cross-repository gate, and prune must remain disabled for longhorn, longhorn-helm, and coredns-tailscale.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L51-L63",
-          "version": "repo-lines-v1:sha256:9c71aca0031239ba484ddb6fb1b150e2d8def2ff2c028d4fa9b4f95ab0f2a908:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMjYyOTIxZTFkNjhiNDNhNGNiMmE2MDZmNGU5MjdiNDViMGNkNTkxODI4M2Q3OTkxMjY5ZmFlY2QxYWI5OGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxOGIxYzExZjk0ODViYTFkYjk5Y2Q0NzI0MzZmYWZhMmVmZjQyMGQ1ZGRkNmM2NjVmZmI0ZjBkNTg5NjRlMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MWRhOGJmZDkyYWVkMDI0N2I5NGU4MmRmN2IwYWYwYzQwNzNiMDE4MmJhNWFhMGUzOWViMzUxOGE3ZjgzNzAifQ"
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:e9f459e14f802d2dd77486e82fecb13af441b166a8a39429c8961aabeefee008"
         },
         {
-          "resource": "repo://apps/argocd/ha-upgrade.yaml#L1-L8",
-          "version": "repo-lines-v1:sha256:aaec84d4c83d42257fd5bffa66db84abb1561277eecd63fa6b097876d50ef277:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGI0ZWNhMzg2MGIyMWY2YjkyZGQ5NDEyOThjYWEyZjJkZDdmNmEzMzZlNGJjNzcxMmIwMzE0YzFiZjI3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhjZGVhZWFmNGJiMzcxNmIwODMwNGNmZjQzOTkyNTMwOTRjYWZmODMzMmM5NmY4ZDk5NDY3MDY1ZDM5Mzc1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhiYzA5YzdlMjFkN2UzYzA4MDkxYjVlMGY5NmY2ZDc4YWM1NDViMjQ1ODhlOTI3MDk0YmMxN2MwY2M4MTAwMSJ9"
+          "resource": "repo://apps/anthropic-oauth-proxy.yaml",
+          "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
         },
         {
-          "resource": "repo://apps/root.yaml#L332-L357",
-          "version": "repo-lines-v1:sha256:a41e86bc50b6fd5efddc699783d91c2af8d3d91db08d7f9412413eacccdd25bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZGQ2ZjNmYjFhYzFkYTljMTA5YTBjNTcyNzg4NDE0ZDNmMTMwMGI5OGM5NGRiMjUxOGMwYzY4Nzg2OTllNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NWIxY2FhZmViMTQwYmI2YzU4MjA1MTVlNzA5YzgzMzM5YWZkZDcyMTFiM2IxMzQ2ZDhmMmU1YzE3ZDhiNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/argocd/ha-upgrade.yaml",
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
-          "resource": "repo://docs/architecture.md#L36-L47",
-          "version": "repo-lines-v1:sha256:73b49fcf0b20e63509541c691e3661adbdfcd4468d55df54a0b4ef76ea9e6638:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YjU4ZGJjMDVlYWE5NjNjY2QwOTdmYjMzNTYwYTQwNmVlYzVlOTk3YWNlNmQyOGU2ZmU5NjE0N2VkOTAwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmYTk0Mjk0NGQyYTNmMmMwZTMyMjYzZTcwZGMyOTRlOTk1ZjUwOGZjZjc5OTMwOTljOTlkYWQ2MWZiOWJkNDkifQ"
+          "resource": "repo://apps/root.yaml",
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
+        },
+        {
+          "resource": "repo://docs/architecture.md",
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         }
       ]
     },
@@ -147,7 +151,7 @@
       "statement": "The GitOps validation task renders exact-pinned Helm Applications and validates rendered Kubernetes resources, while the combined CI task also runs hygiene; passing these cluster-independent checks does not prove CRD semantics, admission, reconciliation, or runtime health.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L104-L116",
+          "resource": "repo://docs/architecture.md#L120-L132",
           "version": "repo-lines-v1:sha256:44852ecf44bc85ce9c5c3ca621c1641539a5ee81db88ec5eeb4373ae0b03e061:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjI3ZTFmZDAwOTZkMmQzNjg3NWVkNDcwMjYyN2I2YzdmMGE5Y2Y1NDc0ZGMyOTU3NjU4N2Y1YzY2YTNhOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOGIzYzlhY2VmOThlZTczYjQ4ZTU3NGQ4ZmFlOTJkYjU2MTIzOGE5ZTU5YjExZjFlYmE3MWEzYTg3MjhkNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YTgwMzkyYmUzNWI3NjRlNGU1YzNiMTdiNmQyOTRkYWU4YWYwNWQ4NTJhNzNkYjFlNTUyY2ZmM2EwNDY1YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZjRjYjQyOTkyNjMwOWJlOThhNjA1ZmQwMzkyZDRhMmYzNzYwNzhlY2I1MTA4MzE4NWFiNWVlZGNkMGUyNGMifQ"
         },
         {
@@ -162,19 +166,19 @@
     },
     {
       "id": "claim_ee504e2cd49248b1be5fc7fdf1f41466",
-      "statement": "Merging is promotion for automatically synced Applications; for ArgoCD self-management the parent automatically delivers the specification but cluster installation changes require manual sync of argocd-ha-helm, while the externally sourced anthropic-oauth-proxy retains its separate manual promotion boundary.",
+      "statement": "Merging is promotion for automatically synced Applications, including ArgoCD self-management: no separate manual argocd-ha-helm sync is required. The externally sourced anthropic-oauth-proxy retains its manual promotion boundary.",
       "evidence": [
         {
-          "resource": "repo://apps/root.yaml#L332-L357",
-          "version": "repo-lines-v1:sha256:a41e86bc50b6fd5efddc699783d91c2af8d3d91db08d7f9412413eacccdd25bb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZGQ2ZjNmYjFhYzFkYTljMTA5YTBjNTcyNzg4NDE0ZDNmMTMwMGI5OGM5NGRiMjUxOGMwYzY4Nzg2OTllNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1NWIxY2FhZmViMTQwYmI2YzU4MjA1MTVlNzA5YzgzMzM5YWZkZDcyMTFiM2IxMzQ2ZDhmMmU1YzE3ZDhiNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/anthropic-oauth-proxy.yaml",
+          "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
         },
         {
-          "resource": "repo://docs/architecture.md#L36-L47",
-          "version": "repo-lines-v1:sha256:73b49fcf0b20e63509541c691e3661adbdfcd4468d55df54a0b4ef76ea9e6638:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YjU4ZGJjMDVlYWE5NjNjY2QwOTdmYjMzNTYwYTQwNmVlYzVlOTk3YWNlNmQyOGU2ZmU5NjE0N2VkOTAwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmYTk0Mjk0NGQyYTNmMmMwZTMyMjYzZTcwZGMyOTRlOTk1ZjUwOGZjZjc5OTMwOTljOTlkYWQ2MWZiOWJkNDkifQ"
+          "resource": "repo://apps/argocd/ha-upgrade.yaml",
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
-          "resource": "repo://docs/architecture.md#L94-L97",
-          "version": "repo-lines-v1:sha256:5f4ed6dad477bfb7ef5986282844c032c9b4e955b8b5dcad4abd516978c5be97:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlZDM4MjgzODJjOTgxYmZkODk5ZjEzNTYxYmJhZWM5YmJhZGI5M2MyNWMyMTg3ZjdkZjU3MTU1NDVhNWI4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg4MDlhMDM5ZGVmODJkNDdiM2ZlOGU3MWU4MmQzODdiMTFjMmZhYzQ5MmQ2ZjJkMmI0NjNmYTQ0OWI1OTRmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWYyYTY5ZTkyNWJiZTIxYzM4NTg4OGFiYWUzNjNiYzI3ZTlhYzViMzQ0NjExN2YyZGI2YThmM2JhNDgyMWU1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2M4ZTMxYWRhMWE0OGNkMGNkNjJlZjM3OGZiMDI2NDc4YjY3ZmMxOGFiMDE0N2VlZTA0MzczYmQ3OTcxOTc3MyJ9"
+          "resource": "repo://docs/architecture.md",
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         }
       ]
     },
@@ -200,19 +204,11 @@
     },
     {
       "id": "claim_165ef7abb0c840dc9ebb839f52b0dde3",
-      "statement": "The OpenWiki Update workflow is configured for manual dispatch and a weekly schedule, runs openwiki code --update --print, and creates or updates an openwiki/update pull request.",
+      "statement": "OpenWiki Update is triggered by manual dispatch or a weekly Sunday 08:00 UTC schedule, not by source pushes; it runs openwiki code --update --print and creates or updates an openwiki/update pull request.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L6",
-          "version": "repo-lines-v1:sha256:f98347bc60404faf470d78565fb0be6446a56ad6def24473dbe81c7a775af764:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwMjc4N2FmNmRjYzA4MzRkZTEyMWNiYjFjYjk1Zjk0NTliNzIxZWFiMDM0OWYxMDUwMWI5OTZjMWM3N2ZmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NkYzU5NDM4Y2IyYjc2ODU2MDkxNjFiMGMzNjc4NTEwNjg1NGFmNDQ5MzAyYjQ2MDU5ODY2YzFhNjdkNjEwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzk0NjJkNWYyYzIwN2U2YjRmODI4NDNkOTE1NGZmMGJiYWQwMzQzOTI0YjJjM2M0YmFiZDk5Yjg3Y2NkNGI4MiJ9"
-        },
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L42-L46",
-          "version": "repo-lines-v1:sha256:4611fa9324ac6d896ea4d1f30513e7b4c2a6f1e4458b0201d8b9ab533aafbeb6:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBlOGY5ZmE0MGU3YmQwNDk5ZDFjMGQ4M2ZkNzU4YWE4NWIzMDg0MmRiZDYxZjBlYTZiN2FlMTBlZmVjNzZkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IwNzg0OGE0MzY2NjU2YjJiYTYxOTdiZTAyYjkyMDgxNDU0NmY5ZDlhZDBiNTMzOWU0YzI2YTJjOTQ2NTExNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjNmNzA0NTRjM2NiYjVhMjUxN2JlYWMwNmZmZTk5ZmFiZDM1NzhlMGM2MmNjMGMwZTFmNTE5ZDVjN2ExMTg3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk0YmUxNTM1YzFiMzk1YzljNDcwMWVhZWI5ODY0OWNkMmY4MjI3MmVjMjg5NzFjZTljZWU3MDE4NGQzNGFmMSJ9"
-        },
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L76-L86",
-          "version": "repo-lines-v1:sha256:358ed5a9f70d3aeeae360d8b960026c31731f194c4dd4e820191bbdc8f1e5661:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxY2ZmNGFkMzNiYTkxYjE0OGUxYjFiODI5MGI4ZmZmMjdiMjAzZmFiZmVlNTg3MDI4MmRlMzY3MzgzYjFiZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNjE4YTI0ZmM2Y2MyYTBjNTU5ZjEyNzIxOTljZjI2ZGI2MDFiMWZmNDgxYmUyMDAwZTc5NTNhZjFlY2QwZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4N2QzMWVlYjJhNWI3ODEzYzZiY2Q3ZTdiYzczYWVlZWM5YWYzZDNiMDBhZTBjMjhiNzUyYzc1ZjliYzZmMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0NTYzMTQyNGUxMGZmMDgzYTVhNTE3MzcwMzU5ZmYwMjQ5ZmNlOWY2YzRiYTgwM2U2MWE0ZjJlZTc3NmExNTYifQ"
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:8f86f507888f06b5cec1e12523c6553add30fcc9064a51f47b43e3970fbb8004"
         }
       ]
     },
@@ -222,7 +218,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
         },
         {
           "resource": "repo://major-review/README.md",
@@ -230,7 +226,7 @@
         },
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
+          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
         },
         {
           "resource": "repo://major-review/src/eval/run.ts",
@@ -252,7 +248,7 @@
         },
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
+          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
         },
         {
           "resource": "repo://major-review/test/offline.test.ts",
@@ -260,7 +256,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
         }
       ]
     },
@@ -270,7 +266,7 @@
       "evidence": [
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:3b0ebd04c332f82c011b7a6efbeade8e1f50b207d25a243b4f3826963a639010"
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         },
         {
           "resource": "repo://major-review/README.md",
@@ -278,7 +274,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
         }
       ]
     },
@@ -302,7 +298,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
         },
         {
           "resource": "repo://major-review/README.md#L148-L155",
@@ -316,11 +312,11 @@
     },
     {
       "id": "claim_9654958e4b6c4beeb9b6a5cd1a7f1af9",
-      "statement": "The GitOps renderer is shared with Major Review evidence generation: the workflow runs scripts/validate-gitops.sh at the base and head with RENDER_DIR and diffs the resulting manifests, so renderer changes can affect both platform validation and review evidence.",
+      "statement": "Major Review shares the GitOps renderer with platform validation: the workflow runs scripts/validate-gitops.sh against the merge-base and reviewed head with separate RENDER_DIR outputs and diffs the resulting manifests, so renderer changes affect review evidence as well as validation.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L56-L65",
-          "version": "repo-lines-v1:sha256:2d18ce6b8d48d01fb416cbce86779434d4787c784935091b18a53d15136d8c4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNzVjMDFiNmI1Njc3MDEzMzhhNmFlYjA4YjY5YjUzNjlhYmJhZmJjNzgzZjdiNTYyNjgxZTAyNmFmM2Y2YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNTE0ZGVhOWZlZWU2MTRiN2Q2MjM3ODU3NDM3ZmUxMDQ0ZjYyYWQ0ZjMyYjA4ZGMyMmI0NzdlNTU3NzhlZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxZTUxZjBmNzk2ZWFmYjYxZDRhODU5ZDhkNzdhYWIxYjQ3ODFiNTM3YmUyYjc3YmNhMjRlYjFlMzk1Y2QxY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2MjUyNThlMGVlNTQyNmQxZWYyYjEzNmEzMWUwYTkyMDFjMmQ5ZmIwYjMxNzMzYTU4ODQwYjhjMTYwMTk1OTYifQ"
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
         },
         {
           "resource": "repo://scripts/validate-gitops.sh",
@@ -333,8 +329,8 @@
       "statement": "Major Review separates reviewer logic from workflow merge authority: the workflow posts review evidence and only attempts a pinned-head merge after a merge outcome, successful audit comment, required checks, and a guard against base-branch changes to the reviewed Application; other outcomes escalate.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L109-L155",
-          "version": "repo-lines-v1:sha256:d70568d73947485c77a10569889fbfc8aefd5fbcdbd7c02a7feaa4eab7f6d779:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZTI0OGYzYjEwN2RmMDI4YjAwNTA0YjQ5YzVjNDI3YjJkMGRkNWU2ZDBlOTY5YmY4NTQ2YmQxNWNmNDQ1OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhNDUxYWNlMjRkZDNjZjJjNWY4NTk1ZWM1YTcxZTM5YmU1MThjZTFhZmFlN2Q2ODIyNmEwNjJkNGU4ZmRmNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L142-L194",
+          "version": "repo-lines-v1:sha256:aa2c50af92820e412c28d7f81c96098a0f8df33f3b226b77bd8758b9c62bc760:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZWY1Mzk0MTM2OGI1ODFmNWFiZDI1ZWQ2NTg5NGY4MTZjNGRhYzExMmRkNjI2MWYwMTdiYzEyYWU1ODJiODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhNDUxYWNlMjRkZDNjZjJjNWY4NTk1ZWM1YTcxZTM5YmU1MThjZTFhZmFlN2Q2ODIyNmEwNjJkNGU4ZmRmNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://major-review/test/offline.test.ts#L29-L45",
@@ -348,7 +344,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L42-L97",
-          "version": "repo-lines-v1:sha256:d80a67d2b7dbe22c2ee4381851c93aef01d05acf103369971023f5cba16d9979:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZThmOWZhNDBlN2JkMDQ5OWQxYzBkODNmZDc1OGFhODViMzA4NDJkYmQ2MWYwZWE2YjdhZTEwZWZlYzc2ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZjcwNDU0YzNjYmI1YTI1MTdiZWFjMDZmZmU5OWZhYmQzNTc4ZTBjNjJjYzBjMGUxZjUxOWQ1YzdhMTE4NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:34ab1f25d33e8e584ea0b672fd2e7538117d86db1fcda23d9120cfcf01dfa647:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZThmOWZhNDBlN2JkMDQ5OWQxYzBkODNmZDc1OGFhODViMzA4NDJkYmQ2MWYwZWE2YjdhZTEwZWZlYzc2ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZjcwNDU0YzNjYmI1YTI1MTdiZWFjMDZmZmU5OWZhYmQzNTc4ZTBjNjJjYzBjMGUxZjUxOWQ1YzdhMTE4NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -361,10 +357,56 @@
           "version": "repo-lines-v1:sha256:f98347bc60404faf470d78565fb0be6446a56ad6def24473dbe81c7a775af764:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwMjc4N2FmNmRjYzA4MzRkZTEyMWNiYjFjYjk1Zjk0NTliNzIxZWFiMDM0OWYxMDUwMWI5OTZjMWM3N2ZmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NkYzU5NDM4Y2IyYjc2ODU2MDkxNjFiMGMzNjc4NTEwNjg1NGFmNDQ5MzAyYjQ2MDU5ODY2YzFhNjdkNjEwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzk0NjJkNWYyYzIwN2U2YjRmODI4NDNkOTE1NGZmMGJiYWQwMzQzOTI0YjJjM2M0YmFiZDk5Yjg3Y2NkNGI4MiJ9"
         }
       ]
+    },
+    {
+      "id": "claim_cd6eaf43378d4be6882174d3a3811b59",
+      "statement": "argo-cd updates must not auto-merge or be merged without the operator's go-ahead, because argocd-ha-helm auto-syncs and merging can restart ArgoCD itself; a human should merge when they can watch the rollout.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:e9f459e14f802d2dd77486e82fecb13af441b166a8a39429c8961aabeefee008"
+        },
+        {
+          "resource": "repo://docs/architecture.md",
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
+        }
+      ]
+    },
+    {
+      "id": "claim_def6160266af41dcaeb9534cc9c10da0",
+      "statement": "Major Review declares Node.js >=22.15 as its package engine requirement, while the Major Review and Eval Check CI workflows use Node.js 26.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/eval-check.yml",
+          "version": "repo-file-v1:sha256:5880bb392e408c4e491b2d37a4510a3cb77f3ec3677341a7e8580cad26c935fa"
+        },
+        {
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+        },
+        {
+          "resource": "repo://major-review/package.json",
+          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd4c5c5d1995476a9a8ce0f99e585cd1",
+      "statement": "Incident reports preserve historical evidence rather than current runbooks; the OAuth proxy boundary remediation spec separately classifies source findings, assessment-time live observations including external tailnet policy, and proposed controls, and does not implement remediation or prove current cluster state.",
+      "evidence": [
+        {
+          "resource": "repo://docs/incidents/README.md",
+          "version": "repo-file-v1:sha256:3e952bf9d0570dd50183d2d65978f8c66550e324efd4fa4e96240fc25aef7b38"
+        },
+        {
+          "resource": "repo://specs/oauth-proxy-boundary-remediation.md",
+          "version": "repo-file-v1:sha256:ff5a45c8caf0106b2e9476b464017b45048e3d7dbe235003d333698e897883d3"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-13T23:26:26.653Z"
+    "at": "2026-12-20T14:00:37.064Z"
   }
 }

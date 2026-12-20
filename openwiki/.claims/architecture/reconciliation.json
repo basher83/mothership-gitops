@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9058331119e4cf52b6d72761bbbf3f0a3624933c370a1c1c48483783e4d5d12b",
+  "pageVersion": "sha256:049e6afe7476253e7677f9c1d0d0d39c7496a1dc544ce135404c318d68b5c45a",
   "claims": [
     {
       "id": "claim_b325b483778a4d16b64f7877bff199e1",
@@ -8,7 +8,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "version": "repo-file-v1:sha256:a4f29cd6b3cef7bc19978f0b20a3377646047908097f9dba3d12dace7cf82aaf"
         }
       ]
     },
@@ -22,7 +22,7 @@
         },
         {
           "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
         },
         {
           "resource": "repo://bootstrap/bootstrap.yaml",
@@ -44,17 +44,17 @@
         },
         {
           "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
         },
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:b57f046b2610dee15a954b1311ca9ac9abde3c5ff1f7c2578d43c63c499e4b68"
+          "version": "repo-file-v1:sha256:759c00b968af8aca4645374c72ae8c1a402237f9a3328d4baf549ada869bfaa2"
         }
       ]
     },
     {
       "id": "claim_04f2099bd60d453eb3d95a16c391a413",
-      "statement": "The outer Application waves are ESO 2, Tailscale and ArgoCD Ingress 4, Longhorn 5, Netdata and Radar 6, Homarr 7, proxy 8, Phoenix 9, and the automatically synced ArgoCD self-management parent 99; the nested ArgoCD chart remains manual.",
+      "statement": "The outer Application waves are ESO 2, Tailscale and ArgoCD Ingress 4, Longhorn 5, Netdata and Radar 6, Homarr 7, proxy 8, Phoenix 9, and ArgoCD self-management 99; both the argocd-ha parent and its nested argocd-ha-helm chart Application now auto-sync.",
       "evidence": [
         {
           "resource": "repo://apps/anthropic-oauth-proxy.yaml",
@@ -62,11 +62,11 @@
         },
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
           "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
         }
       ]
     },
@@ -84,7 +84,7 @@
         },
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:b57f046b2610dee15a954b1311ca9ac9abde3c5ff1f7c2578d43c63c499e4b68"
+          "version": "repo-file-v1:sha256:759c00b968af8aca4645374c72ae8c1a402237f9a3328d4baf549ada869bfaa2"
         },
         {
           "resource": "repo://apps/tailscale-operator/coredns-patch.yaml",
@@ -102,15 +102,15 @@
     },
     {
       "id": "claim_3e84f60efdaf44858888d9015ece999f",
-      "statement": "Wave annotations order resources within their owning Application, not a verified end-to-end readiness graph; Tailscale and ArgoCD Ingress share outer wave 4, and current bootstrap asks for all apps to be healthy before self-management promotion rather than relying on waves or Redis PVC provisioning.",
+      "statement": "Wave annotations order resources within their owning Application, not a verified end-to-end readiness graph: Tailscale and ArgoCD Ingress share root wave 4, and successful delivery of a child Application specification does not prove its workloads healthy. The current bootstrap procedure checks argocd-ha-helm adoption as Synced and Healthy; Redis requires no Longhorn PVC.",
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "version": "repo-file-v1:sha256:a4f29cd6b3cef7bc19978f0b20a3377646047908097f9dba3d12dace7cf82aaf"
         },
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
           "resource": "repo://apps/external-secrets/application.yaml",
@@ -118,11 +118,11 @@
         },
         {
           "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
         },
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:b57f046b2610dee15a954b1311ca9ac9abde3c5ff1f7c2578d43c63c499e4b68"
+          "version": "repo-file-v1:sha256:759c00b968af8aca4645374c72ae8c1a402237f9a3328d4baf549ada869bfaa2"
         }
       ]
     },
@@ -132,15 +132,15 @@
       "evidence": [
         {
           "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
         },
         {
           "resource": "repo://bootstrap/bootstrap.yaml",
           "version": "repo-file-v1:sha256:68f4f2166ec7b4deea017a2df69c3942db42647502861ff9fa135146884fefa7"
         },
         {
-          "resource": "repo://docs/architecture.md#L36-L46",
-          "version": "repo-lines-v1:sha256:ff700394fbda7d84ac1177db334410061d794a1c33cd37a8579486fa244a625f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZGM1MzgxOTI4ZGRlMzhjMGJhMDlkYjZmNTA4Mzc1NjllN2NmNWQ4YWUwN2NkYzNhYTM1OTVlMDRlZjczMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YjU4ZGJjMDVlYWE5NjNjY2QwOTdmYjMzNTYwYTQwNmVlYzVlOTk3YWNlNmQyOGU2ZmU5NjE0N2VkOTAwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExY2NhNTVlNmU2YWY3Mzg4NjExODc1YjUwNGRjM2Y1MTc1ZDFiYjE0MDJiMWFjOWY4NzFkODk1ODlhNjI3NDEifQ"
+          "resource": "repo://docs/architecture.md#L36-L45",
+          "version": "repo-lines-v1:sha256:c937505125a2c39a329f7bd4641223b0e299416078646887cb34dce6fc8e405d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZGM1MzgxOTI4ZGRlMzhjMGJhMDlkYjZmNTA4Mzc1NjllN2NmNWQ4YWUwN2NkYzNhYTM1OTVlMDRlZjczMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YjU4ZGJjMDVlYWE5NjNjY2QwOTdmYjMzNTYwYTQwNmVlYzVlOTk3YWNlNmQyOGU2ZmU5NjE0N2VkOTAwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExY2NhNTVlNmU2YWY3Mzg4NjExODc1YjUwNGRjM2Y1MTc1ZDFiYjE0MDJiMWFjOWY4NzFkODk1ODlhNjI3NDEifQ"
         }
       ]
     },
@@ -150,33 +150,37 @@
       "evidence": [
         {
           "resource": "repo://apps/longhorn/application.yaml",
-          "version": "repo-file-v1:sha256:c8e66109c384e02089743b0a115544c106ee775645bca086a5967e8774db0b2f"
+          "version": "repo-file-v1:sha256:fddb58ed48e3ff44cae4bd0d1a2c678422c23e4d67fb138a71c6e70a779c7b5c"
         },
         {
           "resource": "repo://apps/root.yaml#L129-L178",
           "version": "repo-lines-v1:sha256:bc3db44feb7c1b35d22385717473ba622a1417d53497589586113eb05f062595:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhZDIwMWZiMmQ2NzQzNmMxMDE0NmRhNmIwYjNiMmVlNDdhM2U0MWQwNmJlMjIzNzI4YjU1YjA4ZjhjYjYyNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYzQ3ZDQxYjUyMWIwZmZjOWU4ZWU2ZjY5MTNiZWFmYmU1OWY3YjZjMjg1ZGVkZTUxZDlmODhlMmJlNzZiMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNjM3ZjQzN2E1MGY5ZTRlNGU2YjBjMGI4NzVjYmI2OWFjNzUzYWE2Mzk2ZmJhODUyNzk2NWU4MmNjOTNkZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNDM3ZGM3ZmI5MWUxNTZlZWMzOGNjNzhjOTBjZGE4OTM2NjIwNGIyMDQxNDUyMTA4MTFhZGU3Y2JiMWEyYTMifQ"
         },
         {
-          "resource": "repo://docs/architecture.md#L36-L46",
-          "version": "repo-lines-v1:sha256:ff700394fbda7d84ac1177db334410061d794a1c33cd37a8579486fa244a625f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZGM1MzgxOTI4ZGRlMzhjMGJhMDlkYjZmNTA4Mzc1NjllN2NmNWQ4YWUwN2NkYzNhYTM1OTVlMDRlZjczMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YjU4ZGJjMDVlYWE5NjNjY2QwOTdmYjMzNTYwYTQwNmVlYzVlOTk3YWNlNmQyOGU2ZmU5NjE0N2VkOTAwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExY2NhNTVlNmU2YWY3Mzg4NjExODc1YjUwNGRjM2Y1MTc1ZDFiYjE0MDJiMWFjOWY4NzFkODk1ODlhNjI3NDEifQ"
+          "resource": "repo://docs/architecture.md#L36-L45",
+          "version": "repo-lines-v1:sha256:c937505125a2c39a329f7bd4641223b0e299416078646887cb34dce6fc8e405d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZGM1MzgxOTI4ZGRlMzhjMGJhMDlkYjZmNTA4Mzc1NjllN2NmNWQ4YWUwN2NkYzNhYTM1OTVlMDRlZjczMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4YjU4ZGJjMDVlYWE5NjNjY2QwOTdmYjMzNTYwYTQwNmVlYzVlOTk3YWNlNmQyOGU2ZmU5NjE0N2VkOTAwZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExY2NhNTVlNmU2YWY3Mzg4NjExODc1YjUwNGRjM2Y1MTc1ZDFiYjE0MDJiMWFjOWY4NzFkODk1ODlhNjI3NDEifQ"
         }
       ]
     },
     {
       "id": "claim_06d3f9784fa94eb1b28b0d9c7825fb11",
-      "statement": "argocd-ha automatically prunes and self-heals only the nested argocd-ha-helm Application specification; argocd-ha-helm has no automated sync and is the single manual promotion gate for ArgoCD's own installation, so syncing only the parent does not deploy the chart.",
+      "statement": "argocd-ha automatically prunes and self-heals the nested argocd-ha-helm Application specification, while argocd-ha-helm independently automatically prunes and self-heals ArgoCD chart resources; there is no separate manual child-sync promotion gate. ArgoCD changes require the operator's go-ahead and human-controlled merge timing so the rollout can be watched.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
-          "version": "repo-file-v1:sha256:55270866f70eb4bffa5f87e72ffa618997443aa1603b0319b83f55d5728b438a"
+          "version": "repo-file-v1:sha256:e9f459e14f802d2dd77486e82fecb13af441b166a8a39429c8961aabeefee008"
         },
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
           "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
+        },
+        {
+          "resource": "repo://docs/architecture.md",
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         }
       ]
     },
@@ -189,44 +193,40 @@
           "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
         },
         {
-          "resource": "repo://docs/architecture.md#L38-L46",
-          "version": "repo-lines-v1:sha256:d3ef300c73af647889082039c769e3bface9e75aea28cb4407f81e6c84aacef4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc3ZjhjMjc0NjIxM2I0ZThlNmRiMGYzYjMxMWNjNTkyMGJlZWM0NmUxODJmODcwMGVlNWZiYWFmNGFlYmI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFkYzUzODE5MjhkZGUzOGMwYmEwOWRiNmY1MDgzNzU2OWU3Y2Y1ZDhhZTA3Y2RjM2FhMzU5NWUwNGVmNzMyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE2NmM3MjcwOGQ0ZTE0YzA4OWJkOGVlMzg1MjI1NjY5ZjBjYmI1NjAyMzNkNDk2YzMxZDlhNmYyOWNjZmQ2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFjY2E1NWU2ZTZhZjczODg2MTE4NzViNTA0ZGMzZjUxNzVkMWJiMTQwMmIxYWM5Zjg3MWQ4OTU4OWE2Mjc0MSJ9"
+          "resource": "repo://docs/architecture.md#L38-L45",
+          "version": "repo-lines-v1:sha256:a35e9c1b1e59771e6cd3218ad711da1a30a8a51e515da8e6015b878bc0bb8e68:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc3ZjhjMjc0NjIxM2I0ZThlNmRiMGYzYjMxMWNjNTkyMGJlZWM0NmUxODJmODcwMGVlNWZiYWFmNGFlYmI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFkYzUzODE5MjhkZGUzOGMwYmEwOWRiNmY1MDgzNzU2OWU3Y2Y1ZDhhZTA3Y2RjM2FhMzU5NWUwNGVmNzMyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE2NmM3MjcwOGQ0ZTE0YzA4OWJkOGVlMzg1MjI1NjY5ZjBjYmI1NjAyMzNkNDk2YzMxZDlhNmYyOWNjZmQ2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFjY2E1NWU2ZTZhZjczODg2MTE4NzViNTA0ZGMzZjUxNzVkMWJiMTQwMmIxYWM5Zjg3MWQ4OTU4OWE2Mjc0MSJ9"
         }
       ]
     },
     {
       "id": "claim_6466a32b98bb4ea5a4a5a76d3901fc8c",
-      "statement": "Exact-pinned chart changes normally promote on merge for auto-synced Applications, while argo-cd changes are never auto-merged: merge automatically delivers the child specification but actual deployment still requires the manual argocd-ha-helm sync.",
+      "statement": "Exact-pinned chart and values changes promote on merge for auto-synced Applications, including argo-cd; Renovate never auto-merges argo-cd, Longhorn, external-secrets, or Radar updates, while selected other charts can auto-merge under release-age and grouping rules.",
       "evidence": [
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
-        },
-        {
-          "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:3b0ebd04c332f82c011b7a6efbeade8e1f50b207d25a243b4f3826963a639010"
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         },
         {
           "resource": "repo://renovate.json",
-          "version": "repo-file-v1:sha256:501311736430630f815a2f0211c14a365638c47e77558f9426fe7ffbc75493fb"
+          "version": "repo-file-v1:sha256:0a181a3b2f9f84e36225b736e28244717c4f93518b088d66880de5a8959f1bf3"
         }
       ]
     },
     {
       "id": "claim_fc059c6c2cd64f4a8084c0c1d548d813",
-      "statement": "Radar's API-only ArgoCD account and read-only applications-get policy are configured inside the HA chart and inherit the single manual argocd-ha-helm deployment gate.",
+      "statement": "Radar's API-only ArgoCD account and read-only applications-get policy are configured inside the ArgoCD chart and deploy on merge through argocd-ha-helm's automated sync.",
       "evidence": [
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:3b0ebd04c332f82c011b7a6efbeade8e1f50b207d25a243b4f3826963a639010"
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         }
       ]
     },
@@ -236,18 +236,18 @@
       "evidence": [
         {
           "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
         },
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:b57f046b2610dee15a954b1311ca9ac9abde3c5ff1f7c2578d43c63c499e4b68"
+          "version": "repo-file-v1:sha256:759c00b968af8aca4645374c72ae8c1a402237f9a3328d4baf549ada869bfaa2"
         },
         {
           "resource": "repo://apps/tailscale-operator/externalsecret.yaml",
           "version": "repo-file-v1:sha256:1d942c09b85d78bd642d0dce94eaaf36325b3fe6152e233639413f928e3de52e"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L250-L303",
+          "resource": "repo://docs/troubleshooting.md#L335-L388",
           "version": "repo-lines-v1:sha256:a3c01df640cc1f2b3a2a74e0a962d8bee62b6ba359f01f001c9023dffc915009:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ODUzMjJhYTc1NjE0NTMwMGIxZTZmNWFhNjUwOTFmZjhkYjM4N2I1YTZkMDY2NWE5M2JiY2NiNzMyM2UyZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNGFjZjlmMzk5MTA4NWI5MzE3MTBlYmU0OTNlNTJiMzY3NWY0ZWM4NDU3ZGJkMjhhYjljOGUxMjYwZTA1ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMzU4OWE0MjM3MTM4NzExYTBlYTc1Zjg1ZjdjNDkyMjkzNDVkZTNhMDExZjJkNTQ4ZGY4ZmVhMjc2MTM3MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NWVjY2IzOTZlODg2YjQ3YWYyNjQxYzliN2EyYTBiZTZjYTM1NjM4ZmJhYmE3NWFmNzhkYzdmMGRmNjgwZDkifQ"
         }
       ]
@@ -258,11 +258,11 @@
       "evidence": [
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
           "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
         }
       ]
     },
@@ -279,8 +279,8 @@
           "version": "repo-file-v1:sha256:2bd31f8713d0884e732769dbdc77528218e06777bdc8583e870da348d46900c6"
         },
         {
-          "resource": "repo://docs/architecture.md#L38-L46",
-          "version": "repo-lines-v1:sha256:d3ef300c73af647889082039c769e3bface9e75aea28cb4407f81e6c84aacef4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc3ZjhjMjc0NjIxM2I0ZThlNmRiMGYzYjMxMWNjNTkyMGJlZWM0NmUxODJmODcwMGVlNWZiYWFmNGFlYmI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFkYzUzODE5MjhkZGUzOGMwYmEwOWRiNmY1MDgzNzU2OWU3Y2Y1ZDhhZTA3Y2RjM2FhMzU5NWUwNGVmNzMyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE2NmM3MjcwOGQ0ZTE0YzA4OWJkOGVlMzg1MjI1NjY5ZjBjYmI1NjAyMzNkNDk2YzMxZDlhNmYyOWNjZmQ2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFjY2E1NWU2ZTZhZjczODg2MTE4NzViNTA0ZGMzZjUxNzVkMWJiMTQwMmIxYWM5Zjg3MWQ4OTU4OWE2Mjc0MSJ9"
+          "resource": "repo://docs/architecture.md#L38-L45",
+          "version": "repo-lines-v1:sha256:a35e9c1b1e59771e6cd3218ad711da1a30a8a51e515da8e6015b878bc0bb8e68:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjc3ZjhjMjc0NjIxM2I0ZThlNmRiMGYzYjMxMWNjNTkyMGJlZWM0NmUxODJmODcwMGVlNWZiYWFmNGFlYmI0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjFkYzUzODE5MjhkZGUzOGMwYmEwOWRiNmY1MDgzNzU2OWU3Y2Y1ZDhhZTA3Y2RjM2FhMzU5NWUwNGVmNzMyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE2NmM3MjcwOGQ0ZTE0YzA4OWJkOGVlMzg1MjI1NjY5ZjBjYmI1NjAyMzNkNDk2YzMxZDlhNmYyOWNjZmQ2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTFjY2E1NWU2ZTZhZjczODg2MTE4NzViNTA0ZGMzZjUxNzVkMWJiMTQwMmIxYWM5Zjg3MWQ4OTU4OWE2Mjc0MSJ9"
         }
       ]
     },
@@ -294,15 +294,15 @@
         },
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
           "resource": "repo://apps/longhorn/application.yaml",
-          "version": "repo-file-v1:sha256:c8e66109c384e02089743b0a115544c106ee775645bca086a5967e8774db0b2f"
+          "version": "repo-file-v1:sha256:fddb58ed48e3ff44cae4bd0d1a2c678422c23e4d67fb138a71c6e70a779c7b5c"
         },
         {
           "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
         },
         {
           "resource": "repo://apps/tailscale-operator/coredns-patch.yaml",
@@ -319,7 +319,7 @@
       "statement": "The custom longhorn-critical, longhorn-important and longhorn-standard StorageClasses use Delete reclaim policy, so protecting Longhorn Applications from automated pruning is not equivalent to protecting backing data when consuming PVCs are deleted.",
       "evidence": [
         {
-          "resource": "repo://README.md#L148-L156",
+          "resource": "repo://README.md#L143-L151",
           "version": "repo-lines-v1:sha256:0ab14af5facdf1105749cf40d68f34622ce49432fbef69c89b625cdedc87b48e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU0MWExYjc0ZWJhZTM5NTlkNGRhM2IwOThhNzI0N2Y3MTZhNjc3MWY0YzhiOThhZWEyMWM4Y2RkZmU5ODAyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDcyNWNkMDZhOTU2MzE4MWUyZWE3YzQ4M2I3ZjRlZDMzMDFkNDJlMmJjMzk3ZTliNjRmNjIzYTdkZDE1ZTAxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmNjMWE5ODFhMjU3NWJjMDA0ZGFlMzdlOGU4NjJkYzY3NjNmYjMzNmY5MTcxZmRkZDVmMWY2NDZjYjhjZWUzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmM0NDQ4OWQ2NTZiZWZhNTM4NWI3NDc4MjQyZTZjNDAzM2QyN2IyZGViYWQ3MmNhNGVmYzY0NWY2YTZhMzIxYiJ9"
         },
         {
@@ -333,7 +333,7 @@
       "statement": "SSA can leave obsolete rollingUpdate fields during a Deployment transition to Recreate, causing rejected applies; desired chart values should clear stale fields rather than masking the problem with ignores.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L401-L461",
+          "resource": "repo://docs/troubleshooting.md#L486-L546",
           "version": "repo-lines-v1:sha256:6f808ae71164a5ed7ae86da7468650128dba5380eeb48c231319369048aef4bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyZjYzYmQ3Mzg0OGM2OWVjZDFmNGUzNzhhMDMzNjQ2ZTRiYmZhMDc1YTQ4NmQyMThiNDMwYWY0YTI2MjlkYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczZmNlYWU0ZTc5ZWIzY2M4ZmIzYzVjYmM5ZTQzNWY1NGExOGJmOGE5MTBiNzk0OTc5YTBmOWIyZmIyN2JlYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4YjZhYmRkNGRjMzMwOTU0ZmM3YTQxZmI2YzY4Mzk4ZmU1ODQ0ZmYyYWZlN2QxZmY3N2NkYmUyMGFkMmU4MTQifQ"
         }
       ]
@@ -343,7 +343,7 @@
       "statement": "Fast Gate runs mise run ci and validates exact-pinned chart renders with committed values and kubeconform; the validator rejects floating revisions and unsupported valueFiles or parameters and ignores missing schemas, so it does not prove live Argo reconciliation, CRD semantics, admission or runtime health.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L103-L117",
+          "resource": "repo://docs/architecture.md#L119-L133",
           "version": "repo-lines-v1:sha256:a56fbd8c671c48bf8768da5ce16324e78527d7ba8676c7bcbb4eb9a9a6f5d193:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMjE2MTRlZjgzNjU0YWNiNGQ1MWY0OGRjMTA3NGQwYWI3YjMwOTdiODlhMjQ0NjVlYTBlOTM0NWM4ZTU0NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZGI2Mzg0N2MwOTk4ZjUwMGZjNTNkMzJjNGU1NWRkNjEwYTk5OWIwYTNkMTA4M2NiMDgxMmYyNjcwMGQ3ZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
         },
         {
@@ -357,18 +357,18 @@
       "statement": "Application sync, health and last operation result are distinct signals: the documented Longhorn recovery can converge to Synced and Healthy while a historical Failed operation persists, and operators should verify revision agreement rather than force a downgrade or enable pruning to clear it.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L49-L129",
+          "resource": "repo://docs/troubleshooting.md#L134-L214",
           "version": "repo-lines-v1:sha256:b017103d6fefaf657e972d04765355f3b437a5a1f9460f993d58c59b45ca8607:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4Y2VkM2VlMWZiNDIyY2UwZjEwNGIzYjk3YzcyZDMxNDI0OTNlZGYzMmE0MWQ3ZWQ1MTVlMTc1NzljMGFmYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMDU2NWUzNmFkNjY4YWRjMGNiMzk3Y2M1ODQ5MmRlOGU1ZTY1YTZkZTRlOWU3ODk1ZTgxM2Q4NTI2MGQ2NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkZjY4NjA0ZDYzY2VhZTdiYTJlNzMzMzc2Mjg5NjNiODk0YTE3YmI2OGM3ZmE4N2RlZmExZTRjYjMzZWUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMjEwNTYwNTYwYTI2ODMwNWI2NTJmOWQwODJlMWU5NGRjYTQwMTJkYWFhYTU0N2QzMDU1ZTYwMDc5MWEwY2EifQ"
         }
       ]
     },
     {
       "id": "claim_123c12a957cc47369674ec65726ad7c8",
-      "statement": "tailscale-operator-helm pins the tailscale-operator chart to 1.106.4 and enables automated prune and self-heal with CreateNamespace=true, ServerSideApply=true, and RespectIgnoreDifferences=true; it has no manual sync gate.",
+      "statement": "tailscale-operator-helm pins the tailscale-operator chart to 1.106.6 and enables automated prune and self-heal with CreateNamespace=true, ServerSideApply=true, and RespectIgnoreDifferences=true; it has no manual sync gate.",
       "evidence": [
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:b57f046b2610dee15a954b1311ca9ac9abde3c5ff1f7c2578d43c63c499e4b68"
+          "version": "repo-file-v1:sha256:759c00b968af8aca4645374c72ae8c1a402237f9a3328d4baf549ada869bfaa2"
         }
       ]
     },
@@ -382,7 +382,7 @@
         },
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:b57f046b2610dee15a954b1311ca9ac9abde3c5ff1f7c2578d43c63c499e4b68"
+          "version": "repo-file-v1:sha256:759c00b968af8aca4645374c72ae8c1a402237f9a3328d4baf549ada869bfaa2"
         },
         {
           "resource": "repo://apps/tailscale-operator/externalsecret.yaml",
@@ -392,19 +392,19 @@
     },
     {
       "id": "claim_9daed4b7a4064b4f9384c91d393bea19",
-      "statement": "For eligible chart majors, Major Review is an additional merge authorization path that can merge a safe reviewed update after required checks pass and escalates other outcomes to a human; it does not perform ArgoCD sync or replace the owning Application's automatic or manual deployment policy.",
+      "statement": "Major Review is merge authorization, not an ArgoCD deployment mechanism: it runs for major-review label events on Renovate-authored PRs, skips duplicate verdicts within a label cycle, and merges only with a merge outcome, posted review, passing required checks, no intervening base change to reviewed Application files, and matching reviewed head; other outcomes and failures escalate to a human. Renovate routes argo-cd, Longhorn, external-secrets, and Radar majors to Dependency Dashboard approval instead.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
         },
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:3b0ebd04c332f82c011b7a6efbeade8e1f50b207d25a243b4f3826963a639010"
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         },
         {
           "resource": "repo://renovate.json",
-          "version": "repo-file-v1:sha256:501311736430630f815a2f0211c14a365638c47e77558f9426fe7ffbc75493fb"
+          "version": "repo-file-v1:sha256:0a181a3b2f9f84e36225b736e28244717c4f93518b088d66880de5a8959f1bf3"
         }
       ]
     },
@@ -413,16 +413,16 @@
       "statement": "Major Review reuses validate-gitops.sh to render and validate charts at the merge base and reviewed PR head with the head's validator; RENDER_DIR exports per-Application YAML for the rendered diff, providing static merge-review evidence rather than proof of live deployment.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L43-L68",
-          "version": "repo-lines-v1:sha256:b89231e333aa0c74ec12362fd3c685cd49de4a5fc5b4a2ac94cd5420fb5db3ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MWYxMDA4MGMzNjZmZTFjMmFlNjFiMzJmZWY4MjM1M2U1NmY4MTIyNzBmYTIzMTNjOWI0M2Q4YmYyNWY3ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1MzMzN2I1NzBkODUwNWU5MTdjZmVjMDJkMmQ0NDNlNWQ3MWVlNzYzZTY2YjllZmY1OGZhNWRjMTA3NTA2ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMjllM2JlMDg3Nzc2OGM2MTQ3ZmE3OTQwNTgxODcwMzkwOTVmMmRmNjA1NTg0YTAzMDMwNTdlM2VlNDA4ODAifQ"
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
         },
         {
-          "resource": "repo://docs/architecture.md#L104-L117",
-          "version": "repo-lines-v1:sha256:d0a3eb8f0440d6f3c76a322716aa36afeeee0a79d721b842aa5ced2f25c5b8c2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjI3ZTFmZDAwOTZkMmQzNjg3NWVkNDcwMjYyN2I2YzdmMGE5Y2Y1NDc0ZGMyOTU3NjU4N2Y1YzY2YTNhOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YTgwMzkyYmUzNWI3NjRlNGU1YzNiMTdiNmQyOTRkYWU4YWYwNWQ4NTJhNzNkYjFlNTUyY2ZmM2EwNDY1YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
+          "resource": "repo://docs/architecture.md",
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         },
         {
-          "resource": "repo://scripts/validate-gitops.sh#L86-L100",
-          "version": "repo-lines-v1:sha256:25a80b80a81f04e8b447b387dec5a260867dc58e904f69e2b217cc12e10fd4dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiMmMyNmNhYzhjY2NiY2Q3YjQ5NmIxZWEzZDIxODgwZDIwM2JiZmRkMjdlZmFlNzYwZTU3MDM1MGY3NzM4ZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YjgzYjNkMTU4NGJjNWEwOTZmNWQzOGFjMzU1ZTQ3NTlmODE0OTNkOGY2NGM3MTY2YzU1YzUyY2YyNGEzMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwOGIzMDM0NTc1OGIyMjFmZDEyZmMyMDdjMjM0N2U3MzQ3MjhjM2Y5OWYxYTNmNDA0ZTIwZmJmMDc3ZGFlMTQifQ"
+          "resource": "repo://scripts/validate-gitops.sh",
+          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
         }
       ]
     },
@@ -432,7 +432,7 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "version": "repo-file-v1:sha256:a4f29cd6b3cef7bc19978f0b20a3377646047908097f9dba3d12dace7cf82aaf"
         }
       ]
     },
@@ -442,47 +442,33 @@
       "evidence": [
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:69a1315369948a641466b34209baf3093aaf6ccd32e3d11a88eb92fd658bf1c0"
+          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
         }
       ]
     },
     {
       "id": "claim_d2e43708d9dc446c9b56a272a43433a2",
-      "statement": "Sync options and retry policies are scope-specific: argocd-ha has SSA but no retry stanza, argocd-ha-helm has SSA without automation, longhorn-helm adds CreateNamespace and SkipDryRunOnMissingResource to SSA, and bootstrap root has neither explicit SSA nor retry.",
+      "statement": "Sync options and retries are scope-specific: argocd-ha has SSA but no retry stanza; argocd-ha-helm has SSA, automated prune/self-heal, and five retries with 5s initial backoff, factor 2, and 3m cap because automatic sync alone does not reattempt a failed sync of the same commit. longhorn-helm adds CreateNamespace and SkipDryRunOnMissingResource to SSA, while bootstrap root has neither explicit SSA nor retry.",
       "evidence": [
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
           "resource": "repo://apps/longhorn/application.yaml",
-          "version": "repo-file-v1:sha256:c8e66109c384e02089743b0a115544c106ee775645bca086a5967e8774db0b2f"
+          "version": "repo-file-v1:sha256:fddb58ed48e3ff44cae4bd0d1a2c678422c23e4d67fb138a71c6e70a779c7b5c"
         },
         {
           "resource": "repo://apps/root.yaml",
-          "version": "repo-file-v1:sha256:e69c030771a79d5efd5c435b2462d6d996aa2892b1658f56e800660868353d55"
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
         },
         {
           "resource": "repo://bootstrap/bootstrap.yaml",
           "version": "repo-file-v1:sha256:68f4f2166ec7b4deea017a2df69c3942db42647502861ff9fa135146884fefa7"
-        }
-      ]
-    },
-    {
-      "id": "claim_10316fcfd3cb4d85838ebd1df1081d83",
-      "statement": "The self-management promotion procedure requires reviewing argocd-ha-helm's diff separately before a manual sync with --prune, which removes obsolete chart resources without enabling automated pruning; diff exits 1 when changes exist.",
-      "evidence": [
-        {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
-        },
-        {
-          "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
         }
       ]
     },
@@ -492,7 +478,7 @@
       "evidence": [
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:b57f046b2610dee15a954b1311ca9ac9abde3c5ff1f7c2578d43c63c499e4b68"
+          "version": "repo-file-v1:sha256:759c00b968af8aca4645374c72ae8c1a402237f9a3328d4baf549ada869bfaa2"
         },
         {
           "resource": "repo://apps/tailscale-operator/externalsecret.yaml",
@@ -506,17 +492,63 @@
       "evidence": [
         {
           "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:9f01c74a9651e1275985b351aefefdd697976da357f74533c2bce5a4156464be"
+          "version": "repo-file-v1:sha256:a4f29cd6b3cef7bc19978f0b20a3377646047908097f9dba3d12dace7cf82aaf"
         },
         {
           "resource": "repo://docs/backup-storage.md",
-          "version": "repo-file-v1:sha256:0067d4ffd4b468f78ec628e3a2c35fe5259867991bd9c2ac0ef5ba6ce8b26129"
+          "version": "repo-file-v1:sha256:5c7221de2eeddd629b9a7961eb6fabf4d3b8aba02781457698b9de9bc30fa281"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b6f6375e5df4778bc2617e0a068eab7",
+      "statement": "This repository owns platform and workload reconciliation after the Omni-managed Talos substrate exists; Omni-Scale owns cluster templates, machine classes, node requirements, SideroLink, and substrate rationale such as Cilium MTU. Substrate capacity or taint fixes must be routed there rather than worked around with manifest hacks.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:e9f459e14f802d2dd77486e82fecb13af441b166a8a39429c8961aabeefee008"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:a4f29cd6b3cef7bc19978f0b20a3377646047908097f9dba3d12dace7cf82aaf"
+        }
+      ]
+    },
+    {
+      "id": "claim_84c6112543ef49bbacb7a120f485fa1a",
+      "statement": "Renovate sets lockFileMaintenance.prCreation to immediate so a weekly lock-file maintenance PR opens inside its scheduling window rather than waiting for checks, missing the window, and holding a branch slot without a PR; this changes PR scheduling, not Application deployment policy.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture.md",
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
+        },
+        {
+          "resource": "repo://renovate.json",
+          "version": "repo-file-v1:sha256:0a181a3b2f9f84e36225b736e28244717c4f93518b088d66880de5a8959f1bf3"
+        }
+      ]
+    },
+    {
+      "id": "claim_2463f56923c7423c893be75a42f64625",
+      "statement": "A broken self-managed ArgoCD controller cannot reconcile itself back: while it can still sync, a Git fix-forward or revert can converge automatically, but otherwise recovery must align main and the live argocd-ha-helm Application with the last good spec before restoring the controller or parent reconciliation/self-heal can redeploy the bad revision. The troubleshooting procedure calls for exporting state before risky changes and restoring the last good render directly when needed.",
+      "evidence": [
+        {
+          "resource": "repo://apps/argocd/ha-upgrade.yaml",
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
+        },
+        {
+          "resource": "repo://apps/root.yaml",
+          "version": "repo-file-v1:sha256:5a7fb2daa890e52da67657dba0ff3031f335ab29fa870cfe25a9af5ea1f49d97"
+        },
+        {
+          "resource": "repo://docs/troubleshooting.md#L30-L114",
+          "version": "repo-lines-v1:sha256:93c6bbf10dfe4182c7605ed3ba815777862a955ba7a4b91b90d03db947c47401:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNTlhMjlkOWE4M2IzNWM3N2Q3ZjE3ZGE2MWFlNjlmYzA0NzU1MjJkOGY4ZjI2ZGFmNGI4ODJiZGM4YmE1OTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlYTZkMWZjOTFmMDhhYWM4ZGQzZGM0ZjU0ZThhOTg5ZmExNjE2Y2QyN2ZkZGI2YTYwYjIwZDY5ZDExMWJjMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhNGM5NGIzMWFjN2UxMDZjNGE0MmFiNGI4YmFlNTVjMjc5MTM4Y2Y1ODRjYzFkNTg5ZDQ2ZjQxYjY0NjYyYjIifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-13T23:26:26.653Z"
+    "at": "2026-12-20T14:00:37.064Z"
   }
 }

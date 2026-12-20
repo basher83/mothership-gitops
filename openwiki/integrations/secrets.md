@@ -5,7 +5,7 @@ description: How scoped Infisical stores deliver credentials through External Se
 tags: [secrets, infisical, external-secrets, argocd, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T23:26:26.653Z
+    at: 2026-12-20T14:00:37.064Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -45,11 +45,13 @@ sources:
     resource: repo://apps/tailscale-operator/externalsecret.yaml
   - id: openwiki-source-84d4c5fec7272d14cce2d242
     resource: repo://docs/adding-applications.md
+  - id: openwiki-source-115b2dad781e2a2c5b5a980d
+    resource: repo://docs/architecture.md
   - id: openwiki-source-24da63931d7b260f1749f6ef
     resource: repo://docs/troubleshooting.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
 # Infisical and External Secrets ownership
@@ -64,9 +66,9 @@ Before the stores can authenticate, create namespace `external-secrets` and secu
 
 ```mermaid
 flowchart TD
-    Bootstrap["Manual universal-auth-credentials Secret"] --> Stores["Scoped ClusterSecretStores"]
+    Bootstrap["Manual Universal Auth bootstrap Secret"] --> Stores["Per-path ClusterSecretStores"]
     Infisical["Infisical project mothership-s0-ew, prod"] --> Stores
-    Git["Git-owned ExternalSecret mappings"] --> ESO["ESO reconciliation, refreshInterval 1h"]
+    Git["Git-owned wave-zero ExternalSecrets"] --> ESO["ESO reconciliation, refreshInterval 1h"]
     Stores --> ESO
     ESO --> Secrets["ESO-owned Kubernetes Secrets"]
     Secrets --> Charts["Chart-configured consuming workloads"]
@@ -112,13 +114,13 @@ The [ExternalSecret target template](../../apps/tailscale-operator/externalsecre
 
 [Phoenix's ExternalSecret](../../apps/phoenix/externalsecret.yaml) records a prior failure: chart-generated `PHOENIX_SECRET` used `randAlphaNum` on fresh renders, and rotation during a 5.x → 9.x upgrade made stored PXI provider configuration undecryptable. Persisting the key in Infisical prevents chart rendering from becoming an accidental encryption-key rotation.
 
-[Phoenix chart configuration](../../apps/phoenix/application.yaml) therefore sets `auth.createSecret: false` and explicitly limits `auth.secret` to `PHOENIX_SECRET` and `PHOENIX_ADMIN_SECRET`. Leaving the chart's default injection list would also demand unused PostgreSQL, SMTP, and initial-admin-password keys, producing `CreateContainerConfigError` when absent. Authentication is explicitly disabled, but the encryption-key requirement remains.
+[Phoenix chart configuration](../../apps/phoenix/application.yaml) therefore sets `auth.createSecret: false` and explicitly limits `auth.secret` to `PHOENIX_SECRET` and `PHOENIX_ADMIN_SECRET`. Leaving the chart's default injection list would also demand `PHOENIX_POSTGRES_PASSWORD`, `PHOENIX_SMTP_PASSWORD`, and `PHOENIX_DEFAULT_ADMIN_INITIAL_PASSWORD`, producing `CreateContainerConfigError` when absent. These are excluded because this deployment uses SQLite, has no SMTP configuration, and explicitly disables authentication. Disabling authentication does not remove the encryption-key requirement.
 
 Preserve the original encryption key alongside encrypted database state when planning upgrades or recovery. Do not replace `PHOENIX_SECRET` merely to resolve a sync error: a healthy pod with a new key does not prove old provider configuration is decryptable. See [Storage and backups](../operations/storage-and-backups.md).
 
 ### Radar: token delivery is separate from authorization
 
-[Radar](../../apps/radar/application.yaml) reads `radar-argocd-token`, key `token`, and points its ArgoCD integration at `http://argocd-ha-helm-server.argocd.svc.cluster.local`. The [ArgoCD configuration](../../apps/argocd/ha-upgrade.yaml) enables account `radar` with `apiKey` and grants role `radar` only `applications, get, */*`. ESO delivers the token; it does not mint it or define its ArgoCD permissions. The `argocd-ha` parent now auto-syncs the child specification, but **`argocd-ha-helm` remains the single manual promotion gate** for account and policy changes. Refreshing Radar's Secret does not promote those changes.
+[Radar](../../apps/radar/application.yaml) reads `radar-argocd-token`, key `token`, and points its ArgoCD integration at `http://argocd-ha-helm-server.argocd.svc.cluster.local`. The [ArgoCD configuration](../../apps/argocd/ha-upgrade.yaml) enables account `radar` with `apiKey` and grants role `radar` only `applications, get, */*`. ESO delivers the token; it does not mint it or define its ArgoCD permissions. Both the `argocd-ha` parent in [apps/root.yaml](../../apps/root.yaml) and the `argocd-ha-helm` child **auto-sync**: the parent delivers the child Application specification, and the child deploys account/RBAC configuration when merged. There is no separate manual child-sync gate; ArgoCD chart updates require a human-approved merge timed for observing the rollout. Account configuration, token generation, and ESO token delivery are separate concerns: declaring `accounts.radar: apiKey` is not token generation, and refreshing Radar's Secret neither creates the account nor changes its permissions.
 
 Separately, Radar's Kubernetes `rbac.secrets` is now **`true`**, enabling broad cluster-wide Secret reads to discover Helm releases stored as `helm.sh/release.v1` Secrets. This also exposes Secret values to anyone who can reach Radar; its `auth.mode: none` and enabled MCP endpoint make the access boundary security-critical. Do not describe Radar as unable to read Secrets just because its ArgoCD token is get-only. The chart keeps Helm writes, pod exec, port forwarding, self-upgrade, and `viewNodeRuntime` disabled; `crdGroups.all` is not enabled, avoiding the `nodes/proxy` access noted in the manifest. These limits do not remove Secret-read exposure.
 

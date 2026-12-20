@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4a9c26179de0642031458ecfcd98ae2a93418c20b081e9b07c3c3144124669c1",
+  "pageVersion": "sha256:d1d83b4e7ff766cb990ae0af6b447d16895ebf1310aecdd33e1509601bd620b9",
   "claims": [
     {
       "id": "claim_a781ccba108249408936bdfac457e210",
@@ -98,7 +98,7 @@
         },
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
+          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
         },
         {
           "resource": "repo://major-review/test/offline.test.ts",
@@ -106,7 +106,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
         }
       ]
     },
@@ -116,7 +116,7 @@
       "evidence": [
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:3b0ebd04c332f82c011b7a6efbeade8e1f50b207d25a243b4f3826963a639010"
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         },
         {
           "resource": "repo://major-review/README.md",
@@ -124,11 +124,11 @@
         },
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
+          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
         }
       ]
     },
@@ -324,7 +324,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
         },
         {
           "resource": "repo://major-review/README.md",
@@ -434,7 +434,7 @@
     },
     {
       "id": "claim_b550c988d6214d9daecb71537a73b0f6",
-      "statement": "Fixture evaluation does not cover live Git/Helm/GitHub collection, CLI integration or workflow comment/label/check/wait/merge shell, and does not establish live snapshot availability.",
+      "statement": "Fixture evaluation and offline checks do not exercise live Git/Helm/GitHub collection, CLI integration, or workflow label-cycle dedupe, commenting, escalation labels/assignment, required-check waits, base-movement checks and head-matched merging; they neither test comment-success merge guards nor establish live snapshot availability.",
       "evidence": [
         {
           "resource": "repo://.github/major-review.md",
@@ -442,7 +442,7 @@
         },
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
         },
         {
           "resource": "repo://major-review/README.md#L150-L157",
@@ -451,6 +451,10 @@
         {
           "resource": "repo://major-review/src/eval/workspace.ts",
           "version": "repo-file-v1:sha256:5477edd9141e9e99ca47794ace9dc86f2710c4338b4c2b82b9a76457aa0ab017"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
         }
       ]
     },
@@ -516,7 +520,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
+          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
         },
         {
           "resource": "repo://major-review/src/eval/cases.ts",
@@ -557,10 +561,102 @@
           "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
         }
       ]
+    },
+    {
+      "id": "claim_f0d76fc3adf7407b92ef4608c0777c2d",
+      "statement": "The package pins tsx 4.23.16, TypeScript 7.0.2, Claude Agent SDK 0.3.347, @ai-sdk/openai 4.0.136, Phoenix client 8.1.0 and Phoenix evals 2.9.0; these installed package pins are separate from the README's historical Claude Code hook-coverage observation.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/README.md#L141-L149",
+          "version": "repo-lines-v1:sha256:87274cea10f39c315d3e460510f6488b0334dd86ddc96512375458cb9b23f714:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQwZmE4ZjIyZmI4ZmNlMmJlMTk0OGJhNmQ5N2QxNTU5MDhjYmM2ZTA0MzQ4OWRlMGI5YmI4N2ZjZDM3OWI5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzllMjY5ZjY2NWM0MDRiNTIxNThhNDU5YTAxMzg1OWY0MTRhNmFjZjk4ODBkMDkwNWQwYjMzZTY4MDhmNTY1MSJ9"
+        },
+        {
+          "resource": "repo://major-review/package.json",
+          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd5d804adecc4f39b389ba7d368b8df5",
+      "statement": "Offline workspace tests require a Git checkout, Git and tar because they call buildWorkspace, which archives the captured HEAD commit; the repository mise tool list does not provision Node or npm.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/src/eval/workspace.ts",
+          "version": "repo-file-v1:sha256:5477edd9141e9e99ca47794ace9dc86f2710c4338b4c2b82b9a76457aa0ab017"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+        },
+        {
+          "resource": "repo://mise.toml",
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
+        }
+      ]
+    },
+    {
+      "id": "claim_33a49a8b71bd4f6ebcd34992e16f3cd3",
+      "statement": "Fixture regeneration requires networked chart access and Bash, Git, tar, diff, sed, Helm, kubeconform, yq and jq; repository mise configuration requires at least 2026.8.12 and pins Helm 4.3.3, kubeconform 0.8.0 and yq 4.55.1, leaving jq and shell utilities to the environment.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/scripts/build-fixtures.sh",
+          "version": "repo-file-v1:sha256:952bf0e1f0db09b211faac52cd708140d323b99e55192353c678d68100d84987"
+        },
+        {
+          "resource": "repo://mise.toml",
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
+        }
+      ]
+    },
+    {
+      "id": "claim_870e6fd590ec48a08b3d2edffc0200d5",
+      "statement": "Production rendering compares a merge-base worktree with the checked-out PR head and suppresses diff errors with || true, whereas fixture generation renders one committed tree at two case revisions and rejects diff exit codes above 1; fixture success does not validate production render-shell handling.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+        },
+        {
+          "resource": "repo://major-review/scripts/build-fixtures.sh",
+          "version": "repo-file-v1:sha256:952bf0e1f0db09b211faac52cd708140d323b99e55192353c678d68100d84987"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bb73a0dcbfe407986df9438949ab12c",
+      "statement": "The production reviewer uses the Anthropic tailnet OAuth proxy at https://anthropic-oauth-proxy.tailfb3ea.ts.net via ANTHROPIC_BASE_URL and a proxy-placeholder ANTHROPIC_API_KEY that the proxy replaces with its own credential; production runs the review CLI rather than the eval's decision judge and Phoenix experiment.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml",
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+        },
+        {
+          "resource": "repo://major-review/README.md",
+          "version": "repo-file-v1:sha256:c431eb51e96ce73f8082beede9247f5e57d4bc6625e26407ce81e95a6dc5c424"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts",
+          "version": "repo-file-v1:sha256:6110b863a20f92cefc2b8e528342d699ed0da2d9ee93b83f5fb0a5b91b42ae5b"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/cli.ts",
+          "version": "repo-file-v1:sha256:d2e7a5935319bd6b2661b27481b06a9bcea80993b2811f06bd5001d4d6c43ec6"
+        }
+      ]
+    },
+    {
+      "id": "claim_a088a81bb4084e2a888c257819346b15",
+      "statement": "The eval tracing hook wrapper requires Bash and uses jq to extract the session ID for its per-event TSV evidence.",
+      "evidence": [
+        {
+          "resource": "repo://major-review/tracing-plugin/bin/hook.sh",
+          "version": "repo-file-v1:sha256:866fc89e8c4f54eb3b93771ad3ae655b796aac8995ea0ea9bd60f6614327f3f8"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-13T23:26:26.653Z"
+    "at": "2026-12-20T14:00:37.064Z"
   }
 }

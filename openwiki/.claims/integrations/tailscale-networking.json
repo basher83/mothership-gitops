@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:8b9db23be8fe0675b3bbecea87d6db22eec28955e13bb9f8d40466f2c931c201",
+  "pageVersion": "sha256:8412473a47bb03453b1d63e45b3753431d43651d5a002b77556461500a75c5a0",
   "claims": [
     {
       "id": "claim_378b282e097541f5bf68c032a0e13436",
@@ -18,11 +18,11 @@
     },
     {
       "id": "claim_75401c8db378466a9a1ebadbb972b15b",
-      "statement": "The Tailscale operator Helm Application is pinned to 1.106.4 in tailscale-operator, consumes the precreated operator-oauth Secret, configures hostname talos-prod-operator and authenticated API server proxy mode (apiServerProxyConfig.mode: \"true\"), and reconciles with automated prune/self-heal, server-side apply, and RespectIgnoreDifferences=true.",
+      "statement": "The Tailscale operator Helm Application is pinned to 1.106.6 in tailscale-operator, consumes the precreated operator-oauth Secret, configures hostname talos-prod-operator and authenticated API server proxy mode (apiServerProxyConfig.mode: \"true\"), and reconciles with automated prune/self-heal, server-side apply, and RespectIgnoreDifferences=true.",
       "evidence": [
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:b57f046b2610dee15a954b1311ca9ac9abde3c5ff1f7c2578d43c63c499e4b68"
+          "version": "repo-file-v1:sha256:759c00b968af8aca4645374c72ae8c1a402237f9a3328d4baf549ada869bfaa2"
         },
         {
           "resource": "repo://apps/tailscale-operator/externalsecret.yaml",
@@ -39,7 +39,7 @@
           "version": "repo-file-v1:sha256:f234f7807bc2c803f8d02be6f7d6475d688482d74434ac3e0ea32a298f1c4d19"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L303-L324",
+          "resource": "repo://docs/troubleshooting.md#L388-L409",
           "version": "repo-lines-v1:sha256:eacc71126cb1c9e2ab643ce26114f0907f3fa42d5109c0c224b40314f3f7778a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkNGFjZjlmMzk5MTA4NWI5MzE3MTBlYmU0OTNlNTJiMzY3NWY0ZWM4NDU3ZGJkMjhhYjljOGUxMjYwZTA1ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkZTc4NGEwOTVhOGE2ZDcwZTg5ZGZiY2Q5N2ZkYzYyOTMxYzgzMTE1ZGNhZjBlZjE2ZWRiZmU4OWNiNWFiOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwZDg0MmZjMmMyNmQ4MDhmYTI4MWM1MzA3NTQ0MmY1Yzc1ZjRmOGEwZDJkMjk1MDYzNTkxNzMwZWNhNTEyODYifQ"
         }
       ]
@@ -63,7 +63,7 @@
       "statement": "Service annotation exposure forwards the backend port rather than remapping it to HTTPS 443, and some Helm charts do not propagate Service annotations, so local Tailscale Ingress is preferred for UIs.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L326-L377",
+          "resource": "repo://docs/troubleshooting.md#L411-L462",
           "version": "repo-lines-v1:sha256:f2c03d7e0ecc5bcb89d432c3f9748ccef49f18df8577899ab6f3f326b30f5caa:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkNzkyNGY4YzAxZDY2NDRmOTc5ZDY0ZTkyZmRjNTM5ZTYzYjMxMGU5YjEwNDUwODU0Y2M2MTVkNmZlYmQ1ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZTViN2I4ZmU1YmQ0ZmI5NjVkYjc3MmNjMTVhY2Y3NjZmMTAwZTdmMjYyYmFjODVmMGY2NjJjMDg2NDlhZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0Nzc3MTdkYzMwNGI1ZDBiZTZjYWVjYmY2NzljYTM1NTdiYzg1MTYyMzkzOTVjZDNlYTIxYjI0MDJiZTZiNTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjNTE2NTJmYTI1MmVkOWM5MGIxY2M5MzA5YTY5YTQxYmUxNGQ5ODM2ZDY4M2I3OTBmOWFjZWQ1OWIxNmE2ZGQifQ"
         }
       ]
@@ -287,8 +287,8 @@
           "version": "repo-lines-v1:sha256:70c4e77accab21c90b0ec37b85bb430e11c43f2c98a7cc94aadcebe11f89f4c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNjI0N2VkZTAwNmU5YmRhYjljNjg1MDcyODQyNWQxYjQxNjZjYWY1Y2FjNTBjZjA5NTVjNDRkMjRjMWE4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFkNmRjNzMwNWM2YTJkZDllNzNjOWY1NWY0NmUzMDllMTI4NTIwZDdiMDgzNGEzZTliZDQxNDBlZjBlNTg5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFjZjdiMTE5NDkxMzBiZjA0OTQzZTFlYmRhN2YzZGMyZGIwYjdmZGY0ZTY5ZmU3YjI0NDNiMTc3ODEzYjRjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzZhNWEyNTUyNDJlMzQ3MmU3YWVhZTUyZTYwM2ExYjRjZmNmOTcyYjQ3NGM5MmI4NDU4YmJiMzZmNmIzNmJlNSJ9"
         },
         {
-          "resource": "repo://.github/workflows/major-review.yml#L76-L100",
-          "version": "repo-lines-v1:sha256:64434289d0e7cb891949e1841e628aa7e8e28c46d493168c1cd37f26c1a4caf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTAwOTZiMGMwYTZmMWU2ZDkwMzJjOWNlZGY1NjdjMzkwZjdlYmUxMTE0M2NhMjVjYmZjZDhiOWZjNjNhNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzJlMzZkZjBhMDI4YmEyNDJiMjU5MGI1ODhiOTM4ODc5NjBkMDFiNDEwNjhiODE1NzNjZTFhMjI0ZWIzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L107-L133",
+          "version": "repo-lines-v1:sha256:5fc77c9398dbc1afc89d95df9b6736a77e3bb8e2199e1730c7ccbb21897ae0ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTAwOTZiMGMwYTZmMWU2ZDkwMzJjOWNlZGY1NjdjMzkwZjdlYmUxMTE0M2NhMjVjYmZjZDhiOWZjNjNhNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzJlMzZkZjBhMDI4YmEyNDJiMjU5MGI1ODhiOTM4ODc5NjBkMDFiNDEwNjhiODE1NzNjZTFhMjI0ZWIzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
         }
       ]
     },
@@ -297,8 +297,8 @@
       "statement": "Major Review sends model requests to https://anthropic-oauth-proxy.tailfb3ea.ts.net with ANTHROPIC_API_KEY=proxy-placeholder; the proxy replaces client credentials with its own, so the workflow does not hold the model credential.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L76-L100",
-          "version": "repo-lines-v1:sha256:64434289d0e7cb891949e1841e628aa7e8e28c46d493168c1cd37f26c1a4caf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTAwOTZiMGMwYTZmMWU2ZDkwMzJjOWNlZGY1NjdjMzkwZjdlYmUxMTE0M2NhMjVjYmZjZDhiOWZjNjNhNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzJlMzZkZjBhMDI4YmEyNDJiMjU5MGI1ODhiOTM4ODc5NjBkMDFiNDEwNjhiODE1NzNjZTFhMjI0ZWIzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L107-L133",
+          "version": "repo-lines-v1:sha256:5fc77c9398dbc1afc89d95df9b6736a77e3bb8e2199e1730c7ccbb21897ae0ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTAwOTZiMGMwYTZmMWU2ZDkwMzJjOWNlZGY1NjdjMzkwZjdlYmUxMTE0M2NhMjVjYmZjZDhiOWZjNjNhNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzJlMzZkZjBhMDI4YmEyNDJiMjU5MGI1ODhiOTM4ODc5NjBkMDFiNDEwNjhiODE1NzNjZTFhMjI0ZWIzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
         },
         {
           "resource": "repo://major-review/README.md#L27-L39",
@@ -311,12 +311,12 @@
       "statement": "A failed Major Review tailnet connection prevents normal review, but its always-run verdict handling escalates a missing verdict to a human rather than treating it as safe.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L79-L155",
-          "version": "repo-lines-v1:sha256:7c6c63bf20dd18281a26d176e23773a52a96217b2114df6d6ee6ab39dd0f1425:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDQ3ODQ2ZjhmZWVjM2FmYTE5MDdlNWNhNzk4NzNlNTViYjM2YjQxZDZiM2I1OWU1M2QxYjVlZDljMWE4ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMTQ0YzM0MDk4YjMxY2VmZDZlZGRkNzY3YTEyOTdiYmFkY2YwNGZjMTdkODQxMTlmNjVkMDVkMjFkNzYyZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L110-L194",
+          "version": "repo-lines-v1:sha256:154b69c36210344ef6886719edabac5aa06b0a9d6239c6ae5c66c2f70433dbf2:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDQ3ODQ2ZjhmZWVjM2FmYTE5MDdlNWNhNzk4NzNlNTViYjM2YjQxZDZiM2I1OWU1M2QxYjVlZDljMWE4ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMTQ0YzM0MDk4YjMxY2VmZDZlZGRkNzY3YTEyOTdiYmFkY2YwNGZjMTdkODQxMTlmNjVkMDVkMjFkNzYyZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://docs/architecture.md#L78-L90",
-          "version": "repo-lines-v1:sha256:405c38f6af555e38dcb67f698590d66570d55f5a0b0f6ba24945b9c8f4313f41:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTNmMDM0NDJmODVhOGQwNWEyYjAyY2JmNGU1ZGM5NjA2YTE1MGI0OGJkYmE5Y2E4YzhjNGY0OGI4Yzc2M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZWZlYzQwMTlhMjY0ZTFhMWEzNTQ2Zjg2ZWVjYWMxMzczYjk0YThhYTUyODRlZDhlMWRkNGNlOWZhMmE3NjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiYjI1MWM4ZGQ1YTRhYzM0N2NmODgwZDVkZjdkMTAwYTZiOTViNGZmMDc3OWI3NzJhOGFjYjUwODM0NGQ3MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMmE2OWU5MjViYmUyMWMzODU4ODhhYmFlMzYzYmMyN2U5YWM1YjM0NDYxMTdmMmRiNmE4ZjNiYTQ4MjFlNTcifQ"
+          "resource": "repo://docs/architecture.md#L83-L102",
+          "version": "repo-lines-v1:sha256:a8bba7b4307032e5a410c90c4f49a2174c5fe82a52ac702b1bf78e208bb8813b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2OTNmMDM0NDJmODVhOGQwNWEyYjAyY2JmNGU1ZGM5NjA2YTE1MGI0OGJkYmE5Y2E4YzhjNGY0OGI4Yzc2M2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZWZlYzQwMTlhMjY0ZTFhMWEzNTQ2Zjg2ZWVjYWMxMzczYjk0YThhYTUyODRlZDhlMWRkNGNlOWZhMmE3NjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiYjI1MWM4ZGQ1YTRhYzM0N2NmODgwZDVkZjdkMTAwYTZiOTViNGZmMDc3OWI3NzJhOGFjYjUwODM0NGQ3MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMmE2OWU5MjViYmUyMWMzODU4ODhhYmFlMzYzYmMyN2U5YWM1YjM0NDYxMTdmMmRiNmE4ZjNiYTQ4MjFlNTcifQ"
         }
       ]
     },
@@ -325,8 +325,8 @@
       "statement": "OpenWiki Update uses the same TS_OAUTH_CLIENT_ID and TS_AUDIENCE OIDC inputs and tag:ci, but pings agents and uses http://agents.tailfb3ea.ts.net/v1 rather than Major Review's HTTPS OAuth-proxy endpoint.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L79-L100",
-          "version": "repo-lines-v1:sha256:4780b4f1f5f4aa386181ed654738d4cf4e1a1bd6d6eb2866ae7b18b0fa231396:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDQ3ODQ2ZjhmZWVjM2FmYTE5MDdlNWNhNzk4NzNlNTViYjM2YjQxZDZiM2I1OWU1M2QxYjVlZDljMWE4ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMTQ0YzM0MDk4YjMxY2VmZDZlZGRkNzY3YTEyOTdiYmFkY2YwNGZjMTdkODQxMTlmNjVkMDVkMjFkNzYyZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L110-L133",
+          "version": "repo-lines-v1:sha256:5bfbd3ca55d245077385caa13dfba82122e0b5b606f14a4b8a80dcdaeb585de9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDQ3ODQ2ZjhmZWVjM2FmYTE5MDdlNWNhNzk4NzNlNTViYjM2YjQxZDZiM2I1OWU1M2QxYjVlZDljMWE4ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMTQ0YzM0MDk4YjMxY2VmZDZlZGRkNzY3YTEyOTdiYmFkY2YwNGZjMTdkODQxMTlmNjVkMDVkMjFkNzYyZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
         },
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L10-L55",
@@ -340,15 +340,15 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
         },
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:40c2595cb21008474f1b0ae989f20d63b23771107c8b602bbdda40f80c1867e4"
+          "version": "repo-file-v1:sha256:8f86f507888f06b5cec1e12523c6553add30fcc9064a51f47b43e3970fbb8004"
         },
         {
           "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:b57f046b2610dee15a954b1311ca9ac9abde3c5ff1f7c2578d43c63c499e4b68"
+          "version": "repo-file-v1:sha256:759c00b968af8aca4645374c72ae8c1a402237f9a3328d4baf549ada869bfaa2"
         },
         {
           "resource": "repo://apps/tailscale-operator/externalsecret.yaml",
@@ -369,7 +369,7 @@
           "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
         },
         {
-          "resource": "repo://docs/architecture.md#L147-L156",
+          "resource": "repo://docs/architecture.md#L163-L172",
           "version": "repo-lines-v1:sha256:692d54cd00b2819742abe824ea89596911c9394421f42f097247e7c993c0dfa4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NjMzODI0ZmUyMmFlMDA0NDhlZjA5M2RmMjk2Y2VjNTAwMmU5N2Y2NzcyOTU1YWY1ZmMwZTllNTU1NDk2ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MzllM2UyOGQ5MDdmYjJmN2I1M2QyMTNjOWFkMGUzYmM2YjEwMGJhMmViM2ExMDk5NGU4ZjI3M2I5ZjMwYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMDcyNmYzYWIxNTQwMThhNTcyZTdiYzcwNmY3OGJjMDQxMDQwNzkxNzE2NDFiMzVlN2ZhYTE3ZWJiNDg2MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2NTJjYzA2YjU4YTJmNjc1MzQxYzk1M2RjYzUwY2Y1Y2E0ZGJhYWQzOGRkOTA4ZDZjZDU4OTE2MTRlNjM3YmUifQ"
         },
         {
@@ -413,7 +413,7 @@
           "version": "repo-lines-v1:sha256:0800d60471943a33f7558d410663aaf5fc3c267a76e5f7e8330c7e4283583305:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVmYzlhNjk0MWU0NDgwMTAyYzI2OTVkMTkwNjg5NjM0ODVjMDE5MDYzOWNjNjZjNWVkOTEwNjVjYzEzYmRmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNkNzhiMDE4ODgxNzhlNWIyZWY1NDExNWE2Yzg1OGY2ZTNkMDRiZjg2MTdhNTU2M2I1MjNjYTNjOTQzY2NkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWU0NjUzMDA2NmFjYTcwOWUzN2QwNTQ4N2MxZjY3MGNiOWI3YmIyYmVjMmQwMzdiN2ZkYTE0NGVlMTVjN2I3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjY5ZGRjZmM2N2JiMTE1Y2FjYzZiYjA1MDZlYTk2M2FjMDg5OWM1YzBkMjhjNzFiM2IwMWYwMzk2MmI3YWUzMCJ9"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L475-L490",
+          "resource": "repo://docs/troubleshooting.md#L560-L575",
           "version": "repo-lines-v1:sha256:f95c70414146cc7603951663e4c98bdad1486c957e47e921e9646bc611518183:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0YTYyMjM4MmMyOTY5YWM0NjU4YjFjM2E0YjRjMjcyY2Y1MmY5ZGExZDExZjNmMWEwN2RjYjhmMjI4NjA4YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwYWNkZmU0MjA1NjI1NWNlZjM5MDI1MDBhZWZlYzJiMWY2MzViZmNhMzc3NDg4Y2M2YWViNmNmZmFhMzBkYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5M2UzNWYzMGNjZjViMzZkM2Y3MTdmYWY4MzE5NmZmY2JiZjEwOGRlNWFkYWI0MzZjNjQ1ZDMzODM4NDZhZmMifQ"
         }
       ]
@@ -451,8 +451,8 @@
       "statement": "OpenWiki Update configures the agents gateway as an OpenAI-compatible Responses API route with API key value \"-\" and describes it as OpenAI API via Aperture; this is separate from Major Review's Anthropic OAuth-proxy route and proxy-placeholder credential substitution, not evidence of identical downstream model credentials.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L76-L100",
-          "version": "repo-lines-v1:sha256:64434289d0e7cb891949e1841e628aa7e8e28c46d493168c1cd37f26c1a4caf1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTAwOTZiMGMwYTZmMWU2ZDkwMzJjOWNlZGY1NjdjMzkwZjdlYmUxMTE0M2NhMjVjYmZjZDhiOWZjNjNhNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzJlMzZkZjBhMDI4YmEyNDJiMjU5MGI1ODhiOTM4ODc5NjBkMDFiNDEwNjhiODE1NzNjZTFhMjI0ZWIzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L107-L133",
+          "version": "repo-lines-v1:sha256:5fc77c9398dbc1afc89d95df9b6736a77e3bb8e2199e1730c7ccbb21897ae0ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTAwOTZiMGMwYTZmMWU2ZDkwMzJjOWNlZGY1NjdjMzkwZjdlYmUxMTE0M2NhMjVjYmZjZDhiOWZjNjNhNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzJlMzZkZjBhMDI4YmEyNDJiMjU5MGI1ODhiOTM4ODc5NjBkMDFiNDEwNjhiODE1NzNjZTFhMjI0ZWIzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
         },
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L42-L53",
@@ -473,14 +473,38 @@
           "version": "repo-file-v1:sha256:f64d244c7ea3bee9376d514761d742a19a46468a49ba6503159476cf057d5416"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L379-L396",
+          "resource": "repo://docs/troubleshooting.md#L464-L481",
           "version": "repo-lines-v1:sha256:520d26a70485a21596f61d601ab305b27688bffcf3074d1ef084f5494f826eae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlODNjZjExNmRhNzliZDZiYmFkNWQwNTNmZTBjZmMyMjYyNmE3MzA1ZDZjMTQ5ZmU3NDQ0ODkwMWU1YWZmZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMDJmOGIxYjY1ZTQwODEwMzU4M2NiNmY4MTBjZDY0YmVhNmYwNTYyYjdkOTViNTQ4MWY0ODAwNzI1ZWYwMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliNGI5MzdiZTc5ZWM1MTVjZTdmYWEwNTliMzU4MDQ1ZDA2ZGQzZTJhOGFmNmQyMzQ4MGVjZmNlOGNlZmY3MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjNTE2NTJmYTI1MmVkOWM5MGIxY2M5MzA5YTY5YTQxYmUxNGQ5ODM2ZDY4M2I3OTBmOWFjZWQ1OWIxNmE2ZGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee21a45208a04f5e8f177281f706dce7",
+      "statement": "ADR-001 deferred a secondary Kubernetes API proxy while Omni was sufficient; an Omni certificate-expiry incident beginning 2026-04-03 blocked the primary kubectl path for approximately two days and triggered ADR-002's supersession on 2026-04-04, accepting a standing secondary path rather than incident-time enablement.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adrs/ADR-001-tailscale-api-server-proxy-deferral.md",
+          "version": "repo-file-v1:sha256:d8e8b40c09443ec8480b81908d994aa45853eb96f47c3b84371b1bdc7e23e683"
+        },
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md",
+          "version": "repo-file-v1:sha256:7e59256b2df80778af4d012966acb38e4195cf11931bfe01aeb95e056d8cbbc2"
+        }
+      ]
+    },
+    {
+      "id": "claim_6cc19677cf03445b8c4e245da4e4527b",
+      "statement": "The secondary administration path uses tailscale configure kubeconfig with context talos-prod-operator.tailfb3ea.ts.net rather than the primary omnictl kubeconfig path; authenticated proxy mode delegates Kubernetes identity through the Tailscale Kubernetes application capability, while Kubernetes bindings provide authorization.",
+      "evidence": [
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L32-L70",
+          "version": "repo-lines-v1:sha256:eaa13eafaa73054b8b9ce1fc160aea723a6efbdfb6126e5673684159f257de08:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViOGMwMzBkNGZhZTg4NWYxYjJiZjBkNDQ1OWEzZjBlM2I1Y2ExOGI2OWQ5NGZjZDA4N2YxZjM5NjNlZThjMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MjEzNjNjYTY1NDU3MTliMjhmNzJiMTdmNzdiYTg4N2Q0MzBmM2VlODM0YzY1NDFhNTcyYWVjYzViMjk5MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4YWEyZGQzZGEzZWIwMDNjMTYzNTQ1NmMxOGIxZmNhODBkNzZmMzI2ODA3MmIyZTg0NjVjNjdmMDlhNWJhZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNzMyODlkZTFiYjVlM2E4NDM0Y2ZmMzYxNjczOGY4NWU3ZDQzMmM5MTM2Y2E4MDk0MGI0NTk4MGE4YWViOGUifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-13T23:26:26.653Z"
+    "at": "2026-12-20T14:00:37.064Z"
   }
 }

@@ -1,11 +1,11 @@
 ---
 type: guarded-review-workflow
-title: "Major Review evidence, decisions, and merge controls"
+title: "Major Review: evidence, verdicts, and merge safeguards"
 description: "Trace Renovate chart-major updates through deterministic evidence collection, a constrained model review, a fail-closed gate, and audited merge or human escalation. Includes implementation boundaries, operational entrypoints, and testing limits."
 tags: [gitops, renovate, helm, major-review, automation, safety]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T23:26:26.653Z
+    at: 2026-12-20T14:00:37.064Z
 sources:
   - id: openwiki-source-2840a0ee7f2cb10fc28a2016
     resource: repo://.github/major-review.md
@@ -45,14 +45,14 @@ sources:
     resource: repo://renovate.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Major Review evidence, decisions, and merge controls
+# Major Review: evidence, verdicts, and merge safeguards
 
 Major Review replaces routine dashboard approval for eligible Renovate Helm chart-major updates. Its design rule is **the harness decides what the model sees; the model decides what it means**. The model cannot merge. A deterministic gate produces a candidate `merge` or `escalate` outcome, and GitHub Actions independently enforces the promotion conditions.
 
-This matters because merging ordinary auto-synced Applications into `main` feeds ArgoCD reconciliation. Major Review is a merge authorization path, not an ArgoCD sync gate: the owning Application's policy still controls deployment. ArgoCD self-management retains the single manual `argocd-ha-helm` gate described in [Reconciliation: promotion gates](../architecture/reconciliation.md#automatic-convergence-and-intentional-promotion-gates). A harmless-looking image change can still migrate a database; reverting Git is not a data rollback. See [Reconciliation](../architecture/reconciliation.md), [Application changes](application-changes.md), and [Storage and backups](../operations/storage-and-backups.md) for deployment and recovery boundaries. The review policy lives in the [rubric](../../.github/major-review.md), not in the model's personal configuration.
+This matters because merging ordinary auto-synced Applications into `main` feeds ArgoCD reconciliation. Major Review is a merge authorization path, not an ArgoCD sync gate: the owning Application's policy still controls deployment. ArgoCD self-management is also auto-synced: both parent `argocd-ha` and child `argocd-ha-helm` reconcile automatically. Its promotion safeguard is **human merge**, not a separate manual sync; `argo-cd` stays excluded from automatic Major Review promotion because merging can restart ArgoCD itself. A harmless-looking image change can still migrate a database; reverting Git is not a data rollback. See [Reconciliation](../architecture/reconciliation.md), [Application changes](application-changes.md), and [Storage and backups](../operations/storage-and-backups.md) for deployment and recovery boundaries. The review policy lives in the [rubric](../../.github/major-review.md), not in the model's personal configuration.
 
 ## Evidence → verdict → promotion
 
@@ -60,18 +60,24 @@ This matters because merging ordinary auto-synced Applications into `main` feeds
 flowchart TD
     Label["Renovate adds major-review label"] --> Eligible{"Bot author and matching label?"}
     Eligible -->|No| Skip["Job skipped"]
-    Eligible -->|Yes| Pin["Per-PR job concurrency and HEAD_SHA checkout"]
+    Eligible -->|Yes| Serial["Per-PR job serialization"]
+    Serial --> Cycle["Derive label cycle from GitHub timeline"]
+    Cycle --> Answered{"Matching bot verdict marker exists?"}
+    Answered -->|Yes| Duplicate["Skip review and verdict action"]
+    Answered -->|No| Pin["Check out reviewed HEAD_SHA with full history"]
+    Cycle -.->|Failure or no active cycle| Missing
     Pin --> Render["Render merge-base and head with committed values"]
-    Render --> Network["Connect to tailnet OAuth proxy"]
-    Network --> Collect["Collect pinned Git evidence and Helm metadata"]
+    Render --> Network["Set up Node and tailnet OAuth proxy"]
+    Network --> Collect["Collect single-Application Git and Helm context"]
     Collect --> Empty{"Rendered diff empty?"}
     Empty -->|Yes| Harness["Harness escalation without model call"]
     Empty -->|No| Model["Nonce-delimited payload and read-only review"]
     Model --> Gate["Error override and deterministic four-check gate"]
     Harness --> Result["Write review/result.json"]
     Gate --> Result
-    Result --> Audit["Always attempt PR audit comment"]
-    Render -.->|Failure| Missing["Missing result fallback"]
+    Result --> Audit["Attempt PR audit comment"]
+    Pin -.->|Checkout or tool setup failure| Missing["Unmarked missing-result fallback"]
+    Render -.->|Failure| Missing
     Network -.->|Failure| Missing
     Collect -.->|Failure| Failure["CLI escalation result"]
     Failure --> Audit
@@ -91,11 +97,21 @@ The executable orchestration is [major-review.yml](../../.github/workflows/major
 
 ## 1. Trigger only the intended Renovate update
 
-[renovate.json](../../renovate.json) recognizes ArgoCD manifests under `apps/`, pins chart ranges, and adds `major-review` to eligible `major` updates with Renovate's own `automerge: false`. The chart exclusions and Dashboard-approval routes belong to [Application changes: Renovate policy](application-changes.md#3-understand-renovate-before-approving-an-upgrade); consult that policy rather than treating this reviewer as approval for every major. Do not confuse this path with patch automerge or the minor-update groups.
+[renovate.json](../../renovate.json) recognizes ArgoCD manifests under `apps/`, pins chart ranges, and adds `major-review` to eligible `major` updates with Renovate's own `automerge: false`. Majors of `longhorn`, `external-secrets`, `argo-cd`, and `radar` instead require Dependency Dashboard approval and are excluded from this labeling rule. See [Application changes: Renovate policy](application-changes.md#3-understand-renovate-before-approving-an-upgrade); this reviewer is not approval for every major. Do not confuse this path with patch automerge or the minor-update groups.
 
 The workflow listens **only** to `pull_request` events of type `labeled`. Its job additionally requires the PR author to be `renovate[bot]` and the event label to be `major-review`. Opening a PR, pushing another commit, or adding an unrelated label does not initiate a review. To review again after fixing a problem, remove and re-add `major-review`.
 
-Concurrency is **job-level**, grouped by PR number, with `cancel-in-progress: false`. The workflow's source comment records the #124 regression: when concurrency was workflow-level, Renovate's near-simultaneous other labels entered the same group, replaced the pending review, and then skipped their own jobs. Keeping the eligibility condition and concurrency at the job boundary avoids that interference. It does not replace commit guards.
+Concurrency is **job-level**, grouped by PR number, with `cancel-in-progress: false`. The workflow's source comment records the #124 regression: when concurrency was workflow-level, Renovate's near-simultaneous other labels entered the same group, replaced the pending review, and then skipped their own jobs. Keeping the eligibility condition and concurrency at the job boundary avoids that interference. **Serialization is not deduplication:** a second eligible label event can queue behind the first and would otherwise review again (#167). Neither mechanism replaces commit guards.
+
+### Deduplicate answered label cycles before checkout
+
+The first step, `Skip a duplicate label event`, fetches the paginated PR issue timeline through `gh api --paginate --slurp`. It filters `major-review` label additions/removals, finds the last removal, and takes the **first labeled event after that removal** as the current cycle ID (or the first addition if there was no removal). It derives this from the current timeline, not simply the triggering event or head SHA.
+
+Only a `commented` event authored by **`github-actions[bot]`** whose body **starts with** the exact marker `<!-- major-review cycle=<event id> -->` answers that cycle. Human comments, other authors, markers for other cycles, and text containing the marker later in the body do not count. If a matching comment exists, the step outputs `skip=true`: checkout, tool installation, rendering, Node setup, tailnet connection, Review, and `Act on verdict` all skip. An answered cycle is skipped even if the PR head has since changed; remove and re-add the label for a fresh review.
+
+If there is no addition after the last removal, the step exits with an error because the label was removed while the run was queued. A timeline/API failure also fails the step. Ordinary downstream steps require success as well as `steps.dedupe.outputs.skip != 'true'`, so neither failure proceeds to review. The verdict action instead uses `always() && steps.dedupe.outputs.skip != 'true'`; without `skip=true`, it still attempts missing-result escalation. `GH_REPO` is set at job level so `gh` can resolve the repository even without checkout.
+
+The marker records an **answered cycle**, not a safe verdict or a completed merge. Any nonempty result comment—including a handled harness failure, empty-diff precheck, or model escalation—is marked before posting. The workflow's missing/empty-comment fallback has **no marker**, so re-running such a failed job can review again without a new label cycle. Posting failure likewise leaves no newly posted marker. Conversely, a successfully posted verdict followed by check timeout, changed base, or merge refusal already answers the cycle: remove and re-add `major-review` after fixing the problem rather than expecting a job retry to bypass deduplication.
 
 ## 2. Pin the checkout and build the evidence
 
@@ -171,7 +187,9 @@ Handled harness failures become escalation JSON and exit status 0; **process exi
 
 ## 5. Promote only with an audit trail and live guards
 
-The `Act on verdict` step uses `if: always()`. It reads the result's outcome and comment; absent/unreadable results or empty comments produce a fallback “no verdict” escalation comment with a run link. It attempts the PR comment before considering a merge.
+The `Act on verdict` step uses `if: always() && steps.dedupe.outputs.skip != 'true'`: it runs after setup/review failure but not after a duplicate-cycle skip. It reads the result's outcome and comment separately. A nonempty comment gets the cycle marker prepended; missing/unreadable comment content or an empty comment produces an unmarked “no verdict” fallback with a run link. Missing/unreadable outcome is not `merge` and therefore escalates. It attempts the PR comment before considering a merge.
+
+The shell trusts the harness's `outcome`; it does not rerun `decide` or validate the JSON schema. In particular, a result containing `outcome: "merge"` but an empty comment would post the fallback and still reach the merge guards if posting succeeded. The CLI uses the review summary as its comment, and the schema does not require that string to be nonempty. Thus the shell requires **a posted comment**, not independently validated evidence-bearing comment content. Treat result integrity as a harness boundary, not a second workflow-level interpretation of the model's checks.
 
 A `safe` verdict plus four unique `clear` checks is **necessary but not sufficient** for merge. A candidate `merge` is promoted only if all of these workflow conditions hold, in order:
 
@@ -247,4 +265,4 @@ cd major-review && npm run eval -- --cases phoenix-13-to-14 --repetitions 3
 
 The offline suite tests fail-closed check combinations and duplicates, rubric/schema alignment, the read-only tool list, tool-result accounting, metadata parsing, fixture consistency, empty-diff precheck, payload fencing/filtering, and large-diff preview behavior. `Eval Check` runs typechecking and these offline tests for reviewer, rubric, and relevant workflow changes.
 
-**Coverage limit:** the live fixture eval calls the same `runReviewer`, but supplies fixture-built context instead of exercising Git/Helm/GitHub collection. Its workspace comes from `git archive HEAD`, so commit changes needed in that workspace first. Offline tests cover helpers such as `chartMetadata`, not comprehensive `collectContext`, CLI, tailnet authentication, or Actions shell behavior. Neither fixture success nor offline success demonstrates that comment failure, required-check waiting, assignment, or merge guards work end to end. Preserve and separately validate those integration boundaries when changing them; the [evaluation guide](../testing/major-review-evaluation.md) covers model-quality evidence rather than proving workflow promotion safety.
+**Coverage limit:** the live fixture eval calls the same `runReviewer`, but supplies fixture-built context instead of exercising Git/Helm/GitHub collection. Its workspace comes from `git archive HEAD`, so commit changes needed in that workspace first. Offline tests cover helpers such as `chartMetadata`, not comprehensive `collectContext`, CLI, tailnet authentication, or Actions shell behavior. Neither fixture success nor offline success demonstrates that timeline deduplication, comment failure, required-check waiting, assignment, or merge guards work end to end. Preserve and separately validate those integration boundaries when changing them; the [evaluation guide](../testing/major-review-evaluation.md) covers model-quality evidence rather than proving workflow promotion safety.

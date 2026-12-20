@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:32fe7181c96c876929f6c7b95c1d013f8a5fbd51712732650c6adfdb01aa540d",
+  "pageVersion": "sha256:7df21af3e0355f497204e8787f68bfa241a80d32923d469db5ae01d71d011369",
   "claims": [
     {
       "id": "claim_83f49fbd29b64753924b0a51289bd6d9",
@@ -8,11 +8,11 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
         },
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:3b0ebd04c332f82c011b7a6efbeade8e1f50b207d25a243b4f3826963a639010"
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         },
         {
           "resource": "repo://major-review/README.md#L7-L46",
@@ -25,18 +25,26 @@
       "statement": "Renovate labels eligible ArgoCD chart major PRs major-review with Renovate automerge disabled; longhorn, external-secrets, argo-cd, and radar majors instead retain Dependency Dashboard approval.",
       "evidence": [
         {
-          "resource": "repo://renovate.json#L50-L69",
-          "version": "repo-lines-v1:sha256:cf2921100dc62579a8de511a08232ae0b5168459a88662a6697c7ecaf559b819:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDE3NTQwYzQ3MWU3ZTBjZTFjNTA5YTc5YzQ3MjFhYzZmZDEwMGM0Nzc4ZmRjOWIwMWU2NjQ4MzliN2YzZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ODBjOWE1NzA0OTVmMTdiN2QzM2JhZDkwOTM2ZDRlNzFjNTJjZWI1ZmEwM2FhOGQ1NzExNzFlNTRjOTAxZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMjA4MDI4ZWQ4NGJjM2Q2MDViMmYxYWZmN2I1MjhiMTRkNjY2Y2QxMjZlNmI5ODU0YmUyYzdiYTM0MGM1Y2EifQ"
+          "resource": "repo://renovate.json#L53-L72",
+          "version": "repo-lines-v1:sha256:eddadd44eec72363514edda454babd6cb7033675aa06076ebfa623bf146dc20e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDE3NTQwYzQ3MWU3ZTBjZTFjNTA5YTc5YzQ3MjFhYzZmZDEwMGM0Nzc4ZmRjOWIwMWU2NjQ4MzliN2YzZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ODBjOWE1NzA0OTVmMTdiN2QzM2JhZDkwOTM2ZDRlNzFjNTJjZWI1ZmEwM2FhOGQ1NzExNzFlNTRjOTAxZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMjA4MDI4ZWQ4NGJjM2Q2MDViMmYxYWZmN2I1MjhiMTRkNjY2Y2QxMjZlNmI5ODU0YmUyYzdiYTM0MGM1Y2EifQ"
         }
       ]
     },
     {
       "id": "claim_0e5d35bbcd7148f8858033dedd3dcbaf",
-      "statement": "The review workflow triggers only on pull_request labeled events and runs its job only for renovate[bot] PRs when the event label is major-review; reruns require removing and re-adding that label rather than merely pushing commits.",
+      "statement": "The workflow triggers only on pull_request labeled events and admits only renovate[bot] PRs whose event label is major-review; pushes or unrelated labels do not initiate review, and fresh review of an answered label cycle requires removing and re-adding major-review, while unmarked failed runs can be retried.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L9-L27",
-          "version": "repo-lines-v1:sha256:5188dbe1c3cb2c41c49b847061b60c6c6d6672bf75dc21dc2c949287b74ba605:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMDhiZDRkMDg2MjhjYTdlMTBmNzQ0Yzk4ZmExNDNmZDhlZjI4MGYwZDNmMzVjNGNjODRmNTU4M2U3MWY2MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwODI2ODcwNWY3OTIyYWIyMmQwMTk4YWE3NzlkYTY1MzkwZjBjNTQyZGRiNzM5MWQ4YmNiZjY1M2RhMDFmZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4MTJjNTYwZjlkMzBiMDM1NTkwZDFlNTcwNWY4MTMxMThhOWIyMDNhNGI4ZDFkMmIyZTNhODRhYzJlOWZkOTkifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L145-L152",
+          "version": "repo-lines-v1:sha256:098df127587641118ac8df1720f766c4ecf0be878e456fc4ff64a6bf8cba1606:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDcyNGE2OGE1MjRmZTVkZTE0Y2NkOWMxMzMxNTM2N2ZmMmQ5MzYwYTM5MzJlZjY3YmZjMWFkOGQyNzQ1MTUyMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGJlZTRlMTM2ZTQzODI4MGZjYWZhOWJkZjI1MTM3MDgwNTUzNDc4YmVmY2UyNThiZjc2MTVlYjIyZjc3NzFmYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjhlZjVhODI0YTFjOTMzODRiOTNjZjJmOGViMDM1YjIzNzM0ZjE1OTU3YjcxZDU4MWU3MTQwOWMyOTE4NzA5NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTg5MTI5YTc5MTBlZDc0Mzk3MDJmNTg2ZWE3M2RiMDM1YTRhODE1ZDc1ZDlkOTAwNTFkYmI3NmM0ODAzYmFmMiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L44-L66",
+          "version": "repo-lines-v1:sha256:361887228d13b89c34f9f5cb4571468c938e36fc60ebc2fabc9edfb19f51c072:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNDNiMzZkYjM1ZTRmNDFkZjQzMWY1ZDFjOWQ1YzJiMWU3Zjk0OTJiNmFiNDUyYjUwNDVmNWQ1OGUyMjE0MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYjBhODlhNGQ2ZTkxZDA0NjM3NzczZmE1YmVlNTcwZjM2MjEwMjJjMDIxOTgxMjkzZTk5MzFmN2YwYjRhNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlOTlhODc0N2Y0NTRlZGJlZDQ0YzEwNGJjYjNmOWQ5NmI5N2VkNDI1YjM3MjMwYmFkOGI5Njc3YzBjMTA1ZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMDQ5ODRjODcwMjRhZDIzYjNmZDQ4NGUxYTM5ZTU1MDdmYTFlMjFkOGM3OTc0NWQ0ZTAwMzZkNDI4NjM0ODEifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L9-L35",
+          "version": "repo-lines-v1:sha256:0b799a51c8d2bb04d89584ff0ba37c58bca5a568eef733b6be5b4bbcde4975a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzMzczMzRhZWMwZGNiMjRlNDBlM2MyMGRjMDlkNTlhZjY3NDNkMDI3ZGJmZjUwYzFhY2EwODk3NDcxMTc2NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwODI2ODcwNWY3OTIyYWIyMmQwMTk4YWE3NzlkYTY1MzkwZjBjNTQyZGRiNzM5MWQ4YmNiZjY1M2RhMDFmZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNDk0ZDBkNzk0MDUxMjdlNDQzZGM3YTdjYmE4ODdkYjRiMDFhY2RlZDcyNTliZjAwZDhmNzZmMjk3NjIxMDgifQ"
         }
       ]
     },
@@ -55,8 +63,8 @@
       "statement": "The workflow checks out the event head SHA with full history, renders merge-base(base SHA, head SHA) and the head tree, and records their recursive diff in review/chart.diff so rendering and collection use the same Git comparison boundary.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L39-L64",
-          "version": "repo-lines-v1:sha256:d2074668997e46c522d0b4034d17409136233dfd798fd40a2ba5382330ebab3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZGJkYWMyZmMxY2RiM2VjNDFmODVkNzhkNjVjM2UwMmJlZDI3NDI5ZDEzNGNjYTk5YTdmNWJjNWI3YmIwOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYTUxYzQzMzIxYWM2MzlmYWFkODI1Yjc2Mzc0ZWZiMjExNTEzMGNjZGFiN2Q2M2Q1Mjk4NzA5NTMwNDY2NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNDk0ZDBkNzk0MDUxMjdlNDQzZGM3YTdjYmE4ODdkYjRiMDFhY2RlZDcyNTliZjAwZDhmNzZmMjk3NjIxMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2MTM3NWZjNTU0ZjA2OWNmNjU5OWYyZGY0OTY4MmE4YWM0MmRkZjNlNzcyMzkyMGVkN2M5YmM4MDhkNzAwYWIifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L39-L94",
+          "version": "repo-lines-v1:sha256:cfd8bdbd4eb66ae424737a606c1614ed4eed1eb14713300a3e03e5037942c315:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYmYzY2ZiM2Y3MmVjODBjZjMzNThiZWVhNzBjMjAxYTJlMzIwOGE0NzMyNjJhZmNkMDlkNzgzZDlhZDBhNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYTUxYzQzMzIxYWM2MzlmYWFkODI1Yjc2Mzc0ZWZiMjExNTEzMGNjZGFiN2Q2M2Q1Mjk4NzA5NTMwNDY2NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNDk0ZDBkNzk0MDUxMjdlNDQzZGM3YTdjYmE4ODdkYjRiMDFhY2RlZDcyNTliZjAwZDhmNzZmMjk3NjIxMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2MTM3NWZjNTU0ZjA2OWNmNjU5OWYyZGY0OTY4MmE4YWM0MmRkZjNlNzcyMzkyMGVkN2M5YmM4MDhkNzAwYWIifQ"
         },
         {
           "resource": "repo://major-review/src/reviewer/collect.ts#L41-L46",
@@ -271,8 +279,8 @@
           "version": "repo-lines-v1:sha256:0da71907c753c2de4ed391fa18ba1699c0f172d790169f6b4cfbe1d0f2bc9b9c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWY1M2MyMjU3MDBhN2E3YWZjOGZjZDA1ZDlhYzM4NjZlMGUwZmU3YjBiNzMwNjdhNjRmZDgxNzY5NzIwYTk3YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI1MGQ1NzFmMWFlZDNlYjgxNWUyYWVhNWU0ZTI5OTM2NzQ0ZTExMTAzYTk0NzVmZmRiNzRlMGI5MzY3M2NjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmZjZjRkYmI3NjNjOWYzZTBhNjhmODgwOWJkODVlMTU3ZWZjZWFkYjgxMzhiOTFlMDkyOWRmNzYzY2I2MGE3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ZiNzZkYzc1MmUyZjlhODAxMDNiNzVmZWM1YzhiMDA3YjQ1YmU5MTVkNzRiY2NmNTA0Mjk3NmJjZWFhNjEzYiJ9"
         },
         {
-          "resource": "repo://docs/backup-storage.md#L90-L104",
-          "version": "repo-lines-v1:sha256:b969fadb20b8838d15d2ce7e017fd6699b89a05b5c81c5daf2a2683a3f71c810:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZTJmNTMyOGVlNmU4MDUwZThhYWZkOGRjODY5YTA2OWNkOTU4NGVkYWFmNTRmZTU4OWQ3M2MzYjdkY2Q3OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiNTZlNmRkMmVmNGY5MTYxMzk5ZDY4ZjRiNzU1ZGZkZDIyZWE0NGY4YTg2YjJlNmM5YjkzYWI4ZDM4ZDdkY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZjcwYWFkNTUwZDI5NTFjNjIzYmE2MjJiN2E2YzgzZWIyMTc1YjViNzM1ZDE2OGMzNzk3ZWQ0ZTFmZGY0M2YifQ"
+          "resource": "repo://docs/backup-storage.md#L92-L105",
+          "version": "repo-lines-v1:sha256:a9d8cf3bc84a13f285de05987b987b34250b13a0f4edd689bd46028821dfb633:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZTJmNTMyOGVlNmU4MDUwZThhYWZkOGRjODY5YTA2OWNkOTU4NGVkYWFmNTRmZTU4OWQ3M2MzYjdkY2Q3OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiNTZlNmRkMmVmNGY5MTYxMzk5ZDY4ZjRiNzU1ZGZkZDIyZWE0NGY4YTg2YjJlNmM5YjkzYWI4ZDM4ZDdkY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0ZjcwYWFkNTUwZDI5NTFjNjIzYmE2MjJiN2E2YzgzZWIyMTc1YjViNzM1ZDE2OGMzNzk3ZWQ0ZTFmZGY0M2YifQ"
         }
       ]
     },
@@ -343,8 +351,8 @@
       "statement": "Handled CLI failures produce escalation output and exit zero, so exit success is not merge authorization; startup parsing/output setup outside the catch or an interrupted process can still leave no result.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L103-L115",
-          "version": "repo-lines-v1:sha256:b4ab72fbbe32194bbaa64de39735251a3372780a1a14a0e4ea066e0640c66d86:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYTBmMTRjMGQ1ODViYWU2YzIyNGE3ZmRjN2M1NjFlNzNjYTM4MjQ0MDJhMDY4MTY2MjVjYjYzMjZlOGRkMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MzRiYTBkNTU0NWU3MzVlODBkZTU2ODdkNjZmNTgzZTRhZmE0YmUwNjZhOGY4OTJmYmY2NDU3YmQ4MWVlMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwMmM2ZDY2YWIzYzQwMGUwYjIyZjg3OTdmMmI3ZTJiMzU1ZjkwYzkyNzg0ZGQyOTg0MzVmMzA3OGVjMmZiM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ZmM3MTFmMGQzYWYyNTg3MDFjZDhlOTEzYjdmOTU2MGI5ZmI4MWI5Y2IzMTQ2YzRjMzg0NzMxZjY4MTMwZDMifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L134-L156",
+          "version": "repo-lines-v1:sha256:14c4a65a7810fea2b06f451ceb80e2d0afe120b2cffab34391ef07326daf5010:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NjdiNDZhY2FkMWEwZDUyZjBkNjE1Zjk2NTRhOTM2MzI0OGUyM2I4OGI2MDg4YjY4ZGVmNzU3OGQ3MmRjODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwOWQ0NjE4NTQ2NDRmNjI2NGQ3ZjViMjE2NGQ3N2NhNjA5ZmIwNzBiNjY5MDcyNzgzYTA3NGVhNWJlYjcyZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1OWRhZDMxNDFhZTY3NTRmYzk1YTEwZWY2MzU1NjM3MTU2ODg1Y2Q3OGRhMGRlZjk4MjlmYjM2MjU1ZGUzNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyOGIwNTlkNzBmZmZhMTRjMTUxYTBmZWEwNTIzOWQ1ZDMxMTNmY2FlNjJjMDgyOWZiZmQ0YjZlNmE1MmVlNjUifQ"
         },
         {
           "resource": "repo://major-review/src/reviewer/cli.ts#L18-L43",
@@ -358,15 +366,11 @@
     },
     {
       "id": "claim_3cfbc59951ca405ead87d5ae22121ecd",
-      "statement": "The always-run verdict action falls back to a no-verdict comment with run link when result/comment content is absent, attempts the audit comment first, and refuses merge if posting failed while still attempting human handoff.",
+      "statement": "Act on verdict runs with always() only when dedupe skip is not true; it independently reads outcome and comment, posts an unmarked run-linked fallback for absent or empty comment content, and requires successful comment posting before promoting a merge outcome, otherwise attempting human handoff.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L103-L122",
-          "version": "repo-lines-v1:sha256:58fd1b207104a8b09be6a1ee3609d6fc8e5d7beb64b01ca6a9293206dd79220c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYTBmMTRjMGQ1ODViYWU2YzIyNGE3ZmRjN2M1NjFlNzNjYTM4MjQ0MDJhMDY4MTY2MjVjYjYzMjZlOGRkMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NzM5MDIzYjA4YWIxMWZhNjNjZmJjMWY2NzZkMTkyMjZlMGIxZGZhOWZiY2YwYWI4Y2ZlMjQxZWM4ZDI0ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwMmM2ZDY2YWIzYzQwMGUwYjIyZjg3OTdmMmI3ZTJiMzU1ZjkwYzkyNzg0ZGQyOTg0MzVmMzA3OGVjMmZiM2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlOWY5OGRiNTIxODA0ZjEzMDc3OWI2ZjM3ZTgyMGY2MGJjMTc0MmU0ZTJkNDU3YjhmMzExMTc5ZWNlOWU5ZTkifQ"
-        },
-        {
-          "resource": "repo://.github/workflows/major-review.yml#L136-L141",
-          "version": "repo-lines-v1:sha256:d00a37c66ec24d8225d613776c27fb86d09e2be6b81efb4adf9d8836b416a9cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU3NWM5OTE0ODZlOTkyNWUxZmNjZTkyMjQ1ZTgyNjA4Zjc0NTUxMDg5YWI4ZmY2ZTQzNDJjNTIyMzU0YmI0OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdiNmZhNTU4NDZjM2IzNWFjMDhjZDcyOTJkNzEyYjFjMWM2MmY1Y2FkYzkyMmFhMTJlZDUwN2ZiMTRiNDBjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTA0MzIyNGUyOTk0OGM1YjZjMDFlNzk3YmZmNmYxNTg0MTFiY2JjNjM1OTYzZmRjZWE1ODkyNWM2MWI4OTIxOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTA4OGI5MDFjZDI3ZjAxNTlhNjMxM2M0ODFhODQzNjE5Y2U5MTEzODk2N2FhZDJkYjVhZDJhNzM5ZjU2ZjVjNiJ9"
+          "resource": "repo://.github/workflows/major-review.yml#L134-L194",
+          "version": "repo-lines-v1:sha256:0128023ee54ac67ffc7b80f26507dd8d739555dbcd21ba922e2e24d18d7fd9b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NjdiNDZhY2FkMWEwZDUyZjBkNjE1Zjk2NTRhOTM2MzI0OGUyM2I4OGI2MDg4YjY4ZGVmNzU3OGQ3MmRjODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1OWRhZDMxNDFhZTY3NTRmYzk1YTEwZWY2MzU1NjM3MTU2ODg1Y2Q3OGRhMGRlZjk4MjlmYjM2MjU1ZGUzNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -375,7 +379,7 @@
       "statement": "A candidate merge also requires required checks to pass within a 15-minute fail-fast watch; check failure or timeout causes best-effort explanation and escalation rather than merge.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L142-L144",
+          "resource": "repo://.github/workflows/major-review.yml#L181-L183",
           "version": "repo-lines-v1:sha256:e088b901cd27f0159a6313c481a843619ce91138967aad2db5ad2a739f56f5c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM1ZGZkMWUzYThmZWQyNDQ3MzM4YTAyZGIzODZkMjk2NTRkM2QxNmYwYzVlNzcxMjJmNTkxOGUxY2FhMWJhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDY0OWU1ZDQ1NzExMTBlNDA3ZTk3MzVhZmYyMTdmOTJkMDU5OTdjN2IyMzFjYWE0MjBiOTA4MGRkZTgwOWJiYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTI4OTdhMWUyMWUzMzEyNTk1MmM0YTM2ZjU2NGE1YjU5MDk0ZTYxYmE2NjY0OWUxNTdjNmI2ZDRlZmMyNGFlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdiNmNhODk0YmM5M2Q2ODI5NjE3ZTA0MDM4YWZiNzM3OTQxMjg4NzczZmQyZDM4YjViMWI0ZTVlMzJhYWNkNCJ9"
         }
       ]
@@ -385,11 +389,11 @@
       "statement": "Before promotion the workflow fetches current base and rejects changes to the reviewed apps file since the reviewed merge base; fetch or merge-base failure is unsafe, while unrelated base changes are not blanket rejection criteria.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L123-L135",
+          "resource": "repo://.github/workflows/major-review.yml#L162-L174",
           "version": "repo-lines-v1:sha256:50dfaac91f032f1a2f55e2174f80fb16514412a9f2ce2a963d2c462b7f2712c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4ZmQxNTViOTBhODJkNzgyZjI0ZTU5MDdmYzNhZmMzZWEyYzA2NWE1YjQ0YjY3OTQzNThkOWUzNjFmNzljYTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlMWY0YjhmODdiNGYwNTE1ZDMzZGE1MmMyNTZmNTE3MWI2YmNkZTdkM2I2ZDFmM2JiZjU1MWRhYTkzNDNmNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYWExODBiMWIxYTQzYmNkNmE1YjIwNTcwMzhiNjk1NzVkZmE5NGZiM2MwMDViYzhmZWI5YjFmMWU4ZjQ4OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5YjNkNjIxYzllYjExNTg0N2E0MjI2ZWI3ZDFjNzhhNmE5MmJiNGViZWM1NjM3N2ViOWE5ZDgzODI3M2E3MWYifQ"
         },
         {
-          "resource": "repo://.github/workflows/major-review.yml#L145-L147",
+          "resource": "repo://.github/workflows/major-review.yml#L184-L186",
           "version": "repo-lines-v1:sha256:b7b6ca894bc93d6829617e04038afb737941288773fd2d38b5b1b4e5e32aacd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQyMjJmMmYxM2Q1OGUwNzc0N2Q4ODFmMzRhOGU0MTlhNTc2MjM3YWRjMTAxOGQxM2M2Yzg5MzNmYWRmNTQwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA3NGE3Y2U3ZmRlMzY5MjY0ZmZmMzExZTU3MGNiZTRjMjU4OWI5ZGEyM2VhZTQzYjhiNjRiNDMwMjA4ZDYxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTA4OGI5MDFjZDI3ZjAxNTlhNjMxM2M0ODFhODQzNjE5Y2U5MTEzODk2N2FhZDJkYjVhZDJhNzM5ZjU2ZjVjNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI4ZjAxZmRlMjgwNzUwZTgxZDg1ZmYzMzk3ODU1ZTEzMjQzYWUyMzBjN2RlNjk0YWMwZDAzZjg4MjZkYzQxMSJ9"
         }
       ]
@@ -399,7 +403,7 @@
       "statement": "Actual promotion is a squash merge guarded by --match-head-commit HEAD_SHA; a moved head or refused merge escalates, preventing an old safe verdict from silently authorizing a different head.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L148-L151",
+          "resource": "repo://.github/workflows/major-review.yml#L187-L190",
           "version": "repo-lines-v1:sha256:1fc0fe12b2ff4eab71a9f39e0bbdb6aa62aa580ca16b67ec90b93050c918d30c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWUwZTkzYTdiMWZhOWYyNzlhYzdkYzQ0NjMzZWYwNzRjNzVkZmM0ZWQ0MTZmOGM5M2JjYzlkY2VjZWE3NGQ4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjlhOGIxN2MzMjU0YjlkNDg1MWM4NjI2ODgxZDAzOGYxMGFmNzU5MWI4NzIzNGUzNzI3YjdkZWQ3MDMzYjZmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjdiNmNhODk0YmM5M2Q2ODI5NjE3ZTA0MDM4YWZiNzM3OTQxMjg4NzczZmQyZDM4YjViMWI0ZTVlMzJhYWNkNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDNmY2Y0N2RmMDAyZDJhOWU4NTEyN2MyODc1YWJhMzFmZTk4ZTE2MjUxM2JkOGY0MTUxZmZjOGVmYWMzZWM2MSJ9"
         }
       ]
@@ -409,8 +413,8 @@
       "statement": "Human handoff attempts to create/update needs-human and add that label plus assignee basher83 for non-merge outcomes and promotion failures; comment errors do not prevent the attempt, but GitHub API success is still required for the handoff to complete.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L116-L151",
-          "version": "repo-lines-v1:sha256:132fd81d50fef29264382c88d98b3f1c33102256f51cd479ade1e854d7d91f36:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZDAzOTI5OTU2ZjY1MjNlMzg0MmMyNmU4ZjhkMDViYjFjMDIzMWI3NjI3N2EwNDFjMmFhMGFiYWNjMzdiMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YThiMTdjMzI1NGI5ZDQ4NTFjODYyNjg4MWQwMzhmMTBhZjc1OTFiODcyMzRlMzcyN2I3ZGVkNzAzM2I2ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2YWI3NzIyMmMyZDUyMjJhNWRiODY0NWEyOTI5ZmE4NmNjY2IyZDg2NTcyNjE2MmQyMDM1M2MyODc3MTcxOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzZmNmNDdkZjAwMmQyYTllODUxMjdjMjg3NWFiYTMxZmU5OGUxNjI1MTNiZDhmNDE1MWZmYzhlZmFjM2VjNjEifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L150-L190",
+          "version": "repo-lines-v1:sha256:9c9390522f68a56e4a54b61352d5eeec24671c455b79f0ae9bfd0a7577d21e81:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZDAzOTI5OTU2ZjY1MjNlMzg0MmMyNmU4ZjhkMDViYjFjMDIzMWI3NjI3N2EwNDFjMmFhMGFiYWNjMzdiMzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YThiMTdjMzI1NGI5ZDQ4NTFjODYyNjg4MWQwMzhmMTBhZjc1OTFiODcyMzRlMzcyN2I3ZGVkNzAzM2I2ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2YWI3NzIyMmMyZDUyMjJhNWRiODY0NWEyOTI5ZmE4NmNjY2IyZDg2NTcyNjE2MmQyMDM1M2MyODc3MTcxOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzZmNmNDdkZjAwMmQyYTllODUxMjdjMjg3NWFiYTMxZmU5OGUxNjI1MTNiZDhmNDE1MWZmYzhlZmFjM2VjNjEifQ"
         }
       ]
     },
@@ -419,12 +423,8 @@
       "statement": "The workflow connects to the tailnet using a configured OAuth client identifier, OIDC audience, tag:ci, and proxy ping; reviewer requests use ANTHROPIC_BASE_URL with a non-secret placeholder API key that the proxy is documented to replace with its credential, and a failed connection skips Review and reaches missing-result escalation rather than public-endpoint fallback.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L73-L115",
-          "version": "repo-lines-v1:sha256:116dab374fcd7a60e836d4498a60cf1aea30d052eb5ebf9ce7d864652e61d152:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZTlmNmNjMGQ1MTQyOThmNzZlNzkxOGI0MGUwZjVmZmIwZDU2NGVhZDI4MmJhYjAxMzU3YTM4ZjBmMDM1YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MzRiYTBkNTU0NWU3MzVlODBkZTU2ODdkNjZmNTgzZTRhZmE0YmUwNjZhOGY4OTJmYmY2NDU3YmQ4MWVlMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1OWMyZWU0ZmYwZGViMzhlZDVlNWYyNTRiZWQ0ZDYyYjc0OGU1OWYwZjNmYWViOTRkNWYxNmI4NGM3M2JkNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5ZmM3MTFmMGQzYWYyNTg3MDFjZDhlOTEzYjdmOTU2MGI5ZmI4MWI5Y2IzMTQ2YzRjMzg0NzMxZjY4MTMwZDMifQ"
-        },
-        {
-          "resource": "repo://docs/architecture.md#L86-L91",
-          "version": "repo-lines-v1:sha256:9bdee6d319f8622fd4e7c4ea29df92aa06a0c16f3396887421f4793a79e99504:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQwMmM1MjMzMzQ1ZjU5OGI5OWU4NTQ4ZjhhMmVmZmNlZGM4Nzk0ZmZiNjNiNzc2NWY0ZDZlZWI4NjY1NDMwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA4Yzg5OWRkNzQ3YTFiYWVhNzIwOWEwNzVhZjk4ODVkMzg3OGNkNGVhNmQ5MmM4NDViY2JkZjgwMDQwYzU1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzljMDBjNDY5YmUxZGM0ZTQyNjQ0ZjllZjQ5ODc5NGQ0ZTA5MzUxOWRiZTRlN2I0NGE4Y2QzOWNjZjhkOGI4NCJ9"
+          "resource": "repo://.github/workflows/major-review.yml#L103-L152",
+          "version": "repo-lines-v1:sha256:a1f279ff3ee847de79671a877bb4d5aa32a21c7c056cc25f0b1fb25498995e63:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YWQ2NGFkMjJmOTMyOTc4OTU1NGEzY2U3MWYxNmZlNTg5OGVlNzMxMzAwZmMxN2JkNzM5ODhiZDhkNWNhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZWU0ZTEzNmU0MzgyODBmY2FmYTliZGYyNTEzNzA4MDU1MzQ3OGJlZmNlMjU4YmY3NjE1ZWIyMmY3NzcxZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NjZjOTgwZmFmNjkwOTI5NDBmNmUyYmQzNGEwZWVkZDU1ZWJhMWUyNGE0YWVjMjMxYmNmMGI4MzgzYTMyYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4OTEyOWE3OTEwZWQ3NDM5NzAyZjU4NmVhNzNkYjAzNWE0YTgxNWQ3NWQ5ZDkwMDUxZGJiNzZjNDgwM2JhZjIifQ"
         }
       ]
     },
@@ -437,8 +437,8 @@
           "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
         },
         {
-          "resource": "repo://docs/architecture.md#L41-L45",
-          "version": "repo-lines-v1:sha256:0dacf5c031ecd20769dc89758ff65499f51d7290e09facbcb87da0889befff00:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiMDY4MmJjNWVlYzZhZjdkMTMzMGM4ZDJiOWZkM2E0YTUwYTU4OTFiYzVhY2RjMzFmOGRhMDZlMjMwOGRlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAwODgyZmFmNjlmNTgwODBkOGY1YjUyODZiMmNhN2Y2N2NmMWM2ZDg5ZjdkY2UwMDZmYWQxNzQwYjlhYmRkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQ3NmIzNzg0YzRiMGU0Y2Y5ZGVmY2RlOWZiOWNlOTQzOTRhYTc2MTIzODcyYThhMDBjNDExMTUwZDkwMTMxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWUwYjQ1YzkyZDFhMzczOWEzOTY2Mjc3ODQxYWFjODhhNjAyZTdjMDliNjAwOTA4MjVjZDBmYTRmOGFkNWJmYyJ9"
+          "resource": "repo://docs/architecture.md#L41-L44",
+          "version": "repo-lines-v1:sha256:ab772b308157cc2b2eead8b8fce6ead979b06ceeef034c98e131fc9854f77a70:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNiMDY4MmJjNWVlYzZhZjdkMTMzMGM4ZDJiOWZkM2E0YTUwYTU4OTFiYzVhY2RjMzFmOGRhMDZlMjMwOGRlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAwODgyZmFmNjlmNTgwODBkOGY1YjUyODZiMmNhN2Y2N2NmMWM2ZDg5ZjdkY2UwMDZmYWQxNzQwYjlhYmRkYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGQ3NmIzNzg0YzRiMGU0Y2Y5ZGVmY2RlOWZiOWNlOTQzOTRhYTc2MTIzODcyYThhMDBjNDExMTUwZDkwMTMxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWUwYjQ1YzkyZDFhMzczOWEzOTY2Mjc3ODQxYWFjODhhNjAyZTdjMDliNjAwOTA4MjVjZDBmYTRmOGFkNWJmYyJ9"
         }
       ]
     },
@@ -447,8 +447,8 @@
       "statement": "Major Review runs on Ubuntu with Node 26 and Mise tools under a 45-minute job timeout, using workflow-level content/PR/issue write and OIDC permissions that are distinct from the model's restricted tool set.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L15-L74",
-          "version": "repo-lines-v1:sha256:5e3e1fbe2d532e9a337c58e84d8670070433d1c4fa2e7791125e5394fe3c37e9:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjYyNDdlZGUwMDZlOWJkYWI5YzY4NTA3Mjg0MjVkMWI0MTY2Y2FmNWNhYzUwY2YwOTU1YzQ0ZDI0YzFhOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiM2I4NjhkOGY2NzkxMDZlMWYyMDBmNjBmMGZmN2JjODkxOWYyNWU0YTRiOGIyMzQxMTZkOTRhZmJkMzBhZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhY2Y3YjExOTQ5MTMwYmYwNDk0M2UxZWJkYTdmM2RjMmRiMGI3ZmRmNGU2OWZlN2IyNDQzYjE3NzgxM2I0Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwMGYyOTc5Yzc0ZTU0OGJjZGE4NTA2YjVjOWQ2ZjQ3NTM2ZDQ5MGZjNWQ3MDliNjdmNDRmNGI0NmEzMWZlY2QifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L15-L105",
+          "version": "repo-lines-v1:sha256:971d009416a511064ea057d69d5a9f2137b56442367dc1c5fe30ba833d521d63:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjYyNDdlZGUwMDZlOWJkYWI5YzY4NTA3Mjg0MjVkMWI0MTY2Y2FmNWNhYzUwY2YwOTU1YzQ0ZDI0YzFhOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiM2I4NjhkOGY2NzkxMDZlMWYyMDBmNjBmMGZmN2JjODkxOWYyNWU0YTRiOGIyMzQxMTZkOTRhZmJkMzBhZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhY2Y3YjExOTQ5MTMwYmYwNDk0M2UxZWJkYTdmM2RjMmRiMGI3ZmRmNGU2OWZlN2IyNDQzYjE3NzgxM2I0Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwMGYyOTc5Yzc0ZTU0OGJjZGE4NTA2YjVjOWQ2ZjQ3NTM2ZDQ5MGZjNWQ3MDliNjdmNDRmNGI0NmEzMWZlY2QifQ"
         },
         {
           "resource": "repo://major-review/src/reviewer/agent.ts#L124-L145",
@@ -505,8 +505,8 @@
       "statement": "Operational entrypoints are npm run review with repository, PR, supplied SHA and rendered-diff flags for production-style review, mise run eval:major-review for live evaluation, and selected-case/repetition flags for focused eval; diagnosis must consider result reason/error/subtype and workflow logs, not merely the model verdict or CLI exit status.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L86-L151",
-          "version": "repo-lines-v1:sha256:412b5c18c3187dbff8ede190bf12afd47e85fbf6f50186f607df3b8e346c6ff3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YThiMTdjMzI1NGI5ZDQ4NTFjODYyNjg4MWQwMzhmMTBhZjc1OTFiODcyMzRlMzcyN2I3ZGVkNzAzM2I2ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNzc3NDU2YWJiNDdlYTI2OTkyOWM5YTE4MzM5NWQ2Y2NhYTdiZTUzYjg2Mzk0ZWIzNTdhNjlhZGIxMjQ1ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzZmNmNDdkZjAwMmQyYTllODUxMjdjMjg3NWFiYTMxZmU5OGUxNjI1MTNiZDhmNDE1MWZmYzhlZmFjM2VjNjEifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L118-L190",
+          "version": "repo-lines-v1:sha256:2aa760bccf7e33e3f08ef4812c215f75ef7dfe97d563465d80ad869f856dfa51:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5YThiMTdjMzI1NGI5ZDQ4NTFjODYyNjg4MWQwMzhmMTBhZjc1OTFiODcyMzRlMzcyN2I3ZGVkNzAzM2I2ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNzc3NDU2YWJiNDdlYTI2OTkyOWM5YTE4MzM5NWQ2Y2NhYTdiZTUzYjg2Mzk0ZWIzNTdhNjlhZGIxMjQ1ZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzZmNmNDdkZjAwMmQyYTllODUxMjdjMjg3NWFiYTMxZmU5OGUxNjI1MTNiZDhmNDE1MWZmYzhlZmFjM2VjNjEifQ"
         },
         {
           "resource": "repo://major-review/README.md#L102-L112",
@@ -524,19 +524,23 @@
     },
     {
       "id": "claim_32fe907c3f174e31a5f4477ce04ee7d9",
-      "statement": "Major Review authorizes merges rather than changing ArgoCD sync policy; ArgoCD self-management retains the single manual argocd-ha-helm promotion gate, while its parent automatically delivers the child Application specification.",
+      "statement": "Major Review authorizes merges rather than changing ArgoCD sync policy; both argocd-ha and argocd-ha-helm auto-sync, so argo-cd promotion requires human merge rather than a separate manual sync gate and remains excluded from automatic Major Review promotion.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L136-L155",
-          "version": "repo-lines-v1:sha256:1f81bfc07b3db656fa1976043734597c24a464a6231bcc47b9aac4be16c49bac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1NzVjOTkxNDg2ZTk5MjVlMWZjY2U5MjI0NWU4MjYwOGY3NDU1MTA4OWFiOGZmNmU0MzQyYzUyMjM1NGJiNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwNDMyMjRlMjk5NDhjNWI2YzAxZTc5N2JmZjZmMTU4NDExYmNiYzYzNTk2M2ZkY2VhNTg5MjVjNjFiODkyMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://apps/argocd/ha-upgrade.yaml#L1-L7",
+          "version": "repo-lines-v1:sha256:8d90d79d6e13e644ecdee2119f7f1f533c97cb6abf7d7df3c6e833678d8d8ec3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGI0ZWNhMzg2MGIyMWY2YjkyZGQ5NDEyOThjYWEyZjJkZDdmNmEzMzZlNGJjNzcxMmIwMzE0YzFiZjI3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2NkM2I4MDIyNTBlMmEzYTU4ZDI5YzQ5NTlmNzA1NGYzOTdjMTA0YjNhZTg4YzE3MTczYjNlMWFmY2I2YzEzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhiYzA5YzdlMjFkN2UzYzA4MDkxYjVlMGY5NmY2ZDc4YWM1NDViMjQ1ODhlOTI3MDk0YmMxN2MwY2M4MTAwMSJ9"
         },
         {
-          "resource": "repo://apps/argocd/ha-upgrade.yaml#L1-L8",
-          "version": "repo-lines-v1:sha256:aaec84d4c83d42257fd5bffa66db84abb1561277eecd63fa6b097876d50ef277:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU4OGI0ZWNhMzg2MGIyMWY2YjkyZGQ5NDEyOThjYWEyZjJkZDdmNmEzMzZlNGJjNzcxMmIwMzE0YzFiZjI3MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhjZGVhZWFmNGJiMzcxNmIwODMwNGNmZjQzOTkyNTMwOTRjYWZmODMzMmM5NmY4ZDk5NDY3MDY1ZDM5Mzc1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhiYzA5YzdlMjFkN2UzYzA4MDkxYjVlMGY5NmY2ZDc4YWM1NDViMjQ1ODhlOTI3MDk0YmMxN2MwY2M4MTAwMSJ9"
+          "resource": "repo://apps/argocd/ha-upgrade.yaml#L74-L89",
+          "version": "repo-lines-v1:sha256:b79ebf1e0e7b10ec2793b53e88dd9d92367a1d18976d9c28a0ee6450549792d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwOTcxZmY0YjBhMTAxZjZmOTIyNGRiYjY0YjdjNDA3YTFlMmZhYmY5MjgyNTE1MGMwNzRmY2YwNDVkYjY3NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NWIyZjQ0OTEzZTEyMWU1NWMxNWM0ODlkMDgzNjM1N2FmNWNmZTY4MzQwMDFlZmZhOTQxZmUzZTI0OGY5Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:3b0ebd04c332f82c011b7a6efbeade8e1f50b207d25a243b4f3826963a639010"
+          "resource": "repo://docs/architecture.md#L112-L120",
+          "version": "repo-lines-v1:sha256:f97dee6bc2d9136a630e848b9b0a278e8129f22fe89ecdefec860f98a7e1c754:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JiYjNjYTI5NWNiMjI0MTgzOTgyMjRlOWZjNzFkYWY2N2E2YmRlNWJkMzBhNGVlNmEwMTFlNWRmYTZkNTVjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWIyMjdlMWZkMDA5NmQyZDM2ODc1ZWQ0NzAyNjI3YjZjN2YwYTljZjU0NzRkYzI5NTc2NTg3ZjVjNjZhM2E5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWMwNjdkMzdmMzEyNmZkYzk5OGQ0ZjE1Y2I5NGNhMzAyMDE1NjliODVmMjBmNzk1ZjJjY2M1Zjg1MzAwMDM0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ3MDlhM2M5MzJhOTMyYmVmOTRjNzBkN2UwOTU4YjgzNzkyNjViYzEzMjA4ODU4NWY3OWY1YjM1MDc3MTk1NiJ9"
+        },
+        {
+          "resource": "repo://renovate.json#L53-L72",
+          "version": "repo-lines-v1:sha256:eddadd44eec72363514edda454babd6cb7033675aa06076ebfa623bf146dc20e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDE3NTQwYzQ3MWU3ZTBjZTFjNTA5YTc5YzQ3MjFhYzZmZDEwMGM0Nzc4ZmRjOWIwMWU2NjQ4MzliN2YzZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4ODBjOWE1NzA0OTVmMTdiN2QzM2JhZDkwOTM2ZDRlNzFjNTJjZWI1ZmEwM2FhOGQ1NzExNzFlNTRjOTAxZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMjA4MDI4ZWQ4NGJjM2Q2MDViMmYxYWZmN2I1MjhiMTRkNjY2Y2QxMjZlNmI5ODU0YmUyYzdiYTM0MGM1Y2EifQ"
         }
       ]
     },
@@ -545,7 +549,7 @@
       "statement": "The workflow adds needs-human and assignee basher83 on escalation but does not remove them on a later successful review or merge, so existing handoff metadata alone does not establish the latest review outcome.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L119-L155",
+          "resource": "repo://.github/workflows/major-review.yml#L158-L194",
           "version": "repo-lines-v1:sha256:0686fe8a3232d1d2ae16d39cb25e53caf88e1d253755374003064877bdbc2126:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5ZmM3MTFmMGQzYWYyNTg3MDFjZDhlOTEzYjdmOTU2MGI5ZmI4MWI5Y2IzMTQ2YzRjMzg0NzMxZjY4MTMwZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -555,18 +559,92 @@
       "statement": "Phoenix datasets, experiments, and reviewer session tracing are local evaluation outputs, not production review telemetry; the workflow does not load the eval tracing plugin.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L89-L107",
-          "version": "repo-lines-v1:sha256:923c150c1759c415dcc622d18c1a7ea460b12cb53a13ce3f77cf5533079ce0a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MTAxODY3Njg1ZTBlOWVkOTc0MGMyM2Q0YjIwZjliOTcyNDVjNjU0NjcyN2Q0M2QxZTI0ZGE4ZDdhOGU2ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MzU3ODUyODMzMDliZDIyZDYyMzg2ODljYjY5NTY3OTcyMTY4Yzk1OWEzNWQ0YTkyOGJlOWI5MDBjZDQ4MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5YWRlYzFjZDMyNmMwMGUyNzFiZmE2YWJiNDFiZDc5MzFjOGU1NDdkYzIyNDgyM2MzMmQyNGQyYmY2NDAyZGIifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L112-L132",
+          "version": "repo-lines-v1:sha256:80f098a8a536a44e12b9c2f4f9b010e79fbc7c6e04681475f0d15ce9eaedd2ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYzYxOWM3MGQ5M2QzNjQ0ZmY3Zjc2MTEyYjY3Y2JiM2EwYmE0ODA2YzNmZjJmMGVkMDI0NzkyZWMxNjJkNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhOTFjZjYyNjEyZGMzYWJkNWFjYjRlODMyZjNkNTdlYzYyNWJkZjE0MGExNzFjYThlOTUxNDgzZjEzYmExNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiMTc4YmQzOTg1ZmY2ODhiYTcwYjU5ZWY5MTA5Mjk5ZjIxZjI4YjljNDliOGE1MjgxMjQ2NDE3ZWYwOTg4NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwMmM2ZDY2YWIzYzQwMGUwYjIyZjg3OTdmMmI3ZTJiMzU1ZjkwYzkyNzg0ZGQyOTg0MzVmMzA3OGVjMmZiM2EifQ"
         },
         {
           "resource": "repo://major-review/README.md#L108-L124",
           "version": "repo-lines-v1:sha256:fb66458d361ed8b24b4b4575f37430788d0719e8dd192d8ae973694de1f18c6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMDg1MDcwOWNmYWYyOTgyYjBkZjM2ZTRhZDFmNGM4Mzk1MzIxYmE0MjkyN2ZhYjNhYjA2NDI2MmM3MTk5ZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZTk3MWQxMTNlZWNjMTVmMjNkZmEwMTA2MzU3YzI4ODJkNTFmZmRhM2RhODk5MTdmMmMyZjllYjc5NDE4MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyNGM1NTNiOWNiMDA4ZGQ2YjczMGJhMDg4ZGE5M2Q4NDk0Yjk3MjZlZDE4YzMwZWNiNGEwZDIyMjQ2MDc4OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NTEwZjRjZWUzYmFhYjdlNTdjZTZkY2RiOTFjZmYzNmYwY2QxYzEzZWI0ZTZiNmViMjY2N2VjMTMwMjgyYzMifQ"
         }
       ]
+    },
+    {
+      "id": "claim_e823ef0468ac4d1ba33b43a55dc817ed",
+      "statement": "Job-level per-PR serialization does not deduplicate repeated eligible label events; before checkout the workflow reads the paginated issue timeline, filters major-review label additions and removals, and defines the current cycle as the first labeled event after the last removal, or the first addition when there was no removal.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L28-L66",
+          "version": "repo-lines-v1:sha256:117d7fef0ee29804688395a78c634a27f46ce4b0e556dc3906d365ec60b9a7dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyODVhZDU1MTRmYmFiZTdlNTlkMTQ3MjBiMmUzOWYzMTk0MDk4N2I3ZTc3YmM4MjYzNzQ3ZGJhZGUyYWFlNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYjBhODlhNGQ2ZTkxZDA0NjM3NzczZmE1YmVlNTcwZjM2MjEwMjJjMDIxOTgxMjkzZTk5MzFmN2YwYjRhNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhYzU4NGY5ZTA1YjViOGUxODAxMzcxM2FhMzVmNzhmZTI5Mzg5NjgxMTQzZmEwMTdjYTNhOThkZGQ1MzAzMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMDQ5ODRjODcwMjRhZDIzYjNmZDQ4NGUxYTM5ZTU1MDdmYTFlMjFkOGM3OTc0NWQ0ZTAwMzZkNDI4NjM0ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a30e8f33f8c449aab05081807a1eff6",
+      "statement": "A cycle counts as answered only when the timeline contains a commented event from github-actions[bot] whose body starts with the exact cycle marker; a match sets skip=true and skips checkout, setup, rendering, model review, and verdict action even if the PR head changed.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L53-L138",
+          "version": "repo-lines-v1:sha256:475758a8663d3263e7f1692e8fe084aef47139e9485cfe1675d6d36fb621f8e4:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZThiODJlMzgwNWEzYTE4MDAzZjJmZTQ1ZDRmNWRiYjQ3YWZkZThjMmRkZjU1OWNlZDJiNGZkYzRmNDA2MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1ZDNjZGI2NjU2NmY4YTc5ZGNjY2FjNGYwYTMzZWMwNzg0NjI5ZDUxNmI5N2U4MDQ0MDI4M2NhZmNmZDVlYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMjc0YmUyZDQ1MzdkM2UyOWI5ZDNkYzg5NmYxY2M2ZDdmNDlkZTIxMjQ0NWIzOGMxNmEwZWY4Zjk5MTM5NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhNDUxYWNlMjRkZDNjZjJjNWY4NTk1ZWM1YTcxZTM5YmU1MThjZTFhZmFlN2Q2ODIyNmEwNjJkNGU4ZmRmNjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_312d8704c9dc4a0ba84cb4c20c0f403b",
+      "statement": "Every nonempty result comment is cycle-marked before posting, including harness or model escalations; the missing/empty-comment fallback is unmarked, allowing failed-job retries to review again, whereas a posted verdict followed by failed promotion already answers the cycle and requires label removal/re-addition for fresh review.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L145-L194",
+          "version": "repo-lines-v1:sha256:54bbbdaeae1e192d1fb38dad61abbc9ff07f8a6fceeb9cb34ee657b0f8cb25d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MjRhNjhhNTI0ZmU1ZGUxNGNjZDljMTMzMTUzNjdmZjJkOTM2MGEzOTMyZWY2N2JmYzFhZDhkMjc0NTE1MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4ZWY1YTgyNGExYzkzMzg0YjkzY2YyZjhlYjAzNWIyMzczNGYxNTk1N2I3MWQ1ODFlNzE0MDljMjkxODcwOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L44-L50",
+          "version": "repo-lines-v1:sha256:883e01a4508c7652a0c146f5290e03d4366d104ac363612e278a774d889d876f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2U0M2IzNmRiMzVlNGY0MWRmNDMxZjVkMWM5ZDVjMmIxZTdmOTQ5MmI2YWI0NTJiNTA0NWY1ZDU4ZTIyMTQyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQzODM5MjkyMzVjNjQ4MzA1ZDQ5MTE1M2Y4ZjllYzJhNWU2YWFkZmZjNTMzODVkMWE0OWQwMzMxOGUyMDdjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGU5OWE4NzQ3ZjQ1NGVkYmVkNDRjMTA0YmNiM2Y5ZDk2Yjk3ZWQ0MjViMzcyMzBiYWQ4Yjk2NzdjMGMxMDVkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDJhYzI1M2IyM2M2Y2MyN2U1ZjM5YmQ4MTAwODM0ZTM0NGNlMzU4ZjlhNDRlNDZjOWMzYTUyZDRkOGNjZjA0NSJ9"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/cli.ts#L58-L69",
+          "version": "repo-lines-v1:sha256:9c5e8b1badcc189fddc49aa37aedae3ac81f91aee157a106a141c34cf50a4bbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhM2U0NmY5NDI3NmI2ZjZmNGVkMWYwMmFmNzhiZWY2YTJlZTFjNDM5ZGQ1NTg0Yjk3Mzk0ODMxMzIxNGQyYjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0YTliNTg5YTM4ZjM3M2FlZTlkODY5NmRkMWI0ZmE5YWNkMjFiYjQ0YTRiOTVkYjU5NTdkMWZhZjllMzkzZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_68fe9a5eff6e4aaa9b5fe2669dd55ea9",
+      "statement": "No active label cycle or a timeline-fetch failure fails deduplication and skips ordinary downstream steps through their success-dependent conditions, but without skip=true the always-conditioned verdict action still attempts missing-result escalation; job-level GH_REPO permits GitHub operations without checkout.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L37-L79",
+          "version": "repo-lines-v1:sha256:4e85a1d42654fd63561dd945f4d7be61d9fb7c69d55a3df0bec6fa019a627669:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiNmY5ZTZjNWQ4ZTVmZmE3MmNmMGIwNGM5MWYxYjE0Nzc1OWM0ZWI0NDY0MzM2MzFhNDkwNzFjMmUzZWI5OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNTYyN2Q0YzExZDZmNTFiODcxMGQ0M2Q5NTBiZDdlODI1NjI0NzdiMjk1MGE1ZWFmYjJmM2UyNDgxNDE0ZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhZGYwNmY0MTc4M2RlMjA5YTFlODhlNzE1ZjhlMDJkYThhNjYzMzk1ZDA3Yzg3YjM5OGFjOWE4MzFmZDE2MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5MGY1YmNhZDVmMWExYzQzYTk4OWRlNWQ5YTYwYjY4ZTk4YWI4ZTEwMjk5MzVhMDE4ODkxOTY3MDFjMGVmMjYifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L93-L152",
+          "version": "repo-lines-v1:sha256:d150762646ae3eee7356ffa16803037196efddc6161a84b3a9bfe062ecb250fd:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YzgxMmU1YTQyNTVkYTIyYjA5YTM5YmU5ODI1Yjc2MjhkODFmNmMzMzQxMDc1YjI3NTQzNjllMDNkODM1ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZWU0ZTEzNmU0MzgyODBmY2FmYTliZGYyNTEzNzA4MDU1MzQ3OGJlZmNlMjU4YmY3NjE1ZWIyMmY3NzcxZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2OGU2OGU3MTAyZjNlMzYxZmE1OTNjOWRiNDE1NDIxY2NmZjU4ZTRhMDIzYzVjNTI2NTgzODQwYTcwMjE1Y2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4OTEyOWE3OTEwZWQ3NDM5NzAyZjU4NmVhNzNkYjAzNWE0YTgxNWQ3NWQ5ZDkwMDUxZGJiNzZjNDgwM2JhZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4746ba2185694fce93520a7714266d2a",
+      "statement": "The workflow trusts result.json outcome rather than rerunning the deterministic gate or validating the review schema; outcome merge with an empty comment can post the no-verdict fallback and still reach merge guards, because the shell checks posting success rather than evidence-bearing content and the review schema allows an empty summary.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L143-L194",
+          "version": "repo-lines-v1:sha256:68acc65be04f0efdd1f532abffe6171d0bc2dad32aaf9b3fe273ae523036abb5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMDc4NDhhNDM2NjY1NmIyYmE2MTk3YmUwMmI5MjA4MTQ1NDZmOWQ5YWQwYjUzMzllNGMyNmEyYzk0NjUxMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5NThiYWIzODVlMGFhZjYyZDBiYTIyODEzNmE2MDIxYzgxYjMzYzliNGI1NzFlMjA4NDhkN2ZjYzQ4YmUzMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/cli.ts#L59-L65",
+          "version": "repo-lines-v1:sha256:01cd23db404f21c583ab39baa05d1d145df6ca8a0e1c604ac2ea21dd429c59d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTg5MWZkMzA3YzdkOWQ4ZjUxMzllNTAyOTg5NTNiNzZjNDlkYWFiZTY4MzU5ZDE0ZDg1Mjk0ODFmYzcyY2YyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGU4OTA3NzI0MDc5MWRjZTU1OWViNTcyMDI2MTgxYjYwYmZmODYyMDdkYTkyMzYxNmMyMDllZTZjYzY2NzNmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2U1OTM0NmI1ZWVjOGYwYmU0YTdjNWM1MDgwYWI4NWMzYThiMDllZmY3ZDNlNjRkMWQ0Y2Y3ZWJkMjdlYjlkMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjM0YTM1MjQ0MGNlM2Y3ODNkMjVmY2M0ODBhOGExNzQxZGM2ZTVlNmQxMDQwNjRkNWUzNWMwMDA4NTQ3MjRhYyJ9"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/gate.ts#L23-L49",
+          "version": "repo-lines-v1:sha256:a74c5b3517275fb5d6bb981c46e52c15e10c0793c1afb3a038de6a0d3992bb90:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlZWYxNDZiMjRhOGFlYzNhYmNmMTgxMDQ0MzhmZGIyZjU5OTYzNTYyNGI3N2UxYzhiMTBjZmU3ODMyMGJiYWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyN2YxOTJlZDhkM2U1NzQ4NzkwMWNlMDlmMDc0ODI5ODE0MmI2NWM0ZWIwYTE3MmU1YWRlMjI5YjkzZDgyNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2ZTEzMTM0MWM3ZjhlMGE2MWM0NDM4MzZlOTM3MmJhYzUxMjJkNmM5MDAyYjZjNjk0MmY3YWQyNjE5NTAzMmUifQ"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/gate.ts#L61-L73",
+          "version": "repo-lines-v1:sha256:5e0d284e360f64f9bb42e16fa41346822e52277253cbe67d43c000e5b52b2b4c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZWM4MDMzYzRhNzhmMjQ4OTU0NWU2MWIxNmE2MmE0MTViY2UyN2Y1YjIxMmEyYjk1M2VhMjY3NzZhMDgyNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-13T23:26:26.653Z"
+    "at": "2026-12-20T14:00:37.064Z"
   }
 }

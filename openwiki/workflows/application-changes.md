@@ -1,11 +1,11 @@
 ---
 type: change-workflow
-title: Add, upgrade, and promote applications safely
-description: Plan application layout, dependencies, exact Helm chart pins, validation, and deployment gates for the GitOps cluster. Prepare storage rollback before merging changes that automated reconciliation will deploy.
+title: Adding, upgrading, and promoting applications
+description: Plan application ownership, dependency waves, exact Helm chart pins, validation, review, and deployment promotion. Distinguish ordinary auto-sync and operator-timed ArgoCD merges from the external OAuth proxy's manual sync, and prepare rollback before deployment.
 tags: [gitops, applications, helm, renovation, deployment, rollback]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T23:26:26.653Z
+    at: 2026-12-20T14:00:37.064Z
 sources:
   - id: openwiki-source-2840a0ee7f2cb10fc28a2016
     resource: repo://.github/major-review.md
@@ -51,10 +51,10 @@ sources:
     resource: repo://renovate.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Add, upgrade, and promote applications safely
+# Adding, upgrading, and promoting applications
 
 A change is not safe merely because its YAML parses. Choose the correct ownership boundary, render the selected chart with the committed values, preserve reconciliation exceptions, and know whether **merge is deployment** or only preparation for manual promotion.
 
@@ -70,31 +70,32 @@ flowchart TD
     Directory --> Prepare["Wave annotation and root wave comments"]
     Standalone --> Prepare
     Prepare --> Helm{"Helm chart source?"}
-    Helm -->|Yes| Pin["Verify selected values.yaml and exact chart pin"]
-    Helm -->|No| External["Review external manifests and source revision"]
-    Pin --> Validate["Pre-commit and Fast Gate review"]
+    Helm -->|Yes| Pin["Verify values.yaml and exact chart pin"]
+    Helm -->|No| External["Review and render external manifests"]
+    Pin --> Validate["Pre-commit and Fast Gate render and schema checks"]
     External --> Validate
     Validate --> ReviewPath{"Eligible chart major?"}
-    ReviewPath -->|Yes| Review["Major Review and required checks"]
-    Review --> Verdict{"All four checks clear and safe?"}
-    Verdict -->|Yes| Ready{"Persistent-data migration?"}
-    Verdict -->|No or failed| Human["Human review"]
+    ReviewPath -->|Yes| Review["Major Review model assessment and merge guards"]
+    Review --> Verdict{"Safe and all four checks clear?"}
+    Verdict -->|Yes| Ready["Confirm rollback and any required snapshot"]
+    Verdict -->|No or failed| Human["Human review and remediation"]
     Human --> Ready
     ReviewPath -->|No| Approval["Normal review or Dashboard approval as required"]
     Approval --> Ready
-    Ready -->|Yes| Snapshot["Verify snapshot and restore plan before deployment"]
-    Ready -->|No| Merge["Merge Git change"]
-    Snapshot --> Merge
-    Merge --> Policy{"Deployment policy"}
-    Policy -->|Automated| Auto["ArgoCD reconciles on merge"]
-    Policy -->|ArgoCD self-management| Wrapper["Parent auto-syncs child Application spec"]
-    Wrapper --> HA["Diff then manually sync argocd-ha-helm"]
-    Policy -->|Cross-repo proxy| Proxy["Validate upstream revision then manually sync proxy"]
-    Auto --> Observe["Verify sync health and application behavior"]
+    Ready --> Policy{"Promotion policy"}
+    Policy -->|Ordinary auto-sync| Merge["Merge Git change"]
+    Merge --> Auto["ArgoCD reconciles workload"]
+    Policy -->|ArgoCD self-management| Timing["Operator go-ahead and human-timed merge"]
+    Timing --> HA["Parent and child auto-sync ArgoCD itself"]
+    Policy -->|External OAuth proxy| ProxyMerge["Upstream merge does not deploy"]
+    ProxyMerge --> Proxy["Inspect intended revision and manually sync proxy"]
+    Auto --> Observe["Verify live revision and health and application behavior"]
     HA --> Observe
     Proxy --> Observe
 ```
-Merge promotes auto-synced workloads, but ArgoCD's automated wrapper only advances the child spec; `argocd-ha-helm` is its sole manual gate. The proxy has a separate cross-repository gate, and migrations require snapshot/restore readiness before deployment.
+*Change-to-health flow: render and review precede promotion; ordinary merge and operator-timed ArgoCD merge deploy automatically, while the external proxy requires manual sync.*
+
+Fast Gate supplies static render/schema evidence. Major Review adds a model assessment for eligible majors. Neither replaces live health verification, and documentation maintenance is not a promotion gate.
 
 ## 1. Choose layout and order dependencies
 
@@ -102,7 +103,7 @@ Merge promotes auto-synced workloads, but ArgoCD's automated wrapper only advanc
 
 **Use a standalone Application when there are no local supporting resources.** Create `apps/<app-name>.yaml`. The root Application discovers YAML directly under `apps/`, so no extra Application entry in `root.yaml` is needed. The standalone Application still needs its wave annotation and a wave-comment update. [anthropic-oauth-proxy.yaml](../../apps/anthropic-oauth-proxy.yaml) is the representative external-source case: it pulls `tailnet-microservices` `main`, path `k8s`, through Kustomize rather than maintaining local resource copies.
 
-Order by dependencies, not just by the next unused number. The current outer waves are ESO **2**, Tailscale and ArgoCD ingress **4**, Longhorn **5**, Netdata and Radar **6**, Homarr **7**, proxy **8**, Phoenix **9**, and ArgoCD self-management **99** (automated parent, manually promoted child). Nested waves also matter: ESO installs its controller and CRDs before stores, and Tailscale orders DNSConfig, operator, and CoreDNS changes. See [reconciliation](../architecture/reconciliation.md) and the authoritative [architecture policy](../../docs/architecture.md).
+Order by dependencies, not just by the next unused number. The current outer waves are ESO **2**, Tailscale and ArgoCD ingress **4**, Longhorn **5**, Netdata and Radar **6**, Homarr **7**, proxy **8**, Phoenix **9**, and ArgoCD self-management **99** (**both parent and child auto-sync**). Nested waves also matter: ESO installs its controller and CRDs before stores, and Tailscale orders DNSConfig, operator, and CoreDNS changes. See [reconciliation](../architecture/reconciliation.md) and the authoritative [architecture policy](../../docs/architecture.md).
 
 ### Required integration checklist
 
@@ -134,8 +135,16 @@ Ranges are unsafe because rendering can resolve a different chart from the one A
 
 A failed upstream `index.yaml` can break **every** Fast Gate run, not only that chart's upgrade PR, because validation renders all pinned charts. Homarr's HTTP index returned 404; its current Application uses GHCR instead. Follow [the repository-index diagnosis](../../docs/troubleshooting.md#chart-repository-index-returns-404) and treat this as a cross-file source migration:
 
-1. Confirm upstream publishes the intended chart/version to OCI and compare the release `.tgz` digest with the old artifact. Homarr's `8.44.0` artifact was byte-identical; do not infer equivalence from matching names alone.
-2. Change the Application's `spec.source.repoURL` to the scheme-less registry path, for example `ghcr.io/homarr-labs/charts`, keeping `chart: homarr` and the exact revision when the intent is only transport repair. ArgoCD uses OCI for this form; the validator constructs `oci://<repoURL>/<chart>`.
+1. Confirm upstream publishes the intended chart/version to OCI and compare the release `.tgz` digest with the old artifact. Homarr's source comment records that the migration's `8.44.0` artifact was byte-identical; do not infer equivalence from matching names alone.
+2. Change the Application's `spec.source.repoURL` to the scheme-less registry path, keeping the exact revision unchanged when the intent is only transport repair. ArgoCD uses OCI for this form; the validator constructs `oci://<repoURL>/<chart>`. The **current** [Homarr Application](../../apps/homarr/application.yaml) illustrates the source form below; `8.46.0` is its current pin, not the historical migration version.
+
+   ```yaml
+   source:
+     repoURL: ghcr.io/homarr-labs/charts
+     chart: homarr
+     targetRevision: 8.46.0
+   ```
+
 3. Update matching `renovate.json` `matchPackageNames` in the same change. Homarr's dependency is now **`ghcr.io/homarr-labs/charts/homarr`**, not bare `homarr`; missing this would lose its separate minor automerge group and three-day age rule.
 4. Verify actual chart values and rendered resources, then run changed-file pre-commit and the repository gate below.
 
@@ -156,17 +165,19 @@ The general minor group is `ArgoCD Charts (Minor)`, scheduled `before 5am on Mon
 
 The architecture doc records why the explicit schedule override matters: with inherited `prCreation: not-pending`, a branch created during the Monday window could finish checks after the window closes, wait a week for a PR, and occupy one of three Renovate branch slots. Treat that as documented policy context, not evidence of other uninspected shared-preset settings.
 
-Radar disables Renovate automerge at every level because upgrades couple its UI, MCP surface, ClusterRole, and SQLite behavior. The final storage/secrets/ArgoCD review exception also disables automerge at every level. Storage and secrets are transitive dependencies, while ArgoCD must not silently advance Git ahead of its manual deployment gate. Their majors, plus Radar majors, retain Dependency Dashboard approval. Dashboard approval permits the update PR; it is not deployment approval and does not itself sync an Application. Shared presets can contribute other defaults; the local file is not a complete copy of inherited policy.
+**Lock-file maintenance has its own PR-creation override:** `lockFileMaintenance.prCreation: immediate`. Its documented weekly window ends before 4am Monday; opening the PR immediately inside that window avoids the same week-long “Awaiting Schedule” branch-slot trap. This does not change chart automerge exceptions or deployment policy.
+
+Radar disables Renovate automerge at every level because upgrades couple its UI, MCP surface, ClusterRole, and SQLite behavior. The final storage/secrets/ArgoCD review exception also disables automerge at every level. Storage and secrets are transitive dependencies; for ArgoCD, merge restarts the controller itself, so **operator go-ahead and human merge timing are required**. Their majors, plus Radar majors, retain Dependency Dashboard approval. Dashboard approval permits the update PR; it is not deployment approval and does not itself sync an Application. Shared presets can contribute other defaults; the local file is not a complete copy of inherited policy.
 
 ### Eligible majors: review before merge, not a new deployment gate
 
 The major rule matches ArgoCD chart dependencies **except** `longhorn`, `external-secrets`, `argo-cd`, and `radar`. It adds `major-review` and sets Renovate `automerge: false`. The separate [Major Review workflow](../../.github/workflows/major-review.yml), not Renovate's automerge, can merge these PRs after review. This is the path for Homarr, Netdata, Tailscale Operator, and Phoenix majors; it replaces their former Dashboard checkbox.
 
-The workflow runs when `major-review` is added to a Renovate-authored PR. It renders base and head with committed values, gathers chart metadata and the commit-range evidence, and checks rendered changes, manual steps and values compatibility, persistent-data migrations, and evidence completeness. Only a `safe` verdict with all four checks present and `clear` is merge-eligible. Persistent-data migrations **always escalate**, including apparently additive migrations: CI cannot verify a pre-upgrade snapshot or completed backup.
+The workflow runs when `major-review` is added to a Renovate-authored PR. It renders base and head with committed values, gathers chart metadata and the commit-range evidence, and has a model assess rendered changes, manual steps and values compatibility, persistent-data migrations, and evidence completeness. Only a `safe` verdict with all four checks present exactly once and `clear` is merge-eligible. Persistent-data migrations **always escalate**, including apparently additive migrations: CI cannot verify a pre-upgrade snapshot or completed backup.
 
-A merge also requires the review comment to be posted, required checks to pass, the reviewed head to remain unchanged, and no intervening base-branch change to the same Application file. Risk, incomplete evidence, failed renders or review runs, failed tailnet connectivity, and failed merge guards hand off to `needs-human` and the operator. Remove and re-add `major-review` to rerun. For auto-synced Applications, a successful review-driven merge still **deploys**; it does not introduce a manual ArgoCD gate or replace runtime verification.
+A merge also requires the review comment to be posted, required checks to pass, the reviewed head to remain unchanged, and no intervening base-branch change to the same Application file. Risk, incomplete evidence, failed renders or review runs, failed tailnet connectivity, and failed merge guards hand off to `needs-human` and the operator. Remove and re-add `major-review` to rerun. Duplicate label events within the same label cycle are skipped once that cycle has a verdict comment; a failed run's no-verdict escalation does not suppress a retry. For auto-synced Applications, a successful review-driven merge still **deploys**; it does not introduce a manual ArgoCD gate or replace runtime verification. `argo-cd` remains excluded from Major Review merging and requires operator-approved human timing, not a separate child sync.
 
-See [Major Review execution and escalation](major-review.md) for detailed operation. Changes to `.github/major-review.md` or `major-review/src/reviewer/` require rerunning `mise run eval:major-review`; `mise run eval:check` supplies offline typechecking and tests. Follow [Major Review evaluation](../testing/major-review-evaluation.md) for fixtures, cases, and evaluation maintenance rather than treating the live review workflow as an eval.
+See [Major Review execution and escalation](major-review.md) for detailed operation. Changes to `.github/major-review.md` or `major-review/src/reviewer/` require rerunning `mise run eval:major-review`; `mise run eval:check` supplies offline typechecking and tests. The offline tests cover missing, duplicate, unknown, and triggered checks in the merge decision. The fixture-based eval does not exercise the live collector, CLI, or workflow shell handoff and merge steps. Follow [Major Review evaluation](../testing/major-review-evaluation.md) for fixtures, cases, and evaluation maintenance rather than treating the live review workflow as an eval.
 
 ## 4. Validate, document, and merge
 
@@ -189,18 +200,22 @@ mise run ci
 
 Keep one concern per commit and use an app-scoped conventional commit. Describe the actual parent or child Application changed, not a broader safety property the diff does not implement. If the change introduces a caveat, value-key trap, or new sync-policy exception, update the matching authoritative doc **in the same commit**: architecture for policy, adding-applications for patterns, troubleshooting for failures, or backup-storage for persistence. Do not hide durable operational knowledge only in a commit message or duplicate bootstrap commands.
 
-Put durable knowledge in the relevant source docs, not directly in the generated `openwiki/` evidence index. Unless explicitly asked to edit generated pages, use the configured [OpenWiki Update workflow](../../.github/workflows/openwiki-update.yml) after source changes, and check its configuration and completed runs before assuming an automatic refresh occurred. It supports manual dispatch and a weekly schedule. For refresh operation and failure review, follow [validation gates](../testing/validation-gates.md). A failed refresh can still open an update PR containing completed pages; review and merge that partial progress so it becomes the baseline for the next scheduled update, rather than treating the whole run as having produced nothing.
+### Documentation maintenance is separate
+
+Put durable knowledge in the relevant source docs, not directly in the generated `openwiki/` evidence index. Unless explicitly asked to edit generated pages, use the configured [OpenWiki Update workflow](../../.github/workflows/openwiki-update.yml) after source changes, and check its configuration and completed runs before assuming an automatic refresh occurred. It supports manual dispatch and a weekly schedule; it is **not a deployment promotion workflow**. For refresh operation and failure review, follow [validation gates](../testing/validation-gates.md). A failed refresh can still open an update PR containing completed pages; review and merge that partial progress so it becomes the baseline for the next scheduled update, rather than treating the whole run as having produced nothing.
 
 ## 5. Promote deliberately and prepare rollback first
 
 For normal automated Applications, merge is the promotion step: ArgoCD reconciles the change with prune and self-heal, normally using server-side apply. Do not merge first and plan the data rollback later.
 
-Preserve these exceptions at the correct layer:
+Preserve these boundaries at the correct layer:
 
-- **ArgoCD self-management:** `argocd-ha` **auto-syncs** and only delivers the nested `argocd-ha-helm` Application spec. Merging an `argo-cd` version or values change advances that wrapper, not ArgoCD's running install. The child has no automated sync and is the **sole manual promotion gate**; do not add another parent gate or enable child auto-sync. Review live dependencies first, including Longhorn health and PVC provisioning if the proposed change needs persistent storage. Then run `argocd app diff argocd-ha-helm` and `argocd app sync argocd-ha-helm --prune` separately: diff exits 1 when changes exist, so do not chain them with `&&`. The explicit prune removes resources the new chart stops rendering.
+- **ArgoCD self-management:** `argocd-ha` auto-syncs the nested Application spec, and **`argocd-ha-helm` also auto-syncs with prune and self-heal**. Merging an `argo-cd` version or values change therefore deploys ArgoCD itself. There is no routine post-merge manual child gate or diff-before-sync pause. Do not enable `argo-cd` automerge or merge without operator go-ahead; a human must merge when they can watch the rollout. The child has five retry attempts with exponential backoff for transient self-replacement failures, rather than relying on another commit to trigger recovery. Before a risky merge, follow the state-export and rollback preparation in [ArgoCD recovery](../../docs/troubleshooting.md#argocd-broken-after-an-argocd-ha-helm-sync). A broken controller cannot sync itself back: do not assume Git revert alone is sufficient when it cannot run. See also [bootstrap and triage](../operations/bootstrap-and-triage.md).
 - **Cross-repository proxy:** `anthropic-oauth-proxy` tracks another repo's `main`, but has no automated sync. An upstream merge changes desired source, not the live deployment. Its documented upstream CI does not gate manifest validity, so inspect the intended source and rendered manifests before manually syncing. Preserve that promotion gate rather than enabling auto-sync for convenience.
 - **Deletion-sensitive resources:** keep `prune: false` on both `longhorn` and `longhorn-helm`, and on `coredns-tailscale`. Parent and child flags are not interchangeable: pruning chart-owned storage CRDs could delete their stored custom resources. CoreDNS retains self-heal so lifecycle overwrites of tailnet forwarding can be repaired.
 
-For any upgrade that migrates an on-disk schema, take a manual Longhorn snapshot **before deployment**, verify `readyToUse`, and record the rollback point. For an auto-synced Application, this means **before merging** the upgrade, including one escalated by Major Review. Reverting a chart does not reverse a database migration: rollback requires reverting the bump **and restoring the volume**. This is especially important for un-tiered volumes such as Phoenix's SQLite PVC, where the snapshot may be the only copy. Follow [pre-upgrade snapshot operations](../../docs/backup-storage.md#pre-upgrade-snapshots); record outstanding snapshots there and remove them after stable operation rather than leaving unmanaged copies indefinitely.
+Any new sync-policy deviation requires its reason in [docs/architecture.md](../../docs/architecture.md) in the same change.
 
-After promotion, verify ArgoCD sync and health, the selected live revision, storage behavior, and the actual UI or API path through its intended access boundary. Keep remediation Git-convergent; reserve imperative changes for documented break-glass procedures. Static gate success is a prerequisite, not a runtime acceptance test.
+For any upgrade that migrates an on-disk schema, take a manual Longhorn snapshot **before deployment**, verify `readyToUse`, and record the rollback point. For an auto-synced Application, this means **before merging** the upgrade, including one escalated by Major Review. Reverting a chart does not reverse a database migration: rollback requires reverting the bump **and restoring the volume**. This is especially important for any volume without a backup tier, where the snapshot may be the only copy; verify actual volume enrollment rather than inferring it from an application's default StorageClass. Follow [pre-upgrade snapshot operations](../../docs/backup-storage.md#pre-upgrade-snapshots); record outstanding snapshots there and remove them after stable operation rather than leaving unmanaged copies indefinitely.
+
+After promotion, verify ArgoCD sync and health, the selected live revision, storage behavior, and the actual UI or API path through its intended access boundary. For ArgoCD itself, verify component pods are Running and Ready, not just that the Application says Synced. Keep remediation Git-convergent; reserve imperative changes for documented break-glass procedures. Static gate success is a prerequisite, not a runtime acceptance test.

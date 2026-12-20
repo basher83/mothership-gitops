@@ -1,11 +1,11 @@
 ---
 type: architecture
-title: ArgoCD reconciliation and ownership
-description: How root, parent, and chart Applications divide reconciliation, local wave ordering, field ownership, and deployment promotion. Explains the separate deletion boundaries of pruning, finalizers, per-resource protection, storage reclamation, and backups.
+title: GitOps reconciliation and platform ownership
+description: How bootstrap, root, directory parents, and chart Applications divide reconciliation, scoped wave ordering, controller ownership, and deployment promotion. Explains self-management rollout risks and the separate deletion boundaries of pruning, finalizers, storage reclamation, and backups.
 tags: [argocd, gitops, reconciliation, promotion, storage]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T23:26:26.653Z
+    at: 2026-12-20T14:00:37.064Z
 sources:
   - id: openwiki-source-84f5c24d0ac40db4ba785af6
     resource: repo://.github/workflows/major-review.yml
@@ -49,16 +49,18 @@ sources:
     resource: repo://renovate.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# ArgoCD reconciliation and ownership
+# GitOps reconciliation and platform ownership
 
-Git is desired state, but **a Git update is not always permission to deploy**. Most Applications reconcile automatically; `argocd-ha-helm` and the external Anthropic OAuth Proxy deliberately require manual sync. The `argocd-ha` parent auto-syncs only the child Application specification, not the ArgoCD chart. [Repository architecture](../../docs/architecture.md) documents policy exceptions; [AGENTS.md](../../AGENTS.md) makes preserving these boundaries a maintenance requirement.
+Git is desired state, but **promotion depends on the owning Application's sync policy**. Most Applications reconcile automatically, including both `argocd-ha` and its child `argocd-ha-helm`. Merging a self-management change can restart ArgoCD itself; a human controls merge timing, not a subsequent manual chart sync. The external `anthropic-oauth-proxy` deliberately retains a manual sync gate. [Repository architecture](../../docs/architecture.md) documents policy exceptions; [AGENTS.md](../../AGENTS.md) makes preserving these boundaries a maintenance requirement.
+
+This repository owns the platform and workloads after the Omni-managed Talos substrate exists: Applications, ingress, secrets wiring, storage configuration, monitoring, and workload manifests. [Omni-Scale](https://github.com/basher83/Omni-Scale) owns cluster templates, machine classes, node requirements, SideroLink, and the rationale for substrate constraints such as Cilium MTU. If reconciliation is blocked by node capacity, taints, or machine-class requirements, route that change to the substrate owner rather than inventing a manifest workaround.
 
 ## Entry point and ownership graph
 
-Bootstrap installs Cilium, External Secrets Operator (ESO), Longhorn, and ArgoCD with Helm before applying the root Application. Those prerequisites break scheduling, CRD, and chart-hook bootstrap cycles; wave annotations are not a substitute for installing them. The current [bootstrap procedure](../../README.md#bootstrap) installs ArgoCD using the release name `argocd-ha-helm`, exact chart version, and values fetched from this repository's `main`, so later self-management adopts that install rather than starting a second controller. Older “non-HA” prerequisite summaries should not override those deploy commands. The Helm release record remains after adoption: **never run `helm uninstall argocd-ha-helm`**, which would delete live ArgoCD.
+Bootstrap installs Cilium, External Secrets Operator (ESO), Longhorn, and ArgoCD with Helm before applying the root Application. Those prerequisites break scheduling, CRD, and chart-hook bootstrap cycles; wave annotations are not a substitute for installing them. Use the [README bootstrap procedure](../../README.md#bootstrap) for commands. It installs ArgoCD using the release name `argocd-ha-helm`, exact chart version, and values fetched directly from this repository's `main`, so later self-management adopts that install rather than starting a second controller. Older “non-HA” prerequisite summaries should not override those deploy commands. The Helm release record remains after adoption: **never run `helm uninstall argocd-ha-helm`**, which would delete live ArgoCD.
 
 Applying [bootstrap/bootstrap.yaml](../../bootstrap/bootstrap.yaml) creates the `argocd` Namespace and the `root` Application, which tracks this repository's `main` at `apps/`, in project `default`, against the local Kubernetes API.
 
@@ -82,13 +84,13 @@ flowchart TD
     L --> LH["longhorn-helm: sub-wave 1, no prune"]
     F --> W["Netdata and Radar: 6, Homarr: 7, Phoenix: 9"]
     F --> A["argocd-ha: wave 99, automatic"]
-    A -->|"auto-sync child spec"| AH["argocd-ha-helm: sub-wave 1, manual gate"]
-    AH -->|"manual child sync"| HA["ArgoCD with disposable in-memory Redis"]
+    A -->|"auto-sync child spec"| AH["argocd-ha-helm: sub-wave 1, automatic"]
+    AH -->|"auto-sync chart resources"| HA["ArgoCD with disposable in-memory Redis"]
     X -->|"manual promotion"| K["tailnet-microservices main at k8s"]
     E -.->|"secrets dependency"| T
     T -.->|"ingress dependency"| I
 ```
-*Root discovery and nested reconciliation scopes, with two manual deployment gates; dotted edges indicate dependencies, not verified readiness.*
+*Root discovery and nested reconciliation scopes, with a manual cross-repository gate; dotted edges indicate dependencies, not verified readiness.*
 
 ## Ordering is scoped, readiness must be checked
 
@@ -103,15 +105,15 @@ The outer sequence declared by the Application annotations is:
 | 7 | Homarr |
 | 8 | External Anthropic OAuth Proxy, manual sync |
 | 9 | Phoenix |
-| 99 | ArgoCD self-management parent, automatic delivery of the manual chart Application specification |
+| 99 | ArgoCD self-management parent; both parent and chart child auto-sync |
 
 ExternalSecrets use wave `0` within their parents to order secret definitions before consuming chart Applications. The numbers order resources in the **Application that applies them**: the root applies parent Application objects; each parent applies local resources and nested Application objects; chart children reconcile chart output separately. A child sub-wave `1` is not a cluster-wide wave before root wave `2`.
 
-Do not read these annotations as proof that a controller is ready, an ExternalSecret has populated a Secret, a nameserver is available, or a PVC can bind. ArgoCD Ingress and the Tailscale parent even share outer wave `4`. The committed HA chart configuration contains diff customizations, not an Application-health dependency evaluator. Bootstrap prerequisites and live readiness checks remain necessary. The current bootstrap procedure asks for all apps to be healthy before self-management promotion; Redis no longer needs a Longhorn PVC. See [bootstrap and triage](../operations/bootstrap-and-triage.md) and [secrets](../integrations/secrets.md).
+Do not read these annotations as proof that a controller is ready, an ExternalSecret has populated a Secret, a nameserver is available, or a PVC can bind. ArgoCD Ingress and the Tailscale parent even share outer wave `4`. The committed ArgoCD chart configuration contains diff customizations, not an Application-health dependency evaluator. **A parent's successful delivery of a child spec does not prove the child's workloads are healthy.** Bootstrap prerequisites and live readiness checks remain necessary. The current README asks operators to check that `argocd-ha-helm` adopted its install and is `Synced` and `Healthy`; Redis no longer needs a Longhorn PVC. See [bootstrap and triage](../operations/bootstrap-and-triage.md) and [secrets](../integrations/secrets.md).
 
 ## Automatic convergence and intentional promotion gates
 
-The normal policy is automated sync with `prune: true`, `selfHeal: true`, and `ServerSideApply=true`. Many directory parents also retry five times with exponential backoff starting at `5s`, factor `2`, capped at `3m`. This is bounded retry, not a dependency-readiness guarantee. The bootstrap root itself specifies automated prune and self-heal but no explicit SSA, retry, or recursive-directory option. The `argocd-ha` parent has automated prune/self-heal and SSA, but no retry stanza.
+The normal policy is automated sync with `prune: true`, `selfHeal: true`, and `ServerSideApply=true`. Many directory parents also retry five times with exponential backoff starting at `5s`, factor `2`, capped at `3m`. This is bounded retry, not a dependency-readiness guarantee. The bootstrap root itself specifies automated prune and self-heal but no explicit SSA, retry, or recursive-directory option. The `argocd-ha` parent has automated prune/self-heal and SSA, but no retry stanza; its chart child has its own explicit retry policy.
 
 Preserve these boundaries when adding or refactoring Applications:
 
@@ -120,26 +122,23 @@ Preserve these boundaries when adding or refactoring Applications:
 | `longhorn` | Automated, self-healing, **no automated prune** of its local resources and nested Application definitions |
 | `longhorn-helm` | Automated, self-healing, **no automated prune** of chart-owned resources, especially CRDs; `CreateNamespace=true`, SSA, and `SkipDryRunOnMissingResource=true` |
 | `coredns-tailscale` | Automated, self-healing, **no automated prune**; SSA and `RespectIgnoreDifferences=true` restore committed CoreDNS forwarding after Talos overwrites |
-| `argocd-ha` | Automated prune/self-heal and SSA; delivers only the nested Application specification |
-| `argocd-ha-helm` | **No automated sync**; SSA is enabled, but chart deployment remains manual |
+| `argocd-ha` | Automated prune/self-heal and SSA; delivers the nested Application specification |
+| `argocd-ha-helm` | Automated prune/self-heal and SSA; deploys ArgoCD itself, with five retries, `5s` initial backoff, factor `2`, and `3m` cap |
 | `anthropic-oauth-proxy` | **No automated sync**; `CreateNamespace=true` and SSA do not authorize deployment of external-repository `main` |
 
-For ordinary auto-synced charts, merging an exact-pinned chart revision or values change is the promotion step. Chart versions are exact-pinned and Renovate proposes updates. ArgoCD chart changes are not auto-merged: merging changes Git and automatically updates the child specification, while the **single manual `argocd-ha-helm` gate** still controls the actual installation. See [application changes](../workflows/application-changes.md) for Renovate policy details.
+For auto-synced charts, merging an exact-pinned chart revision or values change is the promotion step. Chart versions are exact-pinned and Renovate proposes updates. **`argo-cd` never auto-merges**; storage, secrets, and Radar also remain reviewed. Selected lower-risk charts can auto-merge under the configured release-age and grouping rules. See [application changes](../workflows/application-changes.md) for the policy matrix. Renovate also sets `lockFileMaintenance.prCreation: immediate` so a lock-file PR opens within its weekly window rather than waiting for checks, missing the window, and occupying a branch slot without a PR; this is a PR-scheduling fix, not a deployment-policy change.
 
-For eligible chart majors, [Major Review](../workflows/major-review.md) provides an additional **merge authorization** path: it can merge a reviewed safe update after required checks pass; other outcomes escalate to a human. This is not an ArgoCD sync gate or a separate deployment mechanism. Once merged, the owning Application's sync policy still determines whether deployment is automatic or requires manual promotion.
+For eligible chart majors, [Major Review](../workflows/major-review.md) provides an additional **merge authorization** path. The workflow runs on a `major-review` label event for a PR authored by `renovate[bot]`. A merge outcome must have a posted review, passing required checks, no intervening base-branch change to the reviewed Application files, and the same reviewed head at merge. Other outcomes or failures escalate to a human; duplicate label events with an existing verdict for that label cycle are skipped. This is not an ArgoCD sync gate or a separate deployment mechanism. Once merged, the owning Application's sync policy still determines deployment. `argo-cd`, `longhorn`, `external-secrets`, and `radar` majors stay behind Dependency Dashboard approval rather than the configured Major Review route.
 
-The current [Tailscale chart Application](../../apps/tailscale-operator/application.yaml) pins `tailscale-operator` to `1.106.4`. It explicitly enables automated prune and self-heal, with `CreateNamespace=true`, `ServerSideApply=true`, and `RespectIgnoreDifferences=true`; there is no manual promotion gate for this chart.
+The current [Tailscale chart Application](../../apps/tailscale-operator/application.yaml) pins `tailscale-operator` to `1.106.6`. It explicitly enables automated prune and self-heal, with `CreateNamespace=true`, `ServerSideApply=true`, and `RespectIgnoreDifferences=true`; there is no manual promotion gate for this chart.
 
-For ArgoCD self-management, inspect the child diff before promoting it. Run these separately: `diff` exits `1` when differences exist, and its output must be reviewed before sync.
+### ArgoCD self-management: merge is the rollout
 
-```bash
-argocd app diff argocd-ha-helm
-argocd app sync argocd-ha-helm --prune
-```
+The `argocd-ha` parent reconciles only the nested Application specification; `argocd-ha-helm` independently renders and reconciles ArgoCD's chart resources. **Both scopes automate prune and self-heal.** There is no separate manual child-sync promotion step: review the change before merge, obtain the operator's go-ahead, and merge when the operator can watch the controller's own rollout. Parent sync success alone is not rollout success.
 
-The parent normally delivers the child spec without a manual sync. Syncing the parent alone does not deploy the chart. The explicit `--prune` in the promotion procedure removes resources the chart stopped rendering; it is not automated pruning. For a rebuilt cluster without an API session, use the documented `--core` procedure in [bootstrap and triage](../operations/bootstrap-and-triage.md).
+The child's retry policy matters during self-replacement: automatic sync does not reattempt a failed sync of the same commit by itself. The explicit five-retry policy handles transient failures; it is not unlimited recovery. If ArgoCD can still reconcile, a fix-forward or Git revert can converge automatically. If the controller cannot run, **it cannot sync itself back**. Recovery must restore both Git and the live child Application to the last good specification before restarting the controller, or parent reconciliation/self-heal can redeploy the bad state. Export state before risky changes and follow [ArgoCD Broken After an argocd-ha-helm Sync](../../docs/troubleshooting.md#argocd-broken-after-an-argocd-ha-helm-sync) for the break-glass procedure rather than expecting an automated Application rollback.
 
-The chart disables `redis-ha` in favor of a single disposable in-memory Redis Deployment with no PVC or required anti-affinity. The previous three-replica Redis HA topology on Longhorn RWO storage blocked worker drains; it is not the current persistence design. The manual gate also covers ArgoCD account/RBAC changes such as Radar's read-only `applications get` account, not just replica topology. See [Radar](../integrations/radar.md).
+The chart disables `redis-ha` in favor of a single disposable in-memory Redis Deployment with no PVC or required anti-affinity. The previous three-replica Redis HA topology on Longhorn RWO storage blocked worker drains; it is not the current persistence design. Self-management also deploys account/RBAC changes such as Radar's API-only, read-only `applications get` account automatically on merge, not just replica topology. See [Radar](../integrations/radar.md).
 
 The proxy gate is a separate cross-repository contract: the architecture document records that upstream CI does not gate manifest validity, including bot tag bumps carrying `[skip ci]`. This repository intentionally tracks `main` rather than an exact SHA, so inspect the external revision and manifest changes before manually syncing `anthropic-oauth-proxy`. A moving source branch is not evidence of a validated release.
 
@@ -149,7 +148,7 @@ Self-heal restores Git-owned desired state; it should not fight legitimate contr
 
 - Directory parents such as Tailscale, Longhorn, and Radar ignore ESO-added `remoteRef.conversionStrategy`, `decodingStrategy`, and `metadataPolicy` across **all** `.spec.data[]` entries, with `RespectIgnoreDifferences=true`. The parent owns the ExternalSecret definition; ESO owns its defaults and materializes the Secret.
 - The Tailscale chart values deliberately **omit the `oauth` block**. In this configuration the chart mounts the Secret named `operator-oauth`; it has no `oauth.clientId.existingSecret` or `oauth.clientSecret.existingSecret` support. Supplying those invented keys previously rendered a junk Secret that raced ESO. The parent's wave-0 [ExternalSecret](../../apps/tailscale-operator/externalsecret.yaml) owns `operator-oauth` through `creationPolicy: Owner`, refreshing `client_id` and `client_secret` from Infisical `CLIENT_ID` and `CLIENT_SECRET` every hour. The chart Application retains ignores for `/data`, `/metadata/annotations`, and `/metadata/labels` on that Secret, with `RespectIgnoreDifferences=true`.
-- Selected parents ignore Service `/spec/externalName`. The HA chart configures global ignores for `/status/terminatingReplicas` on Deployments, StatefulSets, ReplicaSets, and DaemonSets. Because that config is inside the HA chart, it inherits the child's manual gate.
+- Selected parents ignore Service `/spec/externalName`. The ArgoCD chart configures global ignores for `/status/terminatingReplicas` on Deployments, StatefulSets, ReplicaSets, and DaemonSets. That configuration deploys through the chart child's automated sync.
 
 The ExternalSecret also templates `argocd.argoproj.io/sync-options: Prune=false` onto the generated `operator-oauth` Secret. This is **per-resource prune protection** for the handoff away from a formerly chart-rendered Secret, not an instruction for Helm to use an existing Secret and not protection against deletion through ESO ownership. See [secrets](../integrations/secrets.md) for the credential flow.
 
@@ -166,7 +165,7 @@ See [Tailscale networking](../integrations/tailscale-networking.md) for DNS and 
 **No single prune flag is universal deletion protection.** Review the whole ownership path before removing manifests or Applications.
 
 1. **Automated pruning at each scope:** `root` has automated prune enabled. Removing a parent Application definition from its source is different from removing a resource inside a no-prune parent. `longhorn` disabling its own prune does not disable root's policy. `longhorn-helm` separately disables prune: the parent's setting cannot protect chart output if the child has prune enabled. A chart revision that stops rendering a CRD can otherwise make it prune-eligible; CRD deletion also removes its stored custom resources and can destroy the storage control plane.
-2. **Application deletion/finalizers:** bootstrap `root`, the directory parents in `apps/root.yaml`, and the standalone proxy carry `resources-finalizer.argocd.argoproj.io`. Cascading Application deletion is a different path from automated pruning. The inspected nested Longhorn, CoreDNS, and HA chart Application manifests do not declare that finalizer; do not infer blanket cascade behavior or immunity from the parent policy alone. The CoreDNS no-prune comment expresses a preservation intent, not permission to delete its ancestors casually.
+2. **Application deletion/finalizers:** bootstrap `root`, the directory parents in `apps/root.yaml`, and the standalone proxy carry `resources-finalizer.argocd.argoproj.io`. Cascading Application deletion is a different path from automated pruning. The inspected nested Longhorn, CoreDNS, and ArgoCD chart Application manifests do not declare that finalizer; do not infer blanket cascade behavior or immunity from the parent policy alone. The CoreDNS no-prune comment expresses a preservation intent, not permission to delete its ancestors casually.
 3. **Per-resource `Prune=false`:** the generated `operator-oauth` Secret has a targeted ArgoCD prune exemption. This does not disable pruning of sibling resources or deletion by Kubernetes owner-reference garbage collection; the ExternalSecret still declares `creationPolicy: Owner`. Diff ignores and prune exemptions solve different problems.
 4. **PVC/PV reclamation:** the custom `longhorn-critical`, `longhorn-important`, and `longhorn-standard` StorageClasses all use `reclaimPolicy: Delete`. Deleting a consuming PVC can therefore reclaim its backing storage regardless of Longhorn Application prune settings. Protecting controllers and CRDs is not protecting workload data.
 5. **Backup and restore protection:** backup enrollment and completed off-cluster copies are separate from all these policies. The default `longhorn` class has no automatic backups; verify the volume's recurring-job labels and advancing `status.lastBackupAt` rather than assuming a class name or Git reconstruction guarantees recovery. A chart rollback does not undo an on-disk migration.
@@ -181,4 +180,4 @@ The repository's `Fast Gate` runs `mise run ci`, including [validate-gitops.sh](
 
 That is useful static promotion evidence, **not** a live reconciliation or dependency test: it does not prove CRD semantics, admission behavior, nameserver IP correctness, secret refresh, storage provisioning, or runtime health. After a change, check the owning parent and child Applications separately, then the relevant controllers and workloads. `Synced`, `Healthy`, and the last operation result are separate signals: the documented Longhorn recovery case can leave a historical failed operation even after desired and live state converge. Do not force a downgrade or enable prune merely to clear an old failure badge.
 
-Further source guidance: [architecture](../../docs/architecture.md), [bootstrap procedure](../../README.md#bootstrap), and [reconciliation troubleshooting](../../docs/troubleshooting.md).
+For workload-specific ownership, see [workload services](workload-services.md). Further source guidance: [architecture](../../docs/architecture.md), [bootstrap procedure](../../README.md#bootstrap), and [reconciliation troubleshooting](../../docs/troubleshooting.md).

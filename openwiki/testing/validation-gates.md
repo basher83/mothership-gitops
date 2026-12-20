@@ -1,11 +1,11 @@
 ---
 type: validation guide
-title: Validation gates and operational proof boundaries
-description: Explains the repository's local and CI checks, the exact-pinned Helm rendering pipeline, and the live security and persistence evidence still needed before promotion.
-tags: [testing, validation, gitops, helm, security]
+title: Validation gates and generated-wiki maintenance
+description: Maps changes to focused hygiene, Helm/schema, offline reviewer, model-evaluation, and generated-wiki checks, with explicit limits on what each proves.
+tags: [testing, validation, gitops, helm, documentation]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T23:26:26.653Z
+    at: 2026-12-20T14:00:37.064Z
 sources:
   - id: openwiki-source-38d785df9609503a781f5a1a
     resource: repo://.github/workflows/eval-check.yml
@@ -27,12 +27,18 @@ sources:
     resource: repo://docs/backup-storage.md
   - id: openwiki-source-24da63931d7b260f1749f6ef
     resource: repo://docs/troubleshooting.md
+  - id: openwiki-source-3446fe26d42f02320aed32dd
+    resource: repo://major-review/.npmrc
+  - id: openwiki-source-a1ae0b545b15facf813e1186
+    resource: repo://major-review/package-lock.json
   - id: openwiki-source-d4ac1500401a909004e7d206
     resource: repo://major-review/package.json
   - id: openwiki-source-834565b1458868597c1e31a0
     resource: repo://major-review/README.md
   - id: openwiki-source-dc5651e62cf04ac896b11059
     resource: repo://major-review/scripts/build-fixtures.sh
+  - id: openwiki-source-358782672e46a7f752104eb8
+    resource: repo://major-review/src/reviewer/cli.ts
   - id: openwiki-source-39a4127e452b82dabf791321
     resource: repo://major-review/src/reviewer/gate.ts
   - id: openwiki-source-08df4b1348c29c3d67a05276
@@ -47,10 +53,10 @@ sources:
     resource: repo://specs/oauth-proxy-boundary-remediation.md
   - id: openwiki-source-589c4b9f6c1d98a51110564e
     resource: repo://specs/radar-in-cluster.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Validation gates and operational proof boundaries
+# Validation gates and generated-wiki maintenance
 
 A green **Fast Gate** means repository hygiene and the supported Helm render/schema checks passed. It is not a deployment, a unit-test suite, or proof that the deployed system enforces its access boundaries. Keep these validation layers distinct:
 
@@ -62,9 +68,27 @@ A green **Fast Gate** means repository hygiene and the supported Helm render/sch
 | Focused acceptance contracts | Render inspection, server-side checks, and live tests in deployment specifications | Application-specific security, integration, and persistence behavior, when actually executed and recorded |
 | Proposed deterministic assertions | OAuth proxy boundary remediation design | Future checks, not current gate coverage or deployed controls |
 
+## Choose the narrowest useful check
+
+Start with the smallest check that establishes the changed behavior; run broader gates when their inputs or integration boundaries change. Preserve complete failure output rather than hiding an unrelated chart-download failure.
+
+| Change | Focused starting point | Remaining evidence |
+|---|---|---|
+| Whitespace, YAML, or workflow configuration | Applicable pre-commit hooks on changed files, such as `pre-commit run --files <paths>` | Hygiene/schema success is not execution of a workflow's shell or GitHub API lifecycle |
+| `renovate.json` only | `mise run validate:renovate` | Inspect policy matching separately; schema validity is not a chart deployment test |
+| Chart revision, Helm values, release name, or validator | `mise run validate:gitops`; export fresh renders with `RENDER_DIR` when inspection is needed | Inspect resource changes and application-specific acceptance evidence; the script renders all supported charts |
+| Local manifests or external Git/Kustomize configuration | Applicable file checks and the focused acceptance checks for that source | The Helm validator does not build external Kustomize sources or prove their runtime behavior |
+| Reviewer code, fixture contracts, or rubric/schema wiring | `mise run eval:check` | For model interpretation changes, also run selected model-backed cases; for collector/CLI/workflow changes, separately verify those integration paths |
+| Reviewer prompts, rubric behavior, or model behavior | `mise run eval:major-review` with focused cases after offline checks | Recorded cases do not establish live workflow collection, deduplication, or merge safety |
+| Recorded chart fixtures | `cd major-review && npm run fixtures`, then offline checks | Regeneration needs chart access and renders from committed `HEAD`, not uncommitted edits |
+| Generated wiki content | Correct source code/docs, then use OpenWiki Update and inspect its PR and run outcome | Do not use hand-edits of generated files as the maintenance workflow; pre-commit deliberately excludes them |
+| Full fast-gate parity | `mise run ci` | Does not include reviewer tests, model evaluation, or live acceptance tests |
+
+See [Quickstart](../quickstart.md) for repository setup and [Application changes](../workflows/application-changes.md#4-validate-document-and-merge) for promotion context.
+
 ## Local entrypoints and installed tools
 
-[`mise.toml`](../../mise.toml) requires Mise `2026.8.12` or newer and installs Helm `4.3.3`, kubeconform `0.8.0`, pre-commit `4.7.0`, ripgrep `16.0.0`, and yq `4.54.3`. From the repository, use:
+[`mise.toml`](../../mise.toml) requires Mise `2026.8.12` or newer and installs Helm `4.3.3`, kubeconform `0.8.0`, pre-commit `4.7.0`, ripgrep `16.0.0`, and yq `4.55.1`. From the repository, use:
 
 ```sh
 mise install
@@ -83,7 +107,7 @@ The [pre-commit configuration](../../.pre-commit-config.yaml) checks trailing wh
 
 ## CI and Renovate's status dependency
 
-The [Fast Gate workflow](../../.github/workflows/fast-gate.yml) runs on pull requests and pushes to `main` and `renovate/**`. It has read-only repository contents permission, uses `ubuntu-latest`, and has a ten-minute timeout. It checks out the repository with SHA-pinned `actions/checkout` v7.0.1, installs the Mise tools through SHA-pinned `jdx/mise-action` v5.6.0 with Mise `2026.12.6` and caching, then runs `mise run ci`. A newer run cancels an in-progress run with the same workflow/ref concurrency group.
+The [Fast Gate workflow](../../.github/workflows/fast-gate.yml) runs on pull requests and pushes to `main` and `renovate/**`. It has read-only repository contents permission, uses `ubuntu-latest`, and has a ten-minute timeout. It checks out the repository with SHA-pinned `actions/checkout` v7.0.1, installs the Mise tools through SHA-pinned `jdx/mise-action` v5.6.2 with Mise `2026.12.13` and caching, then runs `mise run ci`. A newer run cancels an in-progress run with the same workflow/ref concurrency group.
 
 The Renovate branch-push trigger is intentional: the inherited `prCreation: not-pending` policy needs a repository-owned result **before** Renovate creates a PR. Renovate automerge depends on this repository's status checks; validating `renovate.json` alone does not validate a proposed chart deployment. The [architecture explanation](../../docs/architecture.md) records this relationship; the external inherited presets are not reproduced in this repository.
 
@@ -93,23 +117,31 @@ The Renovate branch-push trigger is intentional: the inherited `prCreation: not-
 
 [Eval Check](../../.github/workflows/eval-check.yml) is a separate **pull-request-only, path-filtered** workflow. It runs when a PR touches `major-review/**`, `.github/major-review.md`, `.github/workflows/major-review.yml`, or `.github/workflows/eval-check.yml`. Its ten-minute `ubuntu-latest` job has read-only contents permission and cancels superseded runs for the same ref. It sets up **Node 26** with npm caching, runs `npm ci` in `major-review`, then `npm run check`. In [package.json](../../major-review/package.json), `check` runs `tsc --noEmit` followed by the Node test runner over `test/*.test.ts`.
 
-Locally, `mise run eval:check` installs the package dependencies and runs the same check. It is **not a dependency of `mise run ci`**. The [offline tests](../../major-review/test/offline.test.ts) make no model, gateway, Helm, or Phoenix calls. They check fail-closed merge decisions, rubric/schema agreement and read-only tool declarations, scoring and tool-result accounting, fixture expectations, workspace isolation, prompt data fencing, and tracing-hook registration/tallies. These are deterministic implementation checks; they do not show that a model follows the rubric, that an upstream repository is reachable, or that tracing reached Phoenix.
+Locally, `mise run eval:check` installs the package dependencies and runs the same check. The package requires **Node `>=22.15`**; Mise does not install Node for these tasks, while Eval Check explicitly uses Node 26. Eval Check's checkout v7.0.1 and setup-node v7.2.0 actions are SHA-pinned. Use `npm ci` with the committed lockfile and package-local [`.npmrc`](../../major-review/.npmrc), which enables `legacy-peer-deps` for the documented Phoenix/Agent SDK peer-version conflict. This check is **not a dependency of `mise run ci`**. The [offline tests](../../major-review/test/offline.test.ts) make no model, gateway, Helm, or Phoenix calls. They check fail-closed merge decisions, rubric/schema agreement and read-only tool declarations, scoring and tool-result accounting, fixture expectations, workspace isolation, prompt data fencing, and tracing-hook registration/tallies. These are deterministic implementation checks; they do not show that a model follows the rubric, that an upstream repository is reachable, or that tracing reached Phoenix.
 
 `mise run eval:major-review` is the separate, usage-spending model-backed eval. It runs the same reviewer on fixture-built contexts with live upstream-note fetching. It does not exercise the live Git/Helm/GitHub context collector, CLI, or workflow shell that comments, labels, waits for required checks, and merges. For prerequisites, case selection, scoring, fixture regeneration, and tracing evidence, see [Major Review evaluation](major-review-evaluation.md).
 
 The [Major Review workflow](../../.github/workflows/major-review.yml), not Eval Check or the local eval, holds merge authority. It triggers only on `pull_request` events of type `labeled`, and its job requires PR author `renovate[bot]` and the added label `major-review`; remove and re-add that label to request another review. It renders base/head, invokes the reviewer, and acts on its result. A merge requires a `safe` review with all four checks clear, a posted review comment, passing required checks, no conflicting base-branch change to the reviewed Application, and a head-matched squash merge. Missing or failed review evidence escalates to a human. See [Major Review](../workflows/major-review.md) for that promotion workflow; none of these configured paths is evidence that a live run succeeded.
 
+### Production label-cycle deduplication is not an offline-test guarantee
+
+The production lifecycle is in [the job concurrency and timeline lookup](../../.github/workflows/major-review.yml#L28-L67) and [the verdict/comment action](../../.github/workflows/major-review.yml#L137-L194), not in the reviewer decision function. Eligible runs serialize per PR with `cancel-in-progress: false`; that queues duplicate label events but does not itself eliminate them. Before checkout, the shell fetches the paginated issue timeline and defines the cycle as the first `major-review` labeled event after the latest removal. It fails if that cycle cannot be found, and skips the remaining review/action steps if a `github-actions[bot]` comment starts with `<!-- major-review cycle=<event id> -->` for that cycle. Removing and re-adding the label starts a new cycle.
+
+In the action step, a nonempty `.comment` from `review/result.json` receives the cycle marker before posting. The fallback comment used when no nonempty result comment exists is unmarked. Thus the implemented skip signal is a posted marked comment, not proof of a merge or a successful model session: the [CLI](../../major-review/src/reviewer/cli.ts#L40-L68) can also write a nonempty escalation comment after a harness failure. A failed comment post does not establish the marker. The [offline suite](../../major-review/test/offline.test.ts) tests reviewer/evaluator contracts, **not** timeline pagination, cycle selection, queued-event ordering, marker posting, or this shell/GitHub integration. Review changes to this lifecycle against the production workflow as well as running offline checks; see [Major Review promotion guards](../workflows/major-review.md#5-promote-only-with-an-audit-trail-and-live-guards).
+
 ## Generated-wiki maintenance is a separate workflow
 
-[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs **weekly on Sunday at 08:00 UTC** (`0 8 * * 0`) or manually through `workflow_dispatch`, not on the Fast Gate PR/push triggers. It checks out full history (`fetch-depth: 0`) so `openwiki code --update` can compare against the previously documented commit, connects to the tailnet as `tag:ci` and pings `agents`, sets up Node.js 26, and installs OpenWiki `0.9.0` with Mermaid/jsdom validation dependencies. The update uses the configured OpenAI-compatible endpoint `http://agents.tailfb3ea.ts.net/v1`, the Responses API, and model `gpt-6.1-sol`. Its purpose is to open or refresh a documentation PR on `openwiki/update`, **not to validate cluster health**; unlike Fast Gate's read-only contents permission, it requests contents, pull-request, and OIDC-token write permissions.
+[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs **weekly on Sunday at 08:00 UTC** (`0 8 * * 0`) or manually through `workflow_dispatch`, not on the Fast Gate PR/push triggers. It checks out full history (`fetch-depth: 0`) so `openwiki code --update` can compare against the previously documented commit, connects to the tailnet as `tag:ci` and pings `agents`, sets up Node.js 26, and installs OpenWiki `0.9.0` with `mermaid@11.16.0` and `jsdom@29.1.1`. Those two packages are optional high-fidelity diagram validators, installed by this workflow because the wiki contains Mermaid diagrams; they are not cluster validators. The update uses the configured OpenAI-compatible endpoint `http://agents.tailfb3ea.ts.net/v1`, the Responses API, and model `gpt-6.1-sol`. Its purpose is to open or refresh a documentation PR on `openwiki/update`, **not to validate cluster health**; unlike Fast Gate's read-only contents permission, it requests contents, pull-request, and OIDC-token write permissions.
 
-The OpenWiki command has `continue-on-error: true` so completed partial progress can still be preserved. Unless cancelled, subsequent steps remove transient `openwiki/.run.json`, collect `openwiki`, `AGENTS.md`, the OpenWiki workflow, and `CLAUDE.md` only if present, then handle the refresh PR. The PR body records the command outcome and explains that merging completed pages after a failure makes that progress the next run's baseline. After PR handling, a final step exits with failure if the OpenWiki command failed: preserving partial work does not turn a failed update green.
+The OpenWiki command has `continue-on-error: true` so completed partial progress can still be preserved. Unless cancelled, subsequent steps remove transient `openwiki/.run.json`, collect `openwiki`, `AGENTS.md`, the OpenWiki workflow, and `CLAUDE.md` only if present, then handle the refresh PR. The PR body records the command outcome and explains that merging completed pages after a failure makes that progress the next run's baseline. This is a **per-page baseline**: completed partial updates can be retained rather than requiring every page to regenerate next time. Incomplete work is not made complete by deleting transient run state. After PR handling, a final step exits with failure if the OpenWiki command failed: preserving partial work does not turn a failed update green.
+
+Generated `openwiki/` files are excluded from pre-commit and should be refreshed through this source-driven process, not routinely hand-edited. Review generated prose, links, and Mermaid rendering in the documentation PR even when hygiene is green.
 
 This describes configured behavior, not evidence of a completed or healthy automated run. [Agent guidance](../../AGENTS.md) requires checking maintenance configuration and completed runs before relying on automatic updates, and treats source code and tests as authoritative. Generated-wiki refreshes do not replace `mise run ci`, application acceptance tests, or live boundary verification.
 
 ## How Helm validation works
 
-The implementation is [`scripts/validate-gitops.sh`](../../scripts/validate-gitops.sh), not an ArgoCD sync or a cluster query.
+The implementation is [`scripts/validate-gitops.sh`](../../scripts/validate-gitops.sh), not an ArgoCD sync or a cluster query. Renders are **cluster-independent**: they use repository inputs and an explicit Kubernetes version, not live discovery. They can still require network access to chart repositories and schema downloads.
 
 ```mermaid
 flowchart TD

@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:74a3ad224cc71e6b2c953da4fae698451c8086e722f24c51e1598909d324cb58",
+  "pageVersion": "sha256:5a3948930aaefe4f4009d59e7b2e5e6526532e032395fcbab6fe537faca506e6",
   "claims": [
     {
       "id": "claim_b79a841106c246728a2f3a6356e68058",
-      "statement": "mise.toml requires Mise 2026.8.12 or newer and pins Helm 4.3.3, kubeconform 0.8.0, pre-commit 4.7.0, ripgrep 16.0.0, and yq 4.54.3; ci depends on hygiene and validate:gitops, while validate:renovate runs only the Renovate schema hook. The task configuration specifies no fixed two-job limit.",
+      "statement": "mise.toml requires Mise 2026.8.12 or newer and pins Helm 4.3.3, kubeconform 0.8.0, pre-commit 4.7.0, ripgrep 16.0.0, and yq 4.55.1; ci depends on hygiene and validate:gitops, while validate:renovate runs only the Renovate schema hook. The task configuration specifies no fixed two-job limit.",
       "evidence": [
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
         }
       ]
     },
@@ -22,17 +22,17 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
         }
       ]
     },
     {
       "id": "claim_98b31fa236d945ffbbb38ab2004dd332",
-      "statement": "Fast Gate runs mise run ci on pull requests and pushes to main and renovate/** with read-only contents, a ten-minute ubuntu-latest job, SHA-pinned checkout v7.0.1 and mise-action v5.6.0, Mise 2026.12.6 with caching, and cancellation of superseded workflow/ref runs.",
+      "statement": "Fast Gate runs mise run ci on pull requests and pushes to main and renovate/** with read-only contents, a ten-minute ubuntu-latest job, SHA-pinned checkout v7.0.1 and mise-action v5.6.2, Mise 2026.12.13 with caching, and cancellation of superseded workflow/ref runs.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/fast-gate.yml",
-          "version": "repo-file-v1:sha256:035f6880dd6c3489ef8641de133977c46cde995b5ad81dfe0c9b27d1efdc377f"
+          "version": "repo-file-v1:sha256:ffa2706db4687939f87b2d93e5be8c5b9d9e66a690f2308d15c5aa02e8f9369f"
         }
       ]
     },
@@ -41,7 +41,7 @@
       "statement": "Renovate automerge relies on repository-owned Fast Gate results, and renovate branch pushes provide status before PR creation under inherited prCreation: not-pending.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L102-L117",
+          "resource": "repo://docs/architecture.md#L118-L133",
           "version": "repo-lines-v1:sha256:26b7f2bef21fd6d0786ea209ef2ae04f5c70852f4c7ee319704dced13961b3c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTJjNWQ4NmYxNWM3ODRiMDM3NTFiN2M4MmViZDdkMTc3NzBkM2NmNjk0ZjRlMjkyOTc0MDY3NWQ5NGEwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNDcyMzlmZTgwYTY2ZjNlOTRjODc0NzhhYmFjODE3MWIyYzRhOGM2NGJlNjNmMmRjMzg3ODRjNDI2OTdiNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
         }
       ]
@@ -52,7 +52,7 @@
       "evidence": [
         {
           "resource": "repo://renovate.json",
-          "version": "repo-file-v1:sha256:501311736430630f815a2f0211c14a365638c47e77558f9426fe7ffbc75493fb"
+          "version": "repo-file-v1:sha256:0a181a3b2f9f84e36225b736e28244717c4f93518b088d66880de5a8959f1bf3"
         },
         {
           "resource": "repo://specs/radar-in-cluster.md#L560-L568",
@@ -147,7 +147,7 @@
       "statement": "The cluster-independent gate does not establish CRD semantics, admission behavior, Argo reconciliation, external Kustomize validity, or runtime health.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L102-L117",
+          "resource": "repo://docs/architecture.md#L118-L133",
           "version": "repo-lines-v1:sha256:26b7f2bef21fd6d0786ea209ef2ae04f5c70852f4c7ee319704dced13961b3c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTJjNWQ4NmYxNWM3ODRiMDM3NTFiN2M4MmViZDdkMTc3NzBkM2NmNjk0ZjRlMjkyOTc0MDY3NWQ5NGEwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNDcyMzlmZTgwYTY2ZjNlOTRjODc0NzhhYmFjODE3MWIyYzRhOGM2NGJlNjNmMmRjMzg3ODRjNDI2OTdiNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
         },
         {
@@ -270,13 +270,13 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:40c2595cb21008474f1b0ae989f20d63b23771107c8b602bbdda40f80c1867e4"
+          "version": "repo-file-v1:sha256:8f86f507888f06b5cec1e12523c6553add30fcc9064a51f47b43e3970fbb8004"
         }
       ]
     },
     {
       "id": "claim_95a9b4a90062401386357726c37773bb",
-      "statement": "OpenWiki Update sets up Node.js 26 and OpenWiki 0.9.0 with Mermaid/jsdom validation dependencies, and runs openwiki code --update --print using the OpenAI-compatible endpoint http://agents.tailfb3ea.ts.net/v1, Responses API, and model gpt-6.1-sol.",
+      "statement": "OpenWiki Update sets up Node.js 26 and OpenWiki 0.9.0 with mermaid 11.16.0 and jsdom 29.1.1 as optional high-fidelity diagram validation packages, and runs openwiki code --update --print using the OpenAI-compatible endpoint http://agents.tailfb3ea.ts.net/v1, Responses API, and model gpt-6.1-sol.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L32-L63",
@@ -286,11 +286,11 @@
     },
     {
       "id": "claim_125a98719ab746f68dac82bb6d2aabd9",
-      "statement": "OpenWiki Update allows the OpenWiki command to fail while preserving completed partial progress through PR handling: unless cancelled it removes transient openwiki/.run.json and stages openwiki, AGENTS.md, the workflow, and CLAUDE.md if present; its PR body records the outcome and partial-progress baseline semantics, and a final step propagates command failure after PR handling.",
+      "statement": "OpenWiki Update preserves completed partial progress through PR handling despite command failure: unless cancelled it removes transient openwiki/.run.json and stages openwiki, AGENTS.md, the workflow, and CLAUDE.md if present. Its PR body records the outcome and makes merged completed pages the next run's baseline, retaining per-page progress rather than requiring every page to regenerate; a final step propagates command failure after PR handling.",
       "evidence": [
         {
           "resource": "repo://.github/workflows/openwiki-update.yml#L41-L97",
-          "version": "repo-lines-v1:sha256:9930ffa62220fd3722db4f7ce10c909d9e8ecbb8f765f2f169aec573ea0c7e6d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NmEwOTU4OGJmZDQ1MGFlYWU2ZWQ3ODJkYjQ5OWJjMDU0YzIzYzEwZTZlMjQ5ZTU3YWNhM2JmNmMwM2IzOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "version": "repo-lines-v1:sha256:d1fd11aff19c8fbcadf62fed364197885d0c5a8941ec4215cbaba8bc1b903c48:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NmEwOTU4OGJmZDQ1MGFlYWU2ZWQ3ODJkYjQ5OWJjMDU0YzIzYzEwZTZlMjQ5ZTU3YWNhM2JmNmMwM2IzOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -320,11 +320,11 @@
       "evidence": [
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
+          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
         }
       ]
     },
@@ -348,7 +348,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:b1b35f00c189597400f1860ed9c2ecbb3a64afc80cd5281f6c198c1b863b6122"
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
         }
       ]
     },
@@ -358,7 +358,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:2dc5a4d7add89896ebe65cb719727ffc8bbdab72055338f84091e5a97dc749c9"
+          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
         },
         {
           "resource": "repo://major-review/src/reviewer/gate.ts",
@@ -381,8 +381,8 @@
       "statement": "Major Review uses RENDER_DIR to render the merge-base checkout and reviewed head into /tmp/render/base and /tmp/render/head and writes their recursive diff to review/chart.diff.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L56-L65",
-          "version": "repo-lines-v1:sha256:2d18ce6b8d48d01fb416cbce86779434d4787c784935091b18a53d15136d8c4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNzVjMDFiNmI1Njc3MDEzMzhhNmFlYjA4YjY5YjUzNjlhYmJhZmJjNzgzZjdiNTYyNjgxZTAyNmFmM2Y2YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlNTE0ZGVhOWZlZWU2MTRiN2Q2MjM3ODU3NDM3ZmUxMDQ0ZjYyYWQ0ZjMyYjA4ZGMyMmI0NzdlNTU3NzhlZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxZTUxZjBmNzk2ZWFmYjYxZDRhODU5ZDhkNzdhYWIxYjQ3ODFiNTM3YmUyYjc3YmNhMjRlYjFlMzk1Y2QxY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2MjUyNThlMGVlNTQyNmQxZWYyYjEzNmEzMWUwYTkyMDFjMmQ5ZmIwYjMxNzMzYTU4ODQwYjhjMTYwMTk1OTYifQ"
+          "resource": "repo://.github/workflows/major-review.yml#L69-L100",
+          "version": "repo-lines-v1:sha256:73abd266d6627888b6feb7082a3ad068b65e061272ec777512b215f31b14fa12:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1ZDZjZjdkNDI4Y2E4MTE1ZmM0YmFiYjY4MDczOTAyMzMyN2E3YTlkOTE2M2Y3MDZhMjc2ODdkZDUxNmYzOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNTYyN2Q0YzExZDZmNTFiODcxMGQ0M2Q5NTBiZDdlODI1NjI0NzdiMjk1MGE1ZWFmYjJmM2UyNDgxNDE0ZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5YzFkZTgzOWQ1OThiZmJiZDI5MWY3M2MxMjk0NDFjMzI4NmEyN2MwMjcxOTEwYjJiMDFkMGRhNmUwMDVlMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiYmVmNTE5NjAzMDVhYWU1MWJhNjc0NTRkMDk3MDhjOGI0MzgwYjQ3ZDZjMjIzOGE1MDQxZjc4NWIwNDgxNjMifQ"
         }
       ]
     },
@@ -392,7 +392,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:63f3f6d5390c3cc8242fdd1a6cfbb79436d3034caa05e1d35d70a5d396f5d627"
+          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
         },
         {
           "resource": "repo://major-review/scripts/build-fixtures.sh",
@@ -409,7 +409,7 @@
       "statement": "Because GitOps validation renders every selected pinned chart and aborts on render failure, an unreachable chart repository can fail unrelated branches and main; the documented Homarr HTTP-index remedy is to verify OCI artifact equivalence, switch to a scheme-less OCI repoURL, and update Renovate matchPackageNames to registry-qualified names.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L492-L510",
+          "resource": "repo://docs/troubleshooting.md#L577-L595",
           "version": "repo-lines-v1:sha256:71cffbbb345d9dac7bcae4cef9f3a6a9541db791a64d76b879737854705c33a7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNDlmNDJmMDMzMTYwYTY1MmY4MDM5MWU1NmVhYjc4N2U2ZDNmZjc5NjM4M2IxNTQzMTI5NTMwYWQyNWY1MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMWNkMTI4MGI4NGQ3MzI5YzQ0NzkyYzVjZTQ0ZjE3MjIxMmNjOTEyZmEwMmVjYzI0YzExNTg1NjNiNGRkNGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2NDM3MmM4OTFhNGYwZTBhOGI4NDU5MzY4MGQ3YzZjMTI4YjllOTE0NmVkYjE0YzcwMzQ4OWQyNmZmMDAzNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
@@ -433,7 +433,7 @@
       "statement": "Render/schema success does not establish backup enrollment: Longhorn enrollment must be checked on the actual volume through recurring-job-group.longhorn.io/* labels and advancement of status.lastBackupAt after the scheduled run, not inferred from a tiered StorageClass or PVC manifest.",
       "evidence": [
         {
-          "resource": "repo://docs/backup-storage.md#L60-L82",
+          "resource": "repo://docs/backup-storage.md#L62-L84",
           "version": "repo-lines-v1:sha256:041a6b649090ac98c851afd8cfa0fd73ca229f82c2f56b65d489a4d2d9781dbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYWE0NzJlNzdhYWEyYTcxM2M0NDM3NDFlY2Q2OTZlODk1NDg3ZTdlMmQ1ODliODUwM2YxZmJlMGU0MGJlMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmOTg3ODQ0MDUyNWE1YmY1YmJkMmIzMDdjNjZmNDQ0NGQyOGVmZmYwZmY2MDgyZDMzNjkyNWZlNDU4Mjk2Y2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNDIwYjYzNjgzMGI5YWQzYzllNmQxMGFlZTQwMmQyODc1OTk2NzhkMjNmNjhhZWU0MWI2NGQ3OTZiMTEzMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmMmEyMDVmMzg2MjcwZDg2ZWQzOWYzYzc1YTU2NzA4MGFkZjRiMmViZGM0ZTA4NjYwYWQ2Y2IzYzI4YTk1NzQifQ"
         },
         {
@@ -487,10 +487,110 @@
           "version": "repo-lines-v1:sha256:24daf7b3dfc8b2f6e4188d833580944fdb9f507a9079aa1c7ba0f6c2b79b05a9:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDE5MGEyNDljNWU4ODU2MTUxYjE3Y2VjY2YwNjM2NTAyYWQzYTY0YjdjNDg2YzM0ZWFiZmQzNTFjMTBhYTM2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODZiYmY1NDcwOGE3OTY5NDIxMWJkNzFlOWU0YzJkMmExZWZhZmY2NTljMTdhNmFjYzBhOTVkYzY1YmNlMWNhNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjUyZmRjNjU5YmQ2NWI3MWQxMTBiNWVmNzg1Y2U3NWEyYjk4NWVlOGM4N2MwYWM4MjlhNjE0MGY0MTgxZjFjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjA5NDg3YTllNmRiZmZiMmY1Y2ZmOTRiZTBlODg2ZmJmZGFmYzc2ZGM3YmM5ZTc2NWVkMjdkNGQ0MTc3ZTQ3MCJ9"
         }
       ]
+    },
+    {
+      "id": "claim_87fe33f7771a4cbc939d677a74a6082f",
+      "statement": "Major Review's package requires Node >=22.15, which Mise does not install for its eval tasks; Eval Check instead explicitly sets up Node 26 using SHA-pinned setup-node v7.2.0 and checkout v7.0.1.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/eval-check.yml#L30-L45",
+          "version": "repo-lines-v1:sha256:f589da277556f4dd28e9af6f343ca7d762a31325ee78436dc915a990a88ff48a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4OTk5MTEwM2Y2YmE4ODhlM2RlNzY1MWM1YTMwNWM3N2U1NTQ3Njc3M2FiYTgzOTU5MWVjYzViZDBmMmFiMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MTBmYTI4NDBjODIxY2FkMzRmMTQ0ZTk5YmZiN2Q3MDliMDdmOTBlYTY2ODRkMzJmNDViOTk5Mjk0OTZiM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI4ZTk5ZTQ5ZmJlMWU2Y2RhOGQ0NDFmNzJjN2M5NmFhYWY1ODJkMjU2NGRhZTg1ZDRjN2ExNDY1MTc5ODYyZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://major-review/package.json#L1-L17",
+          "version": "repo-lines-v1:sha256:02bc23d58cf6abec06cf89fdc997e35993e4e65a2cd935e35eb2ff93e7e2f725:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNWNkMmZiNGYzZGY4ODQ1MTUyNTViMzk1MjNmMmY4YjU0NzJiZWVhOWY1NjZmZmNhMjA0ZGI4MDI1NjEwNDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5ZTQ3ZjE0YzY1ZTNhZTc0NWQyODcxMmJhMDA3NTE4NWFiYmU5N2FmZWMwMTQ0ODUzODRkOTJiNjczYTA4MmQifQ"
+        },
+        {
+          "resource": "repo://mise.toml",
+          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
+        }
+      ]
+    },
+    {
+      "id": "claim_02dc38ab25954b21a9290d1aa6123af4",
+      "statement": "Major Review uses npm ci with a committed lockfile and package-local legacy-peer-deps=true configuration documenting the optional Phoenix client peer conflict with the Agent SDK's Anthropic SDK requirement.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/eval-check.yml#L41-L45",
+          "version": "repo-lines-v1:sha256:450f468e6e91dd822eb2944e437a8430777cb9ffff567dbdd94ee6200349228e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQwYzM0NDZlNGM4YTA3M2E0MWNmZGM4MzMxMWE4ZDA1ZGZhOGM3ODNhNThkNThjNDcxZjI3YTlhMTM0NzQ4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcxMGZhMjg0MGM4MjFjYWQzNGYxNDRlOTliZmI3ZDcwOWIwN2Y5MGVhNjY4NGQzMmY0NWI5OTkyOTQ5NmIzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzMmUzNmRmMGEwMjhiYTI0MmIyNTkwYjU4OGI5Mzg4Nzk2MGQwMWI0MTA2OGI4MTU3M2NlMWEyMjRlYjNhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://major-review/.npmrc",
+          "version": "repo-file-v1:sha256:0898196e86cb993ac94696fc666cc8b433d12033499c55591f6ba4e37fb07a90"
+        },
+        {
+          "resource": "repo://major-review/package-lock.json",
+          "version": "repo-file-v1:sha256:38008abd5e90488ef98f95b0fb8f362d2c197daf426dc9af689673fd1a97b805"
+        },
+        {
+          "resource": "repo://mise.toml#L27-L35",
+          "version": "repo-lines-v1:sha256:7d4aca0d5d6259c9c5f9240274ef9b932380a4e9b2c5ecf624d8e8ad4c488fba:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIyZWRlNzIzOTJiNTZiNWYxODc4OTZjNzQ2ZTcwZTc4NjA1MWMwM2NjOWU5MDhmZWNkNDhlOGZiMTk0YmVlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTA5ODBkM2QzNTM3Zjg2ZGU4ODBkM2ExNTQwMzhlMzUwMzNjOWNiZWU1YWNhNDAxYzkwYTE3ZWUzMGY0MzBkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI1NWZjZjhmM2RlYmI3MWIzNTZkODc5MDU2YjVjYzQxZjhiMzc0NjU0YjY5MzU1YjAzZmIyNzQ4MDg0ZDdhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0677dd21e18c485b867a15b1f8d0419e",
+      "statement": "Production Major Review serializes eligible runs per PR without cancelling the active run, then deduplicates before checkout by fetching the paginated issue timeline: a cycle is the first major-review label event after its latest removal, and a github-actions[bot] comment starting with that cycle's marker causes the review/action steps to skip. A missing cycle fails, while removing and re-adding the label permits another cycle.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L137-L140",
+          "version": "repo-lines-v1:sha256:66f82ef6d1636de829c108fb8e126a48e3f1a258b3e97d97c490f0da9301e724:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmQwMTAzMmE5Y2EyN2Q3ZTEwYjMxMWVmZTNhZTJhYjM4MGFhYzA1OTMwY2IxNmIwMDk4MjMwY2Q4YTMwZGU4YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2UzZjgyNTM1MjgzNGVlNWZjNDNhMTg3YTVlYzU1OWMzYWVlNzBhNTNjMmVkOGYyNmM4ODNkMjA0MWJmNjY1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzUxMjEyZjEyMGIxZjhiYzY4NWM4YzlkZTUxMGU1NDBlZTk2MmVhNzQ1ODY0ZGEyMTczYTA2NmQwYzMwMWZiZiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L28-L76",
+          "version": "repo-lines-v1:sha256:bd23eedf017a0c3063b1bb40fb4e7fb257654ee2bbd34c6811941076eea3bbcb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyODVhZDU1MTRmYmFiZTdlNTlkMTQ3MjBiMmUzOWYzMTk0MDk4N2I3ZTc3YmM4MjYzNzQ3ZGJhZGUyYWFlNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMDk3NWM3ZTIwZWJhODg1N2VmZDMxZTYyYjY2NWY3ODdlNTE2NDE5NTFhNjYwNzg5ZmJhOTMzYTYzNDcyMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhYzU4NGY5ZTA1YjViOGUxODAxMzcxM2FhMzVmNzhmZTI5Mzg5NjgxMTQzZmEwMTdjYTNhOThkZGQ1MzAzMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2MjkxMzQ4NDNhNzE1ZGM5NTYwZjI0ZTQ5NTIwYzI4MzRhMjJmZDQxYWMxZWZiYTcwY2M2M2IwYTZkZjc0NGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4a213c97d8c4d228a18e81f44cc1e91",
+      "statement": "Major Review marks any nonempty result.json comment with its cycle before posting, while its no-result-comment fallback is unmarked. The CLI can emit nonempty escalation comments after harness failures, so a posted marker is the dedupe signal rather than proof of a successful model session or merge; an unsuccessful post does not establish that marker.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L137-L161",
+          "version": "repo-lines-v1:sha256:9cd2124d767ab7b275b912534b63ea54ab0acb49008d422109dac94cb4c9b099:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMDEwMzJhOWNhMjdkN2UxMGIzMTFlZmUzYWUyYWIzODBhYWMwNTkzMGNiMTZiMDA5ODIzMGNkOGEzMGRlOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NzM5MDIzYjA4YWIxMWZhNjNjZmJjMWY2NzZkMTkyMjZlMGIxZGZhOWZiY2YwYWI4Y2ZlMjQxZWM4ZDI0ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlOWY5OGRiNTIxODA0ZjEzMDc3OWI2ZjM3ZTgyMGY2MGJjMTc0MmU0ZTJkNDU3YjhmMzExMTc5ZWNlOWU5ZTkifQ"
+        },
+        {
+          "resource": "repo://major-review/src/reviewer/cli.ts#L35-L68",
+          "version": "repo-lines-v1:sha256:5aba88fdcae4a13a25b39e819d1c56eb1df6c85db44fcd3698c92c1965acfcbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmNjQ5OTYzZWIxNGJjNjI0ZGEzOTZhYjc0MTdhYTNlOTQxYzM1NzQ5NmRiYzYyNTk0OThjNTA2NjY3ODQ3YmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MzBjN2VjODY4ZDgyYzQ2ZDBkZDE1NTkwNzU5ZmU4YjQ0NzlkYzMyMGEyNWQzZjFkZDc0NDBkMzY5YWE1MDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NTM5ZDkyOTdmM2MwNzQwZWJiODNiZTZmMGE3YmNjYjExMDRhZmI2ZGJhMjM5ZTM0OGEyMDkxOGE3Mjg1NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_64579b5e1ec049248efcc2884ea6e7c9",
+      "statement": "Major Review offline tests do not exercise production timeline pagination, label-cycle selection, queued-event ordering, cycle-marker posting, or the workflow's shell/GitHub deduplication integration.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L137-L194",
+          "version": "repo-lines-v1:sha256:d3fb5e643de8bbfbd178e4f1ffd0f2cb4d6a83411b0da15205850bc3f3214ce6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMDEwMzJhOWNhMjdkN2UxMGIzMTFlZmUzYWUyYWIzODBhYWMwNTkzMGNiMTZiMDA5ODIzMGNkOGEzMGRlOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/major-review.yml#L28-L67",
+          "version": "repo-lines-v1:sha256:d99132c153ded17335e5ff09d139a45be53f2537c22002afd10c11c0a7c18dd3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyODVhZDU1MTRmYmFiZTdlNTlkMTQ3MjBiMmUzOWYzMTk0MDk4N2I3ZTc3YmM4MjYzNzQ3ZGJhZGUyYWFlNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhYzU4NGY5ZTA1YjViOGUxODAxMzcxM2FhMzVmNzhmZTI5Mzg5NjgxMTQzZmEwMTdjYTNhOThkZGQ1MzAzMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5NjBjZTAxNmUzMTY3NTZmNWNkZjkzYTUyOWJmYzZjZjYyNDRhNTkyYWU1MGMwODhhMWViN2Q5MjhlMGVjMmEifQ"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts",
+          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+        }
+      ]
+    },
+    {
+      "id": "claim_233b65ee8f6446bdbecba6bb833c6368",
+      "statement": "Generated OpenWiki pages are excluded from pre-commit and repository guidance directs maintainers to refresh them through the documented source-driven maintenance process rather than hand-editing them unless explicitly asked.",
+      "evidence": [
+        {
+          "resource": "repo://.pre-commit-config.yaml#L1-L2",
+          "version": "repo-lines-v1:sha256:77619837783772d0d91950362b7bba9dc74a7b6397779a135cfdadcd5a026ea3:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzk2N2Y3NWYzYzM2MzhkZTcxMzVmMDM3N2Y0NWRjNTFhZmM3ODViYWU3MTBiZGFhNTc5NTJlZTQyMWY5MTEwMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBkZjdhNmUyMjJhYjI5NDYzOTg1NDAyYmRiMWJlYzA5OTNjMDgzNmZlZTFhNmRlYTEzYWU2ZTc3MDVlZmNkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTJjMGY1NDE2OTk5YzIxM2ZhNzg1NDNhZTgyMjdiZThiNDMzNWY4ZDcyMzZhZmVhN2I4OTgyMTU3ODZjZWYzZSJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L104-L112",
+          "version": "repo-lines-v1:sha256:425c30aacdddab09711a14fafb88d66712a6a3eaaf819c55a45619be290996df:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFmZjgwOGViZDlhMGFkZjE3ZjczYjEzMzU4OTgzNmI5MTVjYWUzYjllYzg5MjAxM2FjMjczNzQ0OWYzMDcwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNjYzRhNzEwYmYzMWEyN2Q3MTk2MDRmYTdkYTEyZWJhNGY5MTY4ZTZjYzRkOWY4NmQ4YjJjOTE5NTYzYzRjZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzA4OWRmOTNmOGJhNTdhNGRkYmZkOGYwMTM5NjJjMzk3OGNlNGRiNjgxOTljNGRhNjY2NjQ5YjA5OTZjZWRhOSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-13T23:26:26.653Z"
+    "at": "2026-12-20T14:00:37.064Z"
   }
 }
