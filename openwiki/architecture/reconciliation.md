@@ -1,6 +1,6 @@
 ---
 type: architecture
-title: GitOps reconciliation and platform ownership
+title: ArgoCD reconciliation and ownership
 description: How bootstrap, root, directory parents, and chart Applications divide reconciliation, scoped wave ordering, controller ownership, and deployment promotion. Explains self-management rollout risks and the separate deletion boundaries of pruning, finalizers, storage reclamation, and backups.
 tags: [argocd, gitops, reconciliation, promotion, storage]
 verified:
@@ -52,7 +52,7 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# GitOps reconciliation and platform ownership
+# ArgoCD reconciliation and ownership
 
 Git is desired state, but **promotion depends on the owning Application's sync policy**. Most Applications reconcile automatically, including both `argocd-ha` and its child `argocd-ha-helm`. Merging a self-management change can restart ArgoCD itself; a human controls merge timing, not a subsequent manual chart sync. The external `anthropic-oauth-proxy` deliberately retains a manual sync gate. [Repository architecture](../../docs/architecture.md) documents policy exceptions; [AGENTS.md](../../AGENTS.md) makes preserving these boundaries a maintenance requirement.
 

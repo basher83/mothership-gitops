@@ -1,6 +1,6 @@
 ---
 type: change-workflow
-title: Adding, upgrading, and promoting applications
+title: Add, upgrade, and promote applications safely
 description: Plan application ownership, dependency waves, exact Helm chart pins, validation, review, and deployment promotion. Distinguish ordinary auto-sync and operator-timed ArgoCD merges from the external OAuth proxy's manual sync, and prepare rollback before deployment.
 tags: [gitops, applications, helm, renovation, deployment, rollback]
 verified:
@@ -54,7 +54,7 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Adding, upgrading, and promoting applications
+# Add, upgrade, and promote applications safely
 
 A change is not safe merely because its YAML parses. Choose the correct ownership boundary, render the selected chart with the committed values, preserve reconciliation exceptions, and know whether **merge is deployment** or only preparation for manual promotion.
 

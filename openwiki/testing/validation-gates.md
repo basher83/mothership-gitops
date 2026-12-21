@@ -1,6 +1,6 @@
 ---
 type: validation guide
-title: Validation gates and generated-wiki maintenance
+title: Validation gates and operational proof boundaries
 description: Maps changes to focused hygiene, Helm/schema, offline reviewer, model-evaluation, and generated-wiki checks, with explicit limits on what each proves.
 tags: [testing, validation, gitops, helm, documentation]
 verified:
@@ -56,7 +56,7 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Validation gates and generated-wiki maintenance
+# Validation gates and operational proof boundaries
 
 A green **Fast Gate** means repository hygiene and the supported Helm render/schema checks passed. It is not a deployment, a unit-test suite, or proof that the deployed system enforces its access boundaries. Keep these validation layers distinct:
 

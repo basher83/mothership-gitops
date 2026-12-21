@@ -1,6 +1,6 @@
 ---
 type: guarded-review-workflow
-title: "Major Review: evidence, verdicts, and merge safeguards"
+title: "Major Review evidence, decisions, and merge controls"
 description: "Trace Renovate chart-major updates through deterministic evidence collection, a constrained model review, a fail-closed gate, and audited merge or human escalation. Includes implementation boundaries, operational entrypoints, and testing limits."
 tags: [gitops, renovate, helm, major-review, automation, safety]
 verified:
@@ -48,7 +48,7 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Major Review: evidence, verdicts, and merge safeguards
+# Major Review evidence, decisions, and merge controls
 
 Major Review replaces routine dashboard approval for eligible Renovate Helm chart-major updates. Its design rule is **the harness decides what the model sees; the model decides what it means**. The model cannot merge. A deterministic gate produces a candidate `merge` or `escalate` outcome, and GitHub Actions independently enforces the promotion conditions.
 

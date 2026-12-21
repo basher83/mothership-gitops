@@ -1,6 +1,6 @@
 ---
 type: evaluation-guide
-title: Reviewer evaluation, fixtures, and Phoenix tracing
+title: Reviewer evaluation, scoring, and Phoenix provenance
 description: Reproducible Major Review fixtures and committed-HEAD workspaces, safety scoring, gateway dependencies, and Phoenix tracing diagnostics. Explains safe reviewer changes, local reports, and the boundaries of offline and model-backed coverage.
 tags: [testing, major-review, evaluation, fixtures, phoenix, tracing]
 verified:
@@ -64,7 +64,7 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Reviewer evaluation, fixtures, and Phoenix tracing
+# Reviewer evaluation, scoring, and Phoenix provenance
 
 Major Review has one reviewer and two context producers. The workflow collects a real pull request; the local evaluation supplies recorded cases. Use the evaluation when changing the rubric or reviewer, but do not mistake a correct fixture outcome for proof that GitHub collection or merging works. The core rule is **the harness decides what the model sees; the model decides what it means**.
 

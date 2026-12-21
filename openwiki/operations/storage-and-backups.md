@@ -1,6 +1,6 @@
 ---
 type: operations-guide
-title: Longhorn storage, backups, and upgrade restore points
+title: Longhorn durability, backup enrollment, and upgrades
 description: How PVCs use Longhorn storage and scheduled MinIO backups over Tailscale, with safeguards for deletion, upgrades, snapshots, and cluster rebuilds. Explains backup tier wiring and the limits of declarative configuration as recovery evidence.
 tags: [storage, longhorn, backups, recovery, gitops]
 verified:
@@ -46,7 +46,7 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Longhorn storage, backups, and upgrade restore points
+# Longhorn durability, backup enrollment, and upgrades
 
 Longhorn is the persistence substrate; MinIO on TrueNAS is the separate S3 backup destination. Replicas, local snapshots, and off-volume backups solve different problems. A healthy ArgoCD Application or a declared backup schedule is not evidence that a usable recovery point exists.
 

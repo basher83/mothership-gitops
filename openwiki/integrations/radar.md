@@ -1,6 +1,6 @@
 ---
 type: integration
-title: Radar UI, MCP, and ArgoCD integration
+title: Radar access, authority, and persistent timeline
 description: Radar's shared tailnet UI and MCP service, broad cluster-wide reads including Secrets, separate get-only ArgoCD token, and persistent SQLite timeline. Explains independent automated reconciliation paths and capability-specific validation.
 tags: [radar, mcp, argocd, tailscale, authorization, observability]
 verified:
@@ -38,7 +38,7 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Radar UI, MCP, and ArgoCD integration
+# Radar access, authority, and persistent timeline
 
 Radar is the single-cluster, single-operator Kubernetes UI and MCP server for `talos-prod-01`. It complements `kubectl` and the existing Kubernetes MCP path with curated issues, topology, resource relationships, deduplicated events, filtered pod logs, and change history. Its canonical Git-rendered desired-versus-live diffs use the ArgoCD API, not just Kubernetes annotations.
 

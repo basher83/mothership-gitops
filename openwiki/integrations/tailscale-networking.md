@@ -1,6 +1,6 @@
 ---
 type: networking-integration
-title: Tailscale ingress, egress, DNS, and API access
+title: Tailnet ingress, egress, DNS, and CI access
 description: How Tailscale exposes tailnet-only UIs, connects pods to tailnet hosts through DNS, provides secondary Kubernetes API access, and joins CI runners to distinct model gateways. Covers operator ownership, reconciliation, and the separate application, Kubernetes, and cluster-internal authorization boundaries.
 tags: [tailscale, networking, dns, gitops, security]
 verified:
@@ -64,7 +64,7 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Tailscale ingress, egress, DNS, and API access
+# Tailnet ingress, egress, DNS, and CI access
 
 Application networking has two directions: **ingress** gives tailnet users HTTPS access to cluster applications; **egress** lets cluster workloads reach hosts on the tailnet. DNS connects the egress pieces, while NetworkPolicy closes a different boundary: direct access from other cluster pods. The operator's Kubernetes API proxy is a separate administration path, not an application access control.
 

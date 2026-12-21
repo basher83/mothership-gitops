@@ -1,6 +1,6 @@
 ---
 type: operational-guide
-title: Bootstrap, access, and reconciliation triage
+title: Bootstrap, recovery, and reconciliation triage
 description: Route safe access checks and canonical bootstrap instructions into targeted reconciliation and workload diagnosis. Recover self-managed ArgoCD with Git and live Applications convergent before restoring its controller.
 tags: [operations, bootstrap, argocd, troubleshooting, recovery, gitops]
 verified:
@@ -38,7 +38,7 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Bootstrap, access, and reconciliation triage
+# Bootstrap, recovery, and reconciliation triage
 
 ## Start at the right authority
 

@@ -1,6 +1,6 @@
 ---
 type: workload-contracts
-title: Workload services and persistent state
+title: Stateful workloads and observability services
 description: Configuration ownership, persistent state, secrets, network dependencies, and upgrade hazards for Homarr, Netdata, Phoenix, and the externally owned Anthropic OAuth proxy. Separates committed configuration from historical observations and planned cross-repository authorization controls.
 tags: [architecture, workloads, observability, secrets, llm, gitops]
 verified:
@@ -64,7 +64,7 @@ sources:
 generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Workload services and persistent state
+# Stateful workloads and observability services
 
 These workloads depend on more than Helm revisions: persistent application state, ESO-owned keys, Tailscale routing, and cross-repository promotion all affect safe changes. Homarr, Netdata, and Phoenix have automated prune/self-heal; the proxy has a deliberate manual sync gate. See [reconciliation](reconciliation.md) and [application changes](../workflows/application-changes.md) for the broader promotion workflow.
 
