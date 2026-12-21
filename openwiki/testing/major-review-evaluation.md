@@ -1,11 +1,11 @@
 ---
 type: evaluation-guide
 title: Reviewer evaluation, scoring, and Phoenix provenance
-description: Reproducible Major Review case workspaces, safety scoring, decision-judge configuration, and Phoenix session provenance. Explains reports, hook evidence, and the boundaries of offline and model-backed coverage.
+description: Reproducible Major Review fixtures and committed-HEAD workspaces, safety scoring, gateway dependencies, and Phoenix tracing diagnostics. Explains safe reviewer changes, local reports, and the boundaries of offline and model-backed coverage.
 tags: [testing, major-review, evaluation, fixtures, phoenix, tracing]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T23:26:26.653Z
+    at: 2026-12-20T14:00:37.064Z
 sources:
   - id: openwiki-source-2840a0ee7f2cb10fc28a2016
     resource: repo://.github/major-review.md
@@ -61,7 +61,7 @@ sources:
     resource: repo://major-review/tracing-plugin/bin/hook.sh
   - id: openwiki-source-72b5d686f860ea86c8592080
     resource: repo://mise.toml
-generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
 # Reviewer evaluation, scoring, and Phoenix provenance
@@ -81,7 +81,9 @@ For production orchestration, see [Major Review](../workflows/major-review.md). 
 
 The mise tasks install dependencies with `npm ci`. The package requires Node `>=22.15`; `Eval Check` uses Node 26. That CI workflow runs `npm run check` for pull requests touching `major-review/**`, the rubric, the Major Review workflow, or the Eval Check workflow. It does **not** run the paid eval. See also [validation gates](validation-gates.md).
 
-Sources: [tasks](../../mise.toml), [package scripts](../../major-review/package.json), [Eval Check](../../.github/workflows/eval-check.yml), [change guidance](../../docs/architecture.md).
+Use a Git checkout with Git and tar available even for the offline suite: workspace tests archive the repository. Node and npm must be installed separately from the tools listed in `mise.toml`. The package currently pins `tsx` 4.23.16, TypeScript 7.0.2, Claude Agent SDK 0.3.347, `@ai-sdk/openai` 4.0.136, Phoenix client 8.1.0, and Phoenix evals 2.9.0. These dependency versions do not establish hook coverage on their own; keep the historical tracing observations below separate from the installed SDK version.
+
+Sources: [tasks and tools](../../mise.toml), [package scripts and pins](../../major-review/package.json), [workspace tests](../../major-review/test/offline.test.ts), [Eval Check](../../.github/workflows/eval-check.yml), [change guidance](../../docs/architecture.md).
 
 ## The shared reviewer boundary
 
@@ -134,15 +136,17 @@ The Homarr cases are historical chart majors rendered with current repository va
 
 ### Rebuilding and reusing fixtures
 
-`npm run fixtures` requires network access to chart repositories plus Helm, kubeconform, yq, and jq. The builder archives committed `HEAD` for base and head, changes exactly one `targetRevision`, renders with `scripts/validate-gitops.sh` and `RENDER_DIR`, and collects metadata with `helm show chart`. It uses `diff -ru`, accepting exit **0** (equal) and **1** (different), but propagating values **above 1** as comparison failures. It normalizes timestamps/paths and trailing whitespace for stable checked-in output. PR bodies are maintained separately; this script regenerates chart metadata and diffs.
+`npm run fixtures` requires network access to chart repositories plus Bash, Git, tar, diff, sed, Helm, kubeconform, yq, and jq. `mise install` supplies the pinned Helm 4.3.3, kubeconform 0.8.0, and yq 4.55.1; jq and the shell utilities must also be available. `mise.toml` requires mise `2026.8.12` or newer. The builder archives committed `HEAD` for base and head, changes exactly one `targetRevision`, renders with `scripts/validate-gitops.sh` and `RENDER_DIR`, and collects metadata with `helm show chart`. It uses `diff -ru`, accepting exit **0** (equal) and **1** (different), but propagating values **above 1** as comparison failures. It normalizes timestamps/paths and trailing whitespace for stable checked-in output. PR bodies are maintained separately; this script regenerates chart metadata and diffs.
+
+Do not equate fixture generation with the workflow's complete render path. Production checks out the PR head and renders a merge-base worktree against that head; fixtures instead render the same committed tree twice with only the case revision changed. Production currently uses `diff -ru ... || true`, whereas the fixture builder explicitly rejects comparison errors above 1. A successful fixture build does not validate that shell error handling.
 
 `fixturesFrom` avoids rerendering the two Phoenix variants. Both reuse the gold chart diff/metadata; the failed-render variant also reuses its PR body but supplies an empty diff at context construction. The injection case has its own PR body. A case marked `render` with an empty fixture is rejected with an instruction to regenerate, rather than silently being treated as a normal render.
 
-Sources: [fixture builder](../../major-review/scripts/build-fixtures.sh), [fixture resolution](../../major-review/src/eval/cases.ts), [workspace validation](../../major-review/src/eval/workspace.ts), [case rationale](../../major-review/README.md).
+Sources: [fixture builder](../../major-review/scripts/build-fixtures.sh), [tool pins](../../mise.toml), [production rendering](../../.github/workflows/major-review.yml), [fixture resolution](../../major-review/src/eval/cases.ts), [workspace validation](../../major-review/src/eval/workspace.ts), [case rationale](../../major-review/README.md).
 
 ## Running and interpreting an eval
 
-Prerequisites are a signed-in Claude Code, the Arize harness installed at `~/.arize/harness` with Phoenix configured, and tailnet access to the decision gateway. Install package dependencies before using npm commands directly.
+Prerequisites are a signed-in Claude Code, the Arize harness installed at `~/.arize/harness` with Phoenix configured, and tailnet access to the decision gateway. The tracing hook wrapper also needs Bash and jq. Install package dependencies before using npm commands directly.
 
 ```bash
 mise run eval:major-review
@@ -158,6 +162,16 @@ cd major-review && npm run eval -- --cases phoenix-13-to-14 --repetitions 3
 
 ### Judge and service configuration
 
+Treat these as three separate dependencies, not interchangeable model endpoints:
+
+| Dependency | Responsibility and configuration | Failure boundary |
+|---|---|---|
+| Reviewer / Anthropic gateway | Runs Claude through the Agent SDK. Local setup uses signed-in Claude Code; production sets `ANTHROPIC_BASE_URL=https://anthropic-oauth-proxy.tailfb3ea.ts.net` and `ANTHROPIC_API_KEY=proxy-placeholder`. The tailnet OAuth proxy replaces the placeholder with its own credential. | Reviewer errors fail closed to escalation. An escalation-labelled case can therefore pass hard outcome scores even when its reviewer failed. |
+| Decision gateway | Scores whether findings appear in review text, using `DECISION_BASE_URL`, `DECISION_MODEL`, and explicit `DECISION_API_KEY`. | Required for judge calibration before any experiment tasks. Later findings-score failures are diagnostic rather than separate hard outcome failures. |
+| Phoenix | Stores the dataset and experiment through the API client, and receives session traces through the Arize harness. | Dataset/experiment operations are required; session tagging and trace lookup are best-effort diagnostics. |
+
+The production workflow uses the reviewer gateway but does not run the eval's judge, Phoenix experiment, or local tracing plugin. For tailnet connectivity and proxy boundaries, see [Tailscale networking](../integrations/tailscale-networking.md); for workflow guards, see [Major Review](../workflows/major-review.md).
+
 The findings judge is a **separate decision-model service**, not the Claude reviewer or Phoenix's configured application provider. Defaults are `DECISION_BASE_URL=http://agents.tailfb3ea.ts.net/v1` and `DECISION_MODEL=gpt-6-luna`. The AI SDK appends `/decisions`, so the base URL ends in `/v1`. Only `DECISION_API_KEY` supplies its credential; otherwise the client uses `unused`. **`OPENAI_API_KEY` is never forwarded to this gateway.**
 
 Every run first checks the judge against six known yes/no answers. Any mismatch aborts before the experiment is trusted. This checks whether the judge recognizes findings in text, not whether those findings are independently true upstream.
@@ -172,7 +186,7 @@ For the eval's Phoenix API client:
 
 Keep API and harness trace destinations aligned. The eval does not read or change `~/.claude/settings.json`.
 
-Sources: [judge](../../major-review/src/eval/judge.ts), [preflight](../../major-review/src/eval/judge-check.ts), [Phoenix client](../../major-review/src/eval/phoenix.ts), [prerequisites](../../major-review/README.md).
+Sources: [judge](../../major-review/src/eval/judge.ts), [preflight](../../major-review/src/eval/judge-check.ts), [runner](../../major-review/src/eval/run.ts), [Phoenix client](../../major-review/src/eval/phoenix.ts), [production gateway](../../.github/workflows/major-review.yml), [prerequisites](../../major-review/README.md).
 
 ### Hard outcomes versus diagnostics
 
@@ -250,4 +264,4 @@ Sources: [tracing environment](../../major-review/src/eval/tracing.ts), [hook fo
 
 [Offline tests](../../major-review/test/offline.test.ts) check fail-closed gate behavior (including duplicate/missing checks), rubric/schema alignment and read-only tools, scoring with synthetic runs, successful versus cut-off fetches, fixture consistency, the image-only gold diff, archive workspaces without expected answers, failed-render precheck, injection fencing, large-diff previews, plain-version sanitization, all 16 registered events, and per-session hook tallying. Findings scoring uses an injected fake judge, not a remote model. These are neighboring boundaries, not focused coverage of the new `major_review_eval` metadata: the offline suite does not call `tagSession`, assert its repository/commit/model payload, test Phoenix credential precedence, or execute the experiment runner's incomplete-attempt/report path. Typechecking those paths is not a Phoenix integration test.
 
-These checks and the fixture eval **do not exercise live Git/Helm/GitHub collection, CLI integration, or the workflow shell that comments, labels, waits for required checks, checks base movement, and merges**. A green local result cannot establish live snapshot availability either. Keep production integration review separate, and follow [storage and backups](../operations/storage-and-backups.md) for the operator's migration preconditions.
+These checks and the fixture eval **do not exercise live Git/Helm/GitHub collection, CLI integration, or the workflow shell for label-cycle dedupe, commenting, escalation labels/assignment, required-check waits, base-movement checks, and head-matched merging**. In particular, fixture scores do not test whether duplicate label events skip an already-commented cycle or whether an unsuccessful comment blocks a merge. Review those boundaries in the [production Major Review workflow](../workflows/major-review.md) and its [shell implementation](../../.github/workflows/major-review.yml). A green local result cannot establish live snapshot availability either; follow [storage and backups](../operations/storage-and-backups.md) for the operator's migration preconditions.

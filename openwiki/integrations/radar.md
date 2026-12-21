@@ -1,12 +1,14 @@
 ---
 type: integration
 title: Radar access, authority, and persistent timeline
-description: Radar's shared tailnet UI and MCP request path, broad cluster-wide read authority including Secret values, separate get-only ArgoCD credential, and SQLite timeline. Explains promotion gates and capability-specific validation.
+description: Radar's shared tailnet UI and MCP service, broad cluster-wide reads including Secrets, separate get-only ArgoCD token, and persistent SQLite timeline. Explains independent automated reconciliation paths and capability-specific validation.
 tags: [radar, mcp, argocd, tailscale, authorization, observability]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T23:26:26.653Z
+    at: 2026-12-20T14:00:37.064Z
 sources:
+  - id: openwiki-source-3317c37c8efcc638f3359745
+    resource: repo://.github/workflows/fast-gate.yml
   - id: openwiki-source-67ed8df8bbceccf748639b1f
     resource: repo://apps/argocd/ha-upgrade.yaml
   - id: openwiki-source-e99714b8d7455d6ca787a7a0
@@ -21,13 +23,19 @@ sources:
     resource: repo://apps/radar/networkpolicy.yaml
   - id: openwiki-source-8223aa7ee93a67a7e22499e2
     resource: repo://apps/root.yaml
+  - id: openwiki-source-115b2dad781e2a2c5b5a980d
+    resource: repo://docs/architecture.md
   - id: openwiki-source-24da63931d7b260f1749f6ef
     resource: repo://docs/troubleshooting.md
+  - id: openwiki-source-72b5d686f860ea86c8592080
+    resource: repo://mise.toml
   - id: openwiki-source-cc2828785988d51226a4241e
     resource: repo://renovate.json
+  - id: openwiki-source-8175f678b4142601a495a04e
+    resource: repo://scripts/validate-gitops.sh
   - id: openwiki-source-589c4b9f6c1d98a51110564e
     resource: repo://specs/radar-in-cluster.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
 # Radar access, authority, and persistent timeline
@@ -45,10 +53,10 @@ flowchart TD
     TS --> PX["Radar Tailscale Ingress proxy"]
     PX --> NP["TCP 9280: namespace AND all stable proxy labels"]
     NP --> RD["Radar Service and pod: allowed tailnet Host"]
-    RD --> SA["Shared ServiceAccount: broad cluster reads"]
+    RD --> SA["Chart ServiceAccount: shared broad reads"]
     SA --> KAPI["Kubernetes API: Secret values, logs, RBAC, CRDs, metrics"]
     RD --> TOKEN["Dedicated get-only ArgoCD token"]
-    TOKEN --> ARGO["ArgoCD API: canonical diffs"]
+    TOKEN --> ARGO["ArgoCD API: Git-rendered desired versus live diffs"]
     INF["Infisical /radar/ARGOCD_TOKEN"] --> ESO["External Secrets Operator"]
     ESO --> SEC["radar-argocd-token/token"]
     SEC --> TOKEN
@@ -108,14 +116,14 @@ Parent `radar` is at root sync wave 6, after Tailscale and Longhorn. Its childre
 
 The child Application is named `radar-helm`, but **`releaseName: radar` must remain explicit**: rendered Service, PVC, and instance labels must match the locally owned Ingress and NetworkPolicy. The chart is exactly pinned to `1.23.1`; the spec's `1.10.0` artifact receipt and original render checks are historical. [Renovate](../../renovate.json) disables Radar automerge at every update level because chart updates can change MCP tools, generated RBAC, and storage behavior. Radar majors additionally require Dependency Dashboard approval and are explicitly excluded from the eligible-chart Major Review merge path; that workflow does not replace Radar's manual review requirement. See [Application changes](../workflows/application-changes.md) for the broader upgrade workflow.
 
-Account policy and consumer configuration have different promotion paths:
+Account policy and consumer configuration have **different owners**, not one shared Application or sync wave. [apps/root.yaml](../../apps/root.yaml) declares parent `radar` at wave 6, sourcing `apps/radar`, and parent `argocd-ha` at wave 99, sourcing `apps/argocd`. The latter delivers child `argocd-ha-helm` at its own sub-wave 1; that child renders the ArgoCD account and policy. Radar's child `radar-helm` renders the consumer settings, while parent `radar` owns the local ExternalSecret, NetworkPolicy, and Ingress. The ClusterSecretStore is delivered separately by parent `external-secrets` at root wave 2. Wave numbers order resources within their owning reconciliation; they are not a cross-Application token-readiness gate.
 
-1. Publish the ArgoCD account/policy change independently. Parent `argocd-ha` now auto-syncs the `argocd-ha-helm` Application specification, including account-policy values. The child `argocd-ha-helm` remains the **single manual promotion gate** before those values change cluster resources. Render the account ConfigMaps, inspect the child diff and unrelated drift, and manually promote the intended change; do not blindly reconcile unrelated HA workload drift.
-2. Once the account exists, mint the dedicated token and transfer it directly to Infisical.
-3. Publish the store, ExternalSecret, Secret reference, and Radar settings separately. Normal automated reconciliation then delivers the consumer integration.
+1. Review and publish the ArgoCD account/policy change independently. **Both `argocd-ha` and `argocd-ha-helm` now auto-sync with prune and self-heal.** Merging is the promotion step, not a later manual child sync. Before merging, render the account ConfigMaps and inspect the full child diff, including unrelated HA drift; choose a time to watch ArgoCD reconcile itself. Renovate disables `argo-cd` automerge at every update level.
+2. Wait until the account and get-only policy are live, then mint the dedicated token and transfer it directly to Infisical. Auto-sync does not create the external token for you.
+3. Publish the store, ExternalSecret, Secret reference, and Radar settings separately. Their own automated reconciliation delivers the consumer integration; token rotation still needs a Radar rollout after ESO refresh.
 4. Validate both credentials and the canonical diff path, not only ArgoCD application health.
 
-The deployment spec's instructions to manually sync both parent and child are historical, not the current rollout procedure. Its 2026-08-16 account rollout used selective ConfigMap synchronization because the HA child had unrelated workload drift. Its observed ArgoCD chart `7.9.1` is also historical: the current repository manifest pins `10.20.9`. Render against the actual selected charts rather than copying historical version assumptions. See [Reconciliation](../architecture/reconciliation.md).
+The deployment spec's instructions to manually sync both parent and child are historical, not the current rollout procedure. Its 2026-08-16 account rollout used selective ConfigMap synchronization because the HA child had unrelated workload drift; that is not today's deployment gate. Its observed ArgoCD chart `7.9.1` is also historical: the current repository manifest pins `10.20.12`. Render against the actual selected charts rather than copying historical version assumptions. If self-management breaks the controller, it cannot sync itself back: follow [ArgoCD recovery](../../docs/troubleshooting.md#argocd-broken-after-an-argocd-ha-helm-sync), not a blind retry or uninstall. See [Reconciliation](../architecture/reconciliation.md).
 
 ## Persistent timeline
 
@@ -136,9 +144,25 @@ The deployment intentionally does not install metrics-server, Prometheus, Victor
 
 Missing samples can produce `metricsAvailable: false` in MCP `top_resources` without invalidating the scheduling ledger or core UI/MCP health. Metrics `403` responses were recorded under the original 2026-08-16 RBAC; with metrics reads now enabled, investigate a fresh denial rather than accepting it as the intended policy. See [the troubleshooting explanation](../../docs/troubleshooting.md#radar-shows-no-cpu-or-memory-samples-while-netdata-is-healthy).
 
+## Symptom-to-source navigation
+
+| Symptom | Start here | Boundary to check |
+|---|---|---|
+| Tailnet timeout or unreachable UI/MCP | [Ingress](../../apps/radar/ingress.yaml), [NetworkPolicy](../../apps/radar/networkpolicy.yaml), [Tailscale networking](tailscale-networking.md) | Ingress status, stable proxy labels, TCP 9280 admission; do not widen the allow rule |
+| HTTP 403 after a Radar upgrade | [Radar values](../../apps/radar/application.yaml) | Preserved Host and `allowedHosts` first; distinguish Host rejection from Kubernetes API authorization errors |
+| Parent `radar` OutOfSync while `radar-helm` is Synced | [Radar parent](../../apps/root.yaml), [ESO defaults troubleshooting](../../docs/troubleshooting.md#externalsecret-causes-parent-app-outofsync) | Remote-reference defaults and `RespectIgnoreDifferences`, not ArgoCD's account values |
+| ArgoCD integration disconnected or diff falls back to annotations | [ExternalSecret](../../apps/radar/externalsecret.yaml), [Radar values](../../apps/radar/application.yaml), [account policy](../../apps/argocd/ha-upgrade.yaml) | ESO Ready, key name, rollout after rotation, internal URL, Application `get`; never dump the token |
+| History disappears or SQLite fails | [Persistence values](../../apps/radar/application.yaml), [failure handling](../../specs/radar-in-cluster.md#failure-handling-and-rollback), [storage operations](../operations/storage-and-backups.md) | Bound PVC, mount, permissions, diagnostics, and storage mode |
+| Capacity is visible but actual CPU/memory is absent | [Metrics troubleshooting](../../docs/troubleshooting.md#radar-shows-no-cpu-or-memory-samples-while-netdata-is-healthy) | Metrics API availability separately from already-enabled RBAC and Netdata |
+| ArgoCD controller fails after an account/chart change | [Self-management recovery](../../docs/troubleshooting.md#argocd-broken-after-an-argocd-ha-helm-sync) | Both parent and child auto-sync; reconcile Git and the live desired revision before restoring a broken controller |
+
+For general cluster access and triage, see [Bootstrap and triage](../operations/bootstrap-and-triage.md).
+
 ## Validation contract and historical evidence
 
 Read the [deployment spec](../../specs/radar-in-cluster.md#verification-and-acceptance-criteria) together with its **2026-12-11 RBAC Revision** and the current chart values. The original Secret-read exclusions and dated metrics denials are superseded, not current acceptance criteria. Before promotion, render the pinned charts and verify one ClusterIP Service, one replica, SQLite arguments and `/data`, PVC, `Recreate`, restricted security context, and no chart Ingress/HTTPRoute. Inspect generated RBAC for the intended broad reads (including Secrets, RBAC, admission, metrics, logs, and selected CRDs), no workload writes, and no exec, port-forward, or `nodes/proxy`; recognize `create selfsubjectaccessreviews` as the documented exception. Check local policy selectors against rendered labels, the tailnet `allowedHosts` value, get-only ArgoCD ConfigMaps, and the Secret reference and URL **without resolving the token**. Run schema checks, appropriate server-side Application dry-runs, `pre-commit run --files <exact changed files>`, and `git diff --check`.
+
+The repository's [Fast Gate](../../.github/workflows/fast-gate.yml) runs `mise run ci`, combining hygiene checks with `mise run validate:gitops`. The [render validator](../../scripts/validate-gitops.sh) uses each chart Application's committed values, release name, namespace, and exact version, then runs strict kubeconform validation with missing schemas ignored. It rejects floating pins. This is useful regression coverage for both charts, but it neither proves CRD semantics nor tests live NetworkPolicy, permissions, MCP, or persistence; the focused inspections above and runtime checks below remain necessary.
 
 After reconciliation, prove the boundaries separately:
 

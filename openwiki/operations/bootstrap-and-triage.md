@@ -1,11 +1,11 @@
 ---
 type: operational-guide
-title: Bootstrap gates, recovery, and reconciliation triage
-description: Follow the authoritative bootstrap and recovery procedure, then distinguish reconciliation drift, stale operation failures, runtime faults, and substrate capacity limits before requesting a sync.
+title: Bootstrap, recovery, and reconciliation triage
+description: Route safe access checks and canonical bootstrap instructions into targeted reconciliation and workload diagnosis. Recover self-managed ArgoCD with Git and live Applications convergent before restoring its controller.
 tags: [operations, bootstrap, argocd, troubleshooting, recovery, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T23:26:26.653Z
+    at: 2026-12-20T14:00:37.064Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -35,10 +35,10 @@ sources:
     resource: repo://mise.toml
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
-# Bootstrap gates, recovery, and reconciliation triage
+# Bootstrap, recovery, and reconciliation triage
 
 ## Start at the right authority
 
@@ -46,16 +46,16 @@ Use [README: Bootstrap](../../README.md#bootstrap) for prerequisites and deploym
 
 This repository owns what runs **on** the Omni-managed Talos cluster: Applications, secrets wiring, storage configuration, networking exposure, and workloads. [Omni-Scale](https://github.com/basher83/Omni-Scale) owns cluster lifecycle, machine classes, worker capacity, taints, and substrate troubleshooting. If a diagnosis reaches that boundary, stop here and hand it off; do not compensate by weakening workload HA requirements.
 
-## Bootstrap ordering and the HA readiness gate
+## Bootstrap ordering and adoption
 
 Bootstrap deliberately precedes normal GitOps reconciliation:
 
 - **Cilium before scheduling:** ArgoCD needs a functioning CNI. The README requires the explicit `MTU=1450` override; do not omit it or substitute an autodetected value. The substrate rationale belongs to Omni-Scale.
-- **ESO before secret-store resources:** ESO CRDs must exist before ArgoCD applies `ClusterSecretStore` objects. The manually supplied `universal-auth-credentials` Secret is the documented bootstrap exception; normal secrets flow **Infisical → ESO → Kubernetes Secret**, never committed values.
+- **ESO before secret-store resources:** ESO CRDs must exist before ArgoCD applies `ClusterSecretStore` objects. The manually supplied `universal-auth-credentials` Secret is the documented bootstrap exception; normal secrets flow **Infisical → ESO → Kubernetes Secret**, never committed values. See [Secrets](../integrations/secrets.md) for the ownership chain.
 - **Longhorn before its dependent workloads:** the README installs Longhorn without hooks to break the hook/ServiceAccount ordering problem. Namespace privilege requirements are also part of that procedure.
 - **Non-HA ArgoCD before self-management:** Helm installs the initial controller; [the bootstrap manifest](../../bootstrap/bootstrap.yaml) creates the `argocd` namespace and `root` Application pointing at `apps/` on `main`. Applying that manifest alone is not a replacement for installing the prerequisites.
 
-The root orchestrates the platform through waves: secrets at 2, Tailscale and ArgoCD ingress at 4, storage at 5, monitoring and Radar at 6, dashboard at 7, the external OAuth proxy at 8, Phoenix at 9, and the HA gate at 99. ExternalSecrets precede their consumers within application stacks. See [the authoritative wave and exception table](../../docs/architecture.md#sync-waves).
+The root orchestrates the platform through waves: secrets at 2, Tailscale and ArgoCD ingress at 4, storage at 5, monitoring and Radar at 6, dashboard at 7, the external OAuth proxy at 8, Phoenix at 9, and ArgoCD self-management at 99. ExternalSecrets precede their consumers within application stacks. See [the authoritative wave and exception table](../../docs/architecture.md#sync-waves).
 
 ### Adopt the bootstrap install, do not install beside it
 
@@ -63,15 +63,15 @@ The README's ArgoCD install fetches the canonical repository URL's `refs/heads/m
 
 Bootstrap uses the exact **`argocd-ha-helm` release name**, `argo/argo-cd` chart version, and `valuesObject` extracted from that fetched Application. This lets self-management adopt the existing install instead of starting a second ArgoCD beside it. After adoption, the bootstrap Helm release record remains: **never run `helm uninstall argocd-ha-helm`**, which would delete the live ArgoCD.
 
-### One manual ArgoCD promotion gate
+### Merge-triggered ArgoCD self-management
 
-**Wave 99 is not permission to upgrade automatically.** Wait for all bootstrap-managed apps to be healthy. The `argocd-ha` parent **auto-syncs** and delivers the nested `argocd-ha-helm` spec; **only `argocd-ha-helm` is manual**. Syncing the wrapper does not promote the chart. Review chart upgrade notes (every intervening minor when crossing a major), the desired revision, and the rendered diff before promoting the child.
+Both the `argocd-ha` parent and `argocd-ha-helm` child **auto-sync with prune and self-heal**. The parent delivers the child's spec; the child reconciles the chart. **Merging an `argo-cd` change is the promotion and can restart ArgoCD itself; there is no later manual sync gate.** Never enable automerge or merge without the operator's go-ahead. A human must merge when they can watch the rollout. Review rendered changes and upgrade notes before merging, including every intervening minor when crossing a major. See [application changes](../workflows/application-changes.md) and [sync policy](../../docs/architecture.md#sync-policy-exceptions).
 
-The [current values](../../apps/argocd/ha-upgrade.yaml) disable `redis-ha`: Redis is a disposable, single in-memory cache Deployment with no PVC or anti-affinity, not a persistent Redis HA tier dependent on Longhorn. Server and repo-server each have two replicas; the single controller handles the one cluster.
+After bootstrap, verify adoption and health of both Applications rather than requesting an HA promotion. On a rebuild, the README sets the current kubeconfig context's namespace to `argocd` for a `--core` inspection without a server login. Routine use should instead select the dedicated context below.
 
-Follow the [CLI gate procedure](../../docs/argocd-cli.md#common-commands). **Run diff alone, read it, then run sync as a separate action.** Diff exits **1 when changes exist**; do not chain it to sync with `&&` or paste both as an unattended block. For this ArgoCD gate, the reviewed promotion uses `argocd app sync argocd-ha-helm --prune` to remove resources the chart no longer renders, such as the former Redis HA StatefulSet, Deployments, and Services. StatefulSet PVCs remain; any desired deletion is a separate deliberate cleanup. This prune instruction never applies to `longhorn`, `longhorn-helm`, or `coredns-tailscale`.
+The [current values](../../apps/argocd/ha-upgrade.yaml) disable `redis-ha`: Redis is a disposable, single in-memory cache Deployment with no PVC or anti-affinity, not a persistent Redis HA tier dependent on Longhorn. Server and repo-server each have two replicas; the single controller handles the one cluster. The child retries failed syncs up to five times with exponential backoff (`5s`, factor `2`, capped at `3m`), so a transient self-replacement failure need not wait for another commit or manual sync. Retries cannot repair a controller that cannot run.
 
-On a rebuild, the README sets the current kubeconfig context's namespace to `argocd` before using `--core`, avoiding dependence on an ArgoCD server login. For routine use, prefer the dedicated namespaced context described below.
+When a chart stops rendering a StatefulSet, automated prune leaves its PVCs in place; deletion of those PVCs is a separate deliberate cleanup. This does not relax the no-prune rules for `longhorn`, `longhorn-helm`, or `coredns-tailscale`.
 
 ## Establish access, then inspect without mutating
 
@@ -84,7 +84,9 @@ There are two independent choices: how Kubernetes is reached, and whether the Ar
 | ArgoCD **core mode** | Uses kubeconfig and bypasses the ArgoCD API server and its RBAC. Authority comes from the Kubernetes identity, not a read-only ArgoCD session. |
 | ArgoCD **server mode** | Uses the ArgoCD API and ArgoCD account/RBAC through Tailscale Ingress. Requires a valid server session and gRPC-web. |
 
-Follow [ArgoCD CLI](../../docs/argocd-cli.md) for setup and [ADR-002](../../docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md) for the secondary API path. Core mode needs the `argocd` namespace: use a dedicated `talos-prod-argocd` kubeconfig context rather than altering the context generated by `tailscale configure kubeconfig`. `configmap "argocd-cm" not found` can be a namespace error, not a missing ArgoCD installation. An Omni call can also be waiting for browser authentication through `kubectl oidc-login`.
+Follow [ArgoCD CLI](../../docs/argocd-cli.md) for setup and [ADR-002](../../docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md) for the secondary API path. **Kubeconfig contexts and ArgoCD CLI contexts are different stores:** `kubectl config get-contexts` describes Kubernetes cluster/user/namespace selection; `argocd context` describes CLI core/server selection in `~/.config/argocd/config`.
+
+Core mode needs the `argocd` namespace. The dedicated `talos-prod-argocd` **kubeconfig context is created once per workstation**, not shipped with kubeconfig. Check it with `kubectl config get-contexts talos-prod-argocd`. If absent, or if its `NAMESPACE` is not `argocd`, use the same [Core Mode `set-context` block](../../docs/argocd-cli.md#core-mode): it sets or repairs cluster, user, and namespace from the selected source context. Then select it explicitly with `--core --kube-context talos-prod-argocd`. Do not modify the context generated by `tailscale configure kubeconfig`; regeneration drops the setting and changing a shared default affects other Kubernetes commands. `configmap "argocd-cm" not found` can be a namespace error, not a missing ArgoCD installation. An Omni call can also be waiting for browser authentication through `kubectl oidc-login`.
 
 **Secondary-path authorization is cluster-admin, not merely connectivity.** [ADR-002's authorization and consequences](../../docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#authorization-and-external-policy) record a grant from `autogroup:member` to `tag:k8s-operator` with `system:masters` impersonation. Kubernetes' built-in binding gives every covered member identity cluster-admin. This is acceptable only while every tailnet member is intended to have that authority; revisit the grant **before** expanding tailnet membership or the operator-access population.
 
@@ -106,13 +108,13 @@ argocd app diff <app>
 
 These application examples assume server mode. For configured core mode, use the documented prefix `--core --kube-context talos-prod-argocd`. Supplement with read-only Kubernetes inspection of Application status/history, pod events, PVCs, and relevant controller logs. Record the context, desired revision, sync status, health status, and operation phase separately.
 
-The CLI is Homebrew-managed, not pinned in `mise.toml`; the server follows the manually promoted chart. **Version skew is therefore expected to be checked, not guessed.** The CLI guide records both client and live server at **v3.6.6**, chart `10.20.9`, on **2026-12-11**, after that day's v2.14 → v3.6 promotion (#94). This is a dated observation, not a guarantee of current versions. Core mode is especially sensitive to skew because it reads server-side ConfigMaps and CRDs directly.
+The CLI is Homebrew-managed, not pinned in `mise.toml` (which pins tools such as Helm and `yq`); the server follows the chart auto-synced from Git. **Version skew is therefore expected to be checked, not guessed.** The CLI guide records both client and live server at **v3.6.6**, chart `10.20.9`, on **2026-12-11**, after that day's v2.14 → v3.6 promotion (#94). This is a dated observation, not a guarantee of current versions. Core mode is especially sensitive to skew because it reads server-side ConfigMaps and CRDs directly.
 
 **For v3 resource health, use `argocd app get` and its HEALTH column.** ArgoCD no longer stores per-resource health in Application `.status.resources`; `.status.resourceHealthSource` is `appTree`. Kubernetes inspection still supplies revision and operation-history evidence, but missing resource-health fields there are not a runtime failure.
 
 ## Post-major-upgrade tracking transition
 
-After promoting ArgoCD across a major version, **sync every Application once without `--prune` before merging any resource-removing changes**. v3 tracks resources by the `argocd.argoproj.io/tracking-id` annotation rather than the `argocd.argoproj.io/instance` label, and only writes that annotation on sync. If a resource leaves Git before its Application's first v3 sync, ArgoCD can miss it and leave it orphaned. Merely omitting prune does not prevent that omission; the sync-before-removal ordering is essential.
+After a merge promotes ArgoCD across a major version, **sync every Application once without `--prune` before merging any resource-removing changes**. v3 tracks resources by the `argocd.argoproj.io/tracking-id` annotation rather than the `argocd.argoproj.io/instance` label, and only writes that annotation on sync. If a resource leaves Git before its Application's first v3 sync, ArgoCD can miss it and leave it orphaned. Merely omitting prune does not prevent that omission; the sync-before-removal ordering is essential.
 
 For `anthropic-oauth-proxy`, a plain sync would promote the other repository's `main`. Instead, retrieve the **last successful revision** from the last `.status.history` entry and diff that revision:
 
@@ -128,25 +130,24 @@ Proceed only after reading the diff and confirming it is empty (exit **0**). The
 argocd app sync anthropic-oauth-proxy --revision "$rev"
 ```
 
-This writes tracking annotations without inadvertently promoting `main`. `--revision` does not change `spec.source.targetRevision`, which remains `main`, so the Application still shows `OutOfSync` until the next real promotion. Review other manual gates deliberately as part of the all-Application pass; this migration is not permission to bypass their review or the no-prune exceptions.
+This writes tracking annotations without inadvertently promoting `main`. `--revision` does not change `spec.source.targetRevision`, which remains `main`, so the Application still shows `OutOfSync` until the next real promotion. The all-Application pass is not permission to bypass the cross-repository promotion review or the no-prune exceptions.
 
 ## Triage before requesting a sync
 
 ```mermaid
 flowchart TD
-    A["Read desired revision, diff, health and operation history"] --> B{"Pods blocked by capacity or taints?"}
-    B -->|Yes| C["Stop at Omni-Scale boundary"]
-    B -->|No| D{"Desired and live resources differ?"}
-    D -->|Yes| E["Inspect revision direction and field ownership"]
-    E --> F["Commit convergent Git change or review manual gate"]
-    D -->|No| G{"Runtime unhealthy or ingress unresolved?"}
-    G -->|Yes| H["Inspect pods, PVCs, controllers and network path"]
-    G -->|No| I{"Historical operation still Failed?"}
-    I -->|Yes| J["Verify matching revision and resources"]
-    J --> K["Use documented no-prune sync only if needed"]
-    I -->|No| L["Do not mutate for an alert label alone"]
+    A{"Access works?"} -->|No| B["Check Kubernetes context, namespace or server session"]
+    A -->|Yes| C{"Controller can reconcile?"}
+    C -->|No| D["Use controller-down recovery runbook"]
+    C -->|Yes| E{"Desired and live differ?"}
+    E -->|Yes| F["Inspect revision and ownership then fix Git"]
+    E -->|No| G{"Runtime unhealthy?"}
+    G -->|Yes| H["Inspect pods, PVCs and network path"]
+    H --> I{"Substrate capacity or taint blocker?"}
+    I -->|Yes| J["Stop and hand off to Omni-Scale"]
+    G -->|No| K["Check stale operation history before any sync"]
 ```
-*The flow separates substrate blockers, desired/live drift, runtime failures, and stale failed-operation history; these dimensions can coexist, so reassess after each resolved blocker.*
+*Access, reconciliation, and workload failures need different evidence; reassess after each resolved blocker, and stop at substrate ownership boundaries.*
 
 ### Desired/live drift: fix the cause in Git
 
@@ -178,11 +179,24 @@ The [Redis HA drain incident](../../docs/troubleshooting.md#argocd-redis-ha-repl
 
 For actual capacity, taint, machine-class, or cluster-template changes, hand off to Omni-Scale. Do not add tolerations or dilute workload HA merely to hide insufficient schedulable workers. Diagnose resource requests, selectors, taints, and worker availability before deciding which repository owns the fix.
 
+## Recover self-managed ArgoCD without reapplying the fault
+
+Before a risky `argo-cd` merge, use the [canonical state-export and recovery runbook](../../docs/troubleshooting.md#argocd-broken-after-an-argocd-ha-helm-sync). **The export contains secrets:** write outside the checkout with owner-only permissions, and never paste it into diagnostics or Git. The runbook uses `umask 077` with `argocd admin export`.
+
+Prefer fix-forward while ArgoCD can run. If that is not viable, choose the branch based on whether it can still sync, not whether the UI opens:
+
+- **Can still sync:** revert the bad merge on `main`; auto-sync applies the revert immediately, with no intervening live diff gate. `argocd app rollback` is not supported for an auto-synced Application.
+- **Cannot sync:** use a cluster-admin kubeconfig and the [controller-down procedure](../../docs/troubleshooting.md#argocd-broken-after-an-argocd-ha-helm-sync), not a blind rollout restart. First revert **every** bad change, including failed fix-forwards, so `main` supplies the last-good child spec. Verify it matches the chosen good commit. Stop the application controller and wait for its pods to disappear, clear pending operations on **both `argocd-ha` and `argocd-ha-helm`**, then apply the last-good child Application spec. A running sync retains already-loaded state; an old parent operation can reapply the bad child spec even after Git is corrected.
+
+**Keep Git and both Applications convergent before restoring the controller.** Only after that preparation should the runbook's exact-version, last-good Helm render be applied directly; its replica count starts the controller again. Otherwise self-heal can immediately redeploy the bad revision. Follow the canonical commands for force-conflict applies, removal of objects only the bad revision rendered, and last-resort secret-bearing state import; do not improvise `helm uninstall argocd-ha-helm`.
+
+Verify the last-good chart version, `Synced` **and** `Healthy`, and that component pods are Running and Ready (completed Jobs excepted). **Synced only describes desired/live agreement, not runtime success.** Across a major version, inspect annotation-versus-label tracking and follow the tracking transition above.
+
 ## Mutation and recovery guardrails
 
 - Default to committed, convergent desired-state changes. Automated sync normally includes prune and self-heal, so an ad hoc live edit is not a durable repair.
 - **Never enable or request prune** for `longhorn`, `longhorn-helm`, or `coredns-tailscale`. Storage CRD pruning can delete stored custom resources; CoreDNS must survive Application removal.
-- Preserve manual gates for `argocd-ha-helm` and `anthropic-oauth-proxy`. The auto-synced `argocd-ha` parent only delivers the child's spec. The proxy is a cross-repository promotion gate, not an ordinary auto-synced workload.
+- Preserve the manual gate for `anthropic-oauth-proxy`: review its [read-only diff](../../docs/argocd-cli.md#common-commands) before deliberately syncing the external repository's `main`. Do not add automated sync. This is distinct from ArgoCD self-management, where merge is promotion.
 - The documented SSA `RollingUpdate` → `Recreate` failure permits a break-glass JSON patch removing stale `rollingUpdate` fields, or a reviewed resource replacement. These are exceptions, not routine repair steps. Keep Git convergent with `rollingUpdate: null`; follow [the exact procedure](../../docs/troubleshooting.md#deployment-strategy-change-stuck-serversideapply).
 - Before promoting manifest changes, run the repository's focused pre-commit checks and relevant `mise run ci` gate. Helm rendering and kubeconform validation are cluster-independent: they do not prove CRD semantics, admission, reconciliation, or runtime health. See [Validation gates](../testing/validation-gates.md).
 

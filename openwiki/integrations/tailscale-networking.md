@@ -1,11 +1,11 @@
 ---
 type: networking-integration
 title: Tailnet ingress, egress, DNS, and CI access
-description: How Tailscale exposes cluster UIs, connects pods to tailnet hosts through DNS, and joins CI runners to distinct model endpoints. Covers operator credential ownership and the independent application, Kubernetes administration, and cluster-internal authorization boundaries.
+description: How Tailscale exposes tailnet-only UIs, connects pods to tailnet hosts through DNS, provides secondary Kubernetes API access, and joins CI runners to distinct model gateways. Covers operator ownership, reconciliation, and the separate application, Kubernetes, and cluster-internal authorization boundaries.
 tags: [tailscale, networking, dns, gitops, security]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T23:26:26.653Z
+    at: 2026-12-20T14:00:37.064Z
 sources:
   - id: openwiki-source-84f5c24d0ac40db4ba785af6
     resource: repo://.github/workflows/major-review.yml
@@ -43,6 +43,8 @@ sources:
     resource: repo://apps/tailscale-operator/namespace.yaml
   - id: openwiki-source-84d4c5fec7272d14cce2d242
     resource: repo://docs/adding-applications.md
+  - id: openwiki-source-090a6fa10cd42ac244e88dbd
+    resource: repo://docs/adrs/ADR-001-tailscale-api-server-proxy-deferral.md
   - id: openwiki-source-17ad53d7bfd81cb5903a0b18
     resource: repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md
   - id: openwiki-source-115b2dad781e2a2c5b5a980d
@@ -59,7 +61,7 @@ sources:
     resource: repo://scripts/validate-gitops.sh
   - id: openwiki-source-b4432958d311f87ee678cc22
     resource: repo://specs/oauth-proxy-boundary-remediation.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
 # Tailnet ingress, egress, DNS, and CI access
@@ -72,7 +74,7 @@ This repository owns application-facing manifests. Talos/Omni provisioning, Side
 
 ## Operator and reconciliation responsibilities
 
-The [operator Application](../../apps/tailscale-operator/application.yaml) installs the Tailscale Helm chart, currently pinned to `1.106.4`, in `tailscale-operator`. It consumes the precreated `operator-oauth` Secret keys `client_id` and `client_secret`, sets hostname `talos-prod-operator`, and enables authenticated Kubernetes API proxy mode with `apiServerProxyConfig.mode: "true"`. Its automated sync uses prune, self-heal, server-side apply, and `RespectIgnoreDifferences=true`.
+The [operator Application](../../apps/tailscale-operator/application.yaml) installs the Tailscale Helm chart, currently pinned to `1.106.6`, in `tailscale-operator`. It consumes the precreated `operator-oauth` Secret keys `client_id` and `client_secret`, sets hostname `talos-prod-operator`, and enables authenticated Kubernetes API proxy mode with `apiServerProxyConfig.mode: "true"`. Its automated sync uses prune, self-heal, server-side apply, and `RespectIgnoreDifferences=true`.
 
 The [ExternalSecret](../../apps/tailscale-operator/externalsecret.yaml) materializes `operator-oauth` from `CLIENT_ID` and `CLIENT_SECRET` through the `infisical-tailscale` ClusterSecretStore, with a `1h` refresh interval. It runs at sync wave `0`, before the chart at wave `1`, and uses `creationPolicy: Owner`. Its target template adds `argocd.argoproj.io/sync-options: Prune=false` to protect the ESO-owned Secret from pruning after the chart stops rendering its former same-named Secret.
 
@@ -86,13 +88,30 @@ Git declares Ingress resources, annotated egress Services, and DNS configuration
 
 The authenticated API server proxy is a standing **secondary `kubectl` path**, not application ingress or workload egress. Omni remains the primary Kubernetes access path and authoritative lifecycle plane; the Tailscale proxy supplies independent Kubernetes API access only. A working proxy does not prove application ingress, Omni recovery, or Talos administration works.
 
+[ADR-001](../../docs/adrs/ADR-001-tailscale-api-server-proxy-deferral.md) initially deferred this second path because Omni was working and the added policy and operational complexity had no demonstrated benefit. An Omni certificate-expiry incident beginning on 2026-04-03 blocked the primary `kubectl` path for approximately two days. That fired the deferral's revisit trigger: ADR-002 superseded ADR-001 on 2026-04-04 and accepted a standing secondary path rather than configuring one during an outage.
+
+```mermaid
+sequenceDiagram
+    participant Admin as Tailnet administrator
+    participant Proxy as Authenticated API server proxy
+    participant API as Kubernetes API server
+    Admin->>Proxy: kubectl using secondary tailnet context
+    Note over Admin,Proxy: Live tailnet grant controls access and impersonation
+    Proxy->>API: Forward request with delegated Kubernetes identity
+    Note over API: Kubernetes RBAC authorizes the identity
+    API-->>Admin: API response through proxy
+```
+*The authenticated API proxy delegates Kubernetes identity under external tailnet policy, with Kubernetes authorization separate from application ingress.*
+
+The ADR names `tailscale configure kubeconfig` as the secondary setup path and `talos-prod-operator.tailfb3ea.ts.net` as its kubeconfig context; normal primary access remains `omnictl kubeconfig`. Select the intended context explicitly when testing the secondary path.
+
 Use [Bootstrap and triage: establish access](../operations/bootstrap-and-triage.md#establish-access-then-inspect-without-mutating) for recovery-access checks and context selection. [ADR-002](../../docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md) defines the accepted API-access boundary. It records a **2026-07-30 live check**, not a current guarantee: an externally managed grant allowed `autogroup:member` to reach `tag:k8s-operator` and impersonate `system:masters`, with a matching Kubernetes ClusterRoleBinding giving those identities cluster-admin. That is intentionally broad and must be revisited before expanding the tailnet population.
 
 Revalidate the live grant, tag ownership, impersonation group, matching Kubernetes binding, and an actual secondary-context API request before relying on recovery access. Record the verification date. The Helm mode alone proves neither the current external policy nor recovery readiness. Do not infer application authorization or internal ClusterIP isolation from this proxy setting.
 
 ## CI: join the tailnet, then use the workflow's model route
 
-[Major Review](../workflows/major-review.md) uses a runner-to-tailnet path, not the workload egress path below. Its [workflow](../../.github/workflows/major-review.yml) grants `id-token: write` and connects with `tailscale/github-action` using GitHub OIDC: `oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}`, `audience: ${{ secrets.TS_AUDIENCE }}`, and `tags: tag:ci`. The connection step pings `anthropic-oauth-proxy` before running the reviewer.
+[Major Review](../workflows/major-review.md) uses a runner-to-tailnet path, not the workload egress path below. Its [workflow](../../.github/workflows/major-review.yml) grants `id-token: write` and connects with `tailscale/github-action` using GitHub OIDC: `oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}`, `audience: ${{ secrets.TS_AUDIENCE }}`, and `tags: tag:ci`. The connection step pings `anthropic-oauth-proxy` before running the reviewer. These are the checked-in OAuth client ID and OIDC audience **secret references**, not literal values: the repository does not reveal their resolved values or establish the live tag policy. Verify those externally when diagnosing federation or changing CI access.
 
 ```mermaid
 sequenceDiagram
@@ -144,11 +163,12 @@ sequenceDiagram
     Browser->>Magic: Resolve application tailnet hostname
     Magic-->>Browser: Tailnet address
     Browser->>Proxy: HTTPS on port 443
+    Note over Proxy: Automatic TLS terminates here
     Proxy->>Service: Forward to configured backend port
     Service->>App: Route request
     App-->>Browser: Response through proxy
 ```
-*Tailnet browsers reach the backend through the HTTPS ingress proxy.*
+*Ingress TLS terminates at the Tailscale proxy, which forwards to the configured backend Service port.*
 
 The ingress path uses tailnet name resolution and automatic TLS, independently of the CoreDNS forwarding used by cluster workloads below.
 
@@ -252,4 +272,4 @@ Use these checks when introducing an ingress, adding an egress host, or upgradin
 | After an operator upgrade | Radar proxy labels still match the combined namespace/pod selector. |
 | Test Radar through ingress and from an ordinary cluster pod | The tailnet path succeeds while direct backend access from the ordinary pod is denied. |
 
-The repository's [GitOps validator](../../scripts/validate-gitops.sh) selects local Applications with `spec.source.chart`, renders exact-pinned Helm charts, and schema-checks their output with kubeconform, allowing missing schemas. It does **not traverse external Kustomize sources**, including `tailnet-microservices/k8s` behind the OAuth-proxy Application. A green chart render therefore does not validate that external workload's network controls. Nor does rendering prove live tailnet DNS, ACL enforcement, operator-generated labels, TLS, or NetworkPolicy connectivity. In particular, the `1.106.4` chart pin does not prove live Radar proxy-label compatibility. Use [Validation gates](../testing/validation-gates.md), [Bootstrap and triage](../operations/bootstrap-and-triage.md), and the [source networking guide](../../docs/tailscale-networking.md) alongside these focused checks.
+The repository's [GitOps validator](../../scripts/validate-gitops.sh) selects local Applications with `spec.source.chart`, renders exact-pinned Helm charts, and schema-checks their output with kubeconform, allowing missing schemas. It does **not traverse external Kustomize sources**, including `tailnet-microservices/k8s` behind the OAuth-proxy Application. A green chart render therefore does not validate that external workload's network controls. Nor does rendering prove live tailnet DNS, ACL enforcement, operator-generated labels, TLS, or NetworkPolicy connectivity. In particular, the `1.106.6` chart pin does not prove live Radar proxy-label compatibility. Use [Validation gates](../testing/validation-gates.md), [Bootstrap and triage](../operations/bootstrap-and-triage.md), and the [source networking guide](../../docs/tailscale-networking.md) alongside these focused checks.

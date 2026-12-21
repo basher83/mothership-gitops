@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b497e6ae565d1cd6d4f108850571399412ead907c96718ad5aee53351fc4852d",
+  "pageVersion": "sha256:4d73646c8d00afc8deca2a211fba7e27cf223c2526d0df7fa98b4e339a6684f9",
   "claims": [
     {
       "id": "claim_cade4825239540cda6406c43657fe53b",
-      "statement": "The parent longhorn Application reconciles apps/longhorn at wave 5, while nested longhorn-helm pins chart 1.13.0 in longhorn-system with self-healing and the pre-upgrade checker Job disabled.",
+      "statement": "The parent longhorn Application reconciles apps/longhorn at wave 5, while nested longhorn-helm pins chart 1.13.1 in longhorn-system with self-healing and the pre-upgrade checker Job disabled.",
       "evidence": [
         {
           "resource": "repo://apps/longhorn/application.yaml",
-          "version": "repo-file-v1:sha256:c8e66109c384e02089743b0a115544c106ee775645bca086a5967e8774db0b2f"
+          "version": "repo-file-v1:sha256:fddb58ed48e3ff44cae4bd0d1a2c678422c23e4d67fb138a71c6e70a779c7b5c"
         },
         {
           "resource": "repo://apps/root.yaml#L124-L166",
@@ -59,7 +59,7 @@
           "version": "repo-file-v1:sha256:79fd545bba563201d0f50068eb277ec4b721507b3d5e667d8a51a12b82aab245"
         },
         {
-          "resource": "repo://docs/backup-storage.md#L62-L79",
+          "resource": "repo://docs/backup-storage.md#L64-L81",
           "version": "repo-lines-v1:sha256:f86a39850b5e5073bf972b9969bb58844451f9b7c5521f7be42f3b08284ce496:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MDk2ZWUzM2FlZWFhZDc2YTUyNmY5MDA3NDQ1Y2FlNDJmNjUzMDA3MDcwNjlmZTZmMWNiZDY1MjRhNzEwOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NDE1MWU5YTI3ZTNlNDJjMWRmMGY0NjljODQ1Yjk5N2RmY2VlN2ZkMjhlODQ3ODdjZWU1ZGIxOWJkOWMwMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmODUwOWZiNTBjMTdjZWFmYWQ0OTdlNmNiZmM1Y2Y2ODExYWI1ZWNjZDhlMDljOGQ1OTA1ZmM0NmY4MTdkMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZTJkZWFhNTRkYTIzNTA1Y2M4NzBmZDgxY2MzM2ZiZDdkYzhhNzM3YTFmYTMxMjExZjVlZGQ1NjAwYzRiYTcifQ"
         }
       ]
@@ -69,22 +69,22 @@
       "statement": "The default longhorn StorageClass has no automatic backup tier, and existing volumes must receive recurring-job-group.longhorn.io/<tier>=enabled labels directly on Longhorn Volume resources rather than PVCs.",
       "evidence": [
         {
-          "resource": "repo://docs/backup-storage.md#L47-L89",
+          "resource": "repo://docs/backup-storage.md#L49-L91",
           "version": "repo-lines-v1:sha256:82ce6d8b06ebb64bcbb76344a9d88a45cff03f27c2dc877936e4a7762be66a8c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2YWQ1NmZiNTlkOTNjYjVlOTMxZmYyYTFlMjI4YjVjYzgwZWE2OGE2Zjg0NzI1M2I4Y2QyZmIwMGU3ZTk5MDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MTFhYzA2N2UzZGY0NGFhNjI4MTM2NTQ3ZDZhOTA5MTg4MmFjY2U1YmE2NGI0N2U0YTA3MGM4MTZkYWZkZmQifQ"
         }
       ]
     },
     {
       "id": "claim_4b4b69f0013a42999263384d5216bb5e",
-      "statement": "The rebuild assignment maps Homarr database to critical and three Netdata PVCs to standard, with Longhorn volume labels to reapply after rebuild; the former ArgoCD Redis HA volumes are no longer in the mapping because Redis HA is disabled in favor of a disposable in-memory Deployment without PVCs.",
+      "statement": "The documented rebuild assignment maps Homarr database and Phoenix data to critical, OAuth credentials to important, and three Netdata PVCs to standard, requiring labels on the resolved Longhorn volumes rather than automatically reconciling this table onto existing volumes; former ArgoCD Redis HA volumes are absent because Redis HA is disabled in favor of a disposable in-memory Deployment without PVCs.",
       "evidence": [
         {
           "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:4043f3c13ccb2d84296fb15c8239269d04540aafb35589c1171349643ea4ab69"
+          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
         },
         {
-          "resource": "repo://docs/backup-storage.md#L36-L60",
-          "version": "repo-lines-v1:sha256:85a07c824e7e770fa49c92e9d37b834151a2f6e53c6cd54ab01a25434291cc5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYWE0NzJlNzdhYWEyYTcxM2M0NDM3NDFlY2Q2OTZlODk1NDg3ZTdlMmQ1ODliODUwM2YxZmJlMGU0MGJlMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMTc2MDNlZWMzZTYyMzFiOTZmYjk5ODAxOTVhNzliNmQwMzM2ZWZiZDdhOTZkNjBjYjcwNjFmNGQ5MjcxMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZjBkYTBiZDdmYjk0NDAyZDg4ZjFiNjI1NzJmYTIzNmZmMzljNTE4MTk4ZjAwODQxZWUxYjkyOGI3NTJhYmQifQ"
+          "resource": "repo://docs/backup-storage.md#L36-L62",
+          "version": "repo-lines-v1:sha256:77ff74f077507e6e8005dc25b9cdde02901131c8bd43fd3e2d1dec370a03f906:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYWE0NzJlNzdhYWEyYTcxM2M0NDM3NDFlY2Q2OTZlODk1NDg3ZTdlMmQ1ODliODUwM2YxZmJlMGU0MGJlMzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMTc2MDNlZWMzZTYyMzFiOTZmYjk5ODAxOTVhNzliNmQwMzM2ZWZiZDdhOTZkNjBjYjcwNjFmNGQ5MjcxMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyZjBkYTBiZDdmYjk0NDAyZDg4ZjFiNjI1NzJmYTIzNmZmMzljNTE4MTk4ZjAwODQxZWUxYjkyOGI3NTJhYmQifQ"
         },
         {
           "resource": "repo://docs/troubleshooting.md#L8-L27",
@@ -94,7 +94,7 @@
     },
     {
       "id": "claim_69be6767dd5e4532955041c5216a3469",
-      "statement": "Phoenix uses the default longhorn class and is documented without a recurring backup tier, whereas Radar requests longhorn-standard whose backup-standard group is accepted by the standard RecurringJob for intended weekly enrollment; one-off Phoenix backups do not establish recurring coverage.",
+      "statement": "Phoenix still requests the default longhorn class, which does not automatically enroll backups, but its data PVC is now documented as critical through manual Longhorn-volume labeling; Radar requests longhorn-standard whose backup-standard group is accepted by the standard RecurringJob for intended weekly enrollment. Documented assignments and one-off Phoenix backups do not prove current recurring coverage, which requires checking volume labels and advancing status.lastBackupAt.",
       "evidence": [
         {
           "resource": "repo://apps/longhorn/recurringjobs.yaml#L43-L60",
@@ -109,8 +109,8 @@
           "version": "repo-lines-v1:sha256:610e59f76be5c7c633d5868981ed662ba7397831a83b1f4f0925ba45df3abea1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdmMTkyYTVlZTc3YWMzYWQyNWEzM2Y2ZjVmNmRmYmE3YTIxZjQ4YzM3OTE5NmQwYTM0MTk5YTA0YTg5Yjk4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjZiNTIyMjBjZDkzNWYwZWY1NWUzMDAyNWZhNjhiNDkwNjJmMDFiOTUwODFmOGMyMzUxNDkwZDNhZThkYjQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmUwMzMzZDU1N2Q5ZDliYTMxYjJlNmFmNmI4YmQxOWVmNDVjM2ZmMmViMTE3ZTRlNWY0NDBjMDgzYjU0NDM1NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjBlOTAxMjJjYjhiMTBjZDg1NDRiMTljOTQzMGM2NjE3NzAwYWEwYjc1YzY4NTU1NDQ2ZWMzMGNiZmRlYzc4NSJ9"
         },
         {
-          "resource": "repo://docs/backup-storage.md",
-          "version": "repo-file-v1:sha256:0067d4ffd4b468f78ec628e3a2c35fe5259867991bd9c2ac0ef5ba6ce8b26129"
+          "resource": "repo://docs/backup-storage.md#L36-L87",
+          "version": "repo-lines-v1:sha256:c123055bddd57c634fb853d4f1a78d3bcc2d6e152884a3983228b560a13799b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiMTc2MDNlZWMzZTYyMzFiOTZmYjk5ODAxOTVhNzliNmQwMzM2ZWZiZDdhOTZkNjBjYjcwNjFmNGQ5MjcxMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5MDRjY2ZlNDRiNTUxZTdkNjlkMjQ2NjlmNjc2YjRkMTA0MmM2ZTkzYjgwM2ZhOGY5YmIwNjM5MjVlNTRjYjAifQ"
         }
       ]
     },
@@ -162,7 +162,7 @@
     },
     {
       "id": "claim_88a48643959146fcac07abfe27d6c531",
-      "statement": "Both Longhorn Applications deliberately disable automated prune, including protection against pruning chart-owned CRDs whose deletion removes stored custom resources; this is not equivalent to retaining PVC data or preventing direct deletion, and the parent still has an ArgoCD resources finalizer.",
+      "statement": "Both Longhorn Applications deliberately disable automated prune: the parent covers local configuration and the nested Application, while the child covers chart-owned CRDs and controllers whose pruning can destroy storage control-plane state. These policies do not control ordinary workload pruning, guarantee PVC retention, or prevent direct deletion; the parent still has an ArgoCD resources finalizer and the tiered StorageClasses use reclaimPolicy Delete.",
       "evidence": [
         {
           "resource": "repo://apps/longhorn/application.yaml#L39-L49",
@@ -173,12 +173,16 @@
           "version": "repo-file-v1:sha256:79fd545bba563201d0f50068eb277ec4b721507b3d5e667d8a51a12b82aab245"
         },
         {
+          "resource": "repo://apps/phoenix/application.yaml#L70-L77",
+          "version": "repo-lines-v1:sha256:fec73eb9a542d4cad19e5a9b39c3d3018b9d3a35ef076fe4d4f0ac95bc1723c6:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk1ZjhmMDg2Nzc3MTExNDRhNmU3ZjIwMzRiNmI4Y2I0NDFkODhhMTVkMDM1YzE1Mjg1ZmQ4ODEyMjhkODJmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODM4MTZkOTE5ODMwNDllMzA3ZjY1ZDliY2I2NGFiNjNhYzQzMWM3MzBkZTJiNzI3NGRlMzFhMDkyMWFhMTQ2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmI0NjFmZjYxYjBkNDY2MDM4MWE0Y2FkNjAyMWJmN2VhNTNiODA3YjdhMTUyODIzMzI0Yzk3OWVjMjY3OWM2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
           "resource": "repo://apps/root.yaml#L124-L166",
           "version": "repo-lines-v1:sha256:7b785cbc2d02a0e35b6bb5d54f1a7cc17c123b5533802f4728f14e0a75ed8afc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZGQ2ZjNmYjFhYzFkYTljMTA5YTBjNTcyNzg4NDE0ZDNmMTMwMGI5OGM5NGRiMjUxOGMwYzY4Nzg2OTllNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MWZlOWJhMjRlNTc3ZWRhOGJkM2Y0NzcxZDg0NTQwOGNhZjMwZGY3NmM5ZTJhYWRkYzUwNmJhOTEyNTJhZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZTVlYjE2NjFkNTQ3MzUxZjg4YzEwZjllNTIwOTFmYzFiYjdkYzQwMDVjZDhkYmI1YjAwNTE1MTQzNDEwY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YmMwOWM3ZTIxZDdlM2MwODA5MWI1ZTBmOTZmNmQ3OGFjNTQ1YjI0NTg4ZTkyNzA5NGJjMTdjMGNjODEwMDEifQ"
         },
         {
-          "resource": "repo://docs/architecture.md#L35-L46",
-          "version": "repo-lines-v1:sha256:205ab8e029555205db1da1d353b6c97bf6542b5ddc591778850916ebafbbf7fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDdhMzQ0MjU0ZjUxYjczMjcyYmIyYzlkMjE1NmM5ZThhOWViMDE5OTNlZThkMzNlMWZkYjkzNjRkYmIyODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZGM1MzgxOTI4ZGRlMzhjMGJhMDlkYjZmNTA4Mzc1NjllN2NmNWQ4YWUwN2NkYzNhYTM1OTVlMDRlZjczMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMTdiZjBjMjQ4YjBhZDQ3MDg3ZDhlOTNlMWEwNzEyYjliZWYxNmViNWE2Yzk4NTQ3MzhiMDQ5ZWQ3ZWI4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExY2NhNTVlNmU2YWY3Mzg4NjExODc1YjUwNGRjM2Y1MTc1ZDFiYjE0MDJiMWFjOWY4NzFkODk1ODlhNjI3NDEifQ"
+          "resource": "repo://docs/architecture.md#L35-L45",
+          "version": "repo-lines-v1:sha256:e0d5940383a52e6a31005587e472bbf7dea0721f52236917e6058cfa6cd62ff4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDdhMzQ0MjU0ZjUxYjczMjcyYmIyYzlkMjE1NmM5ZThhOWViMDE5OTNlZThkMzNlMWZkYjkzNjRkYmIyODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZGM1MzgxOTI4ZGRlMzhjMGJhMDlkYjZmNTA4Mzc1NjllN2NmNWQ4YWUwN2NkYzNhYTM1OTVlMDRlZjczMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMTdiZjBjMjQ4YjBhZDQ3MDg3ZDhlOTNlMWEwNzEyYjliZWYxNmViNWE2Yzk4NTQ3MzhiMDQ5ZWQ3ZWI4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExY2NhNTVlNmU2YWY3Mzg4NjExODc1YjUwNGRjM2Y1MTc1ZDFiYjE0MDJiMWFjOWY4NzFkODk1ODlhNjI3NDEifQ"
         }
       ]
     },
@@ -187,7 +191,7 @@
       "statement": "Longhorn downgrade triage compares desired revision and deployment history with live version; the documented stale 1.12.0 pin followed running 1.12.1, establishing a downgrade trigger but not the lost hook error, and recovery calls for convergent Git state with the checker disabled and no-prune preserved.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L49-L84",
+          "resource": "repo://docs/troubleshooting.md#L134-L169",
           "version": "repo-lines-v1:sha256:16ede9fb648de65685a83eed226d93fb466b51811b1bf91cd2cab2d8db7803af:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4Y2VkM2VlMWZiNDIyY2UwZjEwNGIzYjk3YzcyZDMxNDI0OTNlZGYzMmE0MWQ3ZWQ1MTVlMTc1NzljMGFmYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MjYyZDU3ZWFhYmJmYWZiODkxOTQ0OWViNjQxYzg3OTlkZDQ3NGQ5NjA3NTc4Y2MzMDJiNjM0YTliNThlODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkZjY4NjA0ZDYzY2VhZTdiYTJlNzMzMzc2Mjg5NjNiODk0YTE3YmI2OGM3ZmE4N2RlZmExZTRjYjMzZWUyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkODFjNzcyMzJiYjI0NDhjZTQxNDk3MTVlMzQ3OGRhY2U0ZTczYzViZDY5MzVmMmEwZTNmMTNlMThkZDcwMjUifQ"
         }
       ]
@@ -197,7 +201,7 @@
       "statement": "A historical failed ArgoCD operation can persist after Longhorn is Synced and Healthy; a matching-revision no-prune sync is advised only after desired, live, and rendered revisions have been verified to agree.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L86-L133",
+          "resource": "repo://docs/troubleshooting.md#L171-L218",
           "version": "repo-lines-v1:sha256:d37e432b951b3a4b10080d014e52364b575ff17f848023a2618b2450c0ded394:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0ZTFkZTU0NzRjMzdlNjM2MjY1ZjQwNGRjMjU4ZjRjYjQ4MGRkNDkwNTBmMDhiMjI0NGE2MjUxZmM2MGQ5MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4OTM1ZmI4MzFmNTMyMDhjYmIzNWJlMjYyODIyMWQ3Y2FmNjBiYjM1OTRmMDk0OTZiNmI0YzJhNDRkYTRkNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2MzI3ZTdhMGI1YjVmN2UyYmUxZjIyODUwYmI2Y2YxOGVjODlmNTJkYTU4NTBmNzMwZmE3YmFlZTdmYzY4YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiYjNjNTA3MmIzYjZlMmE3NjI4MzE0YzNmY2UzYTdlMWM5ZDFiMmUwY2IzNjE4YzViYmNkZjM2ZGM1MGNkM2UifQ"
         }
       ]
@@ -207,8 +211,8 @@
       "statement": "Before application schema migrations the documented procedure creates a Longhorn Snapshot and checks readyToUse; rollback requires reverting the version bump and restoring the volume because chart reversion does not undo on-disk migration.",
       "evidence": [
         {
-          "resource": "repo://docs/backup-storage.md#L97-L124",
-          "version": "repo-lines-v1:sha256:d2038c4e52d9a15e953905c6ab74e926d363776e6e738774b3e6de77b2361705:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNTRjMjkyY2NlNGVkMzAzYzYxYzc0MjBiNjk0ODRmODZjYzdmYmZjZTQ2NGI5MjZmNzk0ZWYxY2YxN2QyNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlYWMyOTFjM2M5M2UyOWM1MDkyZDk0ODNhNGYzZWJjYzdkNjI2YWNlZjgwYjhmY2ZmNTk1OTBiMWU3NzgxNmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1ZjhmOWExMDI2MTJhN2E2ZGQyODMzOTIzMjNlZGE4YTQ2NmE1MDU2ZDEyZWM5Y2E4MDhlNmVmZjY1OGJlYjEifQ"
+          "resource": "repo://docs/backup-storage.md",
+          "version": "repo-file-v1:sha256:5c7221de2eeddd629b9a7961eb6fabf4d3b8aba02781457698b9de9bc30fa281"
         }
       ]
     },
@@ -217,8 +221,8 @@
       "statement": "Manual pre-upgrade Snapshot objects are outside ArgoCD management and should be tracked and deleted after clean operation; the guide describes running-pod snapshots as crash-consistent for its SQLite example rather than establishing general application-consistent backups.",
       "evidence": [
         {
-          "resource": "repo://docs/backup-storage.md#L125-L143",
-          "version": "repo-lines-v1:sha256:812f033bb2960ec49edb92c7fe9a5a324cebc2e96cb0511be5ff22bf196a0e9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwN2RlNTU2MmFiMjliYjlhOGYyZGMzMTY1NmZjNWIxYmI3MzY5ODYxOGU3MTE0NGRiOWEyYWMyMzU1OGI1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZjNlMDRiZDc0ZGIyODMwZmFjMTcyYzQxNzc0YjU3ZTY5MmE5Njg5NDdiNTlhMDM2NzMwZTQxZDY5YjA5ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ODA4ZWI1ZDg5OTFhNTk3YWJkMGEyOTBhZjkxODYzNjQzMWQ3MGM5M2RlMmY4Y2Q0YTliMTIyZThhODg2N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NzlkNWU2NjUyZTgzNzdjYjZmZWM5ZTA1M2Y0NzQ5M2Q0NzU4ZDBjZDQ4MDA1Mzc1YWFjZjExYzQxODI2ODkifQ"
+          "resource": "repo://docs/backup-storage.md#L126-L146",
+          "version": "repo-lines-v1:sha256:6a6659ed715d466ab3a9fc3a7e299748888353162d0b2aed0ccbb89855af239b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwN2RlNTU2MmFiMjliYjlhOGYyZGMzMTY1NmZjNWIxYmI3MzY5ODYxOGU3MTE0NGRiOWEyYWMyMzU1OGI1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzZjNlMDRiZDc0ZGIyODMwZmFjMTcyYzQxNzc0YjU3ZTY5MmE5Njg5NDdiNTlhMDM2NzMwZTQxZDY5YjA5ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ODA4ZWI1ZDg5OTFhNTk3YWJkMGEyOTBhZjkxODYzNjQzMWQ3MGM5M2RlMmY4Y2Q0YTliMTIyZThhODg2N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NzlkNWU2NjUyZTgzNzdjYjZmZWM5ZTA1M2Y0NzQ5M2Q0NzU4ZDBjZDQ4MDA1Mzc1YWFjZjExYzQxODI2ODkifQ"
         }
       ]
     },
@@ -227,7 +231,7 @@
       "statement": "Instance-manager PDBs allowing zero voluntary disruptions for one healthy pod are expected Longhorn protection; planned drains require volume and replica health checks and controlled maintenance rather than weakening the PDBs.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L171-L186",
+          "resource": "repo://docs/troubleshooting.md#L256-L271",
           "version": "repo-lines-v1:sha256:b4f3c5412394b211f2d13a80e08b8b4b247c5aa5d07d4c2afef2cb6a5e93a700:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NDMwZDZkZTk5YzZhNTlhYTBlNWNkZGE4NzE5ODcwNjlmNTJmMWM0Njk4Yzk5OTI5ZjY4NzlhYmQwYWZkYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhMDJkY2M0ZjM2YmEzMzQ4Nzk4Y2VlNmQ1MmExYTdlYzk4Yjg1ZDE3MWYwN2MyZjY1MDEzOWQ3ZTJjY2NhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1YmJmZWY0ZjJhMWE1NTMwM2VkNWFiNWNhNDE0ODM3NzYyNjM1ZDgxNjMwYTljZmI3NGFlZjA2NGU2MzFkMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiYjhkOTAyYWIzOTc2NzkxYzQ4MDk0MzhmMjk1ZTNkMzQ2NGY1MTk5OTY0MjE3YjdiOTA1MTYyODYyMTdmNWUifQ"
         }
       ]
@@ -237,8 +241,8 @@
       "statement": "Repository GitOps validation renders exact-pinned chart Applications under apps/ using committed valuesObject and inline values, rejecting floating revisions and Helm valueFiles or parameters. It includes CRDs, skips Helm tests, and runs strict kubeconform with missing schemas ignored against KUBERNETES_VERSION (default 1.36.0); this cluster-independent gate does not establish recurring-job semantics, connectivity, runtime health, admission behavior, or successful restoration.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L100-L112",
-          "version": "repo-lines-v1:sha256:c77d512f67f48fa15776cf6378cb3e097d39769ed75e129b7b61f697d8d86f30:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NzUxYjQwOTE2YWVjMTFmYjJjMWUyMTA2MTE2MmM0Mjg5Y2ViYzY1YzQ5N2FkMzAzODVhYmM4NDRkOTEwNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MThhZmYzMjE1ZDg2NDZiMzlkMTExOTg4MWMyYWQ3MjMwM2MyZGJjZDg5ODcwNDQ5OTk1MGM3M2UwMDMzMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxZjVlMmUxNWQzYTNmZjkzNDE2ZDY2MThiNzYzYjQ4ZjgwM2YzZGVkZDNiMDE2NGU1OTY4ZjNiNjZiMzEzZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNzVhZjk2ZjMxYmZjZGZjNjJkZTU4ZmZiYzE5NGY2NDI4ZTBlODQzMWEwYzkwNDNmYWIwMjQwY2VkZGQ3YzcifQ"
+          "resource": "repo://docs/architecture.md",
+          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
         },
         {
           "resource": "repo://scripts/validate-gitops.sh",
@@ -252,7 +256,7 @@
       "evidence": [
         {
           "resource": "repo://docs/backup-storage.md",
-          "version": "repo-file-v1:sha256:0067d4ffd4b468f78ec628e3a2c35fe5259867991bd9c2ac0ef5ba6ce8b26129"
+          "version": "repo-file-v1:sha256:5c7221de2eeddd629b9a7961eb6fabf4d3b8aba02781457698b9de9bc30fa281"
         }
       ]
     },
@@ -265,8 +269,8 @@
           "version": "repo-lines-v1:sha256:06a06bc53886b945513940aea9bd7dabd04b6c9facb1a7048c8302a37ae9df6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5YjkxYmMxOWRmZTVhOTBiOWZkNDlkODdkZTQ0MjFhNmUyYWI2ZjlhYzVlY2QyM2VjZmQyNzM1ZTZkZWZjMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5OWU4YTlkOWEwMDdlN2IxZGQyYzhkZDIxODk0YjZkNTdjYTM1OWQ2ZDJkMzMwNmQwZWQyZjRmZWUyMTlmOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNDc2Yjg4MmFiZmY4MDA5MDU0ODg2Yzg5MTljMjZkNGJlMjY3MjA5OTRjYjM1YTYxZjQ5NzEyM2M4NTlkMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzNTliMDEyZjY5ZjA2NmNkYzRkMTRjMDg2YzllY2U2MjYwZDc2NTUxYWYzYzk3ZDM2MDM0MjRiNTQ2OTdkMTQifQ"
         },
         {
-          "resource": "repo://docs/backup-storage.md#L91-L106",
-          "version": "repo-lines-v1:sha256:c50b4bbf322007cc1779689688e932c27d85a400ea62c2d1cb13579367c002a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzY2E3ZDE3MDMwYWM2YWJlNDQ1NTBkYzcyOGQyNmJkZDcyMDcxZDM5ODM2N2JlNWUwMWQ5ZDdmZjRkNjBkNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YjliZjk4YjA5Yzg4NmRkNGQ5ZjIyMjAzYTM2MGMzNGRiZTUzZDhlMDcxZDQ3MGViM2Q0ZDQwOWFlZjMwZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNWNiN2U4ZTJmYzVkMTZiNmJmMWMwZTczZmQyM2MyZTlkZTg2ZDNkYTNkMGQwMjZlZjlmZjAxOWI3ZmZmYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYjNjN2JjM2Y4ZDQ0OGJiMWYwN2E4NDI2NmFhNTg0ODRjMGRmODNiZjE2NDllMzliNTk4NDM5M2E1MTYwZDUifQ"
+          "resource": "repo://docs/backup-storage.md#L93-L107",
+          "version": "repo-lines-v1:sha256:164dd00b9280e381204ad43929bb2a420a398f85f9d2d2f1280545cf718689a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzY2E3ZDE3MDMwYWM2YWJlNDQ1NTBkYzcyOGQyNmJkZDcyMDcxZDM5ODM2N2JlNWUwMWQ5ZDdmZjRkNjBkNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3YjliZjk4YjA5Yzg4NmRkNGQ5ZjIyMjAzYTM2MGMzNGRiZTUzZDhlMDcxZDQ3MGViM2Q0ZDQwOWFlZjMwZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwNWNiN2U4ZTJmYzVkMTZiNmJmMWMwZTczZmQyM2MyZTlkZTg2ZDNkYTNkMGQwMjZlZjlmZjAxOWI3ZmZmYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYjNjN2JjM2Y4ZDQ0OGJiMWYwN2E4NDI2NmFhNTg0ODRjMGRmODNiZjE2NDllMzliNTk4NDM5M2E1MTYwZDUifQ"
         },
         {
           "resource": "repo://major-review/src/reviewer/gate.ts#L56-L73",
@@ -280,11 +284,11 @@
     },
     {
       "id": "claim_527631facced40a49ab11018899cf40b",
-      "statement": "The backup guide's dated snapshot inventory lists phoenix-pre-v22-20261130 for phoenix-helm-data-pvc with Phoenix 22 stable as cleanup gate, plus pre-upgrade-20261207-358661b2 for that PVC and pre-upgrade-20261207-f2cc3a43 for anthropic-oauth-credentials with Talos 1.14.7 / K8s 1.36.2 roll stable as cleanup gate; phoenix-pre-v21-20261030 is no longer listed, and the inventory does not guarantee live readiness or a tested restore.",
+      "statement": "The backup guide's dated snapshot inventory lists phoenix-pre-v22-20261130 and phoenix-pre-v23-20261219 for phoenix-helm-data-pvc with their respective Phoenix version stable cleanup gates, plus pre-upgrade-20261207-358661b2 for that PVC and pre-upgrade-20261207-f2cc3a43 for anthropic-oauth-credentials with Talos 1.14.7 / K8s 1.36.2 roll stable as cleanup gate; phoenix-pre-v21-20261030 is not listed. This record does not guarantee live readiness or a tested restore.",
       "evidence": [
         {
-          "resource": "repo://docs/backup-storage.md#L119-L138",
-          "version": "repo-lines-v1:sha256:d7fb3da1f1a39bfd07f9a9b390c0199adcd326528c18f67a301590bcabb92ca7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxYTg5OGFmMjE3Y2I4MjVkNmQzYTJmNzc4M2Y4ZTA0NDNhNTFjODE1OGU4MzgyZWRjYmM0YTcwNWE1Zjk1ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNDFkMTcwZjU2YmM1ZTQwMmE3YmU3YzdhY2RhNzc0NWIyMjAyNGQ1ZDY4NjUzNWU0ZTEyNDkyMjBiN2NjN2IifQ"
+          "resource": "repo://docs/backup-storage.md#L119-L143",
+          "version": "repo-lines-v1:sha256:dede8ba36909163d0a68d3dbb07bf6291b845a4a5bc7ae683a3d0739215c8b1b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ZmRiNzI0ZjdkNmY0MjczZjA1ZDlmNjQ5NTU0MjNhOWJjODc5ZTRmMjY5MjZiNmNlZGI1MGI4N2ZlMWIxMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NWY3YjFlNGUxNzQwODViY2E1YWVlODI2NTRkZDAwYzQwZTJjMTkxY2UxYWU2ZDg4NGJhYTgwZTAxYTFjNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhNGUzYjVhMTA2ZTU5NzJkYjEzNTFmOGIxY2JlNmQzZDgyNmVhYzBiMDgxNTM1OTQ3MTY0ZGYxYThkNmJhMWEifQ"
         }
       ]
     },
@@ -311,7 +315,7 @@
           "version": "repo-lines-v1:sha256:115414c2b0dbc7b5778bef077c037ab301ea3a6c9735df3352ebd2d2ccf57600:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmQyNzFhZGEwOTY4ZjE5YzQxN2EyNTZlMjY1OTBlNTU3ZTc3YmRkNWJlNzRiNzk3NzllNmMyMTg5YTgyZWVlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODc3Njk3MzAzYzJhNmFjMDQ3ZWYwZGU1NzQ3NWJkYjc2YzZiZmU1NzY1NjM3ZWI4ODMxZjJhNDRhYjc4MTUxYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTRjYWUyYjc3NWM2MDAwOTA0YjBlMzAwYWI3MzdjN2Q0OTQ0YjdhOGJiOTY4Y2Y5OGMyZmFiZGYxODkxYzc5YyJ9"
         },
         {
-          "resource": "repo://docs/backup-storage.md#L62-L79",
+          "resource": "repo://docs/backup-storage.md#L64-L81",
           "version": "repo-lines-v1:sha256:f86a39850b5e5073bf972b9969bb58844451f9b7c5521f7be42f3b08284ce496:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MDk2ZWUzM2FlZWFhZDc2YTUyNmY5MDA3NDQ1Y2FlNDJmNjUzMDA3MDcwNjlmZTZmMWNiZDY1MjRhNzEwOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NDE1MWU5YTI3ZTNlNDJjMWRmMGY0NjljODQ1Yjk5N2RmY2VlN2ZkMjhlODQ3ODdjZWU1ZGIxOWJkOWMwMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmODUwOWZiNTBjMTdjZWFmYWQ0OTdlNmNiZmM1Y2Y2ODExYWI1ZWNjZDhlMDljOGQ1OTA1ZmM0NmY4MTdkMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZTJkZWFhNTRkYTIzNTA1Y2M4NzBmZDgxY2MzM2ZiZDdkYzhhNzM3YTFmYTMxMjExZjVlZGQ1NjAwYzRiYTcifQ"
         }
       ]
@@ -321,7 +325,7 @@
       "statement": "Effective recurring-backup enrollment is verified on Longhorn Volume recurring-job-group.longhorn.io labels and by status.lastBackupAt advancing after the next scheduled tier run, not merely by PVC or StorageClass intent.",
       "evidence": [
         {
-          "resource": "repo://docs/backup-storage.md#L75-L79",
+          "resource": "repo://docs/backup-storage.md#L77-L81",
           "version": "repo-lines-v1:sha256:1930f5711f6dc06c4321b91e76037333535858587cebc08cf51085693ea12bbb:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNiMmEyMGRhNzdiN2ViZmRmZTFjNzY3OTY5NmM2Zjg2YjgzMTdmZDAyMTRlMTE5NWFkOWZhYTdkMGM0Nzk2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc0MTUxZTlhMjdlM2U0MmMxZGYwZjQ2OWM4NDViOTk3ZGZjZWU3ZmQyOGU4NDc4N2NlZTVkYjE5YmQ5YzAwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmJiNWEyNTlhZDNjMDNhMzc4OWFjNzI4YzUzODViMjhhNGNiNzlkODYyMzMwYTExYjdjYmFlMTdkMDZmZmE1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTdlMmRlYWE1NGRhMjM1MDVjYzg3MGZkODFjYzMzZmJkN2RjOGE3MzdhMWZhMzEyMTFmNWVkZDU2MDBjNGJhNyJ9"
         }
       ]
@@ -335,7 +339,7 @@
           "version": "repo-lines-v1:sha256:76c994013d11dbf616653be1b598418e85e1bbe88040cd63e84c3de6deb71f1a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTUyZDBlNGQzNzU0ODUxNGQwYzIzODI3ZTJlNjgyZGVjNjJiNTA4N2NiMmQ1NDg2ZWIzMjRlMzc1NGFhM2EyZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzJjZmViNDRjOTVhZjVjMDk0MDlmYWY3YzM0NTQxYmZjZjU1MWE0MThjYmY3ZTIxNDBjOTgyODA5ODQ2YmEzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDM3MzM0MTk2M2Y2MTVkZjRjNTFhMjU1MjUwZmZmY2U4MDJjNDBhYzBlMGVkYTExZDAzYzMyYzdjMzcxZWVjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODg0NzRlYzlkMjlmY2IzNjI4NmExMDk4N2MzYTVjODkyNzg4ZDY5M2I1NTU2NjIwYmZkYzUzYzU3ODE1ZjRiMiJ9"
         },
         {
-          "resource": "repo://docs/troubleshooting.md#L413-L433",
+          "resource": "repo://docs/troubleshooting.md#L498-L518",
           "version": "repo-lines-v1:sha256:47c3a5bfe93ff19b786523dc18211df4ff67c9912220315a168b43195c48f9d8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ZWJlNjkzNzY2YzBmM2U5ZjFlNWZkNWQxNmM0OTkyMzdlOGMxMGZhNDk3MmQ1MjkzNzQ1NjgzODk3YzkzZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1MDJmN2UyMTJhZWIyNWU2YWUxZmYxZDIxZTAyMzQ4Y2Y1MTVkYmJkMTFhM2FkMDE4ZDk4ODhmMjgzODMxNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyNjE0MzVjNTJhNjA2ZGY3NGYxNDYxOTM2MTFmOWYyOTcxNjBmMTQyZmI4Mzg3NTRmNzYxMjBiZTVkMjZkMzgifQ"
         }
       ]
@@ -345,7 +349,7 @@
       "statement": "For manual attached V1-volume engine upgrades, the runbook patches spec.image one volume at a time and requires healthy volume state and every replica on the new image before proceeding; old EngineImage resources may be deleted only at refCount zero, not simply after a chart upgrade.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L435-L449",
+          "resource": "repo://docs/troubleshooting.md#L520-L534",
           "version": "repo-lines-v1:sha256:320d71d3f4593aea33abb083fc0d747ceb200b39addfe1233625c927641c1541:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZWMxNmY2MjAzNWMzODY0M2JlZTNkNjc3ZjFiYmJiYWI4ZmY0ZmE2ZmY5NTIyZGQxNWM0ZDU1NTAzMzk5MmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMGRhMGQ5NTk3MjMxMzBiYzVhNmRjMjRjMDIzNmQ4OTI1OGY1ODA2YTQ2MGQ0ODEzMzgzMTkzYzdmYWExY2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyODVjODUzN2U0Nzk1N2M0MmY4MjI5NGFkY2E1NjQ4NTZhZWU5NGI2ODFmMGUwMGUxNzFiYTU0Nzg3NmExNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3YTllMGU3ZmM0MTY3MzZhMTIyOGQ1NzEyZTNmNmY0Nzg0MDc0OTk5ZGNjYzlmZjBlNDM4MDk5NDdhMjBiMzIifQ"
         }
       ]
@@ -355,18 +359,22 @@
       "statement": "The engine runbook records roughly five-second live upgrades with no pod restarts on 2026-12-07, a historical observation rather than a general availability or timing guarantee.",
       "evidence": [
         {
-          "resource": "repo://docs/troubleshooting.md#L448-L449",
+          "resource": "repo://docs/troubleshooting.md#L533-L534",
           "version": "repo-lines-v1:sha256:3d74ddf5a4617e097a960c15f59f134630ef1036dc741a2e170d7fc6defa3f4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2UxNzhmYWVlMDg5OTJiYTliOGZlMjI5ZWZiYTBhYjMwNDNlOGEyMWZhZGRkZWQzZGEzYWFiNTk3YWJmMjg4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTMwZGEwZDk1OTcyMzEzMGJjNWE2ZGMyNGMwMjM2ZDg5MjU4ZjU4MDZhNDYwZDQ4MTMzODMxOTNjN2ZhYTFjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNiMmQxODAyNjZkYjNjYWY0MGJmNTM5YTllZGU4MGE1N2M3ODA3M2QwMjA1ZThlN2RjZDg1ZGIxMzI1NDg4YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTdhOWUwZTdmYzQxNjczNmExMjI4ZDU3MTJlM2Y2ZjQ3ODQwNzQ5OTlkY2NjOWZmMGU0MzgwOTk0N2EyMGIzMiJ9"
         }
       ]
     },
     {
       "id": "claim_ca04041ae3d447639145f87ca14c6fa6",
-      "statement": "The guide records completed off-cluster Longhorn backups matching the two pre-upgrade-20261207 snapshot names; these survive snapshot deletion and require separate backups.longhorn.io deletion only when those restore points are no longer wanted.",
+      "statement": "The guide records completed off-cluster Longhorn backups matching the two pre-upgrade-20261207 snapshot names and phoenix-pre-v23-20261219; those copies survive snapshot deletion and require separate backups.longhorn.io deletion only when the restore points are no longer wanted. Recorded completion does not establish current recurring backup coverage.",
       "evidence": [
         {
-          "resource": "repo://docs/backup-storage.md#L125-L134",
-          "version": "repo-lines-v1:sha256:01471f4ed15a5c8fc7b9b615dd13ca186e574679c1643af7bc7a192925d68ad2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwN2RlNTU2MmFiMjliYjlhOGYyZGMzMTY1NmZjNWIxYmI3MzY5ODYxOGU3MTE0NGRiOWEyYWMyMzU1OGI1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZDM5ODFiYTMwZDliM2RiYjBkZDQyM2Q1Mzk3ZDg1NDQxMDgzOTI5ZmY3NzdlYTZiZDcyMGE4ZDJmZTNmOGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2ODA4ZWI1ZDg5OTFhNTk3YWJkMGEyOTBhZjkxODYzNjQzMWQ3MGM5M2RlMmY4Y2Q0YTliMTIyZThhODg2N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlYjZmODJjZTAwZjBhM2U5NTM2N2I0MWI0OWM5ZmFlNzZiOGIzMDJhZjI1OGI1OGEwNWRjOTdjODVjMjEzMDIifQ"
+          "resource": "repo://docs/backup-storage.md#L129-L143",
+          "version": "repo-lines-v1:sha256:aa35a8bdbec0be3e2213ef56e6e1f59bd586929631c3f0d0788521d8e77cc5d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZjM0ZTY3MWMyOTBhMjhjNTZkN2EzOGQyNDgwY2VhYTU4ODEwNDczMzM1YzE2NmE3MmU5NzRhOGRhN2M4MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ZmRiNzI0ZjdkNmY0MjczZjA1ZDlmNjQ5NTU0MjNhOWJjODc5ZTRmMjY5MjZiNmNlZGI1MGI4N2ZlMWIxMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExYjk2NDI2ZWFkNTU4YjI5Zjg0ZWQ0YTFjNTAzYzA2YWQwZWRhNjEwZDdiNzVkNmIyNWIxYzEwZTZhNjgwMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhNGUzYjVhMTA2ZTU5NzJkYjEzNTFmOGIxY2JlNmQzZDgyNmVhYzBiMDgxNTM1OTQ3MTY0ZGYxYThkNmJhMWEifQ"
+        },
+        {
+          "resource": "repo://docs/backup-storage.md#L66-L81",
+          "version": "repo-lines-v1:sha256:e2b73f25be825546fe305ae90adbff7c93c59aa6face0622c44fcc8655ac43b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5NzBmYTc3OTE4YTY5NGRmZjY5NzFiZDlmODc2Yjk1OWU3MzM2OTJiMzMyYTA4Njc1ZjVjMjA3NjAyY2E5Y2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NDE1MWU5YTI3ZTNlNDJjMWRmMGY0NjljODQ1Yjk5N2RmY2VlN2ZkMjhlODQ3ODdjZWU1ZGIxOWJkOWMwMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyZjBkYTBiZDdmYjk0NDAyZDg4ZjFiNjI1NzJmYTIzNmZmMzljNTE4MTk4ZjAwODQxZWUxYjkyOGI3NTJhYmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3ZTJkZWFhNTRkYTIzNTA1Y2M4NzBmZDgxY2MzM2ZiZDdkYzhhNzM3YTFmYTMxMjExZjVlZGQ1NjAwYzRiYTcifQ"
         }
       ]
     },
@@ -383,14 +391,14 @@
           "version": "repo-file-v1:sha256:79fd545bba563201d0f50068eb277ec4b721507b3d5e667d8a51a12b82aab245"
         },
         {
-          "resource": "repo://docs/architecture.md#L35-L46",
-          "version": "repo-lines-v1:sha256:205ab8e029555205db1da1d353b6c97bf6542b5ddc591778850916ebafbbf7fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDdhMzQ0MjU0ZjUxYjczMjcyYmIyYzlkMjE1NmM5ZThhOWViMDE5OTNlZThkMzNlMWZkYjkzNjRkYmIyODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZGM1MzgxOTI4ZGRlMzhjMGJhMDlkYjZmNTA4Mzc1NjllN2NmNWQ4YWUwN2NkYzNhYTM1OTVlMDRlZjczMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMTdiZjBjMjQ4YjBhZDQ3MDg3ZDhlOTNlMWEwNzEyYjliZWYxNmViNWE2Yzk4NTQ3MzhiMDQ5ZWQ3ZWI4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExY2NhNTVlNmU2YWY3Mzg4NjExODc1YjUwNGRjM2Y1MTc1ZDFiYjE0MDJiMWFjOWY4NzFkODk1ODlhNjI3NDEifQ"
+          "resource": "repo://docs/architecture.md#L35-L45",
+          "version": "repo-lines-v1:sha256:e0d5940383a52e6a31005587e472bbf7dea0721f52236917e6058cfa6cd62ff4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDdhMzQ0MjU0ZjUxYjczMjcyYmIyYzlkMjE1NmM5ZThhOWViMDE5OTNlZThkMzNlMWZkYjkzNjRkYmIyODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZGM1MzgxOTI4ZGRlMzhjMGJhMDlkYjZmNTA4Mzc1NjllN2NmNWQ4YWUwN2NkYzNhYTM1OTVlMDRlZjczMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMTdiZjBjMjQ4YjBhZDQ3MDg3ZDhlOTNlMWEwNzEyYjliZWYxNmViNWE2Yzk4NTQ3MzhiMDQ5ZWQ3ZWI4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExY2NhNTVlNmU2YWY3Mzg4NjExODc1YjUwNGRjM2Y1MTc1ZDFiYjE0MDJiMWFjOWY4NzFkODk1ODlhNjI3NDEifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-13T23:26:26.653Z"
+    "at": "2026-12-20T14:00:37.064Z"
   }
 }

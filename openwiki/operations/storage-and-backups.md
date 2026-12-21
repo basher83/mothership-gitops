@@ -5,7 +5,7 @@ description: How PVCs use Longhorn storage and scheduled MinIO backups over Tail
 tags: [storage, longhorn, backups, recovery, gitops]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-13T23:26:26.653Z
+    at: 2026-12-20T14:00:37.064Z
 sources:
   - id: openwiki-source-2840a0ee7f2cb10fc28a2016
     resource: repo://.github/major-review.md
@@ -43,7 +43,7 @@ sources:
     resource: repo://minio-config/longhorn-backups-policy.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-13T23:26:26.653Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
 ---
 
 # Longhorn durability, backup enrollment, and upgrades
@@ -52,7 +52,7 @@ Longhorn is the persistence substrate; MinIO on TrueNAS is the separate S3 backu
 
 ## Ownership and persistence path
 
-The parent `longhorn` Application in [apps/root.yaml](../../apps/root.yaml) reconciles `apps/longhorn` at wave 5. It owns local configuration and the nested `longhorn-helm` Application. The nested Application installs chart **1.13.0** in `longhorn-system`, with self-healing enabled and the pre-upgrade checker Job disabled.
+The parent `longhorn` Application in [apps/root.yaml](../../apps/root.yaml) reconciles `apps/longhorn` at wave 5. It owns local configuration and the nested `longhorn-helm` Application. The nested Application installs chart **1.13.1** in `longhorn-system`, with self-healing enabled and the pre-upgrade checker Job disabled.
 
 [Helm settings](../../apps/longhorn/application.yaml) configure two replicas, `/var/lib/longhorn` as the data path, a 10% minimum available storage setting, and default disk creation on labeled nodes. The chart creates the default `longhorn` StorageClass with two replicas. These are desired settings, not proof that two healthy replicas are currently available.
 
@@ -64,7 +64,12 @@ flowchart TD
   Volume --> Disk["Replica data at /var/lib/longhorn"]
   SC -. "tiered classes only: isGroup true" .-> Selection["Volume labels: short tier or backup-tier group"]
   Labels["Manual labels on existing Longhorn volume"] --> Selection
-  Selection --> Jobs["One backup job per tier and run"]
+  Selection --> Critical["critical + backup-critical: every 4 hours, retain 42"]
+  Selection --> Important["important + backup-important: daily at 02:00, retain 14"]
+  Selection --> Standard["standard + backup-standard: Sunday at 03:00, retain 4"]
+  Critical --> Jobs["One backup job per tier and run"]
+  Important --> Jobs
+  Standard --> Jobs
   Volume --> Jobs
   Infisical["Infisical prod /longhorn"] --> ESO["ExternalSecret via infisical-longhorn"]
   ESO --> Secret["longhorn-backup-credentials: S3 keys and AWS_ENDPOINTS"]
@@ -131,12 +136,15 @@ The [rebuild mapping](../../docs/backup-storage.md) calls for:
 |---|---|---|
 | `homarr` | `homarr-database` | `critical` |
 | `netdata` | `netdata-parent-database`, `netdata-parent-alarms`, `netdata-k8s-state-varlib` | `standard` |
+| `phoenix` | `phoenix-helm-data-pvc` | `critical` |
+| `anthropic-oauth-proxy` | `anthropic-oauth-credentials` | `important` |
 
 This is an operational assignment list, not evidence of current labels. Re-resolve PVC volume names after a rebuild; do not assume old volume identities or labels survived. The former ArgoCD Redis HA PVCs are no longer in this mapping: [ArgoCD now disables Redis HA](../../apps/argocd/ha-upgrade.yaml) and uses a disposable in-memory Redis Deployment without a PVC. The [drain incident](../../docs/troubleshooting.md#argocd-redis-ha-replica-pending-or-drain-blocked) explains why; do not reintroduce the old three-volume assignment as a rebuild prerequisite.
 
 Keep application coverage distinct:
 
-- **Phoenix** uses the default `longhorn` class; `phoenix/phoenix-helm-data-pvc` has no scheduled backup tier. Manual migration snapshots and recorded one-off backups do not enroll it in recurring backups.
+- **Phoenix** still requests the default `longhorn` class, but the backup guide now assigns `phoenix/phoenix-helm-data-pvc` to **critical** via manual volume labeling. That documented assignment is not automatically reconciled onto an existing volume; inspect its actual labels and backup status. Manual migration snapshots and recorded one-off backups alone do not establish recurring coverage.
+- **OAuth credentials** at `anthropic-oauth-proxy/anthropic-oauth-credentials` are documented as **important**, also requiring volume-level enrollment verification rather than assuming the mapping table changed live state.
 - **Radar** requests `longhorn-standard`. Its `backup-standard` group is accepted by the standard RecurringJob alongside `standard`, giving intended weekly enrollment without changing the class.
 
 Verify effective enrollment on the **Longhorn Volume**, not only PVC or StorageClass intent. Inspect `recurring-job-group.longhorn.io/*` labels, then confirm `status.lastBackupAt` advances after the next scheduled run:
@@ -165,7 +173,7 @@ See [Secrets](../integrations/secrets.md) and [Tailscale networking](../integrat
 
 ## Deletion protection is not data retention
 
-Preserve **`prune: false` on both `longhorn` and `longhorn-helm`**. The parent protects storage-related resources from automated pruning; the nested Application protects chart-owned CRDs and controllers. If a chart stops rendering a CRD, pruning it would delete the custom resources stored under it and destroy storage control-plane state.
+Preserve **`prune: false` on both `longhorn` and `longhorn-helm`**. The parent disables automated pruning of its local configuration resources and nested Application; the child separately disables automated pruning of chart-owned CRDs and controllers. Neither flag controls ordinary workload Applications' pruning or promises protection for their PVCs. If a chart stops rendering a CRD, pruning it would delete the custom resources stored under it and destroy storage control-plane state.
 
 This safeguard is narrow. Application-level no-prune, per-resource protection, PV reclaim policy, replicas, snapshots, and off-cluster backups are separate controls, not substitutes:
 
@@ -238,8 +246,9 @@ The guide's recorded inventory includes the following dated recovery points, **n
 | `phoenix-pre-v22-20261130` | `phoenix-helm-data-pvc` | 2026-11-30 | Phoenix 22 stable |
 | `pre-upgrade-20261207-358661b2` | `phoenix-helm-data-pvc` | 2026-12-07 | Talos 1.14.7 / K8s 1.36.2 roll stable |
 | `pre-upgrade-20261207-f2cc3a43` | `anthropic-oauth-credentials` | 2026-12-07 | Talos 1.14.7 / K8s 1.36.2 roll stable |
+| `phoenix-pre-v23-20261219` | `phoenix-helm-data-pvc` | 2026-12-19 | Phoenix 23 stable |
 
-The guide also records completed Longhorn backups of the same names for the two `pre-upgrade-20261207-*` snapshots. Those are off-cluster copies and survive deleting the local snapshots. Delete the corresponding `backups.longhorn.io` separately only when those restore points are no longer wanted. Do not generalize that recorded completion to all snapshots or to current Phoenix recurring coverage.
+The guide also records completed Longhorn backups of the same names for the two `pre-upgrade-20261207-*` snapshots and `phoenix-pre-v23-20261219`. Those are off-cluster copies and survive deleting the local snapshots. Delete the corresponding `backups.longhorn.io` separately only when those restore points are no longer wanted. Do not generalize that recorded completion to all snapshots or to current Phoenix recurring coverage.
 
 The older `phoenix-pre-v21-20261030` is no longer listed. Check live `readyToUse`, backup availability, and restore compatibility before relying on any recorded point; the table is neither a live inventory nor a tested restore, and a passed target date alone is not a deletion gate.
 
