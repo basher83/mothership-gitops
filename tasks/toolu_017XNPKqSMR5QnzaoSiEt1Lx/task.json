@@ -1,0 +1,15 @@
+{
+  "tool_use_id": "toolu_017XNPKqSMR5QnzaoSiEt1Lx",
+  "agent_id": "aaebd527d4aad1fe6",
+  "subagent_type": "general-purpose",
+  "task_description": "Independent review of PR 203",
+  "token_usage": {
+    "input_tokens": 30,
+    "cache_creation_tokens": 114635,
+    "cache_read_tokens": 1044505,
+    "output_tokens": 15195,
+    "api_call_count": 14
+  },
+  "started_at": "2026-12-22T02:02:45.660033-05:00",
+  "completed_at": "2026-12-22T02:05:41.301241-05:00"
+}
