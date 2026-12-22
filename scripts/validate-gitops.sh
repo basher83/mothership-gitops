@@ -19,7 +19,8 @@ mkdir -p "${validation_tmp_dir}/schema-cache"
 cd "${repository_root}"
 
 # Download a chart archive, retrying because registries and GitHub release
-# downloads time out intermittently. Rendering is not retried.
+# downloads time out intermittently. Any download error is retried, so a
+# permanent one fails 15 seconds later. Rendering is not retried.
 pull_chart() {
   local destination="$1" attempt
   shift
@@ -101,8 +102,7 @@ while IFS= read -r application_json; do
 
   printf 'render %-26s chart=%s revision=%s\n' \
     "${app_name}" "${chart}" "${revision}"
-  chart_dir="${validation_tmp_dir}/${app_name}-chart"
-  mkdir -p "${chart_dir}"
+  chart_dir="$(mktemp -d "${validation_tmp_dir}/chart.XXXXXX")"
   pull_chart "${chart_dir}" "${chart_ref[@]}" --version "${revision#v}"
   helm template "${release_name}" "${chart_dir}"/*.tgz "${helm_args[@]}" > "${rendered_file}"
 

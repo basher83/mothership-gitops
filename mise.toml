@@ -19,9 +19,13 @@ run = "pre-commit run check-renovate --all-files"
 description = "Render exact-pinned Helm Applications and validate Kubernetes resources"
 run = "bash scripts/validate-gitops.sh"
 
+[tasks."test:validate-gitops"]
+description = "Test the chart download retry in scripts/validate-gitops.sh offline"
+run = "bash scripts/validate-gitops.test.sh"
+
 [tasks.ci]
 description = "Run the fast pull-request gate"
-depends = ["hygiene", "validate:gitops"]
+depends = ["hygiene", "validate:gitops", "test:validate-gitops"]
 run = "echo 'Fast gate passed'"
 
 [tasks."eval:major-review"]
