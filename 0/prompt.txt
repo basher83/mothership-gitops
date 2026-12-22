@@ -1,0 +1,13 @@
+/homelab-infrastructure:lab-mode Independently review the last two commits on basher83/mothership-gitops PR #203: 6b1ea04 (version-comment enforcement) and c7a9dc0 (rollback documentation), in the context of the current PR. Inspect the actual diffs and relevant surrounding behavior. Look for bugs, regressions, misleading documentation and test gaps; report findings with severity, file/line references and evidence, or explicitly say if none. State the exact revisions reviewed. Read-only review: do not modify files, push, post to GitHub, or merge the PR.
+
+---
+
+Please recheck all four findings and fix and commit anything that is valid for PR #203. Verify the current PR head, branch, and existing worktrees first; preserve unrelated changes and do not disrupt another checkout. Work on the PR branch if safe, or use an isolated worktree/local branch based on the current PR head. Run relevant tests and report what you fixed or deferred, the commit SHA, and test results. Do not push, post to GitHub, or merge.
+
+---
+
+Please push the two local fix commits to PR #203. First verify the PR branch, local commits and remote head; push only if it is a safe fast-forward and do not force-push. Do not post or merge. Report the pushed SHA and the PR's resulting checks.
+
+---
+
+Please respond to all review comments on PR #203 and make sure they get resolved. Verify each finding, fix valid issues, run relevant checks, and safely push any needed fixes to the PR branch without force. Reply on GitHub with what was done or the rationale, and resolve each thread once addressed. Do not merge. Report the commits, replies, checks, and anything still unresolved.
