@@ -608,9 +608,14 @@ Fix, smallest step first:
 
 1. One wrong finding: put `# arbitre ignore=<rule-id>` on the line above it,
    with the reason in a comment. The rule ID is in brackets after the finding.
+   For a `shellcheck` finding, put `# arbitre ignore=<SC code>` above the `run:`
+   key instead. Inside the script it is script text and ignores nothing. Above
+   `run:` it covers that code in the whole script.
 2. One wrong rule: set `<rule-id>: off` under `rules` in
    `.github/arbitre.yaml`.
-3. `arbitre` itself is broken: go back to `actionlint` by reverting the merge
+3. An `arbitre` update broke it: set `arbitre` in `mise.toml` back to the last
+   version that passed.
+4. `arbitre` itself is broken: go back to `actionlint` by reverting the merge
    commit of [#203](https://github.com/basher83/mothership-gitops/pull/203) in
    a PR. That PR's own Fast Gate runs `actionlint`, so `arbitre` cannot block
    it. The revert also restores the older mise `min_version`.
@@ -618,6 +623,15 @@ Fix, smallest step first:
    ```bash
    git revert -m 1 <merge commit of #203>
    ```
+
+   Later changes near the same lines, including steps 2 and 3, can make the revert
+   conflict. Resolve each file, then run `git revert --continue`:
+
+   - `mise.toml`: replace the `arbitre` line with `actionlint = "1.7.12"`, set
+     `lint:workflows` to run `actionlint`, and keep every other tool's current
+     version.
+   - `.github/arbitre.yaml`: delete it with `git rm`.
+   - `docs/`: remove the `arbitre` text and keep everything added since.
 
 A repository admin can bypass the required check. Use that only when the
 revert PR is blocked by something else.
