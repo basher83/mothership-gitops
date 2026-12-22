@@ -15,7 +15,7 @@ run = "pre-commit run --all-files --show-diff-on-failure"
 
 [tasks."lint:workflows"]
 description = "Lint GitHub Actions workflows and their shell steps"
-run = "arbitre --profile correctness"
+run = "arbitre"
 
 [tasks."validate:renovate"]
 description = "Validate the Renovate configuration schema"

@@ -1,0 +1,6 @@
+# Lint settings for `mise run lint:workflows`.
+profile: correctness
+rules:
+  # arbitre reads a SHA-pinned action's version from the comment after it.
+  # Without one it cannot check the action's inputs and says nothing (#209).
+  missing-version-comment: error

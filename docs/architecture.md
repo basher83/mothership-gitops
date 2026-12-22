@@ -118,7 +118,8 @@ is no separate manual sync gate is recorded on
 Renovate automerge relies on the repository-owned `Fast Gate` workflow. Its
 `mise run ci` task preserves the pre-commit hygiene and YAML checks, validates
 the Renovate and GitHub Actions schemas, lints the workflows and their shell
-steps with arbitre (`correctness` profile) and shellcheck, then renders every
+steps with arbitre and shellcheck (`.github/arbitre.yaml` sets the `correctness`
+profile and requires a version comment on SHA-pinned actions), then renders every
 exact-pinned Helm Application with its committed values and validates rendered built-in
 Kubernetes resources with kubeconform. The workflow runs on `renovate/**`
 branch pushes so the inherited `prCreation: not-pending` policy receives a
