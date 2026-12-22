@@ -18,6 +18,23 @@ mkdir -p "${validation_tmp_dir}/schema-cache"
 
 cd "${repository_root}"
 
+# Download a chart archive, retrying because registries and GitHub release
+# downloads time out intermittently. Rendering is not retried.
+pull_chart() {
+  local destination="$1" attempt
+  shift
+  for attempt in 1 2 3; do
+    if helm pull "$@" --destination "${destination}"; then
+      return 0
+    fi
+    echo "chart download failed (attempt ${attempt} of 3)" >&2
+    if [[ "${attempt}" -lt 3 ]]; then
+      sleep $((attempt * 5))
+    fi
+  done
+  return 1
+}
+
 yaml_files=()
 while IFS= read -r yaml_file; do
   yaml_files+=("${yaml_file}")
@@ -64,8 +81,6 @@ while IFS= read -r application_json; do
 
   inline_values="$(printf '%s\n' "${application_json}" | yq -p=json -r '.application.spec.source.helm.values // ""')"
   helm_args=(
-    template "${release_name}"
-    --version "${revision#v}"
     --namespace "${namespace}"
     --kube-version "${kubernetes_version}"
     --include-crds
@@ -79,14 +94,17 @@ while IFS= read -r application_json; do
   fi
 
   if [[ "${repo_url}" == http://* || "${repo_url}" == https://* ]]; then
-    helm_args+=(--repo "${repo_url}" "${chart}")
+    chart_ref=(--repo "${repo_url}" "${chart}")
   else
-    helm_args+=("oci://${repo_url#oci://}/${chart}")
+    chart_ref=("oci://${repo_url#oci://}/${chart}")
   fi
 
   printf 'render %-26s chart=%s revision=%s\n' \
     "${app_name}" "${chart}" "${revision}"
-  helm "${helm_args[@]}" > "${rendered_file}"
+  chart_dir="${validation_tmp_dir}/${app_name}-chart"
+  mkdir -p "${chart_dir}"
+  pull_chart "${chart_dir}" "${chart_ref[@]}" --version "${revision#v}"
+  helm template "${release_name}" "${chart_dir}"/*.tgz "${helm_args[@]}" > "${rendered_file}"
 
   kubeconform \
     -cache "${validation_tmp_dir}/schema-cache" \

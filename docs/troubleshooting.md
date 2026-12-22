@@ -574,6 +574,20 @@ apiServerProxyConfig:
   mode: "true"
 ```
 
+## Chart Download Times Out in Fast Gate
+
+Symptom: `mise run validate:gitops` (Fast Gate) fails with
+`Error: Get "https://github.com/.../<chart>.tgz": context deadline exceeded`.
+The chart named differs between runs, and other runs in the same minutes pass.
+
+Cause: the download host is timing out, not the manifest.
+`scripts/validate-gitops.sh` tries each chart download 3 times and logs
+`chart download failed (attempt N of 3)`.
+
+Fix: if all 3 attempts failed, re-run the job once the host recovers. If the
+same chart fails on every run, the repository itself has moved or gone; see
+the next section.
+
 ## Chart Repository Index Returns 404
 
 Symptom: `mise run validate:gitops` (Fast Gate) fails with
