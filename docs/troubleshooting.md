@@ -609,3 +609,56 @@ switching, confirm the OCI artifact matches the old one (compare the release
 `.tgz` digest). Renovate then names the dependency `<registry>/<chart>`
 (for example `ghcr.io/homarr-labs/charts/homarr`), so update any
 `matchPackageNames` in `renovate.json` that used the bare chart name.
+
+## Workflow Lint Blocks Every PR
+
+Symptom: `lint:workflows` (Fast Gate) fails on PRs that did not touch
+`.github/workflows/`, or `mise` cannot install `arbitre`. A failed install also
+stops Major Review, which installs the same `mise.toml` tools.
+
+Cause: a false positive or crash in `arbitre`, or its download is unavailable.
+Version 3 is a rewrite first released on 2026-12-17. Read the finding first: if
+it is correct, fix the workflow.
+
+Fix, smallest step first:
+
+1. One wrong finding: put `# arbitre ignore=<rule-id>` on the line above it,
+   with the reason in a comment. The rule ID is in brackets after the finding.
+   For any finding inside a `run:` script, put the comment above the `run:` key
+   instead. Inside the script it is script text and ignores nothing. Above `run:`
+   it covers the whole script, so for `shellcheck` name the code
+   (`# arbitre ignore=SC2086`), not the rule.
+2. One wrong rule: set `<rule-id>: off` under `rules` in
+   `.github/arbitre.yaml`.
+3. An `arbitre` update broke it: set `arbitre` in `mise.toml` back to the last
+   version that passed.
+4. `arbitre` itself is broken: go back to `actionlint` by reverting the merge
+   commit of [#203](https://github.com/basher83/mothership-gitops/pull/203) in
+   a PR. That PR's own Fast Gate runs `actionlint`, so `arbitre` cannot block
+   it. The revert also restores the older mise `min_version`.
+
+   ```bash
+   git revert -m 1 <merge commit of #203>
+   ```
+
+   Later changes near the same lines, including steps 2 and 3, can make the revert
+   conflict. Resolve each file, then run `git revert --continue`:
+
+   - `mise.toml`: replace the `arbitre` line with `actionlint = "1.7.12"`, set
+     `lint:workflows` to run `actionlint`, and keep every other tool's current
+     version.
+   - `.github/arbitre.yaml`: delete it with `git rm`.
+   - `docs/`: remove the `arbitre` text and keep everything added since.
+
+   `actionlint` 1.7.12 rejects runner labels newer than its list, such as
+   `ubuntu-26.04`. If a workflow uses one, add it in the same PR to
+   `.github/actionlint.yaml`:
+
+   ```yaml
+   self-hosted-runner:
+     labels:
+       - ubuntu-26.04
+   ```
+
+A repository admin can bypass the required check. Use that only when the
+revert PR is blocked by something else.
