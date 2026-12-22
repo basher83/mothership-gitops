@@ -2,6 +2,8 @@
 set -euo pipefail
 
 readonly kubernetes_version="${KUBERNETES_VERSION:-1.36.0}"
+# Fast Gate's job limit is 10 minutes.
+readonly download_budget="${CHART_DOWNLOAD_BUDGET:-300}"
 readonly repository_root="$(git rev-parse --show-toplevel)"
 readonly validation_tmp_dir="$(mktemp -d "${TMPDIR:-/tmp}/mothership-gitops-validate.XXXXXX")"
 
@@ -19,16 +21,34 @@ mkdir -p "${validation_tmp_dir}/schema-cache"
 cd "${repository_root}"
 
 # Download a chart archive, retrying because registries and GitHub release
-# downloads time out intermittently. Any download error is retried, so a
-# permanent one fails 15 seconds later. Rendering is not retried.
+# downloads time out intermittently. An error ending in "not found" is
+# permanent and fails at once; Helm has no exit code for it, so this matches the
+# text, and an unrecognised error is retried. Helm has no overall timeout
+# either, so no download runs past download_budget seconds into the script.
+# Rendering is not retried.
 pull_chart() {
-  local destination="$1" attempt
+  local destination="$1" log="$1/pull.log" attempt remaining
   shift
   for attempt in 1 2 3; do
-    if helm pull "$@" --destination "${destination}"; then
+    remaining=$((download_budget - SECONDS))
+    # timeout reads 0 as no limit.
+    if [[ "${remaining}" -lt 1 ]]; then
+      remaining=1
+    fi
+    if timeout -k 5 "${remaining}" helm pull "$@" --destination "${destination}" 2> "${log}"; then
+      cat "${log}" >&2
       return 0
     fi
+    cat "${log}" >&2
     echo "chart download failed (attempt ${attempt} of 3)" >&2
+    if grep -Eiq 'not found( in .* repository)?$' "${log}"; then
+      echo "chart or repository does not exist; not retrying" >&2
+      return 1
+    fi
+    if [[ "${SECONDS}" -ge "${download_budget}" ]]; then
+      echo "chart downloads stopped: ${download_budget} s download budget used up" >&2
+      return 1
+    fi
     if [[ "${attempt}" -lt 3 ]]; then
       sleep $((attempt * 5))
     fi
