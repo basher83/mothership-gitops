@@ -1,0 +1,50 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MAE9PHXRDNNC121X8BYP784D",
+  "session_id": "6fd42d43-6b08-460e-859d-31c112d00398",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-22T07:15:54.230908Z",
+  "branch": "ci/replace-actionlint-with-arbitre",
+  "checkpoints_count": 7,
+  "files_touched": [
+    "docs/troubleshooting.md"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-6",
+  "turn_id": "a36e13540fb1",
+  "checkpoint_transcript_start": 603,
+  "transcript_lines_at_start": 603,
+  "compact_transcript_start": 92,
+  "session_token_usage": {
+    "input_tokens": 104,
+    "cache_creation_tokens": 221480,
+    "cache_read_tokens": 8126505,
+    "output_tokens": 49657,
+    "api_call_count": 51,
+    "subagent_tokens": {
+      "input_tokens": 30,
+      "cache_creation_tokens": 114635,
+      "cache_read_tokens": 1044505,
+      "output_tokens": 15195,
+      "api_call_count": 14
+    },
+    "subagent_tokens_complete": true
+  },
+  "redaction": {
+    "replacements": 27,
+    "layers": {
+      "betterleaks": 2,
+      "connection_string": 0,
+      "credential_key": 0,
+      "credential_value": 0,
+      "credentialed_uri": 0,
+      "entropy": 25,
+      "key_context": 0,
+      "provider_token": 0,
+      "shell_stdin": 0
+    }
+  },
+  "session_metrics": {
+    "turn_count": 7
+  }
+}

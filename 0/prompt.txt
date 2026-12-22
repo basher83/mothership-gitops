@@ -1,0 +1,107 @@
+merge it
+
+---
+
+handle #198 next
+
+---
+
+Before deciding on PR #203, could you clarify: which machines or CI environments actually run this repos tasks and have you verified they meet the new mise minimum? What is the practical rollback if arbitre v3 causes trouble? Also, how significant are the unchecked jdx/mise-action and tailscale/github-action inputs, and are there any known coverage differences beyond the 19 samples? Please answer without merging or changing anything.
+
+---
+
+Please rerun PR #203's Fast Gate against the latest main using an isolated local merge. Do not merge the PR or push changes. Report the result, the exact revisions tested, and whether it differs from the GitHub gate.
+
+---
+
+Finish up PR #203. Stop before any merge or push and show me the proposed action.
+
+---
+
+Use a subagent for an independent review of PR #203.
+
+---
+
+Please make sure the independent review agent posts its reply to GitHub on PR #203 if it can. Do not merge.
+
+---
+
+<task-notification>
+<task-id>aaebd527d4aad1fe6</task-id>
+<tool-use-id>toolu_017XNPKqSMR5QnzaoSiEt1Lx</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-basher8383-3I-lab-mothership-gitops/6fd42d43-6b08-460e-859d-31c112d00398/tasks/aaebd527d4aad1fe6.output</output-file>
+<status>completed</status>
+<summary>Agent "Independent review of PR 203" finished</summary>
+<note>A task-notification fires each time this agent stops with no live background children of its own. The user can send it another message and resume it, so the same task-id may notify more than once.</note>
+<result>**Verdict: merge.** This review was to help the operator decide whether to merge [basher83/mothership-gitops #203](https://github.com/basher83/mothership-gitops/pull/203). I found no correctness defect and no blocker. The gate still fails on broken workflows. The only lost check I found is the stale runner-label rejection that the PR sets out to fix.
+
+The review is posted once, as [this PR comment](https://github.com/basher83/mothership-gitops/pull/203#issuecomment-7940674815). I read it back and it matches what I wrote.
+
+**Revisions:** head `aed4b56eed7eae04d5bb5104ccaf5435abf2fc25`, merged in a scratch clone onto main `73f176029805c0ac999cd391a2921f3afaefd20b`. The merge is clean. Both were still current just before I posted.
+
+## Findings, all low severity
+
+1. **The required gate now depends on a very new major version** (`mise.toml:4`).
+   - arbitre 3.0.0, a Rust rewrite, came out on 2026-12-17 and 3.1.0 on 2026-12-18. Version 3.1.0 already fixes one false-positive regression from the rewrite.
+   - A similar false positive in the `correctness` profile would block every PR until the pin or the workflow changes.
+   - The exact pin limits this to version bumps and workflow edits, and reverting is a small change.
+   - The dates are measured. The failure is inferred, and I did not see it on this repo's workflows.
+2. **`min_version` blocks every mise task, not only the lint** (`mise.toml:1`).
+   - With mise 2026.12.10, `mise tasks`, `mise run` and `mise exec` all stop with "mise version 2026.12.11 is required". This is measured.
+   - Any machine or agent environment not updated since 2026-12-17 must update first. CI pins 2026.12.15 and is unaffected. This machine has 2026.12.14.
+3. **The new input check for SHA-pinned actions relies on the version comment.**
+   - arbitre rejects a bogus `actions/checkout` input when the line ends in `# v7.0.1`, and passes it without the comment. It does not check the comment against the SHA. This is measured.
+   - The `actions/checkout` and `actions/setup-node` pins here have the comment, so nothing needs changing. The PR's claim is slightly too broad.
+
+## Evidence
+
+- **Gate:** `mise run ci` passes on the merged tree. A misspelled runner label in `.github/workflows/fast-gate.yml` makes `mise run lint:workflows` fail.
+- **Lost checks:** I ran both linters on actionlint v1.7.12's own test files. arbitre rejected everything actionlint rejected, including the same 92 of 95 files in the error set. It also rejected 6 files that actionlint passes.
+- **Shell checks:** shellcheck findings still fail the lint at error, warning, info and style level.
+- **Installation:** in an empty data directory, mise verified arbitre's signed release manifest, its signing workflow in `jdx/arbitre`, and the archive checksum.
+- **Leftovers:** no other file in the repo refers to actionlint.
+
+## PR claims
+
+**Confirmed:**
+- 2026.12.11 is the first mise release whose registry has arbitre.
+- All four probe-table rows hold, with the condition in finding 3.
+- The `default` profile reports 7 `excessive-permissions` findings in the two named files.
+- Neither tool checks `jdx/mise-action` or `tailscale/github-action` inputs.
+- renovate-config does not allowlist arbitre. I confirmed the effect on updates by reading the presets, not from a Renovate run.
+- The commit message and `docs/architecture.md` match the diff.
+
+**Disproved:** none.
+
+**Could not check:** the author's 19 broken sample workflows, which are not in the PR. The test-file comparison covers the same question.
+
+## Not verified
+
+- Whether GitHub accepts `ubuntu-26.04` on a real run.
+- Which version the hosted Renovate app runs. Renovate's data has listed arbitre only since 2026-12-21, so an older version may skip it for a while.
+- arbitre's source code. I checked only its release provenance and behaviour.
+
+## Optional follow-ups
+
+- Add arbitre to the renovate-config allowlist once version 3 has settled.
+- Make the same linter change in homelab-infrastructure, which still pins actionlint 1.7.12.
+
+The only shared change I made was that comment. The scratch directory is deleted and I did not touch the existing checkout. The lab-mode principle "Prove It Works" shaped the review: I ran both linters and an old mise binary instead of relying on the PR's table.</result>
+<usage><subagent_tokens>116220</subagent_tokens><tool_uses>23</tool_uses><duration_ms>175700</duration_ms></usage>
+</task-notification>
+
+---
+
+I don't agree that all three PR #203 findings are low severity, even though I don't think they're blockers. At a minimum, these things need to be tracked. Please check existing tracking and ensure all three are tracked. I agree with the assessment: the gate could block every PR if it fails; the mise minimum breaks all tasks on older versions while actual task runners remain unverified; and missing version comments create an input-check blind spot. I'd verify actual repo task runners, enforce version comments, and plan a rollback before merging. Please report the tracking and your proposed next steps; don't merge or change code yet.
+
+---
+
+The user says you need to use Tailscale SSH. Please retry the unverified host checks that way, read-only: check whether each host runs this repo's tasks and its mise version if applicable. Report the results; don't change code or merge.
+
+---
+
+Cloud-thread check: a fresh Claude cloud session had mise 2026.12.14 linux-x64 and discovered all 8 repo tasks without warnings at commit 73f1760. Initially test:validate-gitops failed with installs disabled because the container's system yq was incompatible. After mise install added all 7 pinned tools, plain mise run test:validate-gitops passed all 4 checks (exit 0). The repo stayed clean. This test uses stand-ins for helm and kubeconform, so it does not prove real charts render; validate:gitops was not run. The tools were installed only in the cloud container. The install also warned that actionlint is deprecated in favor of arbitre; that claim was not independently checked.
+
+---
+
+Go for 1 and 2, not 3. Don't merge yet.
