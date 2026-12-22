@@ -1,0 +1,40 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MAE8F66V71NM5K6QH9MVVKZ2",
+  "session_id": "0c6a41c7-92f5-492f-b357-eebface77126",
+  "strategy": "manual-commit",
+  "created_at": "2026-12-22T06:54:22.034516Z",
+  "branch": "fix/validate-gitops-download-budget",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "scripts/validate-gitops.test.sh"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-6",
+  "turn_id": "26404a06ff71",
+  "skill_events_version": 1,
+  "skill_events": [
+    {
+      "id": "prompt-skill-claude-code-homelab-infrastructure:lab-mode-2026-12-22T06:52:48.929559Z",
+      "event_type": "prompt_invocation",
+      "skill": {
+        "name": "homelab-infrastructure:lab-mode"
+      },
+      "source": {
+        "agent": "claude-code",
+        "signal": "prompt_slash_command",
+        "confidence": "explicit"
+      },
+      "turn_id": "26404a06ff71",
+      "timestamp": "2026-12-22T06:52:48.929559Z",
+      "native": {
+        "command": "/homelab-infrastructure:lab-mode"
+      },
+      "collapse": {
+        "target": "user_message",
+        "label": "/homelab-infrastructure:lab-mode",
+        "default_collapsed": true
+      }
+    }
+  ]
+}

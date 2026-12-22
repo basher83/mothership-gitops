@@ -1,0 +1,16 @@
+{
+  "cli_version": "0.14.1",
+  "checkpoint_id": "01MAE8F66V71NM5K6QH9MVVKZ2",
+  "strategy": "manual-commit",
+  "branch": "fix/validate-gitops-download-budget",
+  "checkpoints_count": 1,
+  "files_touched": [
+    "scripts/validate-gitops.test.sh"
+  ],
+  "sessions": [
+    {
+      "metadata": "/0/metadata.json",
+      "prompt": "/0/prompt.txt"
+    }
+  ]
+}
