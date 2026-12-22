@@ -581,12 +581,14 @@ Symptom: `mise run validate:gitops` (Fast Gate) fails with
 The chart named differs between runs, and other runs in the same minutes pass.
 
 Cause: the download host is timing out, not the manifest.
-`scripts/validate-gitops.sh` tries each chart download 3 times and logs
-`chart download failed (attempt N of 3)`.
+`scripts/validate-gitops.sh` tries each chart download up to 3 times and logs
+`chart download failed (attempt N of 3)`. It stops downloading 300 s into the
+run and logs `300 s download budget used up`, so it fails with its own error
+before the 10-minute job limit. An error ending in "not found" is not retried.
 
-Fix: if all 3 attempts failed, re-run the job once the host recovers. If the
-same chart fails on every run, the repository itself has moved or gone; see
-the next section.
+Fix: if the attempts or the budget ran out, re-run the job once the host
+recovers. If the same chart fails on every run, the repository itself has moved
+or gone; see the next section.
 
 ## Chart Repository Index Returns 404
 
