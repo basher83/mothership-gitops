@@ -608,9 +608,10 @@ Fix, smallest step first:
 
 1. One wrong finding: put `# arbitre ignore=<rule-id>` on the line above it,
    with the reason in a comment. The rule ID is in brackets after the finding.
-   For a `shellcheck` finding, put `# arbitre ignore=<SC code>` above the `run:`
-   key instead. Inside the script it is script text and ignores nothing. Above
-   `run:` it covers that code in the whole script.
+   For any finding inside a `run:` script, put the comment above the `run:` key
+   instead. Inside the script it is script text and ignores nothing. Above `run:`
+   it covers the whole script, so for `shellcheck` name the code
+   (`# arbitre ignore=SC2086`), not the rule.
 2. One wrong rule: set `<rule-id>: off` under `rules` in
    `.github/arbitre.yaml`.
 3. An `arbitre` update broke it: set `arbitre` in `mise.toml` back to the last
@@ -632,6 +633,16 @@ Fix, smallest step first:
      version.
    - `.github/arbitre.yaml`: delete it with `git rm`.
    - `docs/`: remove the `arbitre` text and keep everything added since.
+
+   `actionlint` 1.7.12 rejects runner labels newer than its list, such as
+   `ubuntu-26.04`. If a workflow uses one, add it in the same PR to
+   `.github/actionlint.yaml`:
+
+   ```yaml
+   self-hosted-runner:
+     labels:
+       - ubuntu-26.04
+   ```
 
 A repository admin can bypass the required check. Use that only when the
 revert PR is blocked by something else.
