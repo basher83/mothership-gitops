@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d0fafe547340808eb70e49cef94018baa5c4bb07b865b75390b2879eb5870bfb",
+  "pageVersion": "sha256:f3a3f4a42fc05ff8d2b830f411a414ff6d019a4542309140bd7ff2c5e995e66c",
   "claims": [
     {
       "id": "claim_ca0b979edb4d47f5a953f0241c66d293",
@@ -68,7 +68,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
+          "version": "repo-file-v1:sha256:5baaec38a07f6a9be99afbf006ffab784528882c3f56eafc82def112da8a17cb"
         }
       ]
     },
@@ -104,7 +104,7 @@
         },
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
+          "version": "repo-file-v1:sha256:e2ca887225db7d9e036b29e96999a3822ad2e2b2711fd85550028e6abbb5bdb7"
         }
       ]
     },
@@ -148,19 +148,27 @@
     },
     {
       "id": "claim_96a67d89ad684f8a9b2357baada645d5",
-      "statement": "The GitOps validation task renders exact-pinned Helm Applications and validates rendered Kubernetes resources, while the combined CI task also runs hygiene; passing these cluster-independent checks does not prove CRD semantics, admission, reconciliation, or runtime health.",
+      "statement": "The GitOps validation task renders exact-pinned Helm Applications and validates the output with kubeconform, skipping resources without a schema. Passing the cluster-independent gate does not prove CRD semantics, admission, ArgoCD reconciliation, or runtime health.",
       "evidence": [
         {
-          "resource": "repo://docs/architecture.md#L120-L132",
-          "version": "repo-lines-v1:sha256:44852ecf44bc85ce9c5c3ca621c1641539a5ee81db88ec5eeb4373ae0b03e061:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViMjI3ZTFmZDAwOTZkMmQzNjg3NWVkNDcwMjYyN2I2YzdmMGE5Y2Y1NDc0ZGMyOTU3NjU4N2Y1YzY2YTNhOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOGIzYzlhY2VmOThlZTczYjQ4ZTU3NGQ4ZmFlOTJkYjU2MTIzOGE5ZTU5YjExZjFlYmE3MWEzYTg3MjhkNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YTgwMzkyYmUzNWI3NjRlNGU1YzNiMTdiNmQyOTRkYWU4YWYwNWQ4NTJhNzNkYjFlNTUyY2ZmM2EwNDY1YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmZjRjYjQyOTkyNjMwOWJlOThhNjA1ZmQwMzkyZDRhMmYzNzYwNzhlY2I1MTA4MzE4NWFiNWVlZGNkMGUyNGMifQ"
+          "resource": "repo://docs/architecture.md#L120-L136",
+          "version": "repo-lines-v1:sha256:297bf7cb81672e1c01ebd7a9f08beba9258fc5833d33f4c062af954859c9b610:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlY2FlNzZiMTNhMDM2ODBjNGQzZjVmNDdkZDZiNGEzYjcwNzRkNzUxN2IxY2IyNTIwOTE3ZjJhNzUxNWRhOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1Y2Q3ZDMyYzU5Y2JhMWI5YjE0NGZlZjY1YzZhNjljZWJiYmEwYjdhYTg3YzBlY2EzYjA3MTJiMDAyZjVmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YTgwMzkyYmUzNWI3NjRlNGU1YzNiMTdiNmQyOTRkYWU4YWYwNWQ4NTJhNzNkYjFlNTUyY2ZmM2EwNDY1YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhZWEzMDdjYjYxNTI5NWUxZWRlYjViNzg5MDQ2MWU0NTRiZTM3ODUzNGYyMjUwMTNmNWYzMzQ0MjEwMGI2ZjEifQ"
         },
         {
-          "resource": "repo://mise.toml#L10-L25",
-          "version": "repo-lines-v1:sha256:329126ea6b499b5f5e4ed91459f0b14c3835b8b59657d7c206e40c640feccee5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YmE5ZTcwMTJjMWFmYmY3NmIyNGM1MzJlZTllZGM5OTE0ZTAzYWVjMGE1Y2ZmNTU5MDQ3YWNmYWFhMDJkNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YzBmZDU4MDhkYmI4MzYxNjNmNmNkYWM4NGY1ODlhYzk0ZmVkYTIzY2E4ZTU0ODdjOGRkNjJiNmMzMDU1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNTI5MWYyZTc1M2JiN2Q2YTVjOGFlYjc0MDM2MzdkNDc4MjQwMzUwNWNkODM5YmM2MDEzN2IxNGI2NDY3OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTc4ODQxYmJiYmUzOTJhMzVmOTg0ZGFhODFiYWFhNjNiNDE1ZjQ5ZGJhMDA0NmRjMGExMGUyYjBkMGEyMjcifQ"
+          "resource": "repo://mise.toml#L24-L26",
+          "version": "repo-lines-v1:sha256:96ee93846b682d58267bdc730993a65c8b6c709a85334d38ba574fc3d3cb89f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcyY2EyMmMyMzUwNzMyZTczZDFlYzY4ZjBhMmNkOTY2NDA3YmMzMzgxYWQ2YzhlNjNiMDUxNDZlOTVkN2U0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFjNjBmNjkyZmNjOTJhZTE5MWI3MzE1MDE3MWFmNjM2YThkYjdlZGRiOTdlNTI0NWNjNzk5MTFmZjA5Y2EzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWYyYmY5NjNjZDRiNjI3YjU1YjhjYTUzYWQ2YjZlM2U0Mzc4Y2NkZTcyYzk3OGNmYjdkMWYyZGIxOGJjODJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRjMmJjOTBiZmIzMzdlMjZhODY2ZjY0YWM3ZmJiMmQzNzk3MTViNmE5YTVlMWNkZWJmNmQwODRlMmI1YTk2OCJ9"
         },
         {
-          "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
+          "resource": "repo://scripts/validate-gitops.sh#L120-L132",
+          "version": "repo-lines-v1:sha256:1cb3612a1e3e3090aa98901ed132093949923912beb69e4959a58ee5fae533be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ZjUwZTA5NjU0ZTEwN2Y2ZDU3MDZjNzM4OTQ4MGVkZjA0NzRlNzYyNTkxNDFkZGU0MDQ1Yjc3MmQ2NTQ3MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyY2IzMTc4MTc3OWI4Yzc2MmQ0OGRkZWNjOTczMTFmMWIyM2Y0NDUxYzc0NWI2OWNjMTI4MTUwYTVkZmU2ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4NTlkNWYzYTg5OTY1ZjI3NGQwMDc2MWVlY2U5MDIwODYyYzE5YjA4ZjFlYjg3MDVjZDk4MWQxYzdiMTMzZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkNzQ3MDg3ODBjZjg4N2NhMmRkNzI4OTZhNjMxMmU3NTE5YzkxMTE5ZDA3ZGUyNWEzYWM3NjYzNWQ0ZGQyYTUifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L140-L150",
+          "version": "repo-lines-v1:sha256:e6c03ed52b01cf11480b2c7c3f3c557e06da0f9b6f577d14700a194dcc7180ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlOTc2Mjc3ZmQ5Y2E0MjllMzY2MThiZWQ1ZGEwOTczMDQzMjM4ZGY2ZTBlZmQxOWY0YjRjYTE3OTUxMTRlZTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiYjg4YTFjMmI5MzRlMjAzODRlYjVmYzAyOTQ4ZGEwYjY5ZWJiNjQ4ODg1NmEzZWJjM2Y1MGQ1OTEyNDFiNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ZWU3NjkxYTRkZmNiYmE5ZmJmN2EwNGEyNzI5Mzc3NjkxZDFhYzhlZDBhNDNlMWRkZDllMDJkZmVkZTI5ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlYWUxMDM1NjFiMTI0YjM1MDM5NTdhY2IwZGYzNDdmMDA2M2YzMDMwNWE2ZDcxNTM0Y2M0MGFmOGRmZTQ3NDIifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L79-L83",
+          "version": "repo-lines-v1:sha256:0726f7cc193a1be5d55e11b265a1d045f3dec72feea883642590922aace4c82f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzlmMjhkMmU2ZTdlMGNkMzlkZmQxMTkxY2YwZjhjYTg0MDYzODI4NWFmNDQ4ZjViMjFhYWE3YzM1ODY5MzViYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDExYTkyNTU4MDBiNzdlMjJhMmVkMjg1NDBiN2I5NmJjZDE2NmQyOWU1YjE5MWEzM2VmNzhlYTI0OTk4YjNhMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjEwNWMxNzM1N2ViOThjMmRjZmNjOWRmYmI3NjU2NWRjMDNmOGMyOTk5MzQxYzJmYjJmZWNiMDhhNjI5MDYyNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjYyZWNiZWMwOGEwZDRiNmU4ZWMwM2RkM2VkZjJkNWJlZTlmZTQ0ZTk4ZTQ4MWIzMGU3OTI3MTA5ZDhkNmZjMCJ9"
         }
       ]
     },
@@ -178,7 +186,7 @@
         },
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
+          "version": "repo-file-v1:sha256:e2ca887225db7d9e036b29e96999a3822ad2e2b2711fd85550028e6abbb5bdb7"
         }
       ]
     },
@@ -204,11 +212,15 @@
     },
     {
       "id": "claim_165ef7abb0c840dc9ebb839f52b0dde3",
-      "statement": "OpenWiki Update is triggered by manual dispatch or a weekly Sunday 08:00 UTC schedule, not by source pushes; it runs openwiki code --update --print and creates or updates an openwiki/update pull request.",
+      "statement": "The local OpenWiki Update caller triggers on manual dispatch or Sundays at 08:00 UTC, not on source pushes. It delegates to a commit-pinned reusable workflow in basher83/.github and refers readers to that repository's docs/workflows/openwiki.md for the inputs, secrets, dependencies, and failure contract.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:8f86f507888f06b5cec1e12523c6553add30fcc9064a51f47b43e3970fbb8004"
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L8",
+          "version": "repo-lines-v1:sha256:5f9b8c578b82a1a5de770c50d10028730285d0d2e2e1651248889984afc23fbe:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY4YTA0ODc5OTZjYzE0OWJkYThjZmJmNmVmODA2NTY3OTUwZDExNzc3MTIzZDYzZDRhYzgyZWVmOGEwODVlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NkYzU5NDM4Y2IyYjc2ODU2MDkxNjFiMGMzNjc4NTEwNjg1NGFmNDQ5MzAyYjQ2MDU5ODY2YzFhNjdkNjEwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzk0NjJkNWYyYzIwN2U2YjRmODI4NDNkOTE1NGZmMGJiYWQwMzQzOTI0YjJjM2M0YmFiZDk5Yjg3Y2NkNGI4MiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L14-L22",
+          "version": "repo-lines-v1:sha256:6e3833235da5bd1924796286449cb8189c6b337615ff8b54799b508c87fb1055:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGNhMTI1OGI5NWY2ZmZlZWM3ZGU5ZTk5ZGZmYmEzZjBmYThkOGQ3ZjJmOTdkMjA0ZWUyNDEzNGYyNWYyZWY4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIyN2NiZjcwMWJjYzMzMTZkZWE2MTY1NjZmZjVjMzRiM2Y3MWMwOTgyNjUzM2RiYjFjM2FkZmYyMThkZWVkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
     },
@@ -218,7 +230,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+          "version": "repo-file-v1:sha256:a73c44624cecd5915a6249b8e0c052af7631acd1e3a988137b73d3f19d287b54"
         },
         {
           "resource": "repo://major-review/README.md",
@@ -226,7 +238,7 @@
         },
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
+          "version": "repo-file-v1:sha256:a912073eb3ab891fe1745a3ff0349f09f84ef4663126d67761ca3d331b710523"
         },
         {
           "resource": "repo://major-review/src/eval/run.ts",
@@ -240,23 +252,27 @@
     },
     {
       "id": "claim_e78475b3e30147e88e22e533981fc502",
-      "statement": "mise run eval:check installs Major Review dependencies and runs TypeScript typechecking and offline tests without model calls; Eval Check runs these checks for reviewer, rubric, and review-workflow pull-request changes, separately from the hygiene and GitOps tasks in mise run ci.",
+      "statement": "Separate from mise run ci, mise run eval:check installs Major Review dependencies and runs npm run check for TypeScript typechecking and offline tests without model calls. Eval Check installs dependencies and runs the same npm checks on PRs touching major-review/, the rubric, the Major Review workflow, or Eval Check itself.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/eval-check.yml",
-          "version": "repo-file-v1:sha256:5880bb392e408c4e491b2d37a4510a3cb77f3ec3677341a7e8580cad26c935fa"
+          "resource": "repo://.github/workflows/eval-check.yml#L3-L13",
+          "version": "repo-lines-v1:sha256:441f24634f66a0d4926d052c7be4c047e4467b8fa969465595006910adc2496e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMDBkYzE1NDVjYTJlYmZjZjE3NGM0M2Q2NWYzOWRiZGI3M2E4NWEyMmQyMDViYTgwNThkMTFkNzVhOGY4YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NjdhMmI2ZDg3NTAzNzI1ZjAyN2FlMjdkYmJiZjZkMzk3NWE3MzBiMWM1ZTk3NGEyMjNhNDVjN2Q1YjE0MTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YWI5Y2Y0ZjY3MGIxOTg0MWZlYWE1OTlhZWIwOTMyNjUxODNmMjNkYTJjMjNiNGQ3OGNkZmQ0YmVkMWNmYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIifQ"
         },
         {
-          "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
+          "resource": "repo://.github/workflows/eval-check.yml#L41-L45",
+          "version": "repo-lines-v1:sha256:450f468e6e91dd822eb2944e437a8430777cb9ffff567dbdd94ee6200349228e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQwYzM0NDZlNGM4YTA3M2E0MWNmZGM4MzMxMWE4ZDA1ZGZhOGM3ODNhNThkNThjNDcxZjI3YTlhMTM0NzQ4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjcxMGZhMjg0MGM4MjFjYWQzNGYxNDRlOTliZmI3ZDcwOWIwN2Y5MGVhNjY4NGQzMmY0NWI5OTkyOTQ5NmIzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTIzMmUzNmRmMGEwMjhiYTI0MmIyNTkwYjU4OGI5Mzg4Nzk2MGQwMWI0MTA2OGI4MTU3M2NlMWEyMjRlYjNhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://major-review/test/offline.test.ts",
-          "version": "repo-file-v1:sha256:43ebce1aa365b5470876a1130988cc938f2270166b03013f8001a96720af6270"
+          "resource": "repo://major-review/package.json#L10-L17",
+          "version": "repo-lines-v1:sha256:61bf3079571c2e6d1407c08e4a6a628ac6b9177c3f317a57157bec1d3d1c1070:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTllMDQ1MmEyNmM2ZThlOTZkYTA2YjQ0OWI5YTJjNjQzNzZkMTFlODljM2JiMzJkYjM2MzU4MjFhMTQyOGIwNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGQ1Y2QyZmI0ZjNkZjg4NDUxNTI1NWIzOTUyM2YyZjhiNTQ3MmJlZWE5ZjU2NmZmY2EyMDRkYjgwMjU2MTA0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDczMDk3MmQ2MTgxZTMxZjdhZjFkYWYxMzQ1Nzk0NWY5ZGFiODkyODAwZjYxOThjYmU2NGZlZGRmZjFiMGQ0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTllNDdmMTRjNjVlM2FlNzQ1ZDI4NzEyYmEwMDc1MTg1YWJiZTk3YWZlYzAxNDQ4NTM4NGQ5MmI2NzNhMDgyZCJ9"
         },
         {
-          "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
+          "resource": "repo://major-review/test/offline.test.ts#L1-L1",
+          "version": "repo-lines-v1:sha256:9c6ecbf18138d108e7d77aed5e65ab7cb40de7f1f00938a9b51cccd8bd2730c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM2ZWNiZjE4MTM4ZDEwOGU3ZDc3YWVkNWU2NWFiN2NiNDBkZTdmMWYwMDkzOGE5YjUxY2NjZDhiZDI3MzBjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM2ZWNiZjE4MTM4ZDEwOGU3ZDc3YWVkNWU2NWFiN2NiNDBkZTdmMWYwMDkzOGE5YjUxY2NjZDhiZDI3MzBjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE2MzIxZjRlNzJjODU4MmE3YmZmYmE3Njk0YTAwOTVhNDU1NTU3YzA3MDBmODRkNzlhY2NhZmE4N2M1NjM0NiJ9"
+        },
+        {
+          "resource": "repo://mise.toml#L32-L45",
+          "version": "repo-lines-v1:sha256:1517262e998e91fa30f63bf0252fec6a5977b5584619193d60fa2f2730c8f398:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzRjOGYwMTZlOWNhMmQ3NzMwNmZjNzYwZGRkNDNhNTQzOTk3Y2M1Nzk0YWE3ZTk2MDA1OWMxMzQ5YWIzYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwOTgwZDNkMzUzN2Y4NmRlODgwZDNhMTU0MDM4ZTM1MDMzYzljYmVlNWFjYTQwMWM5MGExN2VlMzBmNDMwZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMDgzMWY2NGFiNjhiMjVmMDg0ZTg5NDIwZmMxNDljOWQ3MmQyMDMyZGU4ZTY1NDBiYTI0ODZkYjQ3OTNlMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -266,7 +282,7 @@
       "evidence": [
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
+          "version": "repo-file-v1:sha256:e2ca887225db7d9e036b29e96999a3822ad2e2b2711fd85550028e6abbb5bdb7"
         },
         {
           "resource": "repo://major-review/README.md",
@@ -274,7 +290,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
+          "version": "repo-file-v1:sha256:5baaec38a07f6a9be99afbf006ffab784528882c3f56eafc82def112da8a17cb"
         }
       ]
     },
@@ -298,7 +314,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+          "version": "repo-file-v1:sha256:a73c44624cecd5915a6249b8e0c052af7631acd1e3a988137b73d3f19d287b54"
         },
         {
           "resource": "repo://major-review/README.md#L148-L155",
@@ -312,15 +328,27 @@
     },
     {
       "id": "claim_9654958e4b6c4beeb9b6a5cd1a7f1af9",
-      "statement": "Major Review shares the GitOps renderer with platform validation: the workflow runs scripts/validate-gitops.sh against the merge-base and reviewed head with separate RENDER_DIR outputs and diffs the resulting manifests, so renderer changes affect review evidence as well as validation.",
+      "statement": "Major Review uses the same renderer as GitOps validation: it runs the reviewed head's scripts/validate-gitops.sh in both the merge-base worktree and the reviewed head checkout, sets separate RENDER_DIR outputs, and diffs the resulting manifests. Renderer changes can affect both platform validation and review evidence.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+          "resource": "repo://.github/workflows/major-review.yml#L74-L104",
+          "version": "repo-lines-v1:sha256:c8e42abe8b11c0f523fbc3d7a5be288f6136a697bf062628b869f697f02f9762:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMGEwMjRhYTI5MGEzYTE0N2UzMWQ4ZDI1Y2UyYzFkNmM1NTRhMTFjNzJlOTZmYjhkNWYzMGFkZWIwYWE5NzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZTlmNmNjMGQ1MTQyOThmNzZlNzkxOGI0MGUwZjVmZmIwZDU2NGVhZDI4MmJhYjAxMzU3YTM4ZjBmMDM1YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmYTA3OGFhZjAzN2NlYmFjMmI3ZTQ3ODhhZGM2MThjN2UwNjNjZTQ0YWY3NmU0MGM1M2Y1N2U0ODkyNTgyOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1NTUxODk2ODVmZDlhNWM5MmQ1ZDJiZTA0OTQ3Mjg3Y2NiYjAwMDBlYmMyNDA5NGFjYmM5MDUwNDI1OGJmOGQifQ"
         },
         {
-          "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
+          "resource": "repo://mise.toml#L24-L26",
+          "version": "repo-lines-v1:sha256:96ee93846b682d58267bdc730993a65c8b6c709a85334d38ba574fc3d3cb89f2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcyY2EyMmMyMzUwNzMyZTczZDFlYzY4ZjBhMmNkOTY2NDA3YmMzMzgxYWQ2YzhlNjNiMDUxNDZlOTVkN2U0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGFjNjBmNjkyZmNjOTJhZTE5MWI3MzE1MDE3MWFmNjM2YThkYjdlZGRiOTdlNTI0NWNjNzk5MTFmZjA5Y2EzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWYyYmY5NjNjZDRiNjI3YjU1YjhjYTUzYWQ2YjZlM2U0Mzc4Y2NkZTcyYzk3OGNmYjdkMWYyZGIxOGJjODJlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDRjMmJjOTBiZmIzMzdlMjZhODY2ZjY0YWM3ZmJiMmQzNzk3MTViNmE5YTVlMWNkZWJmNmQwODRlMmI1YTk2OCJ9"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L134-L138",
+          "version": "repo-lines-v1:sha256:fc2563ac77f059ba5ed689da91a0215f608d7d493ca5f7b53bc915735aa217f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk2YmQ2Y2ZiMjRjM2RjYjM3MGZkYzYwMjQ0MTdlNDlmODBmYzYzOTUyYmY5NGU5M2EwOGNjODRmNGM1MzM5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIyYzI2Y2FjOGNjY2JjZDdiNDk2YjFlYTNkMjE4ODBkMjAzYmJmZGQyN2VmYWU3NjBlNTcwMzUwZjc3MzhmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQwY2QyNWM1OWY0NTExMGQyNzZlZWIyMDJhM2Y2ZjlhMWZkODJkODk0ZmJkODQzNGIxOGIyM2NlZDk3ZjkzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA4YjMwMzQ1NzU4YjIyMWZkMTJmYzIwN2MyMzQ3ZTczNDcyOGMzZjk5ZjFhM2Y0MDRlMjBmYmYwNzdkYWUxNCJ9"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L20-L22",
+          "version": "repo-lines-v1:sha256:db2771625a6adf7411f82c14eb6fa59a11878dbeeedd7b9871469c9b64539d68:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVmNDU0YmI1YTMyODRiNGU0YTIzYzYxNmQ0Nzg5NjM1YmFiMTAzNzAyOTQ1ODI0YjA5MTRjZjRkNzM5ZDYwNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDA2NDU4YjJkMDJkNWQ0N2ZhMjRiYTc0ODJhZDg3NjM2ODY3MzY2YjNjNTNmZTVjNzU0ZDMzZTA1ZWZhZjc0MCJ9"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L7-L8",
+          "version": "repo-lines-v1:sha256:40110bf69f995bd8d5bd796f7d98ee34212af1667a38b12cb5aac1e17bbddd6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVlYTM2YzYzOGIyNTAwYTFkZjM1OWNlYjg4ZjRjZWIzZjJkMWI0Y2NhNzAxYjA1YWNjMWZlOTc2N2FmMTdmMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdjMWE2NDlhMGEyN2UxOWEzYjc3YmU1Y2RkYmE2NTVkNTExNTUzN2E0ZDkyNTM3MjQ4NjJhMTA4ZTZlZDYxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWJiZDEyMzc5MDg2OTZmNmY1NDQ1NWUwNWIyZTdmMDg0YzU0ZjFmNGMxMWZhOGFlZDA3YjYzZWM1MGExYzU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmZhN2JkNzI3MThjOGI4YTlkZTUxYzFhYTNhMThiMDkyYjA1YTA2YjU2NTYyMGZiN2M0NmY3NDE5OWQ0ODhkMyJ9"
         }
       ]
     },
@@ -339,21 +367,11 @@
       ]
     },
     {
-      "id": "claim_e7b268b6b0ff42eeb2b9565b92753b89",
-      "statement": "OpenWiki Update continues to PR creation after an OpenWiki failure unless cancelled, removes transient openwiki/.run.json, and preserves completed pages in the update PR; merging that progress establishes the next run's baseline, while a final step still reports the workflow failure.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L42-L97",
-          "version": "repo-lines-v1:sha256:34ab1f25d33e8e584ea0b672fd2e7538117d86db1fcda23d9120cfcf01dfa647:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZThmOWZhNDBlN2JkMDQ5OWQxYzBkODNmZDc1OGFhODViMzA4NDJkYmQ2MWYwZWE2YjdhZTEwZWZlYzc2ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NzE4ZjA2N2I1ZTVjMWYwOTkxYTZlNzQ3MjZmZTJhMjNkMjY0MzQ1ZTA4ZTRlYWQwNGZhZjczYzI3ZWQ0NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZjcwNDU0YzNjYmI1YTI1MTdiZWFjMDZmZmU5OWZhYmQzNTc4ZTBjNjJjYzBjMGUxZjUxOWQ1YzdhMTE4NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_7ba0f94cf1eb4f8b92a7694d15429ff7",
       "statement": "The OpenWiki Update weekly schedule runs on Sunday at 08:00 UTC, alongside manual workflow dispatch.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L6",
+          "resource": "repo://.github/workflows/openwiki-update.yml#L3-L8",
           "version": "repo-lines-v1:sha256:f98347bc60404faf470d78565fb0be6446a56ad6def24473dbe81c7a775af764:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDYwMjc4N2FmNmRjYzA4MzRkZTEyMWNiYjFjYjk1Zjk0NTliNzIxZWFiMDM0OWYxMDUwMWI5OTZjMWM3N2ZmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NkYzU5NDM4Y2IyYjc2ODU2MDkxNjFiMGMzNjc4NTEwNjg1NGFmNDQ5MzAyYjQ2MDU5ODY2YzFhNjdkNjEwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzk0NjJkNWYyYzIwN2U2YjRmODI4NDNkOTE1NGZmMGJiYWQwMzQzOTI0YjJjM2M0YmFiZDk5Yjg3Y2NkNGI4MiJ9"
         }
       ]
@@ -368,7 +386,7 @@
         },
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
+          "version": "repo-file-v1:sha256:e2ca887225db7d9e036b29e96999a3822ad2e2b2711fd85550028e6abbb5bdb7"
         }
       ]
     },
@@ -382,11 +400,11 @@
         },
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+          "version": "repo-file-v1:sha256:a73c44624cecd5915a6249b8e0c052af7631acd1e3a988137b73d3f19d287b54"
         },
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
+          "version": "repo-file-v1:sha256:a912073eb3ab891fe1745a3ff0349f09f84ef4663126d67761ca3d331b710523"
         }
       ]
     },
@@ -403,10 +421,64 @@
           "version": "repo-file-v1:sha256:ff5a45c8caf0106b2e9476b464017b45048e3d7dbe235003d333698e897883d3"
         }
       ]
+    },
+    {
+      "id": "claim_266211c5b1a444e989e7ae409db7b902",
+      "statement": "Fast Gate runs mise run ci on pull requests and on pushes to main and renovate/**. The task combines repository hygiene, workflow lint, GitOps validation, and offline renderer tests.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/fast-gate.yml#L1-L8",
+          "version": "repo-lines-v1:sha256:34cd2be570d82bf66c3dae6ba7adcc4739f7fb2904b6e43b456a0e435459679f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzI5ZWVlOTFhZTM4YzZkMjA1MDE0NDViMjc4Y2YyMmMxNjJmZGQ5ZDUwZDZlOTc3Y2NlYjgzY2RlNmZlMTk5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjQ5MGMwNTdjZjY3ZTRlYzcwZjQwMTZlZGY2MjNiYjdlNzVkMDVmNWZjNjE5YzZkZTIzOTlmZDczZjg2MzEzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyNzQyMjRlOTgyODgxZDk4MWI4YWRkZmRkYzk4ODBiMmYxZDA3ODAzMTVkNzBkNWQ1MTkxYzc1Zjk1YTViMiJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/fast-gate.yml#L32-L33",
+          "version": "repo-lines-v1:sha256:89158613d5163fe0eae7eedfa3c599f8a2ebb0b9140868bee28894cce4f28a0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA0ODI5N2I5Y2QwNmI5OThiMGU4NDQ3OTEyOTUwM2FkNDBmZjcwNGI2MzY5NGZhMWQwOGVlODgyMjkxODgzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlZGU3NjQxZjMzOWE4ZDkzM2I5NDkxMGRiZjk1Mjk2ZWEyZWU1NjZjN2VlOWMyMmQ4NzdkYWRhNDAwNjA2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRlM2MyNDQ1ZWIyZjcwNmU4MDE0OGE4NzQzYTNiMWE2YmY1OGU4MDYwMjMzZDY4YzUwZDNiNjIyNDE2YmNmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://mise.toml#L32-L35",
+          "version": "repo-lines-v1:sha256:6e7b9a68f623c5b2e254af713bff268a20be814f5d726bdf5e7847c82f89c9cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NjNGM4ZjAxNmU5Y2EyZDc3MzA2ZmM3NjBkZGQ0M2E1NDM5OTdjYzU3OTRhYTdlOTYwMDU5YzEzNDlhYjNiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdjMGZkNTgwOGRiYjgzNjE2M2Y2Y2RhYzg0ZjU4OWFjOTRmZWRhMjNjYThlNTQ4N2M4ZGQ2MmI2YzMwNTVjNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEwODMxZjY0YWI2OGIyNWYwODRlODk0MjBmYzE0OWM5ZDcyZDIwMzJkZThlNjU0MGJhMjQ4NmRiNDc5M2UxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDc1YTBjYjVmOWVlY2M1OWE0ZDdkNWI5MDYwZWQ1YzFjNjQzZTVhZWQ1ZTY3M2U5ZjIwNjUyNTBlN2JjZGRjMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_48d52f7220b841dc816e142ac7d50fd4",
+      "statement": "The lint:workflows task runs arbitre to lint GitHub Actions workflows and their shell steps.",
+      "evidence": [
+        {
+          "resource": "repo://docs/architecture.md#L120-L127",
+          "version": "repo-lines-v1:sha256:44149c484805cffd7d4f369004f3230d8fc93dc19a45858717435f136b1b5923:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGVjYWU3NmIxM2EwMzY4MGM0ZDNmNWY0N2RkNmI0YTNiNzA3NGQ3NTE3YjFjYjI1MjA5MTdmMmE3NTE1ZGE5NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTU0OWFmMmI0ZGFkOTIwODBlNWQ3MTAzNzMzMTg1MzQ1YzExOTIyMjMwYzY2NjNlZDFkNmFjNzI1MGM4MWNmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzZhODAzOTJiZTM1Yjc2NGU0ZTVjM2IxN2I2ZDI5NGRhZThhZjA1ZDg1MmE3M2RiMWU1NTJjZmYzYTA0NjViYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q0MmMxNzkzYWU5OGE0YzkyZTU2NmUzODFmMTM3ZDU3M2IwOTZhMjlkOGFiOTc3N2I3NWQyZDg2MDI0YTA0ZSJ9"
+        },
+        {
+          "resource": "repo://mise.toml#L16-L18",
+          "version": "repo-lines-v1:sha256:a3d9ae8421516be9ccfa8bf9b57577f8b2550d252028ae6beae17a256bd8f142:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhYjZlNmU4ZmQ4YmZmYTgxMDVlZTRmZWFhMzZmNTM0OTEyMzgzMWQxOTdmMjcwYmZlYTZiZjAzY2E4ZjJlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljYmU3M2U2YzczNjBiMjZkNmFlZWJkZGMzZjgwNDIxMGQwYzI3MzFhZjIwZjY0MjRlNzM4ODgxMTYwZDAxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmVjYzlhMWFjOGExYTQxYTE3ZmQzNDhiY2ZkNjc5YTkxY2I5OGNkZmU5YTU2ZDhjOGY5NGUzZmQ1ZjYyODUxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDI5NmM2ZGQ5Y2Q5YjcwZjAxMWQ2NzBiODhiZWM2YzE2MzgxNmJjNTAyYTJjN2ZkMGQxOTlmZTNkYTQwNzIzZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_49a48f44238d4b9b8b9da9feb9472ae9",
+      "statement": "The test:validate-gitops task exercises the renderer's chart-download retry behavior offline, using stubs rather than downloading real charts.",
+      "evidence": [
+        {
+          "resource": "repo://mise.toml#L28-L30",
+          "version": "repo-lines-v1:sha256:9b32190ef0faf0faf1e8bc7db085eb46a6e4f31b17ba818e81af8ec71be6ad99:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZiN2JjOWI2ZmZjYjcwMDAyYWYzZWY2MTc5YTBkNGNmMzcxYjgzMzk3MzBmODllOGM2YWEzNTBiNzFiYzQzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJlNTc5MDUxODFkZWViMzEwZGI0MjcxNjI2OWIyMTMxYjBmMTllYWY1OWUyOGE5ZmUwMDY3MWVlM2VjNTcyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODY2OGFmNWZkOTc4NzMxODkwMzUxMjA0ZWUwYmU5YTk4YWZmYjEwYzUzZTExYjI2MzUyNTQ3MDE4YjMwMDU2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzExNmI2NzI1YjJkOGE4ZDRiODljZTg1YWZjYTM5NDYwMDQ5Nzg2OTdiYzNlZDAzYWZlMjllNTE5YzlhYTU2NyJ9"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.test.sh#L1-L3",
+          "version": "repo-lines-v1:sha256:2135fe3724fc57a142253a05a36b03e83ec40aa1a4dfac49d1cd04bfbebffdd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ5NWZjMDRhODBjOTUyZjQ5Y2U0MTg4NjI3YzUzYjBmYmU4YzQ0MDQxYjk1MmQ1OTJhY2QxZGU5OTg2MTQ2NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTRiNGI2ZTZjMzc1N2YwNDdhODk1ODAxNDM0NTdmNzgzMmYyZTE3Y2I4MTFmZTRiZDA3YTY3Njc0M2ZmNzIyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDdlZmIyYTdkOGIyZjMzZTc4NzAwZjQ2NzM4Mjg0ZmE1ZmI4YmQ3Y2NhOWNlMmIzNjU0YWFkNGM1NjUxNWRiNSJ9"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.test.sh#L26-L48",
+          "version": "repo-lines-v1:sha256:8f6c20433198293a94b3068f45b44546a0d413db0958bfe0c2bd496b23a4565d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ODcyZGZkY2E5NGE1ODQzMDBhZDY1ZWQwMWNhMzU0NzkxYTRmNTIzNmQ4ZmZlNDdjODhmN2ZkYzFlNmIwY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5Zjk2YWQxMDAxYTEzYjU3YzY0OTM0YTJmZDA4MzgwNWMxMWViZjA2OGJiMTJlYjlmMTUxMGFmZGEyN2M5MzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2YTQxOTkzMjZhYjc5NWM4OGY0YzJiZmZjZDNjZmU3OTA5YjI1MTQwNmIwYWVmZjE0YTAyZjVmNDMyZWNhZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExMmFiZWYwYWQyMzQzNjE0ZmQwNWFlYzZkYWMzZGQ0NWNhNjFmYWU2MzYzYThiZWE5MGE0NmYzNzE0ZmMyMWEifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.test.sh#L65-L86",
+          "version": "repo-lines-v1:sha256:cde66cfc9060611ea149b63c8c6298248537bb4dcae9eb8854ba17db61c5f1c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZDQyZjhmNzQwNjJiNzQ0ZDcyYTQ2OTdkOGY3M2Q2MTc0ZTI1NjliMWE0ZTZiZDg1ZTQ1OGFhMTcyODU4NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-20T14:00:37.064Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:00:01.918Z"
   }
 }

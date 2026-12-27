@@ -1,12 +1,14 @@
 ---
 type: validation guide
 title: Validation gates and operational proof boundaries
-description: Maps changes to focused hygiene, Helm/schema, offline reviewer, model-evaluation, and generated-wiki checks, with explicit limits on what each proves.
+description: Explains Fast Gate workflow lint and Helm download, render, and schema checks, and distinguishes offline reviewer tests and wiki maintenance from live acceptance evidence.
 tags: [testing, validation, gitops, helm, documentation]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T14:00:37.064Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:00:01.918Z
 sources:
+  - id: openwiki-source-01919c715ed1079b64501582
+    resource: repo://.github/arbitre.yaml
   - id: openwiki-source-38d785df9609503a781f5a1a
     resource: repo://.github/workflows/eval-check.yml
   - id: openwiki-source-3317c37c8efcc638f3359745
@@ -49,20 +51,23 @@ sources:
     resource: repo://renovate.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
+  - id: openwiki-source-5fceb0da89de63f348b7b6fb
+    resource: repo://scripts/validate-gitops.test.sh
   - id: openwiki-source-b4432958d311f87ee678cc22
     resource: repo://specs/oauth-proxy-boundary-remediation.md
   - id: openwiki-source-589c4b9f6c1d98a51110564e
     resource: repo://specs/radar-in-cluster.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:00:01.918Z" }
 ---
 
 # Validation gates and operational proof boundaries
 
-A green **Fast Gate** means repository hygiene and the supported Helm render/schema checks passed. It is not a deployment, a unit-test suite, or proof that the deployed system enforces its access boundaries. Keep these validation layers distinct:
+A green **Fast Gate** means repository hygiene, workflow lint, live chart retrieval and local Helm render/schema checks, and offline renderer regression tests passed. It is not a deployment, a check of the reviewer, or proof that the deployed system enforces its access boundaries. Keep these validation layers distinct:
 
 | Layer | What exists | What it establishes |
 |---|---|---|
-| Executable repository checks | Pre-commit hooks and `scripts/validate-gitops.sh`, composed by Mise and CI | File hygiene, selected configuration schemas, exact chart revisions, and schema validation of rendered resources where schemas exist |
+| Executable repository checks | Pre-commit, Arbitre/ShellCheck, Helm/kubeconform, and offline renderer tests, composed by Mise and CI | File hygiene, configuration schemas, workflow lint, exact chart revisions, render validation where schemas exist, and download/render failure handling under stubs |
+| Wiki maintenance | Scheduled or manual reusable-workflow call | A documentation refresh path, not evidence of code correctness or live acceptance |
 | Reviewer implementation checks | Eval Check: TypeScript typecheck and offline tests | Deterministic reviewer/eval contracts and fixture consistency, without model or cluster calls |
 | Model-backed reviewer evaluation | Local, on-demand Major Review eval | Reviewer behavior on recorded cases, not the live workflow's collection or merge action |
 | Focused acceptance contracts | Render inspection, server-side checks, and live tests in deployment specifications | Application-specific security, integration, and persistence behavior, when actually executed and recorded |
@@ -74,40 +79,50 @@ Start with the smallest check that establishes the changed behavior; run broader
 
 | Change | Focused starting point | Remaining evidence |
 |---|---|---|
-| Whitespace, YAML, or workflow configuration | Applicable pre-commit hooks on changed files, such as `pre-commit run --files <paths>` | Hygiene/schema success is not execution of a workflow's shell or GitHub API lifecycle |
+| Whitespace or YAML | Applicable pre-commit hooks on changed files, such as `pre-commit run --files <paths>` | Hygiene/schema success is not execution of a workflow's shell or GitHub API lifecycle |
+| GitHub Actions workflow or shell step | `mise run lint:workflows` plus applicable schema checks | Static lint does not execute the workflow or verify external services |
 | `renovate.json` only | `mise run validate:renovate` | Inspect policy matching separately; schema validity is not a chart deployment test |
-| Chart revision, Helm values, release name, or validator | `mise run validate:gitops`; export fresh renders with `RENDER_DIR` when inspection is needed | Inspect resource changes and application-specific acceptance evidence; the script renders all supported charts |
+| Chart revision, Helm values, or release name | `mise run validate:gitops`; export fresh renders with `RENDER_DIR` when inspection is needed | Inspect resource changes and application-specific acceptance evidence; the script renders all supported charts |
+| Renderer download or failure handling | `mise run test:validate-gitops` | Stubbed regressions do not replace real chart retrieval and schema checks |
 | Local manifests or external Git/Kustomize configuration | Applicable file checks and the focused acceptance checks for that source | The Helm validator does not build external Kustomize sources or prove their runtime behavior |
 | Reviewer code, fixture contracts, or rubric/schema wiring | `mise run eval:check` | For model interpretation changes, also run selected model-backed cases; for collector/CLI/workflow changes, separately verify those integration paths |
 | Reviewer prompts, rubric behavior, or model behavior | `mise run eval:major-review` with focused cases after offline checks | Recorded cases do not establish live workflow collection, deduplication, or merge safety |
 | Recorded chart fixtures | `cd major-review && npm run fixtures`, then offline checks | Regeneration needs chart access and renders from committed `HEAD`, not uncommitted edits |
-| Generated wiki content | Correct source code/docs, then use OpenWiki Update and inspect its PR and run outcome | Do not use hand-edits of generated files as the maintenance workflow; pre-commit deliberately excludes them |
+| Generated wiki content | Correct source code/docs, then use OpenWiki Update and inspect the run outcome and any resulting PR | Do not use hand-edits of generated files as the maintenance workflow; pre-commit deliberately excludes them |
 | Full fast-gate parity | `mise run ci` | Does not include reviewer tests, model evaluation, or live acceptance tests |
 
 See [Quickstart](../quickstart.md) for repository setup and [Application changes](../workflows/application-changes.md#4-validate-document-and-merge) for promotion context.
 
-## Local entrypoints and installed tools
+## Fast Gate: local tasks, lint, and CI status
 
-[`mise.toml`](../../mise.toml) requires Mise `2026.8.12` or newer and installs Helm `4.3.3`, kubeconform `0.8.0`, pre-commit `4.7.0`, ripgrep `16.0.0`, and yq `4.55.1`. From the repository, use:
+[`mise.toml`](../../mise.toml) requires Mise `2026.12.11` or newer and pins Arbitre `3.1.0`, Helm `4.3.3`, kubeconform `0.8.0`, pre-commit `4.7.0`, ripgrep `16.0.0`, ShellCheck `0.11.0`, and yq `4.55.1`. From the repository, use:
 
 ```sh
 mise install
 mise run hygiene
+mise run lint:workflows
 mise run validate:renovate
 mise run validate:gitops
+mise run test:validate-gitops
 mise run ci
 ```
 
 - `hygiene` runs `pre-commit run --all-files --show-diff-on-failure`.
 - `validate:renovate` runs only the `check-renovate` hook across all files; it is useful for configuration edits, not a replacement for the full gate.
 - `validate:gitops` runs `bash scripts/validate-gitops.sh`.
-- `ci` depends on `hygiene` and `validate:gitops`, then prints `Fast gate passed`. The dependency list does not specify a mandatory serial hygiene-then-render sequence or a fixed job limit.
+- `lint:workflows` runs Arbitre on GitHub Actions workflows and their shell steps.
+- `test:validate-gitops` runs `bash scripts/validate-gitops.test.sh`, the offline renderer regression suite.
+- `ci` depends on all four tasks—`hygiene`, `lint:workflows`, `validate:gitops`, and `test:validate-gitops`—then prints `Fast gate passed`. The dependency list does not impose a serial hygiene-then-render sequence or a fixed job limit.
 
 The [pre-commit configuration](../../.pre-commit-config.yaml) checks trailing whitespace, end-of-file newlines, merge-conflict markers, added files over 1024 KB, YAML parsing with multiple documents allowed, and private-key detection. It also runs relaxed yamllint and schema checks for Renovate and GitHub workflows. All hooks exclude generated `openwiki/` via the top-level `^openwiki/` exclusion. Only `trailing-whitespace` and `end-of-file-fixer` additionally exclude `.github/workflows/openwiki-update.yml` (the anchored `^\.github/workflows/openwiki-update\.yml$` pattern); the other applicable hooks still check that workflow. These are concrete hygiene and configuration checks, not application behavior tests.
 
-## CI and Renovate's status dependency
+[`lint:workflows`](../../mise.toml#L16-L18) uses the [Arbitre `correctness` profile](../../.github/arbitre.yaml) and ShellCheck for workflow shell steps. `missing-version-comment: error` requires a comment on SHA-pinned action references: Arbitre uses a version comment such as `# v7.0.1` to check action inputs. A branch comment such as `# main` passes the comment rule but does **not** enable input validation. In either case, GitHub runs the pinned SHA, not the comment.
 
-The [Fast Gate workflow](../../.github/workflows/fast-gate.yml) runs on pull requests and pushes to `main` and `renovate/**`. It has read-only repository contents permission, uses `ubuntu-latest`, and has a ten-minute timeout. It checks out the repository with SHA-pinned `actions/checkout` v7.0.1, installs the Mise tools through SHA-pinned `jdx/mise-action` v5.6.2 with Mise `2026.12.13` and caching, then runs `mise run ci`. A newer run cancels an in-progress run with the same workflow/ref concurrency group.
+For lint or tool-install failures, follow [Workflow Lint Blocks Every PR](../../docs/troubleshooting.md#workflow-lint-blocks-every-pr). Fix valid findings. For a false positive, put `# arbitre ignore=<rule-id>` above the relevant YAML line and record the reason. For a finding inside a shell script, put the directive above the **`run:` key**, not inside the script; use the specific ShellCheck code (for example `# arbitre ignore=SC2086`). The runbook escalates from a narrow suppression to disabling a faulty rule, restoring the last working Arbitre pin, or reverting the merge of PR #203 in a PR to restore `actionlint`. A broken Arbitre install can also stop Major Review because it installs the same Mise tools.
+
+### CI and Renovate's status dependency
+
+The [Fast Gate workflow](../../.github/workflows/fast-gate.yml) runs on pull requests and pushes to `main` and `renovate/**`. It has read-only repository contents permission, uses `ubuntu-latest`, and has a ten-minute timeout. It checks out the repository with SHA-pinned `actions/checkout` v7.0.1, installs the Mise tools through SHA-pinned `jdx/mise-action` v5.7.0 with Mise `2026.12.16` and caching, then runs `mise run ci`. A newer run cancels an in-progress run with the same workflow/ref concurrency group.
 
 The Renovate branch-push trigger is intentional: the inherited `prCreation: not-pending` policy needs a repository-owned result **before** Renovate creates a PR. Renovate automerge depends on this repository's status checks; validating `renovate.json` alone does not validate a proposed chart deployment. The [architecture explanation](../../docs/architecture.md) records this relationship; the external inherited presets are not reproduced in this repository.
 
@@ -131,11 +146,11 @@ In the action step, a nonempty `.comment` from `review/result.json` receives the
 
 ## Generated-wiki maintenance is a separate workflow
 
-[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs **weekly on Sunday at 08:00 UTC** (`0 8 * * 0`) or manually through `workflow_dispatch`, not on the Fast Gate PR/push triggers. It checks out full history (`fetch-depth: 0`) so `openwiki code --update` can compare against the previously documented commit, connects to the tailnet as `tag:ci` and pings `agents`, sets up Node.js 26, and installs OpenWiki `0.9.0` with `mermaid@11.16.0` and `jsdom@29.1.1`. Those two packages are optional high-fidelity diagram validators, installed by this workflow because the wiki contains Mermaid diagrams; they are not cluster validators. The update uses the configured OpenAI-compatible endpoint `http://agents.tailfb3ea.ts.net/v1`, the Responses API, and model `gpt-6.1-sol`. Its purpose is to open or refresh a documentation PR on `openwiki/update`, **not to validate cluster health**; unlike Fast Gate's read-only contents permission, it requests contents, pull-request, and OIDC-token write permissions.
+[OpenWiki Update](../../.github/workflows/openwiki-update.yml) runs **weekly on Sunday at 08:00 UTC** (`0 8 * * 0`) or manually through `workflow_dispatch`. It requests `contents: write`, `pull-requests: write`, and `id-token: write`. Its only job calls `basher83/.github/.github/workflows/openwiki-update.yml` at a commit SHA; `# main` is a comment, not a floating ref. The caller sets no `with` inputs and passes `TS_OAUTH_CLIENT_ID`, `TS_AUDIENCE`, and optional `LANGSMITH_API_KEY` (tracing only when populated).
 
-The OpenWiki command has `continue-on-error: true` so completed partial progress can still be preserved. Unless cancelled, subsequent steps remove transient `openwiki/.run.json`, collect `openwiki`, `AGENTS.md`, the OpenWiki workflow, and `CLAUDE.md` only if present, then handle the refresh PR. The PR body records the command outcome and explains that merging completed pages after a failure makes that progress the next run's baseline. This is a **per-page baseline**: completed partial updates can be retained rather than requiring every page to regenerate next time. Incomplete work is not made complete by deleting transient run state. After PR handling, a final step exits with failure if the OpenWiki command failed: preserving partial work does not turn a failed update green.
+The caller delegates the documentation refresh, PR handling, and failure behavior to the shared workflow. It points to `docs/workflows/openwiki.md` in `basher83/.github` for the contract. This checkout does not establish which tools or model the pinned workflow uses, how it handles partial updates, or which remote steps ran. Inspect the pinned implementation and a completed run before relying on any of those details.
 
-Generated `openwiki/` files are excluded from pre-commit and should be refreshed through this source-driven process, not routinely hand-edited. Review generated prose, links, and Mermaid rendering in the documentation PR even when hygiene is green.
+Generated `openwiki/` files are excluded from pre-commit and should be refreshed through this source-driven process, not routinely hand-edited. If the refresh produces a PR, review the prose, links, and Mermaid rendering even when hygiene is green.
 
 This describes configured behavior, not evidence of a completed or healthy automated run. [Agent guidance](../../AGENTS.md) requires checking maintenance configuration and completed runs before relying on automatic updates, and treats source code and tests as authoritative. Generated-wiki refreshes do not replace `mise run ci`, application acceptance tests, or live boundary verification.
 
@@ -146,18 +161,30 @@ The implementation is [`scripts/validate-gitops.sh`](../../scripts/validate-gito
 ```mermaid
 flowchart TD
     Files["Sorted apps YAML files"] --> Discover["Select Application with spec.source.chart"]
-    Discover --> Pin{"Exact revision?"}
+    Discover --> More{"More selected charts?"}
+    More -->|Yes| Pin{"Exact revision?"}
     Pin -->|No| Record["Count rejection and continue"]
     Pin -->|Yes| Inputs{"Supported Helm inputs?"}
     Inputs -->|No| Fail["Fail gate"]
-    Inputs -->|Yes| Render["Helm template into temporary file"]
+    Inputs -->|Yes| Archive["Fresh archive directory for this chart"]
+    Archive --> Route{"HTTP or HTTPS repository?"}
+    Route -->|Yes| HttpRef["Use repository URL and chart name"]
+    Route -->|No| OciRef["Normalize OCI chart reference"]
+    HttpRef --> Pull["Helm pull under shared elapsed download budget"]
+    OciRef --> Pull
+    Pull -->|Success| Render["Render local archive once"]
+    Pull -->|Recognized not found| Fail
+    Pull -->|Other failure| Retry{"Attempts and budget left?"}
+    Retry -->|Yes| Pause["Wait before retry"]
+    Pause --> Pull
+    Retry -->|No| Fail
     Render --> Schema["kubeconform strict validation"]
     Schema --> Export{"RENDER_DIR set?"}
     Export -->|Yes| Copy["Copy validated render to export directory"]
-    Export -->|No| Next["Continue with next chart"]
-    Copy --> Next
-    Next --> Totals["After loop: require no rejected pins and at least one render"]
-    Record --> Totals
+    Export -->|No| More
+    Copy --> More
+    Record --> More
+    More -->|No| Totals["Require no rejected pins and at least one render"]
     Render -->|Failure| Fail
     Schema -->|Failure| Fail
     Totals --> Cleanup["EXIT trap removes temporary workspace only"]
@@ -188,8 +215,8 @@ For each accepted chart:
 2. Read the chart repository, chart name, revision, and destination namespace from the Application.
 3. Reject nonempty Helm `valueFiles` or `parameters` immediately. These are unsupported, not silently ignored.
 4. Write `valuesObject` to a temporary YAML file, defaulting to `{}`. If inline `helm.values` is nonempty, write it separately and append it as a second `--values` argument. **Inline values therefore override conflicting `valuesObject` entries in this script**; this is the script's merge order, not a claim of full ArgoCD input parity.
-5. Run `helm template` with the release name, version with a leading `v` removed, destination namespace, `--kube-version`, `--include-crds`, and `--skip-tests`.
-6. For `http://` or `https://` repositories, use `--repo URL chart`. Otherwise construct `oci://<repository>/<chart>`, stripping any existing `oci://` prefix first.
+5. Pull into a fresh per-chart directory with `helm pull --version` (strip any leading `v` from the revision). For `http://` or `https://` repositories, use `--repo URL chart`. Otherwise construct `oci://<repository>/<chart>`, stripping any existing `oci://` prefix first.
+6. Run `helm template` once against the downloaded `.tgz`, with the release name, destination namespace, `--kube-version`, `--include-crds`, and `--skip-tests`. Render and schema failures abort without retry.
 
 Release naming is operationally significant. [Radar's child Application](../../apps/radar/application.yaml) is named `radar-helm` but sets `releaseName: radar`; the Service, PVC, and workload instance labels must remain compatible with the local Ingress and NetworkPolicy contract.
 
@@ -219,13 +246,19 @@ A fresh `mktemp` workspace holds rendered manifests, extracted values, the schem
 RENDER_DIR=/tmp/render/local mise run validate:gitops
 ```
 
-Exports are incremental, not an atomic success artifact: already-copied charts remain if a later chart fails or the final unpinned-count check fails. The script does not empty `RENDER_DIR`, so use a fresh destination to avoid stale files. Copying follows schema validation with missing schemas ignored; it does not strengthen the validation guarantee.
+Exports are incremental, not an atomic success artifact: already-copied charts remain if a later chart fails or the final unpinned-count check fails. The script does not empty `RENDER_DIR`, so use a fresh destination to avoid stale files. Archive isolation is per chart, but export filenames are keyed only by Application name: if two same-name Applications both validate, the later copy overwrites the earlier one. Copying follows schema validation with missing schemas ignored; it does not strengthen the validation guarantee.
 
 [Major Review](../../.github/workflows/major-review.yml) uses this interface to render the merge-base checkout and reviewed head into `/tmp/render/base` and `/tmp/render/head`, then writes `diff -ru` output to `review/chart.diff`. The [fixture builder](../../major-review/scripts/build-fixtures.sh), exposed as `npm run fixtures`, similarly renders base/head versions from archived HEAD trees, captures `helm show chart` metadata, and writes normalized diffs and metadata into `major-review/fixtures/`. Fixture generation needs chart-repository network access; running the offline tests only reads those recorded fixtures.
 
-### Repository outages affect the whole gate
+### Download failures and offline coverage
 
-This is an all-chart gate, not a changed-chart-only check. An unreachable repository or failed download for any selected pinned chart aborts validation, so unrelated branches and `main` can fail identically. Isolation does not make rendering network-free. For Homarr's retired HTTP index, see [Chart Repository Index Returns 404](../../docs/troubleshooting.md#chart-repository-index-returns-404): verify the OCI artifact against the old release digest, use the scheme-less OCI `repoURL`, and update Renovate package-name rules to the registry-qualified name. Do not bypass the failure by weakening exact pins or skipping the affected chart.
+Only the pull is retried: at most three attempts, with waits of five and ten seconds between attempts when retrying. Helm does not supply a distinct exit code for missing artifacts; the script checks stderr for a case-insensitive line ending in `not found` or `not found in … repository`. A recognized missing chart or index fails immediately. Other errors, including DNS lookup failures, can retry.
+
+`CHART_DOWNLOAD_BUDGET` defaults to **300 seconds of elapsed script time**, shared across charts and attempts. Each pull runs under `timeout -k 5` with the budget minus Bash `SECONDS`, floored at one second so `timeout` does not interpret zero as unlimited. After a failed, unrecognized pull, the script stops retrying if the budget is exhausted. Earlier work and retry sleeps consume elapsed time; the floor and kill grace mean this is not a hard deadline. The budget does not cap rendering or schema validation, and it is separate from the Fast Gate job's ten-minute limit.
+
+[`scripts/validate-gitops.test.sh`](../../scripts/validate-gitops.test.sh) uses real `rg`, `yq`, and `timeout`, with stubs for Helm, kubeconform, and the retry sleeps. It checks that two same-name Applications render separately with one archive each; that two transient pull failures can recover but three fail the gate before rendering; and that a render failure is not retried. It also checks immediate failure for a missing HTTP chart version, HTTP index, or OCI chart error; retry for an unresolved host; and termination with a budget diagnostic for a hung pull under a two-second budget. These cases test control flow and error recognition, not real repository availability, Helm output, or schema correctness.
+
+This is an all-chart gate, not a changed-chart-only check. An exhausted pull for any selected pinned chart aborts validation, so unrelated branches and `main` can fail identically. For intermittent failures, see [Chart Download Times Out in Fast Gate](../../docs/troubleshooting.md#chart-download-times-out-in-fast-gate) and retry once the host recovers. For a persistent 404 such as Homarr's retired HTTP index, see [Chart Repository Index Returns 404](../../docs/troubleshooting.md#chart-repository-index-returns-404): verify the OCI artifact against the old release digest, use the scheme-less OCI `repoURL`, and update Renovate package-name rules to the registry-qualified name. Do not bypass the failure by weakening exact pins or skipping the affected chart.
 
 ## What a passing gate does not prove
 

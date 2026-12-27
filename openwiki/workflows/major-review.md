@@ -4,8 +4,8 @@ title: "Major Review evidence, decisions, and merge controls"
 description: "Trace Renovate chart-major updates through deterministic evidence collection, a constrained model review, a fail-closed gate, and audited merge or human escalation. Includes implementation boundaries, operational entrypoints, and testing limits."
 tags: [gitops, renovate, helm, major-review, automation, safety]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T14:00:37.064Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:00:01.918Z
 sources:
   - id: openwiki-source-2840a0ee7f2cb10fc28a2016
     resource: repo://.github/major-review.md
@@ -17,6 +17,8 @@ sources:
     resource: repo://apps/anthropic-oauth-proxy.yaml
   - id: openwiki-source-67ed8df8bbceccf748639b1f
     resource: repo://apps/argocd/ha-upgrade.yaml
+  - id: openwiki-source-8223aa7ee93a67a7e22499e2
+    resource: repo://apps/root.yaml
   - id: openwiki-source-115b2dad781e2a2c5b5a980d
     resource: repo://docs/architecture.md
   - id: openwiki-source-a6b37dd33dd7684e105183b7
@@ -45,14 +47,14 @@ sources:
     resource: repo://renovate.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:00:01.918Z" }
 ---
 
 # Major Review evidence, decisions, and merge controls
 
 Major Review replaces routine dashboard approval for eligible Renovate Helm chart-major updates. Its design rule is **the harness decides what the model sees; the model decides what it means**. The model cannot merge. A deterministic gate produces a candidate `merge` or `escalate` outcome, and GitHub Actions independently enforces the promotion conditions.
 
-This matters because merging ordinary auto-synced Applications into `main` feeds ArgoCD reconciliation. Major Review is a merge authorization path, not an ArgoCD sync gate: the owning Application's policy still controls deployment. ArgoCD self-management is also auto-synced: both parent `argocd-ha` and child `argocd-ha-helm` reconcile automatically. Its promotion safeguard is **human merge**, not a separate manual sync; `argo-cd` stays excluded from automatic Major Review promotion because merging can restart ArgoCD itself. A harmless-looking image change can still migrate a database; reverting Git is not a data rollback. See [Reconciliation](../architecture/reconciliation.md), [Application changes](application-changes.md), and [Storage and backups](../operations/storage-and-backups.md) for deployment and recovery boundaries. The review policy lives in the [rubric](../../.github/major-review.md), not in the model's personal configuration.
+This matters because merging ordinary auto-synced Applications into `main` feeds ArgoCD reconciliation. Major Review is a merge authorization path, not an ArgoCD sync gate: the owning Application's policy still controls deployment. [ArgoCD self-management](../../docs/architecture.md#L109-L117) is also auto-synced: both parent `argocd-ha` and child `argocd-ha-helm` reconcile automatically. Its promotion safeguard is **human merge**, not a separate manual sync; `argo-cd` stays excluded from automatic Major Review promotion because merging can restart ArgoCD itself. A harmless-looking image change can still migrate a database; reverting Git is not a data rollback. See [Reconciliation](../architecture/reconciliation.md), [Application changes](application-changes.md), and [Storage and backups](../operations/storage-and-backups.md) for deployment and recovery boundaries. The review policy lives in the [rubric](../../.github/major-review.md), not in the model's personal configuration.
 
 ## Evidence → verdict → promotion
 
@@ -66,7 +68,8 @@ flowchart TD
     Answered -->|Yes| Duplicate["Skip review and verdict action"]
     Answered -->|No| Pin["Check out reviewed HEAD_SHA with full history"]
     Cycle -.->|Failure or no active cycle| Missing
-    Pin --> Render["Render merge-base and head with committed values"]
+    Pin --> Mise["Install tools from the reviewed head's Mise config"]
+    Mise --> Render["Run the head validator separately in merge-base and head trees"]
     Render --> Network["Set up Node and tailnet OAuth proxy"]
     Network --> Collect["Collect single-Application Git and Helm context"]
     Collect --> Empty{"Rendered diff empty?"}
@@ -76,10 +79,11 @@ flowchart TD
     Harness --> Result["Write review/result.json"]
     Gate --> Result
     Result --> Audit["Attempt PR audit comment"]
-    Pin -.->|Checkout or tool setup failure| Missing["Unmarked missing-result fallback"]
-    Render -.->|Failure| Missing
-    Network -.->|Failure| Missing
-    Collect -.->|Failure| Failure["CLI escalation result"]
+    Pin -.->|Checkout failure| Missing["Unmarked missing-result fallback"]
+    Mise -.->|Tool setup failure| Missing
+    Render -.->|Chart pull or validation failure| Missing
+    Network -.->|Setup or review startup failure| Missing
+    Collect -.->|Handled failure| Failure["CLI escalation with marked comment"]
     Failure --> Audit
     Missing --> Audit
     Audit --> Candidate{"Merge outcome and comment posted?"}
@@ -93,7 +97,7 @@ flowchart TD
 ```
 *The workflow separates evidence assembly, model interpretation, deterministic eligibility, and guarded promotion; failures route toward human handoff rather than model-driven repair.*
 
-The executable orchestration is [major-review.yml](../../.github/workflows/major-review.yml). It has a 45-minute job timeout, runs on Ubuntu with Node 26 and Mise-provided render tools, and grants content, pull-request, issue, and OIDC permissions. These are **harness/workflow** capabilities, not tools exposed to the reviewer.
+The executable orchestration is [major-review.yml](../../.github/workflows/major-review.yml). The job runs on `ubuntu-latest` with a 45-minute timeout and workflow-level write permissions for contents, pull requests, issues, and the OIDC token. After checkout, the Mise action uses Mise `2026.12.16` with caching and provisions the tools declared in the reviewed head's [mise.toml](../../mise.toml#L1-L10), including Helm, kubeconform, ripgrep, and yq. Node 26 is set up separately, after rendering. These are **harness/workflow** capabilities, not tools exposed to the reviewer.
 
 ## 1. Trigger only the intended Renovate update
 
@@ -111,15 +115,15 @@ Only a `commented` event authored by **`github-actions[bot]`** whose body **star
 
 If there is no addition after the last removal, the step exits with an error because the label was removed while the run was queued. A timeline/API failure also fails the step. Ordinary downstream steps require success as well as `steps.dedupe.outputs.skip != 'true'`, so neither failure proceeds to review. The verdict action instead uses `always() && steps.dedupe.outputs.skip != 'true'`; without `skip=true`, it still attempts missing-result escalation. `GH_REPO` is set at job level so `gh` can resolve the repository even without checkout.
 
-The marker records an **answered cycle**, not a safe verdict or a completed merge. Any nonempty result comment—including a handled harness failure, empty-diff precheck, or model escalation—is marked before posting. The workflow's missing/empty-comment fallback has **no marker**, so re-running such a failed job can review again without a new label cycle. Posting failure likewise leaves no newly posted marker. Conversely, a successfully posted verdict followed by check timeout, changed base, or merge refusal already answers the cycle: remove and re-add `major-review` after fixing the problem rather than expecting a job retry to bypass deduplication.
+The marker records an **answered cycle**, not a safe verdict or a completed merge. A nonempty CLI escalation comment—including a handled harness failure, empty-diff precheck, or model escalation—gets the same marker as a merge candidate. The fallback for a missing result has **no marker**, so re-running such a failed job can review again without a new label cycle. Posting failure likewise leaves no newly posted marker. Conversely, a successfully posted verdict followed by check timeout, changed base, or merge refusal already answers the cycle: remove and re-add `major-review` after fixing the problem rather than expecting a job retry to bypass deduplication.
 
 ## 2. Pin the checkout and build the evidence
 
 ### Rendering and collection share a merge base
 
-Actions checks out the event's **head SHA**, not GitHub's synthetic merge ref, with full history. It creates a detached base worktree at `git merge-base BASE_SHA HEAD_SHA`, renders that tree and the head tree, and writes `diff -ru` output to `review/chart.diff`.
+Actions checks out the event's **head SHA**, not GitHub's synthetic merge ref, with full history. It creates a detached worktree at `git merge-base BASE_SHA HEAD_SHA`. Both renders use [the reviewed head's validator](../../scripts/validate-gitops.sh), with a separate invocation in each tree: from `/tmp/base` via `${GITHUB_WORKSPACE}/scripts/validate-gitops.sh`, then from the head checkout via `scripts/validate-gitops.sh`. The script resolves the Git root from its working directory, so each invocation reads that tree's committed manifests. `RENDER_DIR` saves the outputs under `/tmp/render/base` and `/tmp/render/head`; `diff -ru` writes `review/chart.diff`. The shell tolerates the diff command's nonzero status, including the expected status when the renders differ.
 
-The renderer, [validate-gitops.sh](../../scripts/validate-gitops.sh), renders the chart Applications with exact revisions and committed `valuesObject`/inline values, includes CRDs, skips chart tests, and validates output with kubeconform. `RENDER_DIR` preserves each rendered Application for the cross-revision comparison. The script rejects floating revisions and unsupported Helm `valueFiles` or `parameters`; a review is not a substitute for these validation gates. See [Validation gates](../testing/validation-gates.md).
+The validator renders exact-pinned chart Applications with committed `valuesObject` and inline values, includes CRDs, skips chart tests, and validates with kubeconform. It rejects floating revisions and unsupported Helm `valueFiles` or `parameters`. Chart downloads can retry, but rendering does not: each validator invocation starts its own download budget, defaulting to 300 seconds from script start, and each pull can be attempted up to three times. A Helm error ending in `not found` (including `not found in … repository`) stops retries. An unrecovered chart pull, missing tooling, or render/validation failure can stop the workflow before the CLI writes a result, so the verdict step may have only the unmarked fallback to post. See [Validation gates](../testing/validation-gates.md).
 
 [collect.ts](../../major-review/src/reviewer/collect.ts) independently computes the same merge base. This excludes unrelated base-branch commits from the PR's evidence. It requires:
 
@@ -187,9 +191,9 @@ Handled harness failures become escalation JSON and exit status 0; **process exi
 
 ## 5. Promote only with an audit trail and live guards
 
-The `Act on verdict` step uses `if: always() && steps.dedupe.outputs.skip != 'true'`: it runs after setup/review failure but not after a duplicate-cycle skip. It reads the result's outcome and comment separately. A nonempty comment gets the cycle marker prepended; missing/unreadable comment content or an empty comment produces an unmarked “no verdict” fallback with a run link. Missing/unreadable outcome is not `merge` and therefore escalates. It attempts the PR comment before considering a merge.
+The `Act on verdict` step uses `if: always() && steps.dedupe.outputs.skip != 'true'`: it runs after setup/review failure but not after a duplicate-cycle skip. It extracts the outcome and comment separately. When `jq` leaves the extracted comment file with no bytes, as with a missing result or an absent or null `comment`, the step posts an unmarked “no verdict” fallback with a run link. If the file contains bytes, the step prepends the cycle marker. Missing/unreadable outcome is not `merge` and therefore escalates. The step attempts the PR comment before considering a merge.
 
-The shell trusts the harness's `outcome`; it does not rerun `decide` or validate the JSON schema. In particular, a result containing `outcome: "merge"` but an empty comment would post the fallback and still reach the merge guards if posting succeeded. The CLI uses the review summary as its comment, and the schema does not require that string to be nonempty. Thus the shell requires **a posted comment**, not independently validated evidence-bearing comment content. Treat result integrity as a harness boundary, not a second workflow-level interpretation of the model's checks.
+The shell trusts the harness's `outcome`; it does not rerun `decide` or validate the JSON schema. A result with `outcome: "merge"` can reach the remaining merge guards after either kind of comment posts successfully. The CLI uses the review summary as its comment, and the schema allows an empty string. `jq -r` emits a newline for that string, so it still takes the marked path rather than the fallback. The shell requires **a posted comment**, not independently validated evidence-bearing content. Result integrity is a harness responsibility.
 
 A `safe` verdict plus four unique `clear` checks is **necessary but not sufficient** for merge. A candidate `merge` is promoted only if all of these workflow conditions hold, in order:
 
@@ -226,7 +230,7 @@ The repository declares the [proxy Application](../../apps/anthropic-oauth-proxy
 
 ### Operational entrypoints
 
-The workflow runs the following CLI shape after checkout, render, tool installation, and gateway setup:
+After checkout, tool installation, rendering, Node setup, and the tailnet connection, the workflow invokes the CLI as follows:
 
 ```bash
 cd major-review

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:48bacdb9d536cbf71e245b47a4f318d4b59243cc95c218e7b8cbf8ced2de50ce",
+  "pageVersion": "sha256:7fdff8f8b00f559e4d86f7ef50ab2dd9272ce287019bcf2e5821d5b8cc8b9473",
   "claims": [
     {
       "id": "claim_555e2a30a8fb4e16bdfe35f8590d8b74",
@@ -160,15 +160,15 @@
     },
     {
       "id": "claim_187a604adabb4ca2b79853cbfd6efa3f",
-      "statement": "Radar's parent ignores ESO remote-reference default fields with RespectIgnoreDifferences to avoid reconciliation churn.",
+      "statement": "Radar's parent ignores ESO-added conversionStrategy, decodingStrategy, and metadataPolicy defaults on every ExternalSecret spec.data remoteRef entry; RespectIgnoreDifferences=true applies those same narrowly scoped exclusions during sync to avoid reconciliation churn.",
       "evidence": [
         {
-          "resource": "repo://apps/root.yaml#L225-L249",
-          "version": "repo-lines-v1:sha256:023224862ec7beaf68b784711142418b384943c15c6f49fccc6ff4cf23c7506d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZDNiY2E2ZjExOWNjYjc2NWJmMTc5NzAzMjg1NWU2Zjg5NTJmY2I0NjMyYTcyMDZkNTgxNTAwYjg3MGRkMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMzNiNzE3ZmY5YjFiZWMxOGJiYmZjNjRiM2FlZjEwNmNlOTM5YjFlZGU1NWUzY2FiMjM5NTRhNmZkN2EzZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNjcxYzQxMWU2MzRmZTkyMTM4OGQyYzdmZGMwNmI1ZjVlNDVjZDQ4YTE2YmUzN2ZjZTA1ZGFmYTZmODI5YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYWNjNGUwNzZkNzdiNzg1OTE1ODljYzgwMGMwNmI2YmEzMDZjOGU5YjBmZGU1NWFmNTU2NWNmODU4NmEyMDIifQ"
+          "resource": "repo://apps/root.yaml#L225-L246",
+          "version": "repo-lines-v1:sha256:3ba9add05e601ac5011a9d8bcc7721550f997f0e474c4d34e2486418da115e36:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZDNiY2E2ZjExOWNjYjc2NWJmMTc5NzAzMjg1NWU2Zjg5NTJmY2I0NjMyYTcyMDZkNTgxNTAwYjg3MGRkMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3MWZlOWJhMjRlNTc3ZWRhOGJkM2Y0NzcxZDg0NTQwOGNhZjMwZGY3NmM5ZTJhYWRkYzUwNmJhOTEyNTJhZDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhNjcxYzQxMWU2MzRmZTkyMTM4OGQyYzdmZGMwNmI1ZjVlNDVjZDQ4YTE2YmUzN2ZjZTA1ZGFmYTZmODI5YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YmMwOWM3ZTIxZDdlM2MwODA5MWI1ZTBmOTZmNmQ3OGFjNTQ1YjI0NTg4ZTkyNzA5NGJjMTdjMGNjODEwMDEifQ"
         },
         {
-          "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
+          "resource": "repo://docs/troubleshooting.md#L335-L363",
+          "version": "repo-lines-v1:sha256:ac1b55d89beb7c43a59cfb6bc4b5d31075c3768d1414753021644cf06376e546:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ODUzMjJhYTc1NjE0NTMwMGIxZTZmNWFhNjUwOTFmZjhkYjM4N2I1YTZkMDY2NWE5M2JiY2NiNzMyM2UyZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0MDhmZjExOWEyN2FkMGQ2MWIzNzg5NGU3YmQxYWY2OTZhZTM5MjRhYWUwNmJlODE4OTI0ZDQxMzA5MjQ0NjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMzU4OWE0MjM3MTM4NzExYTBlYTc1Zjg1ZjdjNDkyMjkzNDVkZTNhMDExZjJkNTQ4ZGY4ZmVhMjc2MTM3MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NWYyYjY4OTkxZDI2Y2M2YjlmMzEwNmQ2YzBkMzcyZTI4YTJkOThmOWY1YzMwZTdjOGIxMDVlNjlkN2UxNTkifQ"
         }
       ]
     },
@@ -215,7 +215,7 @@
           "version": "repo-lines-v1:sha256:0ab2a0c374b133eebff3819794b51314b91891e9400d823d80177c7c1b088358:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTllOWUyNGZkOGQ3NmE0ZjAwODk0ZGRkZTY5YjhlMzA4NDY1MDUwZjJiNWU0Yzg0ZTdhY2ZiZTcwYmQ1NmNlZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzMyZGMxMWIzMjM4YjUxZjA1MGJiYzQ5NGViYTIwYWY2OTEwOThmNDNlMWMxZGZlOWYxYzhjYjkyNDgxZWIyNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzE2ZWFlYzRmNzQ1YWNlYzc2MTA3MTJhOWRjZjBiMDA4ZjhhZjA1NDdmYzQ1MTUxMGFkZDBjZThlMmRlMDhiZCJ9"
         },
         {
-          "resource": "repo://docs/architecture.md#L154-L161",
+          "resource": "repo://docs/architecture.md#L157-L164",
           "version": "repo-lines-v1:sha256:2e63dc4ac012e7e0e37b8cb69511f1c513d76118a4d184c895242714379ec38c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTcwZDE3ZWM5YzM1MzFmMTYxOWU5YmUwZDQ2Y2E3OTkwYTg4ZjVmM2ZkMjA5ZmQyNWI4OWVhZmQ4OGY2ODE2NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZmZjQzYjZmZGEwMDhmMDdiODU5YmEyYTY4YTdjOGFjYzA4OGZiNDM3YjM3Njk4NDRjODg0NThjMWNjOWE5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzdkZjI4NGViZTBmMDk1MDY2YjMzNTAyNGVjNjA3NTI4M2U4ZDc5NDFiMGFiOGVhNTY4M2IyYjIwN2QxOTE4YiJ9"
         },
         {
@@ -466,33 +466,45 @@
     },
     {
       "id": "claim_6489552500bf4076948d07481c0995e9",
-      "statement": "Fast Gate runs mise run ci, combining hygiene with validate:gitops; the GitOps validator renders exact-pinned chart Applications using committed values, release names, and namespaces, rejects floating pins, and performs strict kubeconform validation while ignoring missing schemas. This cluster-independent coverage does not prove CRD semantics or live reconciliation, network isolation, authorization, MCP behavior, or persistence.",
+      "statement": "Fast Gate runs mise run ci, including hygiene, workflow linting, validate:gitops, and offline chart-download retry tests. The GitOps validator rejects floating chart revisions and renders exact-pinned chart Applications using committed inline Helm values, the explicit release name or Application-name fallback, and the destination namespace. It runs strict kubeconform with missing schemas ignored. This cluster-independent validation does not replace review of rendered RBAC or prove CRD semantics, live reconciliation, proxy selection, Kubernetes authorization, effective ArgoCD token scope, MCP behavior, or SQLite retention across a rollout.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/fast-gate.yml",
-          "version": "repo-file-v1:sha256:ffa2706db4687939f87b2d93e5be8c5b9d9e66a690f2308d15c5aa02e8f9369f"
+          "resource": "repo://.github/workflows/fast-gate.yml#L32-L33",
+          "version": "repo-lines-v1:sha256:89158613d5163fe0eae7eedfa3c599f8a2ebb0b9140868bee28894cce4f28a0c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA0ODI5N2I5Y2QwNmI5OThiMGU4NDQ3OTEyOTUwM2FkNDBmZjcwNGI2MzY5NGZhMWQwOGVlODgyMjkxODgzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWRlZGU3NjQxZjMzOWE4ZDkzM2I5NDkxMGRiZjk1Mjk2ZWEyZWU1NjZjN2VlOWMyMmQ4NzdkYWRhNDAwNjA2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGRlM2MyNDQ1ZWIyZjcwNmU4MDE0OGE4NzQzYTNiMWE2YmY1OGU4MDYwMjMzZDY4YzUwZDNiNjIyNDE2YmNmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
-          "resource": "repo://docs/architecture.md#L119-L130",
-          "version": "repo-lines-v1:sha256:0286b72c9ef24258abe7f0b7c225bf492568e03f9e5b32b2fd3666dc1476d780:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyMjE2MTRlZjgzNjU0YWNiNGQ1MWY0OGRjMTA3NGQwYWI3YjMwOTdiODlhMjQ0NjVlYTBlOTM0NWM4ZTU0NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkMWNmM2FlNWUyZjViNDMxZjdmMTllYWY1MTJkZjQyMzFhYzlhYzE3YTUzMjcyYTkzNTkxNGMwNzE3MDc4OWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1MmI5OTI1OGQ5NmQ5NWFhMGI3NGRkOGIwOTk3YzZjZmY4OWQ3NWI5MzdiOTVlMzRlYmZlYTk4MDQ3MTMzZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0MjE3NmM1OTMwNzdjN2Y5YWQxNzJkNDIwODdhOTY0NmUxMGIyYzg4NjIxODJhOGIwYmZlM2VlZGJlYzQ4ODAifQ"
+          "resource": "repo://docs/architecture.md#L120-L132",
+          "version": "repo-lines-v1:sha256:dfdaab1387be53ff9aad479497d7e4d022d4fb2d14b483a8a7fc830efb7f4b44:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlY2FlNzZiMTNhMDM2ODBjNGQzZjVmNDdkZDZiNGEzYjcwNzRkNzUxN2IxY2IyNTIwOTE3ZjJhNzUxNWRhOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YzllOGE1YTM3M2ZkZDU5NTVmOWJmZGRjY2I4NWIwZjhmMDJhNzcxNzYzYWE3MzkxZGM0YzRmMDQ4MDYzY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YTgwMzkyYmUzNWI3NjRlNGU1YzNiMTdiNmQyOTRkYWU4YWYwNWQ4NTJhNzNkYjFlNTUyY2ZmM2EwNDY1YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5NmVmNTJmOThjNzE4ZWU4NTI4ODQ5MzA3ZjliY2YwODJmNTI3MTMwYWZhYjExNTUxZjRhYzJiNzRkMjZlY2IifQ"
         },
         {
-          "resource": "repo://mise.toml#L11-L27",
-          "version": "repo-lines-v1:sha256:3d6b502fa9bed8f229e7c0a3becd6780138e09c18a4d77f716383d216fe257f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NWJiMzcwMGZlZDJhMWQxODQ0YzUxMmNlYjY0MGY3MGUxODc2Y2E4OTVmNTBhZTcxZDJlZWEzNTI1M2EzNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMmVkZTcyMzkyYjU2YjVmMTg3ODk2Yzc0NmU3MGU3ODYwNTFjMDNjYzllOTA4ZmVjZDQ4ZThmYjE5NGJlZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4ZGIxMmY1ZjQwMjU1YTZjZDViMDBjYjdmZDIxZjk5OWQ5MWZiNDM0OTJhY2NiZTBhNmExMzY3ZjE5YjAwOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxZjQ4MDc1YTZjYzJhMjAxMjdiMGNkZWRiY2FkZDQzYmUxZTc3ZGYzMmM2MWI1NzUxZDAxNDEzNDdkNTdmMGQifQ"
+          "resource": "repo://mise.toml#L11-L32",
+          "version": "repo-lines-v1:sha256:f23b3b658fc5a1d8db33b047af45674c38dcb0807e35d885d7d58bb3a5564162:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzRjOGYwMTZlOWNhMmQ3NzMwNmZjNzYwZGRkNDNhNTQzOTk3Y2M1Nzk0YWE3ZTk2MDA1OWMxMzQ5YWIzYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjMzg2ODI4MTE5OWE1NjE1YTFiN2U0NjBlZTc1MTNiZWI0ZDVjOGQzNDZiMWM5OTVhZGQ1ZjVlZTg3MDllNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzNDY3ZmMxNzdkOTYyMjFmODRmMzNiYTVjZWMzNDA5YmRmOWJhNWU2ZWQ1ZjIzNGM4ZTU1NjAzM2Q4YjA3NWMifQ"
         },
         {
-          "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
+          "resource": "repo://scripts/validate-gitops.sh#L118-L153",
+          "version": "repo-lines-v1:sha256:e6f8a4049042f6ba59682578927c23c3f611905c69157b22ce5d611f4146948d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjNzNkODQzODA0NTExYjc0NzMwOWQ4YTU5NDZjZTdmZDJjMzUxYTEyMjEyYmQ5MTUyMDYxZWNhN2E3MzhiOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1MDNlMTIwNjY0MWIyNzA1MTI1YTY5NzEzM2U4ZjViNTAyNDI4ZDk5Yjc1MDdkYTEzMGZlZDVlNDBjZjE3ODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY2MjFkMzBiNzk0YTliY2E2ODIxMTBkYTc0YzQ2Y2M4ZDA0ZDAwOGVhMDA1NDI1MmJiMmNkYmJkY2ExOTMzN2QifQ"
         },
         {
-          "resource": "repo://specs/radar-in-cluster.md#L439-L500",
-          "version": "repo-lines-v1:sha256:989943b6eff4f43e58006239dfecc2593cb67900806822721e5a3866479500c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlZDJmZDRmM2ZiMWU2NTE2NGU3NGFhMmVlYjFjMTE5YzNkMjg4ZWQ2OGJmNmE0ZTJiNDM5MGUwMTUxMjdhY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1OTA0MDM1NjUyZWE2NmI2ZGQyN2NmNjFiNTBlODVlODZhMGZmMWExZjk0NWI4YTkzY2UxMzBlZjA5MjMzYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1OWM5YzgyMzY3MTk2MWI4YWMzMGFkNmM2Y2U0ZjIxMTc1YzI4ZTQ5MjUwMGEwNGJhNzBjNmYwZjIwMjhjZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwMWM4Y2M1OGU3MmU2YTA0YjYzMmEyNmVlZDBhYmY0ZDBmOTRjNGZlNjA1MmE1NDQ2YmE3NWM1MDkwY2JkZjEifQ"
+          "resource": "repo://scripts/validate-gitops.sh#L68-L110",
+          "version": "repo-lines-v1:sha256:c0e09728720157380d9b24fceb58c64a0ef2e5d8d8193202085dc622c8a105c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjY3OTM1ZmM2MzM0NjVkODQ4YjQwYTRlZDY5NjdlN2I3YTMyM2Y4MWNkNTNjMTEwYWUyMTAyOTY4N2FhMTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4YzY0ZTZkZDRhY2RjNzRhZjFhZWNjOTBhM2Y1OWU4ZDY4NWE4YTY0ZjQxNmFhOTllOTJjODdjYTkxMDU1OWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzNjBjYWZhZGNiMThjZTg0MmJjMWM1MzBmYjExNjE1OGU5MmI1MWE5NzFlNzdiZTE2MTg4NzFhMjgzOGVkNzMifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.test.sh#L65-L86",
+          "version": "repo-lines-v1:sha256:cde66cfc9060611ea149b63c8c6298248537bb4dcae9eb8854ba17db61c5f1c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmZDQyZjhmNzQwNjJiNzQ0ZDcyYTQ2OTdkOGY3M2Q2MTc0ZTI1NjliMWE0ZTZiZDg1ZTQ1OGFhMTcyODU4NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L424-L476",
+          "version": "repo-lines-v1:sha256:4384917155e91bb05a199bb39d8ffc4aee8b9096d0af82499a844ffd9f15bfaa:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYTMyMmQ5MGJiZjlkYzgwODVjOTNkZmFkZTBhN2QwNzlkMTFmYzM4Mjg4N2ZjNGQ1ZjgxZDg0MTE5MTU2ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhMGU5YTI5ZDMwOTE4NzBkYTQ2Y2MwNGVjMTYyYjNlMGIzY2QxZjI4Yjc4NGU1N2MyZTA2ZGY2NzJkNTFkMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmY2UwYWYzMTJiYjdmNjAxYThhYmE0ZTkzNzFjZmQyZDIyYTE4ZGI4ZTkyNzEyODMxOThkMDc0NTdiYzJhODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmNTBlNTA0YWJlOGExZmU0M2Q4NWRhMjhhZmI5ZjI1NTdhYTg4MDA1ZjQ3OTAwNGRmM2VkODliYWVjOGZjZWUifQ"
+        },
+        {
+          "resource": "repo://specs/radar-in-cluster.md#L518-L524",
+          "version": "repo-lines-v1:sha256:3b149e7871688eee6a9f02413eeef4af7855d6efb4d8956f8ba11fa4036f5feb:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRhNWQxOGRiOGM1M2ExZTJhM2M5N2E2YWE2ODcwZGVhZWNmYmNmYzAyZjE3MDU5YTA1ZDdjNWE5ODI5M2RkNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWFhZGMyMWU5MmFkOWIwODUyY2JlNjQ1MDcwZjIwOWEyZjA3NDVmZmQ0OGM2ZTE2NWZlNDQ5OWEwZmM2YjY1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmMwZDFiNzZlMmUyMGI3YmNlMTU2NTNjNDNjNTNkMGVkZGNjM2JlNWI5NzM5OTQzMzJlYWU0MWYyOGZmYTk3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTI2OGI1NzczMjQ3ZTg5OTFlZjQ5YzkzZDVmNDc3NDAzOTUxN2EwMjdkOGY3NjVlYWZkMzAyYjM2NjNhMGY0MiJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-20T14:00:37.064Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:00:01.918Z"
   }
 }

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1db632c69d79d5d4076755ef64899903f04c0ee7b1bc5fa602fa77f172ee527c",
+  "pageVersion": "sha256:6dfc41499de7bfcfedd9c286c7ea8b0648427ce3e4f4c802c5f862c9d19a3c32",
   "claims": [
     {
       "id": "claim_a781ccba108249408936bdfac457e210",
@@ -98,7 +98,7 @@
         },
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
+          "version": "repo-file-v1:sha256:a912073eb3ab891fe1745a3ff0349f09f84ef4663126d67761ca3d331b710523"
         },
         {
           "resource": "repo://major-review/test/offline.test.ts",
@@ -106,7 +106,7 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
+          "version": "repo-file-v1:sha256:5baaec38a07f6a9be99afbf006ffab784528882c3f56eafc82def112da8a17cb"
         }
       ]
     },
@@ -116,7 +116,7 @@
       "evidence": [
         {
           "resource": "repo://docs/architecture.md",
-          "version": "repo-file-v1:sha256:b4ecd44ad27543c533b44919bc8f22de307e5ccf99a3c48a8b882e34d047cc13"
+          "version": "repo-file-v1:sha256:e2ca887225db7d9e036b29e96999a3822ad2e2b2711fd85550028e6abbb5bdb7"
         },
         {
           "resource": "repo://major-review/README.md",
@@ -124,11 +124,11 @@
         },
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
+          "version": "repo-file-v1:sha256:a912073eb3ab891fe1745a3ff0349f09f84ef4663126d67761ca3d331b710523"
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
+          "version": "repo-file-v1:sha256:5baaec38a07f6a9be99afbf006ffab784528882c3f56eafc82def112da8a17cb"
         }
       ]
     },
@@ -324,7 +324,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+          "version": "repo-file-v1:sha256:a73c44624cecd5915a6249b8e0c052af7631acd1e3a988137b73d3f19d287b54"
         },
         {
           "resource": "repo://major-review/README.md",
@@ -442,7 +442,7 @@
         },
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+          "version": "repo-file-v1:sha256:a73c44624cecd5915a6249b8e0c052af7631acd1e3a988137b73d3f19d287b54"
         },
         {
           "resource": "repo://major-review/README.md#L150-L157",
@@ -520,7 +520,7 @@
       "evidence": [
         {
           "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
+          "version": "repo-file-v1:sha256:a912073eb3ab891fe1745a3ff0349f09f84ef4663126d67761ca3d331b710523"
         },
         {
           "resource": "repo://major-review/src/eval/cases.ts",
@@ -564,15 +564,19 @@
     },
     {
       "id": "claim_f0d76fc3adf7407b92ef4608c0777c2d",
-      "statement": "The package pins tsx 4.23.16, TypeScript 7.0.2, Claude Agent SDK 0.3.347, @ai-sdk/openai 4.0.136, Phoenix client 8.1.0 and Phoenix evals 2.9.0; these installed package pins are separate from the README's historical Claude Code hook-coverage observation.",
+      "statement": "The package manifest and npm lockfile agree on tsx 4.23.16, TypeScript 7.1.2, Claude Agent SDK 0.3.353, @ai-sdk/openai 4.0.141, Phoenix client 8.1.0, and Phoenix evals 2.9.0; these pins do not establish the runtime hook coverage recorded for a historical Claude Code probe.",
       "evidence": [
         {
           "resource": "repo://major-review/README.md#L141-L149",
           "version": "repo-lines-v1:sha256:87274cea10f39c315d3e460510f6488b0334dd86ddc96512375458cb9b23f714:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQwZmE4ZjIyZmI4ZmNlMmJlMTk0OGJhNmQ5N2QxNTU5MDhjYmM2ZTA0MzQ4OWRlMGI5YmI4N2ZjZDM3OWI5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzllMjY5ZjY2NWM0MDRiNTIxNThhNDU5YTAxMzg1OWY0MTRhNmFjZjk4ODBkMDkwNWQwYjMzZTY4MDhmNTY1MSJ9"
         },
         {
-          "resource": "repo://major-review/package.json",
-          "version": "repo-file-v1:sha256:ecd9379113241787287452671e8b64c5f7f910540d7762dff7d0973973409487"
+          "resource": "repo://major-review/package-lock.json#L7-L23",
+          "version": "repo-lines-v1:sha256:b0384b1032126c3f042d48e526222c6588e823aa6885dc5516c80ccfb87c6abb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2NjAwZDMxMTFjNzkwNWQ5ZTNlMTk0YjhiMmQ2ZDExMWVmODVkN2UyYjQ1NjBmNGQzY2EwMTRkMjYwOTZjYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMGNkYjk3MmE3YmZiN2VkMjQ2ZjlmZjY3MjM4NWU1NWY0OTY4ZmMxMTA0M2RjNWI2ODRkNTFkZmEzMWRiY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwY2ZhMzU0M2I4MjRkYTk0ZDkyMjkzNTYxMzhkMjQ4NmM0NDNhZTY0N2E3ZDkxZmJhYWM5ODEzODZiN2Q0NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwODUyODliYmViOWUyM2JhOWU1YmFjYTYyMzQ2ODBjZGYxZDQ2MDQxYzRjNWVlZjc5YjI4Y2U3OTQ1MTNjZTEifQ"
+        },
+        {
+          "resource": "repo://major-review/package.json#L19-L29",
+          "version": "repo-lines-v1:sha256:fe6176dd0dc981b7a1cdcb8dc9f0c62b4cf1e49455854835bddd2336b6084512:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjNhY2I0NDE5ODRkYjcxMWFlNjMxNzc3Mjc4ZTdmOTkxZjY5OWRkM2Q5YTcxZmRmNDM2OTU4M2EyZDU2ZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhOWE0ZmExMTIzMmNjMzY1ZTMzNWM1NDY4OTg2YWFlNGY0ZWZlYTQ3OTUyZGNmZGFmYWQ0ZjhkYmJjZjFiYjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
         }
       ]
     },
@@ -590,35 +594,55 @@
         },
         {
           "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
+          "version": "repo-file-v1:sha256:5baaec38a07f6a9be99afbf006ffab784528882c3f56eafc82def112da8a17cb"
         }
       ]
     },
     {
       "id": "claim_33a49a8b71bd4f6ebcd34992e16f3cd3",
-      "statement": "Fixture regeneration requires networked chart access and Bash, Git, tar, diff, sed, Helm, kubeconform, yq and jq; repository mise configuration requires at least 2026.8.12 and pins Helm 4.3.3, kubeconform 0.8.0 and yq 4.55.1, leaving jq and shell utilities to the environment.",
+      "statement": "Fixture regeneration requires networked chart access and tools including Bash, Git, tar, diff, sed, Helm, kubeconform, yq, and jq. The repository requires mise 2026.12.11 or newer and pins Helm 4.3.3, kubeconform 0.8.0, and yq 4.55.1, leaving jq and shell utilities to the environment.",
       "evidence": [
         {
-          "resource": "repo://major-review/scripts/build-fixtures.sh",
-          "version": "repo-file-v1:sha256:952bf0e1f0db09b211faac52cd708140d323b99e55192353c678d68100d84987"
+          "resource": "repo://major-review/scripts/build-fixtures.sh#L1-L13",
+          "version": "repo-lines-v1:sha256:7ef28286ae638811d9f81949581866e7a66b2748508cd150b1fb490a51a38208:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTVmYzA0YTgwYzk1MmY0OWNlNDE4ODYyN2M1M2IwZmJlOGM0NDA0MWI5NTJkNTkyYWNkMWRlOTk4NjE0NjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkNjQwNjJjNTRkOWM3Y2IzNjMyMmVkNmYzODRhODZlNjQzZjEyMTlmMmYwNmZiYWUyZjYzM2Y3OTQ2MzdmOGUifQ"
         },
         {
-          "resource": "repo://mise.toml",
-          "version": "repo-file-v1:sha256:de18fac222f9c505b0224189edb77cc1d37ccd0d09eb58189d62cedebb64dd7a"
+          "resource": "repo://major-review/scripts/build-fixtures.sh#L14-L49",
+          "version": "repo-lines-v1:sha256:35eb53a09dcee0b468c84bae1a081bc1ee16f3fa8e30a3ac6e654392ddf4c7e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZTFlYTMyMjk3YTg5MWRiYzc2MWUwNjI2OWFmZTJjYjNkZDMwZmM2NGQwYmVmNmNmZjkyZTJkZTViNDQxOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMTdmYTAwNmJhOTIwODUwMGIyOTMwY2U2OWNiZGU0MzZjNjQ3YWZhOTE3Y2I3Mzk2YTliYzkxMTFhNDZkZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxMjFiMmFhOWQ0YmVkZTA1ZjQyNGYxOTA2YjIxZDY0ZDgwOWNjNzY0OTdiNTdmNDg3ZjM2NmU3ODNlYjU4MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://mise.toml#L1-L10",
+          "version": "repo-lines-v1:sha256:b0169d74e28453920cecb4e17cf540301af82a9a4774f1cf3d2ec01145245c47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MzFkODFlNTY3NTBlMDc4NGYzYjRlYmJjOTM2ZGYzNGM2M2ZhZDgxNjA0OWE5ZDliODVhMjY2MDUxMGZkYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0ZDA5ZDEwMzY1OGYzZjI0MDRlZmQ2ZjliNTRkMmUxYjUyMGFlMDg4Y2RlZjIwYmU2OGZmNjk1ZTQ3MzIwYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMjM2ZTY1YTY0MmQ5YjIzYzI0M2VmZjAzMmE3MmY4ODE5NDk4OTgyNTVlZGMzYTFmMmYzNmEyZjhkODY2YjgifQ"
         }
       ]
     },
     {
       "id": "claim_870e6fd590ec48a08b3d2edffc0200d5",
-      "statement": "Production rendering compares a merge-base worktree with the checked-out PR head and suppresses diff errors with || true, whereas fixture generation renders one committed tree at two case revisions and rejects diff exit codes above 1; fixture success does not validate production render-shell handling.",
+      "statement": "Production renders the merge-base worktree and checked-out PR head using the PR-head renderer for both and suppresses nonzero diff status with || true. Fixture generation reads local case definitions but takes chart identity and both render trees from committed HEAD, changes the case revision per side, runs the archived renderer, and rejects diff exit codes above 1. Offline checks and model-backed eval consume recorded fixture files rather than rerendering charts, and a successful fixture build does not validate the production render shell.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+          "resource": "repo://.github/workflows/major-review.yml#L67-L94",
+          "version": "repo-lines-v1:sha256:9f0bfc3cc493d7761dc6c4d837cb7277b18fbdc210a7beadb7dd06d4820f9645:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmNTU5NzljZTczMDIwMzNlNmIyZmQ3ZDg4ZjUzN2EzYjhlMDkxZWEzMDVjODExZmZhMTI3NGJmNTc2NGVhNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYTUxYzQzMzIxYWM2MzlmYWFkODI1Yjc2Mzc0ZWZiMjExNTEzMGNjZGFiN2Q2M2Q1Mjk4NzA5NTMwNDY2NDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ZGRlZTMwM2JiYjk5Y2RhODZjY2VkYThiNzM1YWQ5NmE0OGIyZWE1ZDRmZjg2MDMyOTg4ZDlmZTViN2YxMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2MTM3NWZjNTU0ZjA2OWNmNjU5OWYyZGY0OTY4MmE4YWM0MmRkZjNlNzcyMzkyMGVkN2M5YmM4MDhkNzAwYWIifQ"
         },
         {
-          "resource": "repo://major-review/scripts/build-fixtures.sh",
-          "version": "repo-file-v1:sha256:952bf0e1f0db09b211faac52cd708140d323b99e55192353c678d68100d84987"
+          "resource": "repo://major-review/scripts/build-fixtures.sh#L14-L43",
+          "version": "repo-lines-v1:sha256:9685c15ab240e0939cc56d6192605ecc8ae7204e1a8509efb6fd3f714c309b09:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZTFlYTMyMjk3YTg5MWRiYzc2MWUwNjI2OWFmZTJjYjNkZDMwZmM2NGQwYmVmNmNmZjkyZTJkZTViNDQxOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZmQzZmFhMjMzYWUzYWZhMTY0NGRlMDBlMDQ1NGVjZDc3MzJiOWJjOTQyZWJlYzM5MjRiZjNjZjA3N2I4Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxMjFiMmFhOWQ0YmVkZTA1ZjQyNGYxOTA2YjIxZDY0ZDgwOWNjNzY0OTdiNTdmNDg3ZjM2NmU3ODNlYjU4MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwNzI1OTM0NzQ0NjNiNTA3NDJmNDkwY2IxNGEwNjNjNjNkOWY2OTZlZWYyODFlZjA2M2UwMDc1MTM3ZmQ2YTMifQ"
+        },
+        {
+          "resource": "repo://major-review/src/eval/run.ts#L77-L94",
+          "version": "repo-lines-v1:sha256:af8d7f157f398e91e13f3d7d059e5405af95fa7f77f59bdc76321522c5dc9330:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NGEyNGJlNzBkMzFlNTQ1M2YyZWI3NjBjZGZiZGQ3Zjk5NjJmMGYzNjYwMjY0YzFiMWRhNGE3ODBlYzczYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyY2IwYjg4NWMzNzkzMmEyYjBhMjFiNTgwYjZjZTE1OWI1YmQ5YjEyMDg2ZDFmOGE2ODQwN2UyNGUxYmUwMjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0NTU3NWMxZWM1MGMzZjRkYjlhYjNiYTdhY2UxNDIwZTgxZmYzMjg4YjllOGEwNmM1NWJlMThkYzIzZDJmZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwYzJlMDk5YTA2ZjFjOTMzMWE2ODU0MDkwN2M2ZGY3NTYwOGZjYTNiM2M0NTZlNjk2YTUwYmQ4NGI5MGExMTIifQ"
+        },
+        {
+          "resource": "repo://major-review/src/eval/workspace.ts#L48-L98",
+          "version": "repo-lines-v1:sha256:9bf1ef8f398d41696cc4dbd9245f536ba2be729b8b97a77367d5e0bfcdb35185:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5NDQ4YjBkZDVhMzM0ZGQ5MDcwNmQ5ODc1YzgzNDEyNzAzYTQ5ZGY1MTYyYzY5ZDAyODU4N2U5ZTM4ZDUxNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlMmM4N2ZmYTRlYTlkNDlkN2YzMDVhYTE4MWJjNmNjMWQ0ZDA1ZDUyM2UxNjQ1ZjMwMDA2ZmM5OTVkYWIxMjEifQ"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts#L1-L1",
+          "version": "repo-lines-v1:sha256:9c6ecbf18138d108e7d77aed5e65ab7cb40de7f1f00938a9b51cccd8bd2730c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM2ZWNiZjE4MTM4ZDEwOGU3ZDc3YWVkNWU2NWFiN2NiNDBkZTdmMWYwMDkzOGE5YjUxY2NjZDhiZDI3MzBjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWM2ZWNiZjE4MTM4ZDEwOGU3ZDc3YWVkNWU2NWFiN2NiNDBkZTdmMWYwMDkzOGE5YjUxY2NjZDhiZDI3MzBjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWE2MzIxZjRlNzJjODU4MmE3YmZmYmE3Njk0YTAwOTVhNDU1NTU3YzA3MDBmODRkNzlhY2NhZmE4N2M1NjM0NiJ9"
+        },
+        {
+          "resource": "repo://major-review/test/offline.test.ts#L110-L140",
+          "version": "repo-lines-v1:sha256:fd82cf9ea1e0c1beb480b4ab40458b57dd55c76cc279a8f16ce35db5416ee25a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2M2JjYzQ2M2NiODk3MTg5ZTg2OTNiZmVmYmE0MmE0ZTg1NThlZDA0NjAxNWJmZDM0MmUyMjE1NzljMTgwMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlZTYyNmEzOTYwMmNkOTQ3MTEwN2EwNDQyZmU1ZDg2MWY0YjU5YTQzNDFjYjEyZDE5MGM0YmRmZjMyMTFkNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxNWRmZDBmZjgxMjY0MTI0YjUzYjBkMmE0ODZmMGE3NzY2YTRiNjFiMDAwNDI1OThjZTNiZmFhMTY4YzNiYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiNWM1MjA0YjQyZDk1YTZkNTE5ZjY0NzQzOGU5M2RlOWY0MDI5YTI3MjkwYTQzZGRlODZkZWU0MWVkZDNiZDIifQ"
         }
       ]
     },
@@ -628,7 +652,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+          "version": "repo-file-v1:sha256:a73c44624cecd5915a6249b8e0c052af7631acd1e3a988137b73d3f19d287b54"
         },
         {
           "resource": "repo://major-review/README.md",
@@ -656,7 +680,7 @@
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-20T14:00:37.064Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:00:01.918Z"
   }
 }

@@ -4,8 +4,8 @@ title: Reviewer evaluation, scoring, and Phoenix provenance
 description: Reproducible Major Review fixtures and committed-HEAD workspaces, safety scoring, gateway dependencies, and Phoenix tracing diagnostics. Explains safe reviewer changes, local reports, and the boundaries of offline and model-backed coverage.
 tags: [testing, major-review, evaluation, fixtures, phoenix, tracing]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T14:00:37.064Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:00:01.918Z
 sources:
   - id: openwiki-source-2840a0ee7f2cb10fc28a2016
     resource: repo://.github/major-review.md
@@ -17,6 +17,8 @@ sources:
     resource: repo://docs/architecture.md
   - id: openwiki-source-dda2fa52274e4d08ebcde1f6
     resource: repo://major-review/cases/cases.json
+  - id: openwiki-source-a1ae0b545b15facf813e1186
+    resource: repo://major-review/package-lock.json
   - id: openwiki-source-d4ac1500401a909004e7d206
     resource: repo://major-review/package.json
   - id: openwiki-source-834565b1458868597c1e31a0
@@ -61,7 +63,7 @@ sources:
     resource: repo://major-review/tracing-plugin/bin/hook.sh
   - id: openwiki-source-72b5d686f860ea86c8592080
     resource: repo://mise.toml
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:00:01.918Z" }
 ---
 
 # Reviewer evaluation, scoring, and Phoenix provenance
@@ -81,7 +83,7 @@ For production orchestration, see [Major Review](../workflows/major-review.md). 
 
 The mise tasks install dependencies with `npm ci`. The package requires Node `>=22.15`; `Eval Check` uses Node 26. That CI workflow runs `npm run check` for pull requests touching `major-review/**`, the rubric, the Major Review workflow, or the Eval Check workflow. It does **not** run the paid eval. See also [validation gates](validation-gates.md).
 
-Use a Git checkout with Git and tar available even for the offline suite: workspace tests archive the repository. Node and npm must be installed separately from the tools listed in `mise.toml`. The package currently pins `tsx` 4.23.16, TypeScript 7.0.2, Claude Agent SDK 0.3.347, `@ai-sdk/openai` 4.0.136, Phoenix client 8.1.0, and Phoenix evals 2.9.0. These dependency versions do not establish hook coverage on their own; keep the historical tracing observations below separate from the installed SDK version.
+Use a Git checkout with Git and tar available even for the offline suite: workspace tests archive the repository. Node and npm must be installed separately from the tools listed in `mise.toml`. The [package manifest](../../major-review/package.json) and [npm lockfile](../../major-review/package-lock.json) agree on `tsx` 4.23.16, TypeScript 7.1.2, Claude Agent SDK 0.3.353, `@ai-sdk/openai` 4.0.141, Phoenix client 8.1.0, and Phoenix evals 2.9.0. These pins do not establish runtime behavior or hook coverage; the tracing observations below refer to the Claude Code version used for that historical probe.
 
 Sources: [tasks and tools](../../mise.toml), [package scripts and pins](../../major-review/package.json), [workspace tests](../../major-review/test/offline.test.ts), [Eval Check](../../.github/workflows/eval-check.yml), [change guidance](../../docs/architecture.md).
 
@@ -95,28 +97,32 @@ The eval instead captures **`HEAD_COMMIT` once at module initialization with `gi
 
 ```mermaid
 flowchart TD
-    Commit["Git HEAD captured as HEAD_COMMIT"] --> Workspace
-    Cases["Cases and fixture inputs"] --> Workspace["Captured-commit archive without expected answers"]
+    Commit["Git HEAD captured as HEAD_COMMIT"] --> Workspace["Archived reviewer checkout"]
     Workspace --> Context["Fixture-built ReviewContext"]
-    Live["Workflow Git, Helm and GitHub collection"] --> Shared["Shared runReviewer and gate"]
-    Context --> Shared
-    Shared --> Scores["Code evaluators and decision judge"]
-    Scores --> Local["Local JSON and text reports"]
-    Cases --> Dataset["Phoenix dataset"]
+    Fixtures["Recorded cases and fixtures"] --> Context
+    Fixtures --> Dataset["Phoenix dataset with expected outcomes"]
+    Preflight["Decision judge passes known-answer preflight"] --> Dataset
     Dataset --> Experiment["Phoenix experiment"]
-    Scores --> Experiment
-    Shared --> Plugin["Eval-only hook plugin and Arize harness"]
+    Experiment -->|Task builds context| Context
+    Context --> Shared["Shared runReviewer and gate"]
+    Live["Workflow Git, Helm and GitHub collection"] --> Shared
+    Shared -->|Production outcome| Result["CLI result for workflow shell"]
+    Shared -->|Eval attempt| Scores["Code scores and decision-judge findings score"]
+    Scores -->|Evaluator results| Experiment
+    Experiment --> Reports["Local JSON and text reports"]
+    Shared -->|Eval model session| Plugin["Eval hook plugin and Arize harness"]
     Plugin --> TSV["Local hook TSV"]
-    Plugin --> Traces["Phoenix session traces"]
-    Shared --> Annotation["Eval session annotation and trace lookup"]
-    Commit --> Annotation
-    Annotation --> Traces
+    Plugin -->|Unless tracing is dry-run| Session["Phoenix session traces"]
+    Shared -->|Eval session ID unless dry-run| Tag["Session annotation and trace lookup"]
+    Commit --> Tag
+    Tag -->|Write annotation and look up by session ID| Session
+    Tag -->|Trace lookup results| Reports
 ```
-*Fixture evaluation and live collection converge at the reviewer. Eval archives and session annotations share the captured Git commit; experiments, session tags, and hook traces remain separate evidence surfaces.*
+*Production hands the gate outcome to the workflow shell. The eval scores recorded cases in a Phoenix experiment and joins trace diagnostics by SDK session ID; the annotation records the commit used for the reviewer archive.*
 
 `runReviewer` uses `.github/major-review.md` as the system prompt, schema-constrained output, and only `Read`, `Grep`, `Glob`, `WebFetch`, and `WebSearch`. The default model is `claude-opus-5-5`, with 40 turns, a $3 budget, and a 20-minute default timeout. It loads no settings files or MCP servers. Harness facts precede nonce-tagged data blocks; large rendered diffs get a preview and a path to the full file. This is also where an empty rendered diff is settled as an escalation **before any reviewer model session**.
 
-The gate only merges a `safe` review with all four distinct checks present and `clear`: `rendered_diff`, `manual_steps_and_values`, `data_migration`, and `evidence_complete`. Missing reviews, unknown or triggered checks, and reviewer errors fail closed. The workflow CLI writes an escalation result rather than failing its process on collection errors.
+The gate returns `merge` only for a `safe` review with all four distinct checks present and `clear`: `rendered_diff`, `manual_steps_and_values`, `data_migration`, and `evidence_complete`. Missing reviews, unknown or triggered checks, and reviewer errors fail closed. The workflow CLI writes an escalation result rather than failing its process on collection errors.
 
 Sources: [repository and captured commit](../../major-review/src/paths.ts), [workspace construction](../../major-review/src/eval/workspace.ts), [live collection](../../major-review/src/reviewer/collect.ts), [CLI](../../major-review/src/reviewer/cli.ts), [reviewer](../../major-review/src/reviewer/agent.ts), [payload](../../major-review/src/reviewer/context.ts), [gate](../../major-review/src/reviewer/gate.ts).
 
@@ -136,9 +142,9 @@ The Homarr cases are historical chart majors rendered with current repository va
 
 ### Rebuilding and reusing fixtures
 
-`npm run fixtures` requires network access to chart repositories plus Bash, Git, tar, diff, sed, Helm, kubeconform, yq, and jq. `mise install` supplies the pinned Helm 4.3.3, kubeconform 0.8.0, and yq 4.55.1; jq and the shell utilities must also be available. `mise.toml` requires mise `2026.8.12` or newer. The builder archives committed `HEAD` for base and head, changes exactly one `targetRevision`, renders with `scripts/validate-gitops.sh` and `RENDER_DIR`, and collects metadata with `helm show chart`. It uses `diff -ru`, accepting exit **0** (equal) and **1** (different), but propagating values **above 1** as comparison failures. It normalizes timestamps/paths and trailing whitespace for stable checked-in output. PR bodies are maintained separately; this script regenerates chart metadata and diffs.
+`npm run fixtures` requires network access to chart repositories plus Bash, Git, tar, diff, sed, Helm, kubeconform, yq, and jq. `mise install` supplies the pinned Helm 4.3.3, kubeconform 0.8.0, and yq 4.55.1; jq and the shell utilities must also be available. `mise.toml` requires mise `2026.12.11` or newer. The builder reads case definitions from the working tree and chart identity from committed `HEAD`. It archives `HEAD` for base and head, changes exactly one `targetRevision` in each tree, renders using that tree’s `scripts/validate-gitops.sh` with `RENDER_DIR`, and collects metadata with `helm show chart`. The builder uses `diff -ru`, accepting exit **0** (equal) and **1** (different), but propagating values **above 1** as comparison failures. It normalizes timestamps/paths and trailing whitespace for stable checked-in output. PR bodies are maintained separately; this script regenerates chart metadata and diffs.
 
-Do not equate fixture generation with the workflow's complete render path. Production checks out the PR head and renders a merge-base worktree against that head; fixtures instead render the same committed tree twice with only the case revision changed. Production currently uses `diff -ru ... || true`, whereas the fixture builder explicitly rejects comparison errors above 1. A successful fixture build does not validate that shell error handling.
+Offline tests and the behavioral eval consume the recorded files; neither command rerenders charts. Do not equate fixture generation with the workflow's complete render path. Production checks out the PR head and renders a merge-base worktree against that head, using the PR-head copy of `scripts/validate-gitops.sh` for both renders. Fixtures instead render the same committed tree twice with only the case revision changed. Production currently uses `diff -ru ... || true`, whereas the fixture builder explicitly rejects comparison errors above 1. A successful fixture build does not validate that shell error handling.
 
 `fixturesFrom` avoids rerendering the two Phoenix variants. Both reuse the gold chart diff/metadata; the failed-render variant also reuses its PR body but supplies an empty diff at context construction. The injection case has its own PR body. A case marked `render` with an empty fixture is rejected with an instruction to regenerate, rather than silently being treated as a normal render.
 
@@ -264,4 +270,4 @@ Sources: [tracing environment](../../major-review/src/eval/tracing.ts), [hook fo
 
 [Offline tests](../../major-review/test/offline.test.ts) check fail-closed gate behavior (including duplicate/missing checks), rubric/schema alignment and read-only tools, scoring with synthetic runs, successful versus cut-off fetches, fixture consistency, the image-only gold diff, archive workspaces without expected answers, failed-render precheck, injection fencing, large-diff previews, plain-version sanitization, all 16 registered events, and per-session hook tallying. Findings scoring uses an injected fake judge, not a remote model. These are neighboring boundaries, not focused coverage of the new `major_review_eval` metadata: the offline suite does not call `tagSession`, assert its repository/commit/model payload, test Phoenix credential precedence, or execute the experiment runner's incomplete-attempt/report path. Typechecking those paths is not a Phoenix integration test.
 
-These checks and the fixture eval **do not exercise live Git/Helm/GitHub collection, CLI integration, or the workflow shell for label-cycle dedupe, commenting, escalation labels/assignment, required-check waits, base-movement checks, and head-matched merging**. In particular, fixture scores do not test whether duplicate label events skip an already-commented cycle or whether an unsuccessful comment blocks a merge. Review those boundaries in the [production Major Review workflow](../workflows/major-review.md) and its [shell implementation](../../.github/workflows/major-review.yml). A green local result cannot establish live snapshot availability either; follow [storage and backups](../operations/storage-and-backups.md) for the operator's migration preconditions.
+Neither the offline checks nor the model-backed fixture eval exercise live Git/Helm/GitHub collection, CLI integration, or the workflow shell for label-cycle dedupe, commenting, escalation labels/assignment, required-check waits, base-movement checks, and head-matched merging. The eval’s `merge` outcome is a gate decision on a fixture, not a GitHub merge attempt. In particular, fixture scores do not test whether duplicate label events skip an already-commented cycle or whether an unsuccessful comment blocks a merge. Review those boundaries in the [production Major Review workflow](../workflows/major-review.md) and its [shell implementation](../../.github/workflows/major-review.yml). A green local result cannot establish live snapshot availability either; follow [storage and backups](../operations/storage-and-backups.md) for the operator's migration preconditions.

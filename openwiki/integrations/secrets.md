@@ -4,8 +4,8 @@ title: Infisical and External Secrets ownership
 description: How scoped Infisical stores deliver credentials through External Secrets Operator to chart consumers, and how ArgoCD preserves operator ownership and stable encryption keys.
 tags: [secrets, infisical, external-secrets, argocd, gitops]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T14:00:37.064Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:00:01.918Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -51,7 +51,7 @@ sources:
     resource: repo://docs/troubleshooting.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:00:01.918Z" }
 ---
 
 # Infisical and External Secrets ownership
@@ -81,7 +81,7 @@ flowchart TD
 
 There are two levels of sync waves; wave zero is not the cluster-wide installation order:
 
-- The `external-secrets` parent Application is root wave **2**. Inside it, `external-secrets-helm` is wave **1**, installs CRDs and the controller, and the stores are wave **2**.
+- The `external-secrets` parent Application is root wave **2**. Inside it, [`external-secrets-helm`](../../apps/external-secrets/application.yaml#L1-L23) is wave **1** and installs CRDs and the controller; the stores are wave **2**.
 - Consumer parents follow: Tailscale **4**, Longhorn **5**, Netdata and Radar **6**, Homarr **7**, Phoenix **9**.
 - Within each consumer directory, its ExternalSecret is wave **0** and its Helm Application is wave **1**. This expresses that credentials must precede chart consumers. Still verify ESO readiness and target Secret creation rather than treating a wave annotation as proof that credentials are available.
 
@@ -165,7 +165,7 @@ Both child Applications also set `RespectIgnoreDifferences=true`. Parent Externa
 
 ## Safe changes and focused checks
 
-For a new consumer, add upstream keys under `/<app-name>`, add its scoped store, add a wave-zero ExternalSecret with explicit target/key mappings, configure the chart to consume it, and add parent default-field ignores plus `RespectIgnoreDifferences=true`. Inspect the chart's actual values schema before choosing configuration keys. Follow [Application changes](../workflows/application-changes.md) and [Reconciliation](../architecture/reconciliation.md).
+For a new consumer, add upstream keys under `/<app-name>`, add its scoped store, add a wave-zero ExternalSecret with explicit target/key mappings, configure the chart to consume it, and add parent default-field ignores plus `RespectIgnoreDifferences=true`. Inspect the chart's actual values schema before choosing configuration keys. Follow the [ExternalSecrets integration checklist](../../docs/adding-applications.md#externalsecrets-integration), [Application changes](../workflows/application-changes.md), and [Reconciliation](../architecture/reconciliation.md).
 
 Use these checks without dumping Secret data:
 
@@ -181,6 +181,8 @@ mise run validate:gitops
 
 Check store authentication and scope first, then remote key spelling, ExternalSecret readiness/events, target Secret existence, chart references, and finally consumer behavior. For drift, distinguish default-field noise on the parent from Secret ownership contention in the Helm child. For Phoenix startup errors, check requested key names before changing key material.
 
-The [GitOps validation script](../../scripts/validate-gitops.sh) discovers chart-backed Applications under `apps/`, requires exact chart-version pins, and renders them with their configured release name, namespace, `valuesObject`, and optional inline `values`. It handles HTTP(S) chart repositories and OCI sources, including Homarr's GHCR source. Applications using Helm `valueFiles` or `parameters` are rejected rather than silently rendered without those settings. Rendered manifests receive strict `kubeconform` checks with missing schemas ignored.
+### What chart validation covers
 
-This is a rendering/schema gate, **not a Secret availability or decryption check**: it does not authenticate to Infisical, reconcile ESO, verify that referenced Secrets and keys exist in the cluster, or test application reload/decryption. Runtime checks remain necessary; see [Validation gates](../testing/validation-gates.md) and the symptom-specific guidance in [Troubleshooting](../../docs/troubleshooting.md#externalsecret-causes-parent-app-outofsync).
+The [GitOps validation script](../../scripts/validate-gitops.sh#L60-L160) scans `apps/**/*.yaml` but selects only `kind: Application` documents with a non-null `spec.source.chart`. It requires an exact chart version and supports HTTP(S) chart repositories and OCI sources, including [Homarr's GHCR source](../../apps/homarr/application.yaml#L12-L18). It uses the destination namespace and the configured Helm release name (falling back to the Application name). It passes `valuesObject` first (or `{}` when absent), then optional inline `values` as a second `--values` file, so inline values win on overlaps in this renderer. Nonempty Helm `valueFiles` or `parameters` are rejected rather than silently ignored. Only the chart render output goes to strict `kubeconform`, with missing schemas ignored.
+
+A valid render can contain Secret references without proving that the Secret or its keys exist. The selector skips the Git-managed, standalone `ClusterSecretStore` and `ExternalSecret` documents. Rendering the ESO chart can include its CRDs, but does not install or run ESO, authenticate to Infisical, reconcile those ExternalSecrets, or materialize their target Secrets. It also cannot check whether a running application adopts refreshed credentials or can still decrypt stored data. Use the runtime checks above; see [Validation gates](../testing/validation-gates.md) and [Troubleshooting](../../docs/troubleshooting.md#externalsecret-causes-parent-app-outofsync).
