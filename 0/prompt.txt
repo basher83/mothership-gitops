@@ -1,0 +1,15 @@
+/homelab-infrastructure:lab-mode Evaluate https://github.com/basher83/mothership-gitops/issues/215. Is it actually warranted? Attack its premise and prove whether it holds.
+
+---
+
+<task-notification>
+<task-id>b1rtkss1k</task-id>
+<tool-use-id>toolu_01WzynWRnBpYSYANNd6AzCvd</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-basher8383-3I-lab-mothership-gitops/bee448d8-4f89-4290-98b2-b71a9751969f/tasks/b1rtkss1k.output</output-file>
+<status>completed</status>
+<summary>Background command "Sample span JSON shape without printing content, read-only" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+yeah post the measurements and open the PR. what's the blast radius of going to 6Gi?
