@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7a0ca9746ace34c7dd88263206ca8f23591c28b86d61e9f2232fa09ea4da687f",
+  "pageVersion": "sha256:f7a1fcd899903bf5ce86a27685fb2df4e71d48f62383de9517f4be3d4df07263",
   "claims": [
     {
       "id": "claim_f407575ce8ba4cb1b264a50e83259eea",
@@ -28,11 +28,19 @@
     },
     {
       "id": "claim_55179c1e201b4f8086702fedb1718c60",
-      "statement": "Bootstrap preinstalls Cilium, ESO, Longhorn and non-HA ArgoCD to break scheduling, CRD and hook/ServiceAccount dependencies; Cilium requires the explicit MTU=1450 override.",
+      "statement": "The README deploy sequence installs Cilium, ESO and Longhorn before the Helm-installed ArgoCD and applies the root Application afterward. Cilium needs the explicit MTU=1450 override, ESO must install CRDs before ClusterSecretStores are reconciled, and Longhorn is installed without hooks to bypass the hook/ServiceAccount ordering dependency.",
       "evidence": [
         {
-          "resource": "repo://README.md",
-          "version": "repo-file-v1:sha256:a4f29cd6b3cef7bc19978f0b20a3377646047908097f9dba3d12dace7cf82aaf"
+          "resource": "repo://README.md#L106-L124",
+          "version": "repo-lines-v1:sha256:0572b42f64fed6d7c7d7a0e0d66b50e3bb9f11f02c574c1eda880d67f30fc7af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkM2M0Y2VkYWVmZTM3ZDYzODNkMGMwNmMzNjI5Y2VlNTJjZTk5MjNjMmQ4ZjJhNGUxY2ExYzFkZDI4YTRhOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5OTc0YTBiM2Q5NTY1YzU3N2Y1Y2NiOTViNzE4ZDJlZjQ4MmYzMjA5NzU4M2Q3YjExZjIzYTZjOTkwYzEwMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNzAxMWU3NGYyNGZlN2NiM2RlNTlhZTc3ODlkZGM2ZGY5Mjg5ZDc5ZGQyNWIxOGQ0YmY1NjUxNzAzZWMwYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0MWE3NzNiOTZkYjI1OTVlZTViODIxODI2OTMyZmM0NzRjYzNlMDlmYWU0NGNlYTgwMTExOGJhZDE3ZWZjZmYifQ"
+        },
+        {
+          "resource": "repo://README.md#L41-L46",
+          "version": "repo-lines-v1:sha256:c228983ae58cc85bb1fbffb2023c3bd2528e90e4befccbd38b725a9e27086ae6:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJmNTBjN2QzMjZkZDFlODJkN2I3YWM0NGFlODMyNjQ2YWUwODJkNjM3MTU3NDE0ZDVkOTI2ZDI5YjRhMDdiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDZhMGVhMmI1OGFhOTRmOTZkN2I5NjczYWEyMmQwZjI5Y2VjZTJkYzg2OTYwNWVjOWZjZWNiY2E3MGRkZjQyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzRlMTVlMTdhNzYyZmNkYWY2YjY5M2FhODdlYmY3ZGJkMGM4ODIxZjE4MzQxNTBkOTM1Yzg4NWNhZTUyMTYzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2RmZWFlYjY2YTI4MGU3ZDEwMmQ3OTY2MmVmZWM4NmE3ZTRiMDMxYWIxYmU0NmVkMGVmZmI2MjkxMGEzNzViMiJ9"
+        },
+        {
+          "resource": "repo://README.md#L69-L104",
+          "version": "repo-lines-v1:sha256:15b561047eab4394475c98df921d22fe5610b2de5c97286a9f50a21011a3bb5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MWNmZmYzZGI1YjMzMWIzMTAyODBhYzQzNmY5OGJlNzAxM2Y1NDc4NDU1NTc1YTk5NmUzOTZjMTk4MzcxNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ODk5NTM1MmY1M2YyZmJiZDJmYjYwZGY5MTY5NzljODAyNzEwMzVjMjIwNjQ1MTdjZGI0Y2I2ZjdkMWU4YjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2N2MzNjE0ZTk0NTdjYzc3ZTg2ZmJhYThkN2U2ZjliNWQ2ZDdkMGM4YjM1MzVlOTNhZjhiNzMzMzg3YTVlMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzOGRjZWI2MzFjYzFkZWUwOWVlNTlmNDFlZTUyZTA5MDljN2ZiMDZlN2NiMWVlMjEyYTA2N2U1YjNlYTQ0YjcifQ"
         }
       ]
     },
@@ -72,23 +80,23 @@
     },
     {
       "id": "claim_b166325d0fb341e6aa0e7fa1c5966cba",
-      "statement": "Both argocd-ha and argocd-ha-helm auto-sync with prune and self-heal: the parent delivers the child spec and the child reconciles the chart, so merging an argo-cd change is promotion and can restart ArgoCD. ArgoCD updates must not automerge or merge without operator approval, and a human must watch the rollout.",
+      "statement": "The argocd-ha parent auto-syncs the child Application spec, and argocd-ha-helm auto-syncs the chart; both use prune and self-heal. Merging an argo-cd change is promotion, can restart ArgoCD itself, and has no subsequent manual sync gate. Such changes must never automerge or merge without operator approval; a human must be available to watch the rollout.",
       "evidence": [
         {
-          "resource": "repo://AGENTS.md#L48-L60",
-          "version": "repo-lines-v1:sha256:b45844f7a6267a15a76429bca525833be7befe343bd5b4fe0d84edeb9c5b7d01:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OWQwNTY3ZTVkZThmYzcxYjRhZmI3OGI3OTQ0YTI0ZTRhNGVhZmMwMGIxYzkyYTcyYzU5MWU3YjU2NzVmMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NWMzMWExNzhkNTM3NDEwM2M4MTdkZjFjYWZiMzE1MDJlNGRiNmVlMTU1NGQ3MjY4MzFiZWRjODBlZDJmOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkM2FiOGI2MTNmOTZkOGFlNjRjYTFjN2Y3NmE4MTIwZGM1Y2E2ZjQxNjAxZTQzMjdlMDViZDBhMjRmZWI1MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNjliYTIzNTNkZjQ3N2FlMDRlNjQzNzMzZjIzMTdiN2I3ZGRmNzBkNWI4YjE1MDUzZGIzNjdmYmVhNDQyZTkifQ"
+          "resource": "repo://AGENTS.md#L48-L57",
+          "version": "repo-lines-v1:sha256:f7aa660eef5397a60adfade3ca9556e5436875821c34242faf21b6cf6ba1f5e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3OWQwNTY3ZTVkZThmYzcxYjRhZmI3OGI3OTQ0YTI0ZTRhNGVhZmMwMGIxYzkyYTcyYzU5MWU3YjU2NzVmMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZjI5MGU0NGU3OGViZjJiNDkxN2IxNGVhNWJlNDBlNjJiMWVlYWM5MzA4ODQyMDRmMTc2MzdkNjM5OGE5ZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkM2FiOGI2MTNmOTZkOGFlNjRjYTFjN2Y3NmE4MTIwZGM1Y2E2ZjQxNjAxZTQzMjdlMDViZDBhMjRmZWI1MWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhMThjZDJlMjZmZGNiZjYwMGI2ZTlhNDZjZjNlODZhNTFmOWU4N2EzMjViZThjZjU0OTYzNDIwNjQ1MzQ3MDMifQ"
         },
         {
-          "resource": "repo://apps/argocd/ha-upgrade.yaml",
-          "version": "repo-file-v1:sha256:f6148d122f07e1f59bf4afa2af32be4c56403a1e8726286bb1fe600047d21483"
+          "resource": "repo://apps/argocd/ha-upgrade.yaml#L74-L89",
+          "version": "repo-lines-v1:sha256:b79ebf1e0e7b10ec2793b53e88dd9d92367a1d18976d9c28a0ee6450549792d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwOTcxZmY0YjBhMTAxZjZmOTIyNGRiYjY0YjdjNDA3YTFlMmZhYmY5MjgyNTE1MGMwNzRmY2YwNDVkYjY3NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4NWIyZjQ0OTEzZTEyMWU1NWMxNWM0ODlkMDgzNjM1N2FmNWNmZTY4MzQwMDFlZmZhOTQxZmUzZTI0OGY5Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://apps/root.yaml#L331-L357",
           "version": "repo-lines-v1:sha256:b680b9e71b3230e322f9557fac258903658d1a61519a3b3cab563982bb6d9116:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MmQ3MTExMDNkNTBhNDM3ODMwYzZmYmNkMDRmYjRiYWI0OWEwZjgyZjZkMjZkMWM3OTFjNmU4NDg4ZGQwOTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk1ZjMxOTJjNjVhY2Y0OGZhMzY5YmQzODcxYzcyMTViZmYyYWY5OGUyMzhlNTUxZDBlNjEyOTM4NTI3MWViZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://docs/architecture.md#L112-L120",
-          "version": "repo-lines-v1:sha256:f97dee6bc2d9136a630e848b9b0a278e8129f22fe89ecdefec860f98a7e1c754:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JiYjNjYTI5NWNiMjI0MTgzOTgyMjRlOWZjNzFkYWY2N2E2YmRlNWJkMzBhNGVlNmEwMTFlNWRmYTZkNTVjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWIyMjdlMWZkMDA5NmQyZDM2ODc1ZWQ0NzAyNjI3YjZjN2YwYTljZjU0NzRkYzI5NTc2NTg3ZjVjNjZhM2E5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWMwNjdkMzdmMzEyNmZkYzk5OGQ0ZjE1Y2I5NGNhMzAyMDE1NjliODVmMjBmNzk1ZjJjY2M1Zjg1MzAwMDM0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWQ3MDlhM2M5MzJhOTMyYmVmOTRjNzBkN2UwOTU4YjgzNzkyNjViYzEzMjA4ODU4NWY3OWY1YjM1MDc3MTk1NiJ9"
+          "resource": "repo://docs/architecture.md#L108-L116",
+          "version": "repo-lines-v1:sha256:2905430e2dfbdd28c2f7b4bdb3c8471b9ef70411959f251db8f496350f3914be:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ4NGQxMjAyOWIwNDFhMmMyYmJlMTNhM2E5NzkyMWVjZTQxODQzNzRkYjI1Y2ExMTcwZTM3M2EzZmQ5OWFmNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjZmMzQ2OWFhMzcxMDM0ZmI1ODVmZDkwYjRjOGMyMmE3ZDFkNmIzZmU1NWY2ZDgxYjhhZDYwMjBiMmIxMGI1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZhODAzOTJiZTM1Yjc2NGU0ZTVjM2IxN2I2ZDI5NGRhZThhZjA1ZDg1MmE3M2RiMWU1NTJjZmYzYTA0NjViYSJ9"
         }
       ]
     },
@@ -132,15 +140,15 @@
     },
     {
       "id": "claim_0c2ba3e4ce0b4552a8d79ac16aa7314d",
-      "statement": "The Homebrew-managed ArgoCD CLI is not repository-pinned and can diverge from the server chart auto-synced from Git, especially affecting core mode. The CLI guide's 2026-12-11 v3.6.6/chart 10.20.9 observation is historical, and major upgrades require reviewing every intervening minor's upgrade notes.",
+      "statement": "The Homebrew ArgoCD CLI is not in the Mise tool pins and can diverge from the server chart auto-synced from Git; core mode is particularly sensitive because it reads server-side ConfigMaps and CRDs directly. The CLI guide's v3.6.6 client and server on chart 10.20.9 are a dated 2026-12-11 observation, not current version evidence. Promotions across a major require reviewing every intervening minor's upgrade notes.",
       "evidence": [
         {
-          "resource": "repo://docs/argocd-cli.md#L150-L172",
-          "version": "repo-lines-v1:sha256:07e58ccff3f2ff89de57d217e1746fc2e3f00b2c09ca40127f7e69cb8a75ec49:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMDY3N2IzZWYxODlmZTk2MWU2NzM2OWYzNDc0NmY5ODZmNWZkY2NlNjg0ODU5NGZlZWE0ZjYzOGFiN2E2ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhODQyNTQ2NjlkY2Y0ZDhkZTJkZDExYTcyNjY4YzU1NWUyNzVkNWY2YjhhZjc1NjIyN2FiMmQ2MmU1MDdkNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzZiY2UyZDM0OTc2Mjg2NTI4MTQ4MmNhZmFlNTUwNDgwYWE5NmFjOTg5MWY1MGZlZDEyM2ZjZGYwZjJlNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://docs/argocd-cli.md#L156-L167",
+          "version": "repo-lines-v1:sha256:a37ebe0038f63ce4cc0f53574b4c8c5dff860358acbeb93b707f4078108d5367:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3MTUwMjE0Y2VhNzhhNzliNWQ2NDBmOTZhMmQ4Y2NhN2QyMmE5NDQ1YjQ5MzVhNWE3MTNjMmUwM2VkNWVkM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MTIzMjQ5YmE2MWZjMzk5ZWM2MzZhZmQ0ZjUyNTk5YTE5MDJhZDM5YTBiZWUwYjM0YzQ3NjcyMGEyOGY5YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiMDRmNzg5MWYwMmJmNDE3NTE3NmQ2MTYwYWVlNTc5YjdjY2EyY2NkYzU5MmViMTZmZjY4NGFhZmRhNzlkZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwNmI3NjEzMzBkOWMyZDE3M2IwY2QzNWQ2ZWQ3MmQ0MzVmNDNmMDI4MGI0MWE2NzNiNzQ2YzNjMmFiYjI0NWQifQ"
         },
         {
-          "resource": "repo://mise.toml#L3-L8",
-          "version": "repo-lines-v1:sha256:31f56dbba99fb79acf9ed3adef5dfcd13a755f9ef7ae5fc0751cb38315a7c112:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgyNmJlYTA1ZmU1MGE3M2E2NDVkOGZiMTJkYzI4MmYyNTM2MzQ0MzI2NmQ5MDE3MzcyZWFmODg0NTk0NjM0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRkMDlkMTAzNjU4ZjNmMjQwNGVmZDZmOWI1NGQyZTFiNTIwYWUwODhjZGVmMjBiZTY4ZmY2OTVlNDczMjBjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTdkM2Y5OTI3Yzc4MGIyYWQ5OGQzZDA5NmVmMWJmNzAzZjhiYjA1NGUxMzYyYWRhYzNhYzY2NjVhZjc3NTVhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUyMzZlNjVhNjQyZDliMjNjMjQzZWZmMDMyYTcyZjg4MTk0OTg5ODI1NWVkYzNhMWYyZjM2YTJmOGQ4NjZiOCJ9"
+          "resource": "repo://mise.toml#L3-L10",
+          "version": "repo-lines-v1:sha256:f36fc944729a4c14af0b32dc61a0d6725874295ab54ef290e4231b1aaf2fd3e1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgyNmJlYTA1ZmU1MGE3M2E2NDVkOGZiMTJkYzI4MmYyNTM2MzQ0MzI2NmQ5MDE3MzcyZWFmODg0NTk0NjM0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRkMDlkMTAzNjU4ZjNmMjQwNGVmZDZmOWI1NGQyZTFiNTIwYWUwODhjZGVmMjBiZTY4ZmY2OTVlNDczMjBjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmNhN2M5MmM4OTAzODQwMDFjNjRjZjIyODBlYjVjZDc0Y2Y3M2MzZGJiODIyOTNkMDQzODM5MGE4NTcxYjczNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUyMzZlNjVhNjQyZDliMjNjMjQzZWZmMDMyYTcyZjg4MTk0OTg5ODI1NWVkYzNhMWYyZjM2YTJmOGQ4NjZiOCJ9"
         }
       ]
     },
@@ -222,7 +230,7 @@
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
+          "version": "repo-file-v1:sha256:09c83163fcddbb16ee8cf3983237605b4d4d1003b00381c17dc3e065a1b281ef"
         }
       ]
     },
@@ -242,7 +250,7 @@
       "evidence": [
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
+          "version": "repo-file-v1:sha256:09c83163fcddbb16ee8cf3983237605b4d4d1003b00381c17dc3e065a1b281ef"
         }
       ]
     },
@@ -266,7 +274,7 @@
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
+          "version": "repo-file-v1:sha256:09c83163fcddbb16ee8cf3983237605b4d4d1003b00381c17dc3e065a1b281ef"
         }
       ]
     },
@@ -280,7 +288,7 @@
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
+          "version": "repo-file-v1:sha256:09c83163fcddbb16ee8cf3983237605b4d4d1003b00381c17dc3e065a1b281ef"
         }
       ]
     },
@@ -300,19 +308,23 @@
     },
     {
       "id": "claim_64c40b98667e451c83467ff969c91ce3",
-      "statement": "Repository change validation includes focused pre-commit checks and mise CI with Helm rendering/kubeconform, but the cluster-independent gate does not prove CRD semantics, admission, reconciliation or runtime health.",
+      "statement": "Repository change validation includes focused pre-commit checks and the Mise Fast Gate, whose CI task runs hygiene, workflow lint, exact-pinned Helm rendering with kubeconform, and offline chart-download retry tests. The cluster-independent gate does not prove CRD semantics, admission, reconciliation, or runtime health.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md#L79-L82",
           "version": "repo-lines-v1:sha256:c97598925fea28c00e80bd3f657f60bad92ab17a204edd9f8ca679afd68b2154:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWM0NGFjNTU3NThhODVlZDcxMzUwODNmOWQ0MGRlZjM0NGU0YzczMTI2MjI4OTY0YmNlZmQ3YWMzZTI0MDA1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWUwN2IwOTM2ZTU3Zjg1M2ZiNWQ2MDI2NGQwZGQzNTNiNWFmZTliNmE1MDg5YjgyOWVkMjllN2E2ZWJiODRmMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWQyNWU1OWY0M2M5OWUzNDI3ZGQwYzg3YWZmOTcyNzdmNmI5ZmU5MTlmNDAyZDg4YzgxYmZhMmFjZGU4ZmMyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDE0NGVmNTY0NmU3NGViYTc2MTc1NzFkMjdlODIyYWI1YTA5ODA2NzViM2JhNGY0ZGZiOTU3M2Q5MTBmNDFmZiJ9"
         },
         {
-          "resource": "repo://docs/architecture.md#L123-L137",
-          "version": "repo-lines-v1:sha256:2ac4e810f07af2326e9a60b0e0de6035e61d1f927f538049fa54688e7f768d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZTk1M2RlOGQwMzM5NTMwM2IzZDc2NjFiZDdjMWUxZmI3Yzg5ODBjYTFjOTZlZmJhNDBjOTJmMTU3YjlmZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyM2M4N2Q3MzVjMWZkOGI2NzA0YzVlYTQ1NDVmZTIzYTliYzVjNTNmZGFhYWMyOTk4MjU3NGJkNGVkZDM1Y2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NjI5MzQzNjZjYWE2NmI0NDMwYTZkNGZlMDVlMDZjMjMyMmMyYjliMTQyMDY2NmE5NjZjZGMzMzllNjE0MWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNjNjMTBiMTg1MGYxYjY1YWU2NTYwNzdjYjk4NmQ5NjcxZTIxZjU2NjA2OTNhODE2NTAwZDczNzI3ZTU2OWQifQ"
+          "resource": "repo://docs/architecture.md#L118-L131",
+          "version": "repo-lines-v1:sha256:5c8902f046ccd801ca3818c1a739defe9346e0070bf0899919ab2c14955255fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YTJjNWQ4NmYxNWM3ODRiMDM3NTFiN2M4MmViZDdkMTc3NzBkM2NmNjk0ZjRlMjkyOTc0MDY3NWQ5NGEwMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0MThhZmYzMjE1ZDg2NDZiMzlkMTExOTg4MWMyYWQ3MjMwM2MyZGJjZDg5ODcwNDQ5OTk1MGM3M2UwMDMzMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlYTFmMTc3OGMzMGQyNzY0YWNmMjQyNzgzNjJmNWIxNmYzNmQ3MmQ1ZDA1ZWJkYjUzZjY1NWVlNjAxYzAxOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmNzVhZjk2ZjMxYmZjZGZjNjJkZTU4ZmZiYzE5NGY2NDI4ZTBlODQzMWEwYzkwNDNmYWIwMjQwY2VkZGQ3YzcifQ"
         },
         {
-          "resource": "repo://mise.toml#L10-L25",
-          "version": "repo-lines-v1:sha256:329126ea6b499b5f5e4ed91459f0b14c3835b8b59657d7c206e40c640feccee5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YmE5ZTcwMTJjMWFmYmY3NmIyNGM1MzJlZTllZGM5OTE0ZTAzYWVjMGE1Y2ZmNTU5MDQ3YWNmYWFhMDJkNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YzBmZDU4MDhkYmI4MzYxNjNmNmNkYWM4NGY1ODlhYzk0ZmVkYTIzY2E4ZTU0ODdjOGRkNjJiNmMzMDU1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNTI5MWYyZTc1M2JiN2Q2YTVjOGFlYjc0MDM2MzdkNDc4MjQwMzUwNWNkODM5YmM2MDEzN2IxNGI2NDY3OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNTc4ODQxYmJiYmUzOTJhMzVmOTg0ZGFhODFiYWFhNjNiNDE1ZjQ5ZGJhMDA0NmRjMGExMGUyYjBkMGEyMjcifQ"
+          "resource": "repo://mise.toml#L12-L33",
+          "version": "repo-lines-v1:sha256:c5db6a37828f01d0eb19bd702ff76abef4557ad8e67f2e0cf1a50252a28fb94d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1YmE5ZTcwMTJjMWFmYmY3NmIyNGM1MzJlZTllZGM5OTE0ZTAzYWVjMGE1Y2ZmNTU5MDQ3YWNmYWFhMDJkNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5NjliYjdhZWM4MjY3OTVlM2RiZjA5ODM4YzJkYTcyYzRiNTA1NTQxOTgwM2ZmNDUyZTQ2MWJkNzc1ODZkYzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2NjUyMDgyM2I1OTgzZDlhNTgwMzM0ZDFiMzc5ZGZkNGQ3ZWMzMDljOTkzODRlNzU0MTZkODlkYjVmODZlMmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2Yjk3OWM2OThhY2I2ODdlZjQyM2ZkYmQzN2FhMWUyZjUyMGUzOTI0ZmY2MmJkMjE2OWRhYzFiMGFiZGMzOTgifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L122-L133",
+          "version": "repo-lines-v1:sha256:dc79a8976ef9a47e658296d0171be59b70e9306f985a2b20f1379973c01e893f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MzBiMDA5OGQwYTQyNjY4MjdiNzcwZWJiNmZiMGMwMjQyOTM4MjM3ODYwYWY3ZmUyN2E5YjgyY2YyMjA3MDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliZDc1YTU3MDBjYjAxMTdhYzFmMDRhYWYzY2ZjZTU0NWU2YTY4NWQ0YWJmZDdiZWY4MzY1MjUyZTQzNmIzNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjOThhMDQ3OGJhOWRhMWYxMmU2ODNiMmNmNzRhMTE4YWU4NmRmMDQ2MWUyZjc5MzdjODRkNjg5M2VlMTU5YjcifQ"
         }
       ]
     },
@@ -394,7 +406,7 @@
         },
         {
           "resource": "repo://docs/troubleshooting.md",
-          "version": "repo-file-v1:sha256:ae82de60f24823f3314933e071a2c80533fe5b33eeccaa6854ea3ba4b3a4c7cf"
+          "version": "repo-file-v1:sha256:09c83163fcddbb16ee8cf3983237605b4d4d1003b00381c17dc3e065a1b281ef"
         }
       ]
     },
@@ -523,10 +535,84 @@
           "version": "repo-lines-v1:sha256:5f93564cb7ff5deb72a65eb77e1e68e91c6a7f3314cc2830be91d90ee37499f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MDA1YTA0YmMzNDAxNWJjNjEyYTIwNTg0Y2YxMGY1Mzk5MjA3MjlhYzU1NDczM2RmZWE5MTgzNDNlOTI2MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxNmJmNTMxNzUwMGQyMGM3MzVkNDhhNWVjMTdmZmJkZjE1MTcxNDEwMDBkYzE1MGI1YjY0Mjg4NWU0ZmI1NmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlODQyYzJhMjRkMzg1MWZiYzY3MDEzY2JkNTIyMThlYTFkMTNlYjJiODBjYzk2N2Q3M2U0YTg1MDM2YzA2ZjcifQ"
         }
       ]
+    },
+    {
+      "id": "claim_a0b7aa9d162047f6a8f0853cc50e3688",
+      "statement": "The README's bootstrap prerequisites are Omni-proxied kubectl access, Mise-pinned Helm and yq, and Infisical Universal Auth Machine Identity credentials; the Homebrew ArgoCD CLI is used for post-bootstrap inspection and the manual anthropic-oauth-proxy sync gate.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L48-L54",
+          "version": "repo-lines-v1:sha256:845b326edb08009bd439b264eb0f293920aab68554f508a1df9e0a1c89b84e08:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODZjNzVkMGU0Y2NjZjE0ZTgxMDFiOWIyNWYzZWFmZDAxZmFhNjgyMDFiMDM3N2Q1NGI0YzYyN2U5YjIxZjRlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYThmMjQ2NGZhNzE2NzBlOTU0YThlNDdkM2M0MDBhZTZmMzc3MmViMTgwZTFlZmQ1YzlmMWY5NjlhOTRiMGIxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDU3ZjUxZTE0ZDFjYzM0NmI5MDdhMzIyM2M5YjU3ZTRhMWIzNWY1MTVhOGQxMWEyM2JiYmU0ZmQ5NTU4MTIwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGNiZmJmODUyZWNhZDQ2NjY1MjU0NzcxODZkNjAwMmY0NjM5YWFhZjA4NzRmZDUxNjQyMTJlMzAzOGYzYzEzMSJ9"
+        },
+        {
+          "resource": "repo://mise.toml#L3-L10",
+          "version": "repo-lines-v1:sha256:f36fc944729a4c14af0b32dc61a0d6725874295ab54ef290e4231b1aaf2fd3e1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgyNmJlYTA1ZmU1MGE3M2E2NDVkOGZiMTJkYzI4MmYyNTM2MzQ0MzI2NmQ5MDE3MzcyZWFmODg0NTk0NjM0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDRkMDlkMTAzNjU4ZjNmMjQwNGVmZDZmOWI1NGQyZTFiNTIwYWUwODhjZGVmMjBiZTY4ZmY2OTVlNDczMjBjNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmNhN2M5MmM4OTAzODQwMDFjNjRjZjIyODBlYjVjZDc0Y2Y3M2MzZGJiODIyOTNkMDQzODM5MGE4NTcxYjczNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUyMzZlNjVhNjQyZDliMjNjMjQzZWZmMDMyYTcyZjg4MTk0OTg5ODI1NWVkYzNhMWYyZjM2YTJmOGQ4NjZiOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2774863692de4fd39e571d68c0ef6650",
+      "statement": "After applying the root Application, the README checks adoption by verifying that the automatically reconciled argocd-ha-helm child is Synced and Healthy, rather than requesting a separate HA promotion.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L122-L137",
+          "version": "repo-lines-v1:sha256:481767ff218179ae91f576182b29deb35a736040c4c7cb70d58db42c228973af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NDgyODk5MmQ4MjJjZWI5MTljYjRiYWVkMmI0MmZhY2M2YTQ1MGIwYzI0NWQ5OGU0ODc4NWYxNTJiYWY3NmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlOWY0ODE2MDU4ODUxNTE5ZGZjMGM2MDRmNTIzNTI4MzIxMzYzNzdmODAzNjkzNzA4MzYxMTk0OGNhMzdlYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MTQyNGMyNDI0YjQ5MDc0MzA2MmI0YTE1ZjFhODA3MjUyMTM1M2NlYzJhOTNmNDYwNmQwOTlkZGEyNjBhZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExZjYyZmZlNjNjMDBjZDQ5NTdhNDhkNDE3NmFkMmM1MzE2MzliOWI3NWNmZjEwNzRjZWNjYWQ2N2M0MGUyY2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ab48fca4c4c4051b691879d432f85ec",
+      "statement": "Fast Gate retries transient Helm chart downloads within a download budget; when intermittent timeouts exhaust attempts or the budget, the documented remedy is to rerun the validation job after the host recovers, not to change the cluster.",
+      "evidence": [
+        {
+          "resource": "repo://docs/troubleshooting.md#L576-L590",
+          "version": "repo-lines-v1:sha256:22606b2130121019a686909f48f81f7b3af980c3aa456d123a69772f55e4a3d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ODE3MDdhYjJkNGNhYjIxZTljMjVkOTI1N2Q1N2Q0ODliMGZhOTJiMWZlM2RhMGMwYjQzOWRhYWRjZTQzYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkMmUyYzQ5OTE5YjBmOWM3MjVjYmJkYTkzNjJmZTkzZDg5ZDlhMGJmNzI0MjgzMmVmMjhkZGJiYTE0NzU3MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2MGY4ZjhlYjY3YzdkZDJhNzFjNWEwYWJhNmVmNWM1M2Q1YTYxYWJjZWI2Y2ZmNzlhMzkwYTZlZjRmYTM3MDMifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L23-L55",
+          "version": "repo-lines-v1:sha256:95241862369a193a728d96d937de1555227dd3eb0e91060e4cab595537ff5366:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NzlhZTlkNmIxYmU0YmJkMTViZWMwMDk4MTBiMzdiYTA2NzQwNDE5NjZkNDA3MTA0NjA0YjI0NWQ5MzVjZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzNTdlZDFjYWVmNTFkZWVlZjBiYzBjNDEwYWNiM2I5Y2I1OWE0YzA5NmViNjJhZjAyNzUwNjJkNGUzYWU3ZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiMjc3MTYyNWE2YWRmNzQxMWY4MmMxNGViNmZhNTlhMTE4NzhkYmVlZWRkN2I5ODcxNDY5YzliNjQ1MzlkNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhNTU0MjkyYWIxMGJkYzNiNGYwMDc5ZjY3YjU2MDJkNDllZWM3MmFjMjdiZjgxZmFiZGExNGVjYTUyNTFkZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db4ba1cbf7744c6391e1715dfc16da71",
+      "statement": "The chart validator skips retries for recognized not-found errors; a persistent chart repository index 404 can affect unrelated branches because Fast Gate renders all supported pinned Helm Applications, so operators should investigate the upstream source rather than rerunning the job or mutating the cluster.",
+      "evidence": [
+        {
+          "resource": "repo://docs/troubleshooting.md#L592-L610",
+          "version": "repo-lines-v1:sha256:f4eac2e5dd12a70b8767b18a01e0fdd3369db87131d56c44ede00e5ed368dce7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2ZTQ2NTM2Mjg0ZWM2YzRiZjE3MTNlODIxMDQ4OThhMjQwNzgxMmE4ODMzNDJjNmRhYjY3OTBlYWRhMDYwNzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZmJmNjU2NGY2NGM5ZDUwYTBjYTRkMjZiMjEyMDU1Mzg0YzBhNDZiMTg1YWJhYjQ4NjVjMDAxNTVmMzI0NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ODBjYzk3M2I5NTY0Yzc2MWNlZWM5YmJiOGNhYzIyYThhYjg3NTkxYzJhMmYyMWJjMDk1YWRmOTdjMzUxMDAifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L38-L47",
+          "version": "repo-lines-v1:sha256:1546598ebb783313e0a5acc631307021f3a3130c3ff2378a091a3f337089fa23:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZDQwZTBjZjM4YTUyNGZkNDMwNjg3ZWJiMGUxNGVmZDNlMTc2YzRmOGE1NDljYTgzMmY0NDBjZGFiOTE4OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0ZTc2MDQyNmE4ZTNhODYwZGQxNTBlNmMxMTc4YmFhNmJmMTgyNGM1N2ZlODI3M2IwMmI0YTVjZTQ1M2FhNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjNzI5YjI0MTVlNThiYmIyMjg3Nzg0MGU1MGMzZmU0ODllM2ZlMThjZTMwYzY3MjY0ZGYwMzY1NGZmMDRhMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiYWQyODkzMzk5Mjk5OGRkNjY5Njg4ZDc0NmQzOWRmMjhkZjY2NGFlOGVhODc5YTJhZWNjNjFiMzFjM2FhMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_66abc7020c0541e5a9780494fb0e0672",
+      "statement": "Mise runs arbitre for workflow lint, using the repository's correctness profile with missing version comments on SHA-pinned actions treated as errors. Workflow lint findings and arbitre installation failures are Fast Gate issues, not evidence of a cluster failure.",
+      "evidence": [
+        {
+          "resource": "repo://.github/arbitre.yaml#L1-L6",
+          "version": "repo-lines-v1:sha256:88c41bae9579a38b3aad0266ff732b6b0a0fd64fb09cfc54a689399bea4ac3ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRkNzI2OWEyMmZjZDM0NDA5MWUxZWM3YjNkOGI5NjA0MDUxOTBmMGNlOTAyOTY5MTM2ZTU4OGIwY2ZjOWMwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmNWEzMWQ0YjVmYmY1ZjZmOWZiMTJlYjA5MGJiZDlmMDcwMmE3ODkwYjNmMDU5N2Y0Zjg5YzFkNjVlYmJkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://docs/troubleshooting.md#L612-L621",
+          "version": "repo-lines-v1:sha256:211eb3d618fbff1df4a0ca42f08bf11eb78fad266df10faf9f22bd87abab7c0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmYjNhYmUyNjIxMGJkMzMyY2M1MjhjY2RlOWE3OTZmZjAyYWFkOWM1ZmQzMjU3OTJjNGRkOGY1Yzc3MWQzYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxMWJiYjYyZWQ0Njg3ZjQ1ZWIyNWZhOTIwZjM0MDUwNjk4ZjU3ZDE3NThiNjYwNDM1ZTIyNDY2YzYxNzZmMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwZjczOTFhY2E2ODBkNWFhNGZlYzBmZmM1NTI2MzY4NDViODRmYjM1YWRiMmZhYmQ1YmYyNDA2ZTQ4NWFhZDcifQ"
+        },
+        {
+          "resource": "repo://mise.toml#L16-L18",
+          "version": "repo-lines-v1:sha256:a3d9ae8421516be9ccfa8bf9b57577f8b2550d252028ae6beae17a256bd8f142:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZhYjZlNmU4ZmQ4YmZmYTgxMDVlZTRmZWFhMzZmNTM0OTEyMzgzMWQxOTdmMjcwYmZlYTZiZjAzY2E4ZjJlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljYmU3M2U2YzczNjBiMjZkNmFlZWJkZGMzZjgwNDIxMGQwYzI3MzFhZjIwZjY0MjRlNzM4ODgxMTYwZDAxMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmVjYzlhMWFjOGExYTQxYTE3ZmQzNDhiY2ZkNjc5YTkxY2I5OGNkZmU5YTU2ZDhjOGY5NGUzZmQ1ZjYyODUxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDI5NmM2ZGQ5Y2Q5YjcwZjAxMWQ2NzBiODhiZWM2YzE2MzgxNmJjNTAyYTJjN2ZkMGQxOTlmZTNkYTQwNzIzZiJ9"
+        },
+        {
+          "resource": "repo://mise.toml#L3-L5",
+          "version": "repo-lines-v1:sha256:af09a9df910b6b4da8e4ab8d53c02231b5fb4a9624e4a69e77e7d91ec79b9c12:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgyNmJlYTA1ZmU1MGE3M2E2NDVkOGZiMTJkYzI4MmYyNTM2MzQ0MzI2NmQ5MDE3MzcyZWFmODg0NTk0NjM0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDk1NmJhYjgwMTRiZjllYWI0Yzg4NTY2ZjQ1ZDVjZmNhNmEyODliN2NjNDk0NDZmYTZhM2U2YmM1OWZjYWNkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmNhN2M5MmM4OTAzODQwMDFjNjRjZjIyODBlYjVjZDc0Y2Y3M2MzZGJiODIyOTNkMDQzODM5MGE4NTcxYjczNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI3OTRlMmNlZTE3MGI3YzExOGMwMTBjOTRlMWM0NmQzZDY0OTE2YTMwOTY4MGJmMmUxODVkODY0ZTUxZjk0MyJ9"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-20T14:00:37.064Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:00:01.918Z"
   }
 }

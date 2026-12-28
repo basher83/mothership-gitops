@@ -1,11 +1,11 @@
 ---
 type: networking-integration
 title: Tailnet ingress, egress, DNS, and CI access
-description: How Tailscale exposes tailnet-only UIs, connects pods to tailnet hosts through DNS, provides secondary Kubernetes API access, and joins CI runners to distinct model gateways. Covers operator ownership, reconciliation, and the separate application, Kubernetes, and cluster-internal authorization boundaries.
+description: How Tailscale serves tailnet-only UIs, connects workloads to tailnet hosts through DNS, and provides secondary Kubernetes API access. Explains operator ownership, external policy and live checks, and the CI boundary between Major Review's local model route and the delegated OpenWiki workflow.
 tags: [tailscale, networking, dns, gitops, security]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T14:00:37.064Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:00:01.918Z
 sources:
   - id: openwiki-source-84f5c24d0ac40db4ba785af6
     resource: repo://.github/workflows/major-review.yml
@@ -61,7 +61,7 @@ sources:
     resource: repo://scripts/validate-gitops.sh
   - id: openwiki-source-b4432958d311f87ee678cc22
     resource: repo://specs/oauth-proxy-boundary-remediation.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:00:01.918Z" }
 ---
 
 # Tailnet ingress, egress, DNS, and CI access
@@ -109,7 +109,9 @@ Use [Bootstrap and triage: establish access](../operations/bootstrap-and-triage.
 
 Revalidate the live grant, tag ownership, impersonation group, matching Kubernetes binding, and an actual secondary-context API request before relying on recovery access. Record the verification date. The Helm mode alone proves neither the current external policy nor recovery readiness. Do not infer application authorization or internal ClusterIP isolation from this proxy setting.
 
-## CI: join the tailnet, then use the workflow's model route
+## CI model connectivity
+
+### Major Review: local tailnet connection and OAuth-proxy route
 
 [Major Review](../workflows/major-review.md) uses a runner-to-tailnet path, not the workload egress path below. Its [workflow](../../.github/workflows/major-review.yml) grants `id-token: write` and connects with `tailscale/github-action` using GitHub OIDC: `oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}`, `audience: ${{ secrets.TS_AUDIENCE }}`, and `tags: tag:ci`. The connection step pings `anthropic-oauth-proxy` before running the reviewer. These are the checked-in OAuth client ID and OIDC audience **secret references**, not literal values: the repository does not reveal their resolved values or establish the live tag policy. Verify those externally when diagnosing federation or changing CI access.
 
@@ -131,25 +133,15 @@ sequenceDiagram
 
 The review step sets `ANTHROPIC_BASE_URL=https://anthropic-oauth-proxy.tailfb3ea.ts.net` and `ANTHROPIC_API_KEY=proxy-placeholder`. The placeholder is not a model credential: the proxy replaces client credentials with its own. A failed tailnet connection prevents the normal review and falls through to the workflow's always-run verdict handling, which escalates a missing verdict to a human rather than treating it as safe.
 
-[OpenWiki Update](../../.github/workflows/openwiki-update.yml) uses the same OIDC inputs and `tag:ci`, but pings `agents` and calls `http://agents.tailfb3ea.ts.net/v1` for its provider. It configures `OPENWIKI_PROVIDER=openai-compatible`, `OPENAI_COMPATIBLE_API_KEY="-"`, and `OPENWIKI_OPENAI_COMPATIBLE_USE_RESPONSES_API="true"`; the workflow identifies the model route as OpenAI API via Aperture. This is the agents gateway route, not Major Review's Anthropic OAuth proxy. The `-` value is not Major Review's `proxy-placeholder`, and these workflows do not demonstrate identical downstream model credentials. Do not substitute one endpoint or protocol for the other.
+### OpenWiki Update: delegated execution
 
-```mermaid
-sequenceDiagram
-    participant WikiRunner as OpenWiki runner
-    participant GitHub as GitHub OIDC
-    participant Tailnet as Tailscale
-    participant Agents as Agents gateway
-    WikiRunner->>GitHub: Request identity token with configured audience
-    WikiRunner->>Tailnet: Connect using OIDC and OAuth client ID as tag:ci
-    WikiRunner->>Agents: Ping agents
-    WikiRunner->>Agents: HTTP OpenAI-compatible Responses requests
-    Agents-->>WikiRunner: Model responses
-```
-*OpenWiki joins the same CI tailnet but calls the agents gateway over the workflow's configured HTTP route, separately from Major Review's HTTPS OAuth-proxy route.*
+[OpenWiki Update](../../.github/workflows/openwiki-update.yml#L1-L22) is a caller, not a second locally defined runner sequence. It grants `id-token: write` and passes `TS_OAUTH_CLIENT_ID` and `TS_AUDIENCE` by name to `basher83/.github/.github/workflows/openwiki-update.yml`, pinned to `11a5ea233b67fa52f1a738ebbfd62375f336478b`. It also forwards the optional `LANGSMITH_API_KEY` for tracing. The caller does not specify a tailnet tag, ping target, model endpoint, or model credential. For delegated inputs, dependencies, and failure behavior, consult the [upstream workflow contract](https://github.com/basher83/.github/blob/11a5ea233b67fa52f1a738ebbfd62375f336478b/docs/workflows/openwiki.md) at the pinned revision. Do not carry over Major Review's settings or infer a runtime route from the caller alone.
 
-These GitHub OIDC inputs are separate from the in-cluster `operator-oauth` Secret's `client_id` and `client_secret`. Neither CI workflow configures a Kubernetes kubeconfig or uses the operator's API server proxy for these model calls. A CI tailnet connection is not a Kubernetes administration grant, and a successful ping is not proof of HTTPS, model access, or the live ACL's intended scope.
+### CI identity and authorization boundaries
 
-The OAuth proxy's workload manifests are owned by `tailnet-microservices/k8s`, reached through this repository's [Application](../../apps/anthropic-oauth-proxy.yaml). Its [authorization-boundary record dated 2026-07-30](../../specs/oauth-proxy-boundary-remediation.md) remains **planned**, not proof of deployed isolation: tailnet membership is the intended main-proxy boundary, while kubeconfig and RBAC through port-forwarding are the intended admin boundary. The record identifies ordinary-pod ClusterIP bypasses of both boundaries; do not assume Radar's policy below also protects this external workload or that the planned fixes have shipped.
+The CI OIDC inputs are separate from the in-cluster `operator-oauth` Secret's `client_id` and `client_secret`. Major Review sends model requests to the OAuth proxy, not the operator's Kubernetes API proxy. A CI tailnet connection does not establish Kubernetes authorization or the scope of the live tailnet policy, and Major Review's ping is not proof of HTTPS or model access.
+
+The OAuth proxy's workload manifests live in `tailnet-microservices/k8s`. The local [Argo CD Application](../../apps/anthropic-oauth-proxy.yaml#L10-L25) tracks that repository's `main` branch and requires manual sync as the cross-repository promotion gate. Its [authorization-boundary record dated 2026-07-30](../../specs/oauth-proxy-boundary-remediation.md) remains **planned**, not proof of deployed isolation: tailnet membership is the intended main-proxy boundary, while kubeconfig and RBAC through port-forwarding are the intended admin boundary. The record identifies gaps in ClusterIP isolation for both listeners; do not assume Radar's policy below also protects this external workload or that the planned fixes have shipped.
 
 ## Ingress: tailnet HTTPS to a backend Service
 
@@ -272,4 +264,6 @@ Use these checks when introducing an ingress, adding an egress host, or upgradin
 | After an operator upgrade | Radar proxy labels still match the combined namespace/pod selector. |
 | Test Radar through ingress and from an ordinary cluster pod | The tailnet path succeeds while direct backend access from the ordinary pod is denied. |
 
-The repository's [GitOps validator](../../scripts/validate-gitops.sh) selects local Applications with `spec.source.chart`, renders exact-pinned Helm charts, and schema-checks their output with kubeconform, allowing missing schemas. It does **not traverse external Kustomize sources**, including `tailnet-microservices/k8s` behind the OAuth-proxy Application. A green chart render therefore does not validate that external workload's network controls. Nor does rendering prove live tailnet DNS, ACL enforcement, operator-generated labels, TLS, or NetworkPolicy connectivity. In particular, the `1.106.6` chart pin does not prove live Radar proxy-label compatibility. Use [Validation gates](../testing/validation-gates.md), [Bootstrap and triage](../operations/bootstrap-and-triage.md), and the [source networking guide](../../docs/tailscale-networking.md) alongside these focused checks.
+The [GitOps validator](../../scripts/validate-gitops.sh#L56-L160) scans YAML under `apps/` for Argo CD Applications with `spec.source.chart`. It renders exact-pinned Helm charts and runs `kubeconform -strict -ignore-missing-schemas` on the rendered output. That covers the operator chart, not standalone manifests such as Radar's NetworkPolicy or the CoreDNS forwarding ConfigMap. The [OAuth-proxy Application](../../apps/anthropic-oauth-proxy.yaml#L10-L25) uses `spec.source.path`, not `spec.source.chart`, so the validator does not traverse its external Kustomize source at `tailnet-microservices/k8s`.
+
+A green render does not prove live tailnet DNS, ACL enforcement, operator-generated labels, TLS, or NetworkPolicy connectivity. In particular, the `1.106.6` chart pin does not prove live Radar proxy-label compatibility. Use [Validation gates](../testing/validation-gates.md), [Bootstrap and triage](../operations/bootstrap-and-triage.md), and the [source networking guide](../../docs/tailscale-networking.md) alongside these focused checks.

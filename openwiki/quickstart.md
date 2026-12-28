@@ -4,11 +4,13 @@ title: Quickstart and task routing
 description: "Identify ownership, authoritative entrypoints, and safe local checks for the talos-prod-01 platform and the TypeScript Major Review reviewer. Route application, integration, recovery, review automation, evaluation, and generated-wiki tasks to focused guides."
 tags: [gitops, orientation, argocd, task-routing]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T14:00:37.064Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:00:01.918Z
 sources:
   - id: openwiki-source-38d785df9609503a781f5a1a
     resource: repo://.github/workflows/eval-check.yml
+  - id: openwiki-source-3317c37c8efcc638f3359745
+    resource: repo://.github/workflows/fast-gate.yml
   - id: openwiki-source-84f5c24d0ac40db4ba785af6
     resource: repo://.github/workflows/major-review.yml
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
@@ -49,9 +51,11 @@ sources:
     resource: repo://README.md
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
+  - id: openwiki-source-5fceb0da89de63f348b7b6fb
+    resource: repo://scripts/validate-gitops.test.sh
   - id: openwiki-source-b4432958d311f87ee678cc22
     resource: repo://specs/oauth-proxy-boundary-remediation.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:00:01.918Z" }
 ---
 
 # Quickstart and task routing
@@ -67,12 +71,12 @@ OpenWiki is optional just-in-time context, not required startup reading. Retriev
 | Responsibility | Authoritative entrypoint |
 |---|---|
 | Working rules | [AGENTS.md](../AGENTS.md) wins over conflicting documents. Put durable operational knowledge in the matching source document under `docs/`. |
-| Installation and recovery | [README bootstrap](../README.md#bootstrap) and [recovery](../README.md#recovery) own the commands. Prerequisite CNI, ESO, Longhorn, and Helm-installed ArgoCD come before applying the root Application; the bootstrap manifest alone is insufficient. Follow the current README, not a separate non-HA installation recipe. |
+| Installation and recovery | [README bootstrap](../README.md#bootstrap) and [recovery](../README.md#recovery) own the commands. CNI, ESO, Longhorn, and Helm-installed ArgoCD come before applying the root Application; the bootstrap manifest alone is insufficient. Follow the current README, not a separate non-HA installation recipe. |
 | Declarative cluster platform | [bootstrap/bootstrap.yaml](../bootstrap/bootstrap.yaml) creates `root`, tracking this repository's `main` branch at `apps/`. [apps/root.yaml](../apps/root.yaml) declares wave-ordered platform Applications; standalone Application YAML in `apps/` is discovered without another entry in `root.yaml`. |
 | Executable review automation | [major-review/README.md](../major-review/README.md) describes the TypeScript reviewer shared by the Renovate chart-major [workflow](../.github/workflows/major-review.yml) and recorded-case local evaluation. [.github/major-review.md](../.github/major-review.md) is its rubric; [package.json](../major-review/package.json) defines runnable entrypoints. |
-| Local toolchain | [mise.toml](../mise.toml) pins validation tools and defines the checks below. The operator `argocd` CLI is installed and upgraded separately through Homebrew; see the [CLI guide](../docs/argocd-cli.md). Major Review requires Node.js `>=22.15`; its CI workflows use Node.js `26`. |
+| Local toolchain | [mise.toml](../mise.toml) pins validation tools and defines the checks below. The operator `argocd` CLI is installed and upgraded separately through Homebrew; see the [CLI guide](../docs/argocd-cli.md). Major Review requires Node.js `>=22.15`; Major Review and Eval Check CI use Node.js `26`. |
 
-The platform is declarative; the reviewer and evaluation system are executable TypeScript. Their checks are not interchangeable. The renderer is shared: Major Review renders the merge-base and reviewed head with `scripts/validate-gitops.sh`, setting `RENDER_DIR` for each, and diffs the results, so renderer changes can affect both surfaces.
+The platform is declarative; the reviewer and evaluation system are executable TypeScript. Their checks are not interchangeable. They share [the GitOps renderer](../scripts/validate-gitops.sh): Major Review runs the reviewed head's script against both the merge-base worktree and the reviewed head, sets a separate `RENDER_DIR` for each, and diffs the results. Renderer changes can affect both platform validation and review evidence.
 
 ## Route by task
 
@@ -84,7 +88,7 @@ The platform is declarative; the reviewer and evaluation system are executable T
 | Determine what local checks and CI actually prove | [Validation gates](testing/validation-gates.md) |
 | Change chart-major review, escalation, or merge controls | [Major Review workflow](workflows/major-review.md) |
 | Change the reviewer/rubric, cases, scoring, or Phoenix tracing | [Major Review evaluation](testing/major-review-evaluation.md) |
-| Refresh generated OpenWiki | [Validation gates: maintenance](testing/validation-gates.md) |
+| Refresh generated OpenWiki | [Generated-wiki maintenance](#generated-wiki-maintenance) |
 | Wire credentials or diagnose ExternalSecret drift | [Infisical and External Secrets](integrations/secrets.md) |
 | Expose a UI or diagnose tailnet/DNS access | [Tailscale networking](integrations/tailscale-networking.md) |
 | Change Radar UI, MCP, or ArgoCD diff access | [Radar integration](integrations/radar.md) |
@@ -105,17 +109,20 @@ For original policy and rationale, use [source architecture](../docs/architectur
 
 | Command | Scope and limits |
 |---|---|
-| `mise run validate:gitops` | Exact-pinned Helm rendering and Kubernetes schema validation. |
-| `mise run ci` | Combined hygiene and GitOps gate. Cluster-independent: does not prove CRD semantics, admission, ArgoCD reconciliation, or runtime health. |
-| `mise run eval:check` | Installs Major Review dependencies and runs TypeScript typechecking and offline tests via `npm run check`, without model calls. Separate from `ci`; [Eval Check](../.github/workflows/eval-check.yml) runs it for reviewer, rubric, and review-workflow PR changes. |
+| `mise run hygiene` | Repository-wide pre-commit hygiene and schema checks. |
+| `mise run lint:workflows` | Lints GitHub Actions workflows and their shell steps with `arbitre`. |
+| `mise run validate:gitops` | Renders exact-pinned Helm Applications and validates the output with `kubeconform`, skipping resources without a schema. |
+| `mise run test:validate-gitops` | Tests the renderer's chart-download retry logic offline. |
+| `mise run ci` | Runs all four checks above. [Fast Gate](../.github/workflows/fast-gate.yml) runs it on pull requests and pushes to `main` and `renovate/**`. |
+| `mise run eval:check` | Installs Major Review dependencies and runs TypeScript typechecking and offline tests via `npm run check`, without model calls. Separate from `ci`; [Eval Check](../.github/workflows/eval-check.yml) runs the same npm checks on PRs touching `major-review/`, the rubric, or the Major Review or Eval Check workflow file. |
 | `mise run eval:major-review` | **Spends Claude usage** and requires signed-in Claude Code, the configured Arize/Phoenix harness, and tailnet access to the decision gateway. Follow the [evaluation guide](testing/major-review-evaluation.md); rerun after rubric or shared-reviewer changes. |
 
 **Commit the intended repository context first:** evaluation workspaces use `git archive HEAD` plus fixture contexts, not uncommitted edits. Recorded-case evaluation exercises the shared reviewer, not live Git/Helm/GitHub collection or the workflow shell that comments, labels, waits for checks, and merges. Passing evaluation is not end-to-end workflow verification. The workflow retains merge authority: it requires a merge outcome, a posted audit comment, successful required checks, no intervening base-branch change to the reviewed Application, and a pinned-head merge; other outcomes escalate.
 
-Live cluster operations are a separate step: use [bootstrap and triage](operations/bootstrap-and-triage.md) for access and targeted reconciliation/runtime checks, and keep installation and recovery commands in the README.
+**Verify live separately.** Fast Gate does not prove CRD semantics, admission, ArgoCD reconciliation, or runtime health. After promotion, use [bootstrap and triage](operations/bootstrap-and-triage.md) for access and targeted reconciliation and runtime checks. Keep installation and recovery commands in the README.
 
 ## Generated-wiki maintenance
 
-Update authoritative source/docs first; normally use automation rather than hand-editing generated pages unless explicitly asked. The [OpenWiki Update workflow](../.github/workflows/openwiki-update.yml) supports manual dispatch and runs weekly on Sunday at 08:00 UTC—not on every source push—executing `openwiki code --update --print` and creating or updating `openwiki/update`.
+Update authoritative source/docs first; normally use automation rather than hand-editing generated pages unless explicitly asked. The local [OpenWiki Update workflow](../.github/workflows/openwiki-update.yml) runs on manual dispatch or Sundays at 08:00 UTC, not on source pushes. It delegates to a reusable workflow pinned by commit in `basher83/.github`.
 
-A partial failure **preserves completed pages in the pull request** while still failing the workflow; merging that progress makes it the next run's baseline. Unless cancelled, cleanup and PR creation proceed after the OpenWiki step fails; transient `openwiki/.run.json` is removed, and a final step propagates the failure. Check configuration and completed runs before relying on automatic refresh; use [validation gates](testing/validation-gates.md) for maintenance and output-review details.
+For inputs, secrets, dependencies, and failure behavior, see the [upstream workflow contract](https://github.com/basher83/.github/blob/11a5ea233b67fa52f1a738ebbfd62375f336478b/docs/workflows/openwiki.md) referenced by the caller. The local file describes the handoff, not the remote implementation or the outcome of any run. Check configuration and completed runs before relying on automatic refresh.

@@ -4,8 +4,8 @@ title: Radar access, authority, and persistent timeline
 description: Radar's shared tailnet UI and MCP service, broad cluster-wide reads including Secrets, separate get-only ArgoCD token, and persistent SQLite timeline. Explains independent automated reconciliation paths and capability-specific validation.
 tags: [radar, mcp, argocd, tailscale, authorization, observability]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T14:00:37.064Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:00:01.918Z
 sources:
   - id: openwiki-source-3317c37c8efcc638f3359745
     resource: repo://.github/workflows/fast-gate.yml
@@ -33,9 +33,11 @@ sources:
     resource: repo://renovate.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
+  - id: openwiki-source-5fceb0da89de63f348b7b6fb
+    resource: repo://scripts/validate-gitops.test.sh
   - id: openwiki-source-589c4b9f6c1d98a51110564e
     resource: repo://specs/radar-in-cluster.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:00:01.918Z" }
 ---
 
 # Radar access, authority, and persistent timeline
@@ -112,7 +114,7 @@ The chart supplies `RADAR_ARGOCD_TOKEN` from the Secret. Radar reads environment
 
 ## Deployment and promotion lifecycle
 
-Parent `radar` is at root sync wave 6, after Tailscale and Longhorn. Its children use wave 0 for NetworkPolicy and ExternalSecret, wave 1 for `radar-helm`, and wave 2 for Ingress. Parent and child use automated sync, prune, and self-heal. The parent ignores ESO-added remote-reference defaults with `RespectIgnoreDifferences=true` to avoid reconciliation churn.
+Parent `radar` is at root sync wave 6, after Tailscale and Longhorn. Its children use wave 0 for NetworkPolicy and ExternalSecret, wave 1 for `radar-helm`, and wave 2 for Ingress. Parent and child use automated sync, prune, and self-heal. The parent ignores the ESO-added `conversionStrategy`, `decodingStrategy`, and `metadataPolicy` defaults on every `.spec.data[].remoteRef` entry. `RespectIgnoreDifferences=true` applies the same exclusions during sync. If the parent is OutOfSync while `radar-helm` is Synced, inspect the parent’s ExternalSecret diff first; these exclusions do not cover arbitrary drift or establish that the Secret is ready.
 
 The child Application is named `radar-helm`, but **`releaseName: radar` must remain explicit**: rendered Service, PVC, and instance labels must match the locally owned Ingress and NetworkPolicy. The chart is exactly pinned to `1.23.1`; the spec's `1.10.0` artifact receipt and original render checks are historical. [Renovate](../../renovate.json) disables Radar automerge at every update level because chart updates can change MCP tools, generated RBAC, and storage behavior. Radar majors additionally require Dependency Dashboard approval and are explicitly excluded from the eligible-chart Major Review merge path; that workflow does not replace Radar's manual review requirement. See [Application changes](../workflows/application-changes.md) for the broader upgrade workflow.
 
@@ -149,7 +151,7 @@ Missing samples can produce `metricsAvailable: false` in MCP `top_resources` wit
 | Symptom | Start here | Boundary to check |
 |---|---|---|
 | Tailnet timeout or unreachable UI/MCP | [Ingress](../../apps/radar/ingress.yaml), [NetworkPolicy](../../apps/radar/networkpolicy.yaml), [Tailscale networking](tailscale-networking.md) | Ingress status, stable proxy labels, TCP 9280 admission; do not widen the allow rule |
-| HTTP 403 after a Radar upgrade | [Radar values](../../apps/radar/application.yaml) | Preserved Host and `allowedHosts` first; distinguish Host rejection from Kubernetes API authorization errors |
+| HTTP 403 after a Radar upgrade | [Host troubleshooting](../../docs/troubleshooting.md#radar-returns-403-through-tailscale-ingress), [Radar values](../../apps/radar/application.yaml) | Preserved Host and `allowedHosts` first; distinguish Host rejection from Kubernetes API authorization errors |
 | Parent `radar` OutOfSync while `radar-helm` is Synced | [Radar parent](../../apps/root.yaml), [ESO defaults troubleshooting](../../docs/troubleshooting.md#externalsecret-causes-parent-app-outofsync) | Remote-reference defaults and `RespectIgnoreDifferences`, not ArgoCD's account values |
 | ArgoCD integration disconnected or diff falls back to annotations | [ExternalSecret](../../apps/radar/externalsecret.yaml), [Radar values](../../apps/radar/application.yaml), [account policy](../../apps/argocd/ha-upgrade.yaml) | ESO Ready, key name, rollout after rotation, internal URL, Application `get`; never dump the token |
 | History disappears or SQLite fails | [Persistence values](../../apps/radar/application.yaml), [failure handling](../../specs/radar-in-cluster.md#failure-handling-and-rollback), [storage operations](../operations/storage-and-backups.md) | Bound PVC, mount, permissions, diagnostics, and storage mode |
@@ -158,19 +160,19 @@ Missing samples can produce `metricsAvailable: false` in MCP `top_resources` wit
 
 For general cluster access and triage, see [Bootstrap and triage](../operations/bootstrap-and-triage.md).
 
-## Validation contract and historical evidence
+## Focused upgrade checks
 
-Read the [deployment spec](../../specs/radar-in-cluster.md#verification-and-acceptance-criteria) together with its **2026-12-11 RBAC Revision** and the current chart values. The original Secret-read exclusions and dated metrics denials are superseded, not current acceptance criteria. Before promotion, render the pinned charts and verify one ClusterIP Service, one replica, SQLite arguments and `/data`, PVC, `Recreate`, restricted security context, and no chart Ingress/HTTPRoute. Inspect generated RBAC for the intended broad reads (including Secrets, RBAC, admission, metrics, logs, and selected CRDs), no workload writes, and no exec, port-forward, or `nodes/proxy`; recognize `create selfsubjectaccessreviews` as the documented exception. Check local policy selectors against rendered labels, the tailnet `allowedHosts` value, get-only ArgoCD ConfigMaps, and the Secret reference and URL **without resolving the token**. Run schema checks, appropriate server-side Application dry-runs, `pre-commit run --files <exact changed files>`, and `git diff --check`.
+**Schema gate.** The repository's [Fast Gate](../../.github/workflows/fast-gate.yml) runs `mise run ci`, which includes hygiene checks, workflow linting, `validate:gitops`, and offline tests of chart-download retry behavior. The [render validator](../../scripts/validate-gitops.sh) rejects floating chart revisions and renders chart Applications using their committed inline values, release name (or Application name if unset), and destination namespace. It runs strict kubeconform validation on the rendered resources, skipping resources with missing schemas. A green gate shows that the covered charts render and pass the available schemas. It does not review the meaning of rendered RBAC rules or establish CRD semantics, live reconciliation, proxy selection, effective ArgoCD token scope, MCP behavior, or SQLite retention across a rollout.
 
-The repository's [Fast Gate](../../.github/workflows/fast-gate.yml) runs `mise run ci`, combining hygiene checks with `mise run validate:gitops`. The [render validator](../../scripts/validate-gitops.sh) uses each chart Application's committed values, release name, namespace, and exact version, then runs strict kubeconform validation with missing schemas ignored. It rejects floating pins. This is useful regression coverage for both charts, but it neither proves CRD semantics nor tests live NetworkPolicy, permissions, MCP, or persistence; the focused inspections above and runtime checks below remain necessary.
+**Rendered manifest and RBAC review.** Read the [deployment spec](../../specs/radar-in-cluster.md#verification-and-acceptance-criteria) together with its **2026-12-11 RBAC Revision** and the current chart values. The original Secret-read exclusions and dated metrics denials are superseded. Before promotion, render the pinned charts and verify one ClusterIP Service, one replica, SQLite arguments and `/data`, PVC, `Recreate`, restricted security context, and no chart Ingress/HTTPRoute. Inspect generated RBAC for the intended broad reads (including Secrets, RBAC, admission, metrics, logs, and selected CRDs), no workload writes, and no exec, port-forward, or `nodes/proxy`; `create selfsubjectaccessreviews` is the documented exception. Check the NetworkPolicy's target labels against the rendered Radar pods, the tailnet `allowedHosts` value, the get-only ArgoCD ConfigMaps, and the Secret reference and URL **without resolving the token**. Run schema checks, appropriate server-side Application dry-runs, `pre-commit run --files <exact changed files>`, and `git diff --check`.
 
-After reconciliation, prove the boundaries separately:
+**Live checks.** After reconciliation, prove the boundaries separately:
 
 - Parent and child are `Synced`/`Healthy`, the pod is ready, the PVC is bound, and diagnostics show SQLite and its configured bounds.
 - An authorized tailnet client loads the UI, initializes MCP, lists tools, and completes a read such as `get_dashboard`.
-- An ordinary pod cannot reach `radar.radar.svc:9280`, while the selected proxy can.
+- The live Ingress proxy has all four required labels in `tailscale-operator` and can reach Radar. Confirm a non-matching ordinary pod cannot reach `radar.radar.svc:9280`; reviewing the policy YAML alone does not prove either result.
 - The actual ServiceAccount allows the intended cluster-wide reads, including Secrets and pod logs, while denying Deployment create/patch, exec, port-forward, and `nodes/proxy`. Verify metrics authorization separately from whether the Metrics API returns actual samples. Test authorization without dumping Secret values. The spec warns that `kubectl auth can-i --as=...` through the Tailscale API proxy returned the caller's broader authority; it used a short-lived ServiceAccount token directly against the API instead.
-- ESO is Ready and the Secret has the expected key name, the integration connects, and a diff returns the canonical ArgoCD path rather than annotation fallback. Verify Application `get` succeeds and mutation actions fail.
+- ESO is Ready and the Secret has the expected key name, the integration connects, and a diff returns the canonical ArgoCD path rather than annotation fallback. Verify the Radar token allows Application `get` but denies `sync`, `update`, `delete`, `action`, and `override`.
 - A normal rollout preserves earlier timeline events. Do not force an imperative restart just to manufacture this check.
 
 **Historical evidence, not current live health:** on 2026-08-16 the spec recorded tailnet HTTP 200, denied ordinary-pod bypass, MCP initialization and successful dashboard/log reads, read-only credential checks, and a canonical diff with source `argocd-api`. A normal Secret-backed rollout retained 42 changes older than the replacement pod, establishing cross-restart SQLite retention. Metrics were unavailable while core functionality remained healthy. These observations demonstrate the validation method and past acceptance; rerun focused checks after changes. ArgoCD health alone does not prove network isolation, MCP behavior, authorization, or persistence. See [Validation gates](../testing/validation-gates.md).

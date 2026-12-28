@@ -4,8 +4,8 @@ title: Stateful workloads and observability services
 description: Configuration ownership, persistent state, secrets, network dependencies, and upgrade hazards for Homarr, Netdata, Phoenix, and the externally owned Anthropic OAuth proxy. Separates committed configuration from historical observations and planned cross-repository authorization controls.
 tags: [architecture, workloads, observability, secrets, llm, gitops]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T14:00:37.064Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:00:01.918Z
 sources:
   - id: openwiki-source-84f5c24d0ac40db4ba785af6
     resource: repo://.github/workflows/major-review.yml
@@ -37,6 +37,8 @@ sources:
     resource: repo://apps/phoenix/ingress.yaml
   - id: openwiki-source-2c27f199195c739deb177b51
     resource: repo://apps/radar/application.yaml
+  - id: openwiki-source-8223aa7ee93a67a7e22499e2
+    resource: repo://apps/root.yaml
   - id: openwiki-source-115b2dad781e2a2c5b5a980d
     resource: repo://docs/architecture.md
   - id: openwiki-source-a6b37dd33dd7684e105183b7
@@ -61,12 +63,12 @@ sources:
     resource: repo://scripts/validate-gitops.sh
   - id: openwiki-source-b4432958d311f87ee678cc22
     resource: repo://specs/oauth-proxy-boundary-remediation.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:00:01.918Z" }
 ---
 
 # Stateful workloads and observability services
 
-These workloads depend on more than Helm revisions: persistent application state, ESO-owned keys, Tailscale routing, and cross-repository promotion all affect safe changes. Homarr, Netdata, and Phoenix have automated prune/self-heal; the proxy has a deliberate manual sync gate. See [reconciliation](reconciliation.md) and [application changes](../workflows/application-changes.md) for the broader promotion workflow.
+These workloads depend on more than Helm revisions: persistent state, ESO-managed keys, and Tailscale routes all affect safe changes. The root Application discovers the local workload Applications and the standalone proxy Application under `apps/`. [Root sync waves](../../apps/root.yaml) put External Secrets, the Tailscale operator, and Longhorn ahead of Netdata (wave 6), Homarr (7), the proxy Application (8), and Phoenix (9). Homarr, Netdata, and Phoenix use automated sync with prune and self-heal; for them, merging the Git change is promotion. Wave 8 orders the proxy **Application object**; it does not promote the external workload or prove it is reachable for Phoenix. See [reconciliation](reconciliation.md) and [application changes](../workflows/application-changes.md) for the broader workflow.
 
 ## Configuration owners and entrypoints
 
@@ -81,7 +83,7 @@ Tailscale Ingress establishes a frontend route, **not proof that ordinary cluste
 
 Homarr's Application uses GHCR OCI (`ghcr.io/homarr-labs/charts`, chart `homarr`), currently at chart revision `8.46.0`. Its source comment records that the old HTTP index returned 404 from 2026-12-05 and that the GHCR **8.44.0** archive was byte-identical. That historical comparison explains the distribution change; it does not establish anything about later application images or database changes. Phoenix uses Docker Hub OCI (`registry-1.docker.io/arizephoenix`, chart `phoenix-helm`), currently at chart revision `15.0.2`.
 
-These are **chart revisions**, not application versions or proof of deployed runtime behavior. Netdata explicitly selects image tag `stable`; Phoenix does not override its image tag in the Application. Recheck rendered resources and the running image for release-specific behavior. The local validator renders non-HTTP chart sources as `oci://` references.
+These are **chart revisions**, not application versions or proof of deployed runtime behavior. Netdata explicitly selects image tag `stable`; Phoenix does not override its image tag in the Application. Recheck rendered resources and the running image for release-specific behavior. The local validator uses `--repo` for HTTP(S) chart sources and builds `oci://` chart references for Homarr and Phoenix.
 
 Sources: [Homarr Application](../../apps/homarr/application.yaml), [Homarr Ingress](../../apps/homarr/ingress.yaml), [Netdata Application](../../apps/netdata/application.yaml), [Netdata Ingress](../../apps/netdata/ingress.yaml), [Phoenix Application](../../apps/phoenix/application.yaml), [Phoenix Ingresses](../../apps/phoenix/ingress.yaml), [proxy Application](../../apps/anthropic-oauth-proxy.yaml), [render validator](../../scripts/validate-gitops.sh).
 
@@ -144,7 +146,7 @@ Phoenix is a ClusterIP backend with built-in ingress disabled. Local Tailscale I
 
 `PHOENIX_SECRET` protects stored provider configuration even with authentication disabled. The source records that chart-generated key rotation during the 5.x → 9.x upgrade made the stored PXI provider configuration undecryptable. Do not treat this key as disposable merely because users do not log in.
 
-PXI remains enabled and uses Phoenix's **stored provider configuration**, described in the Application comments as pointing at the in-cluster Anthropic OAuth proxy. The provider endpoint and credentials are not declared as local Helm values. `allowExternalResources` remains at the chart default, `true`, including PXI web search. Comments record healthy pod egress on 2026-06-12 after a Cilium MTU issue; do not recycle the earlier missing-egress hypothesis as a current diagnosis.
+PXI remains enabled. The Application comments describe it using Phoenix's **stored provider configuration** to reach the in-cluster Anthropic OAuth proxy. The local manifests declare neither the provider endpoint nor its credentials; the comment documents the route but does not verify the current stored configuration. `allowExternalResources` remains at the chart default, `true`, including PXI web search. Comments record healthy pod egress on 2026-06-12 after a Cilium MTU issue; do not recycle the earlier missing-egress hypothesis as a current diagnosis.
 
 ```mermaid
 flowchart LR
@@ -152,20 +154,22 @@ flowchart LR
     Ingress --> Phoenix["Phoenix UI, OTLP, PXI and experiments"]
     ESO["ESO-managed phoenix-secret"] --> Phoenix
     Phoenix --> DB["SQLite on Longhorn RWO"]
-    DB -. "stored provider configuration" .-> Provider["Provider endpoint and credentials not declared in local values"]
-    Phoenix --> Provider
-    Provider --> Proxy["Anthropic OAuth proxy in cluster"]
-    External["tailnet-microservices owns proxy manifests and runtime"] -. "external ownership" .-> Proxy
+    Phoenix --> PXI["PXI assistant"]
+    PXI -->|"uses stored provider configuration"| DB
+    PXI -. "documented in-cluster provider route" .-> Proxy["Anthropic OAuth proxy"]
+    External["tailnet-microservices"] -. "owns manifests and handlers" .-> Proxy
     Proxy --> Upstream["Anthropic upstream"]
     Proxy -. "request spans observed in incident" .-> Phoenix
 ```
-*Phoenix's local storage and Secret contract connects to a stored provider configuration and an externally owned proxy; the diagram does not imply that planned proxy isolation is deployed.*
+*The local Secret protects stored provider configuration. The PXI route is documented in the manifest comments, not verified live; the span path was observed during the incident.*
 
 Sources: [Phoenix values](../../apps/phoenix/application.yaml), [Secret rationale](../../apps/phoenix/externalsecret.yaml), [Ingresses](../../apps/phoenix/ingress.yaml), [streaming incident](../../docs/incidents/2026-08-27-phoenix-experiment-timeouts.md).
 
+## Persistent state: backup and migration readiness
+
 ### Backup assignment is not backup completion
 
-The backup runbook now assigns **Phoenix data to `critical`** and **OAuth credentials to `important`**. These are post-rebuild volume-labeling assignments, not a claim that the applications have switched StorageClasses:
+The backup runbook assigns **Phoenix data to `critical`** and **OAuth credentials to `important`**. These are post-rebuild volume-labeling assignments, not a claim that the applications have switched StorageClasses:
 
 | State | Documented PVC | Runbook tier |
 |---|---|---|
@@ -199,7 +203,7 @@ Major Review runs in CI and cannot confirm snapshot or completed-backup availabi
 
 ## Proxy ownership and authorization: planned remediation, not deployed controls
 
-The local `anthropic-oauth-proxy` Application tracks `https://github.com/basher83/tailnet-microservices.git`, branch `main`, path `k8s`, and deploys into namespace `anthropic-oauth-proxy`. It has **no automated sync**. Manual promotion is intentional because source-repository CI does not gate manifest validity. This repository owns the ArgoCD gate and cluster validation, not duplicate copies of the proxy's Kubernetes resources or Rust handlers.
+The local `anthropic-oauth-proxy` Application tracks `https://github.com/basher83/tailnet-microservices.git`, branch `main`, path `k8s`, and deploys into namespace `anthropic-oauth-proxy`. It has **no automated sync**. Manual sync promotes the external source; neither a merge to its `main` nor reconciliation of the local Application wrapper replaces that step. The [architecture notes](../../docs/architecture.md#L34-L44) explain the gate: bot tag bumps can skip CI, and the source manifests job does not block deployment. This repository owns the ArgoCD gate and cluster validation, not the proxy's Kubernetes resources or Rust handlers.
 
 Keep three evidence classes separate:
 
@@ -228,15 +232,15 @@ The eval API client takes `PHOENIX_ENDPOINT` (or `PHOENIX_COLLECTOR_ENDPOINT`) a
 ```mermaid
 flowchart LR
     CI["Major Review GitHub runner"] -->|"tag:ci tailnet HTTPS"| Proxy["Externally owned OAuth proxy"]
-    Promotion["Manual ArgoCD promotion"] -. "deploys external k8s source" .-> Proxy
+    SourceRepo["tailnet-microservices main"] -->|"k8s source"| Promotion["Manual ArgoCD sync"]
+    Promotion -->|"promotes external manifests"| Proxy
     Proxy -->|"proxy-owned credential"| Anthropic["Anthropic upstream"]
     Eval["Local Major Review eval"] -->|"dataset and experiment APIs"| Phoenix["Configured Phoenix server"]
     Eval -->|"session hook plugin"| Harness["Arize harness"]
-    Harness -->|"session traces"| Phoenix
+    Harness -->|"session traces"| TraceServer["Phoenix server configured in the harness"]
     Eval -->|"session annotations and trace lookup"| Phoenix
-    Phoenix --> SQLiteStore["SQLite state when using this cluster deployment"]
 ```
-*CI uses the manually promoted proxy, while local evaluation records datasets, experiments and session telemetry in Phoenix. The eval's configured endpoint determines whether it targets this cluster.*
+*CI uses the manually promoted proxy. Local eval API calls and harness traces can share a Phoenix server, but the eval's API endpoint can be overridden independently.*
 
 Sources: [workflow caller](../../.github/workflows/major-review.yml), [eval runner](../../major-review/src/eval/run.ts), [Phoenix client](../../major-review/src/eval/phoenix.ts), [repository provenance](../../major-review/src/paths.ts), [tracing setup](../../major-review/src/eval/tracing.ts), [hook forwarding](../../major-review/tracing-plugin/bin/hook.sh), [reviewer/eval guide](../../major-review/README.md).
 
@@ -259,7 +263,7 @@ Potential mitigations remain reviewed choices: verify an SDK/client-side experim
 
 ## Focused change validation
 
-Run `mise run ci` for repository checks. The [render validator](../../scripts/validate-gitops.sh) renders exact-pinned Helm Applications with committed values and validates built-in resources using kubeconform; it skips Helm tests and missing schemas. It does not validate the external proxy's Kustomize source, live Secret availability, admission, network enforcement, or completed provider streams.
+Run `mise run ci` for repository checks. The [render validator](../../scripts/validate-gitops.sh#L57-L150) selects local `Application` manifests with `.spec.source.chart`. It rejects floating chart revisions and unsupported `valueFiles` or `parameters`, pulls the pinned chart archive, and renders it with committed `valuesObject` and inline `values`. It skips Helm tests and checks rendered resources with strict kubeconform, ignoring missing schemas. The Git-sourced proxy has no chart field, so this Helm render gate does **not** render or validate its external Kustomize source. A green render also says nothing about live Secret availability, admission, network enforcement, or completed provider streams. [Major Review](../../.github/workflows/major-review.yml#L83-L94) uses the same validator against the PR head and merge base and diffs the saved renders; this is chart evidence, not proxy promotion evidence.
 
 Complement that static gate with targeted runtime checks:
 

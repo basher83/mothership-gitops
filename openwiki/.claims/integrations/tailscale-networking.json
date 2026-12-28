@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6238611e191ef095c777e57b29cb7f0b0534d0d3713a8cc4429bde913aedf9f6",
+  "pageVersion": "sha256:89d1abbb0cae932f603011e460e5f4cd0413d3fc42e691eed87d9724b935fdc9",
   "claims": [
     {
       "id": "claim_378b282e097541f5bf68c032a0e13436",
@@ -206,19 +206,39 @@
     },
     {
       "id": "claim_df060973ce08457b904f5af46733a47f",
-      "statement": "The GitOps validator selects local Applications with spec.source.chart, renders exact-pinned Helm charts, and schema-checks rendered output with kubeconform allowing missing schemas; it neither traverses external Kustomize sources such as the OAuth proxy's tailnet-microservices/k8s source nor proves live DNS, ACL, proxy-label, TLS, or NetworkPolicy behavior.",
+      "statement": "The GitOps validator scans YAML under apps/ for Argo CD Applications with spec.source.chart, renders exact-pinned Helm charts including the Tailscale operator, and checks chart output with strict kubeconform while allowing missing schemas. It does not validate standalone resources such as Radar's NetworkPolicy or the CoreDNS forwarding ConfigMap as part of that render, or traverse the OAuth proxy's path-based external Kustomize source. A passing render does not establish live DNS, tailnet ACL enforcement, proxy-label compatibility, TLS, or NetworkPolicy connectivity.",
       "evidence": [
         {
-          "resource": "repo://apps/anthropic-oauth-proxy.yaml",
-          "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
+          "resource": "repo://apps/anthropic-oauth-proxy.yaml#L10-L25",
+          "version": "repo-lines-v1:sha256:3b73fbe7ca5094431aefbabc3baa4893e916d25599f08613905a1f9656a78fa7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTFlNTFjZTUzOGVmMTIwZWUyMGNiZGY5NDE1OGJhY2UxY2MxMTc5MDZmODY0ZmVkMmQ5NGUzNzExMGNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YTlhMjM1MDczMjcwNmFmNThjNjQyMTQxYmMyZDlhNjdlNjE1ODA5YzdlZDE2M2Y0M2ViMTljNGZkYmVlZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://apps/radar/networkpolicy.yaml#L1-L29",
+          "version": "repo-lines-v1:sha256:f64d244c7ea3bee9376d514761d742a19a46468a49ba6503159476cf057d5416:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5ZmM2MmNkY2NlYmRiNjQ4YTNkYzVmNmJkZDMwZTdlM2Q1MDdmZWE0NzIyYmFmZDhhYzRjNmM3MWMzZTU0NGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0Zjg0NzQ4MmI2YjE0YTczMGIxMjkzMjI3MzZkZmU0NjJjMzg3Njk4NmQ1N2VkY2YzNDEyMDBkMmFjZTVjODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://apps/tailscale-operator/application.yaml#L10-L24",
+          "version": "repo-lines-v1:sha256:3d054eb32e963a035a091227526795b0f8ccbbf450278e3a2f92c72572871643:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTFlNTFjZTUzOGVmMTIwZWUyMGNiZGY5NDE1OGJhY2UxY2MxMTc5MDZmODY0ZmVkMmQ5NGUzNzExMGNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2ZjMwNDlmMjkyMTFkNTYxOWVmNzM5MWUyNmU4MzQ0ZmZhNTQzYTMzNGZmNWZmNTU4NTZkYjY5ZTU5ZDkyYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5ZWVlOWU2MDI4YjY2YmFjYjE3OTEzNzM1N2U5MWY0N2QzY2NiZGRiMjhhMjllMzI2YjRkMmEyYmRjMDMxYjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhODA2YzE0YTZmMGEyMTMwY2I2NmMyZjYwM2IzNWJkNDY2YjcyOTdhN2Y4YWMyOTNjZWNkZWI3NTU0YmJhZmQifQ"
+        },
+        {
+          "resource": "repo://apps/tailscale-operator/coredns/configmap.yaml#L1-L11",
+          "version": "repo-lines-v1:sha256:4ed24cd2ab8d7052a38fce8cc3982a116311f6aca7a69e2975a47a07a2891fbe:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczYTYxMTQzYTE3MmQ1NGEyNTZmNWY0ZGVhNTUyOTAwNmMxODk0ZmZhMGNmODg5ZDkyOGIyNjc2NWQ4YmM3ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjZDQxNWYyNmZjNjJhMjYxM2NmNzFhZTA4MTNiMTgzNzQyNWJlYjhiOGI3N2FlODNmNTg2ZGMyNjQ2NzI3MjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1N2IzYjA3N2E0ZDE1ODY2NGFjYzY1MWRjNGQ2MzlkMzkyZmQ4N2RiNmI4YjgxNDFlOTUwNmNiNzdiNDBjZGEifQ"
+        },
+        {
+          "resource": "repo://apps/tailscale-operator/coredns/configmap.yaml#L41-L49",
+          "version": "repo-lines-v1:sha256:f440af6e2692e9a5bfc630b881c9ea68f46c57ce14e54ab090df80b50f9cae59:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2Q2ODU0MThjMTk1NGNkZGEwYWI4MjY5OGVmN2E1NmJhYzc2NTJkMTlmYjc2NjdkZDllNmE5YjdhMWE4OWUyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzc2ZWE4YjhhYjJiY2U5ZjdmODgyZjM0MGEwOTNkOGI2MjUzOWQ4ZjBiMGI4YzZmMWYyM2NmZjdmYjg4NjVkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         },
         {
           "resource": "repo://docs/adding-applications.md#L23-L33",
           "version": "repo-lines-v1:sha256:b92944c10bebc1cd7310b90deb358433106510072c6ea44ef83286a61316aea0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhY2UxZjc1ZDMwYjg5YjgxZmJjMzVjNDUxZTdkNTA5ZjI2ZmM5ZWJlMDIwNTZiYWQ2ZWYxM2UwZGEwNmVlZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ODAyZDgzZmFiNDc5YzMyZTA4MWFmZTJkY2U3ZWRmYmU2ZmRhZWQ5OGFlOGFhMTJiNmM5M2EwM2QxODljNTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4OGYxMGRkZWZiNmMwY2EyNWViNjkyYWUwODYyOWNiYmUxMzAxYzFkODQ3YTUyMGMyYzNhNzFhMDhmMDYxMDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4YjRkYjhlYzc0MWI1NzU5ZjE5OTMyMDA3N2RkMWIyMjIwMmNkODgzNTY4YWNmMjc2Mjg5NmJlNmUzMjE0NjIifQ"
         },
         {
-          "resource": "repo://scripts/validate-gitops.sh",
-          "version": "repo-file-v1:sha256:3987ed6dc82b07c87a39e2f3721035b395cd65b307da60aeaad33c35e71f7254"
+          "resource": "repo://scripts/validate-gitops.sh#L56-L90",
+          "version": "repo-lines-v1:sha256:d9a4809121d15139282059fde752220d6b04c609b7152454cf97bf810448e784:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMDkwODVhYTEwYTNlMzEyNzg2YzYzM2Y4ZWU5ZThjNjU2ZDdjODUwNTYyNzI1NjQyOWY0YzJjZWNmNzAyYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljNmRkYTQzZGU2MWMyYjIyODNhMzA3NmQ5MzVmMThhMGEzODQzOTdlYzAyNWRmODlmMzEzNmI5ZmM0YTY0NzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkN2I2ZDg1OWMyMmZkNDRhYmMxNTM2ZDhkMTRmYmNhYjA2YWMwZjA4NjExZGJiN2JlZGMxMDY3NTNkZGEyMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhMWRhMzFkMDgxMDI5MmQ0OWMyYTQwY2FkNGRjMWY5YWFiMTdiNjY3ZWU5YzE5YWFhNWQ1N2RkMDczZTJiMjMifQ"
+        },
+        {
+          "resource": "repo://scripts/validate-gitops.sh#L99-L160",
+          "version": "repo-lines-v1:sha256:f25d8745b6245b2e72c9f550a70238c5cd75a0a41ecb53890505bdbb03328240:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzk0ZDY4ODcyYTY0N2I3NzM1YmY2YWUwM2JjZGY4OTczOTZiMjBkOWZhN2NiOWMxMTQ2NGQzYjAxMTFkYTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3YjZmYjZhMTE5NDhiNTIwNDNhNDhjZmFjZWI0OWYyNDY1NjRkM2Q3NDcxMGVhZmRiMWI3ZjIzM2Q5ODU5NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NDY1ZjhlMzE4M2MzY2UzZjNmYThiYzFkYzgwYTJmYjMxMGRkZGEyOWQ5OTlhNzgxYTJkMDg0NzYxMTRmMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
@@ -322,41 +342,45 @@
     },
     {
       "id": "claim_f99ff54b054b4bb49e8234aceb21f273",
-      "statement": "OpenWiki Update uses the same TS_OAUTH_CLIENT_ID and TS_AUDIENCE OIDC inputs and tag:ci, but pings agents and uses http://agents.tailfb3ea.ts.net/v1 rather than Major Review's HTTPS OAuth-proxy endpoint.",
+      "statement": "OpenWiki Update grants id-token: write and passes the named TS_OAUTH_CLIENT_ID and TS_AUDIENCE secrets and optional LANGSMITH_API_KEY for tracing to basher83/.github/.github/workflows/openwiki-update.yml at commit 11a5ea233b67fa52f1a738ebbfd62375f336478b. The caller delegates execution and does not define a runner tag, ping target, model endpoint, or model credential; it refers to the upstream workflow contract rather than specifying those runtime settings locally.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml#L110-L133",
-          "version": "repo-lines-v1:sha256:5bfbd3ca55d245077385caa13dfba82122e0b5b606f14a4b8a80dcdaeb585de9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZDQ3ODQ2ZjhmZWVjM2FmYTE5MDdlNWNhNzk4NzNlNTViYjM2YjQxZDZiM2I1OWU1M2QxYjVlZDljMWE4ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllMTQ0YzM0MDk4YjMxY2VmZDZlZGRkNzY3YTEyOTdiYmFkY2YwNGZjMTdkODQxMTlmNjVkMDVkMjFkNzYyZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
-        },
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L10-L55",
-          "version": "repo-lines-v1:sha256:d8990697bbcf5792f9611719374bbf8e73d1e13498822ac207b2104d47a26c21:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NDNhMmEyZmI4MmVhZWQyNDg4ZTI4NjRkNDIzYmViNTAwNjFkZDQyM2Q4MGI4NzIxZDNiYWU1YTY0N2E3ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0OWE5NjliZjM0ZTg4NDIyZjcwYmJhNDc2MDI3M2VkOGYyYmQ1Y2UyZjZhYTI2NGJiZGNlNzQwMjc5OWJkOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM5NDYyZDVmMmMyMDdlNmI0ZjgyODQzZDkxNTRmZjBiYmFkMDM0MzkyNGIyYzNjNGJhYmQ5OWI4N2NjZDRiODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MGQxMjg5MGQxMzk5MTkyOWUxMjBkMDg0OTIwMjJiYWQ2ZTIzZTNjMGE0ZTA5NzYxZTY4ZTMyYjNmNjE3ZGIifQ"
+          "resource": "repo://.github/workflows/openwiki-update.yml#L1-L22",
+          "version": "repo-lines-v1:sha256:3452d7356ea7cdbc91610c14e1ddf3531db0f2f1aa5b3bbdaa839538fba811d7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmOGEwNDg3OTk2Y2MxNDliZGE4Y2ZiZjZlZjgwNjU2Nzk1MGQxMTc3NzEyM2Q2M2Q0YWM4MmVlZjhhMDg1ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYTEyNThiOTVmNmZmZWVjN2RlOWU5OWRmZmJhM2YwZmE4ZDhkN2YyZjk3ZDIwNGVlMjQxMzRmMjVmMmVmODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_9f62ed366b634a31957eea24c11e56c1",
-      "statement": "The CI workflows' OIDC tailnet connections are distinct from the operator's in-cluster operator-oauth client_id/client_secret Secret and from authenticated Kubernetes API proxy access; neither workflow configures kubeconfig or uses that API proxy for model calls, and tailnet connectivity alone does not establish Kubernetes authorization or live ACL scope.",
+      "statement": "The CI OIDC secret references are separate from the in-cluster operator-oauth client_id/client_secret Secret. Major Review uses the tailnet OAuth proxy, not the operator's authenticated Kubernetes API proxy, for model requests; a CI tailnet connection does not establish Kubernetes authorization or live tailnet policy scope, and a successful ping does not prove HTTPS or model access.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/major-review.yml",
-          "version": "repo-file-v1:sha256:7e5c50fe32d2a2107f87d32cde427bc807ca0285761882c0eff6605d1858e374"
+          "resource": "repo://.github/workflows/major-review.yml#L107-L133",
+          "version": "repo-lines-v1:sha256:5fc77c9398dbc1afc89d95df9b6736a77e3bb8e2199e1730c7ccbb21897ae0ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTAwOTZiMGMwYTZmMWU2ZDkwMzJjOWNlZGY1NjdjMzkwZjdlYmUxMTE0M2NhMjVjYmZjZDhiOWZjNjNhNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzJlMzZkZjBhMDI4YmEyNDJiMjU5MGI1ODhiOTM4ODc5NjBkMDFiNDEwNjhiODE1NzNjZTFhMjI0ZWIzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
         },
         {
-          "resource": "repo://.github/workflows/openwiki-update.yml",
-          "version": "repo-file-v1:sha256:8f86f507888f06b5cec1e12523c6553add30fcc9064a51f47b43e3970fbb8004"
+          "resource": "repo://.github/workflows/major-review.yml#L15-L20",
+          "version": "repo-lines-v1:sha256:70c4e77accab21c90b0ec37b85bb430e11c43f2c98a7cc94aadcebe11f89f4c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzUyNjI0N2VkZTAwNmU5YmRhYjljNjg1MDcyODQyNWQxYjQxNjZjYWY1Y2FjNTBjZjA5NTVjNDRkMjRjMWE4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzFkNmRjNzMwNWM2YTJkZDllNzNjOWY1NWY0NmUzMDllMTI4NTIwZDdiMDgzNGEzZTliZDQxNDBlZjBlNTg5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWFjZjdiMTE5NDkxMzBiZjA0OTQzZTFlYmRhN2YzZGMyZGIwYjdmZGY0ZTY5ZmU3YjI0NDNiMTc3ODEzYjRjYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzZhNWEyNTUyNDJlMzQ3MmU3YWVhZTUyZTYwM2ExYjRjZmNmOTcyYjQ3NGM5MmI4NDU4YmJiMzZmNmIzNmJlNSJ9"
         },
         {
-          "resource": "repo://apps/tailscale-operator/application.yaml",
-          "version": "repo-file-v1:sha256:759c00b968af8aca4645374c72ae8c1a402237f9a3328d4baf549ada869bfaa2"
+          "resource": "repo://.github/workflows/openwiki-update.yml#L10-L22",
+          "version": "repo-lines-v1:sha256:1f8d30b5ed513ccc211922fe0c223e80d5fbae406bf99da5d269d7dd307d9d10:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjYyNDdlZGUwMDZlOWJkYWI5YzY4NTA3Mjg0MjVkMWI0MTY2Y2FmNWNhYzUwY2YwOTU1YzQ0ZDI0YzFhOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYTEyNThiOTVmNmZmZWVjN2RlOWU5OWRmZmJhM2YwZmE4ZDhkN2YyZjk3ZDIwNGVlMjQxMzRmMjVmMmVmODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3YjU4NjM3ZGQ1NzBkODA2YTFiYWYzZTY2ZGEzM2M1YTJjNTYwNmM3OWY3YjdlYWM4YjljODdjYjQzNGM1N2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://apps/tailscale-operator/externalsecret.yaml",
-          "version": "repo-file-v1:sha256:1d942c09b85d78bd642d0dce94eaaf36325b3fe6152e233639413f928e3de52e"
+          "resource": "repo://apps/tailscale-operator/application.yaml#L16-L24",
+          "version": "repo-lines-v1:sha256:8aa73e35ffe8218c58021269e9af5fa741a56b77495b9c40f3adfbb7c8065ea7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTVmYzlhNjk0MWU0NDgwMTAyYzI2OTVkMTkwNjg5NjM0ODVjMDE5MDYzOWNjNjZjNWVkOTEwNjVjYzEzYmRmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZmMzA0OWYyOTIxMWQ1NjE5ZWY3MzkxZTI2ZTgzNDRmZmE1NDNhMzM0ZmY1ZmY1NTg1NmRiNjllNTlkOTJiNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmE5ZTJlMGVhYTBhYjI0NWM2ZTRiZTg3NTU4N2NmNTI1NGY5NzFhODlmOWRjNWI1MzhkMDBiYzdiY2IyZWI2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGE4MDZjMTRhNmYwYTIxMzBjYjY2YzJmNjAzYjM1YmQ0NjZiNzI5N2E3ZjhhYzI5M2NlY2RlYjc1NTRiYmFmZCJ9"
         },
         {
-          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L55-L78",
-          "version": "repo-lines-v1:sha256:d18dff141cdebc2e78d237225920644a8b88e15104f835aa37d6147de14642d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZGMyMjkxNDRiOGIzZDJhYmJhMDczYWI5MTQ3MjM5MzAzNDEyYjE3NjkyMTg5NWM5ZTU4Zjc2Zjg3NGJmYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmNGRiZjM5NjFjNzFmYmM0YTBlNDNmNTU2YWJmMzZmZDI0Yjg1ZTQwYzc0MDE0NWRmMjczMDZiMjZjNDM0MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMTJhNDU1ZTczMzkwMmJhMGY1MjU3NDE4NjhhNjQzYWNjOTg1MDRjYTg4ODIzMjVkM2IzYzhhZjU3NjE0Y2IifQ"
+          "resource": "repo://apps/tailscale-operator/externalsecret.yaml#L15-L32",
+          "version": "repo-lines-v1:sha256:952b6c0ca2141470e28467748ed765d9c50184eaaf3d6cf1ffe6602ff86a4152:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NzE3NTIxOWVkYWIwMzM5NzZmNjE5ZDFlYWU1YjRlZDk1YTc2OTVkZGM5MjdlZjQ3NTI4NTU1NGQ0OGFhYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ODVhOWUyYmEwZWIyMzQzYWJhOGUyMGU4ZjI5YjUzMzNhZDkyZWNmZDE5NjM2MjRjY2QyNDZkMzNkNjExZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiYzU5NDI0Y2UzMmYwOTg2Mzk1NzVhYWExNzc2YTYwY2RjNDMxNmFkMTIzZGZkNThkMDhmMWNiM2VmYWZhOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L55-L70",
+          "version": "repo-lines-v1:sha256:768fdc8db0e882716bf5a7630152b630aeb1a98bb4812ec39374bf7178293e0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZGMyMjkxNDRiOGIzZDJhYmJhMDczYWI5MTQ3MjM5MzAzNDEyYjE3NjkyMTg5NWM5ZTU4Zjc2Zjg3NGJmYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MjEzNjNjYTY1NDU3MTliMjhmNzJiMTdmNzdiYTg4N2Q0MzBmM2VlODM0YzY1NDFhNTcyYWVjYzViMjk5MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmNGRiZjM5NjFjNzFmYmM0YTBlNDNmNTU2YWJmMzZmZDI0Yjg1ZTQwYzc0MDE0NWRmMjczMDZiMjZjNDM0MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNzMyODlkZTFiYjVlM2E4NDM0Y2ZmMzYxNjczOGY4NWU3ZDQzMmM5MTM2Y2E4MDk0MGI0NTk4MGE4YWViOGUifQ"
+        },
+        {
+          "resource": "repo://docs/adrs/ADR-002-enable-tailscale-api-server-proxy.md#L95-L105",
+          "version": "repo-lines-v1:sha256:30f001c09222bdba64828f36f549f3496405bed2fc95174ddadb494f48e71d2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhMWRjYjViZDUyMzRjNzg2ZGQ2YjExZWI2MWQwYjI4YTVjZGZjMTg1YjU0YTlmY2YwMzNlZTc3ZDA0YjM4ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzZGY1ZDk5Y2QxM2FkMmZiYjE5MjE0NDU3MzkxNDFkNGRmNWNkMTk1NTAwMWJlOTA3YmFhODdjMjQyOGRlZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhZDcxNGE3NzI1Y2VlMTg5NDRmNmIyODMzMTYxMTRhNDc1ODM2MzY2ZWQ4ZTY0NGU2YzY1Mjk5ZjNhMDAxNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2NGUzODM3YzQ3NDY3ODQ5NTQzNWQ1YWQ4M2E5ZDM5ZjJkMDE1NGUxMjE5OTE0OTNiZmEyNWRiNTY0OTllN2QifQ"
         }
       ]
     },
@@ -369,7 +393,7 @@
           "version": "repo-file-v1:sha256:29d21a855ca7bf45d234b6cd8209061e2ca07ea5d191be9fdf1d92e32ae7b185"
         },
         {
-          "resource": "repo://docs/architecture.md#L163-L172",
+          "resource": "repo://docs/architecture.md#L166-L175",
           "version": "repo-lines-v1:sha256:692d54cd00b2819742abe824ea89596911c9394421f42f097247e7c993c0dfa4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NjMzODI0ZmUyMmFlMDA0NDhlZjA5M2RmMjk2Y2VjNTAwMmU5N2Y2NzcyOTU1YWY1ZmMwZTllNTU1NDk2ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5MzllM2UyOGQ5MDdmYjJmN2I1M2QyMTNjOWFkMGUzYmM2YjEwMGJhMmViM2ExMDk5NGU4ZjI3M2I5ZjMwYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMDcyNmYzYWIxNTQwMThhNTcyZTdiYzcwNmY3OGJjMDQxMDQwNzkxNzE2NDFiMzVlN2ZhYTE3ZWJiNDg2MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2NTJjYzA2YjU4YTJmNjc1MzQxYzk1M2RjYzUwY2Y1Y2E0ZGJhYWQzOGRkOTA4ZDZjZDU4OTE2MTRlNjM3YmUifQ"
         },
         {
@@ -447,20 +471,6 @@
       ]
     },
     {
-      "id": "claim_9087d21a02d94e65bab5ea885ff98f2a",
-      "statement": "OpenWiki Update configures the agents gateway as an OpenAI-compatible Responses API route with API key value \"-\" and describes it as OpenAI API via Aperture; this is separate from Major Review's Anthropic OAuth-proxy route and proxy-placeholder credential substitution, not evidence of identical downstream model credentials.",
-      "evidence": [
-        {
-          "resource": "repo://.github/workflows/major-review.yml#L107-L133",
-          "version": "repo-lines-v1:sha256:5fc77c9398dbc1afc89d95df9b6736a77e3bb8e2199e1730c7ccbb21897ae0ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTAwOTZiMGMwYTZmMWU2ZDkwMzJjOWNlZGY1NjdjMzkwZjdlYmUxMTE0M2NhMjVjYmZjZDhiOWZjNjNhNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyNmU3YmZmZjFlYzQ2NzhlZDUxNjg4YmYzMGE5ZTVlOWE0YmQ1MDIyN2U1MDM5YjNmNGNjY2RlY2UwYTg5ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyMzJlMzZkZjBhMDI4YmEyNDJiMjU5MGI1ODhiOTM4ODc5NjBkMDFiNDEwNjhiODE1NzNjZTFhMjI0ZWIzYWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlM2Y4MjUzNTI4MzRlZTVmYzQzYTE4N2E1ZWM1NTljM2FlZTcwYTUzYzJlZDhmMjZjODgzZDIwNDFiZjY2NTgifQ"
-        },
-        {
-          "resource": "repo://.github/workflows/openwiki-update.yml#L42-L53",
-          "version": "repo-lines-v1:sha256:0194d86a3ea632dd55ff5b4032731d4239d93049667876af895ddf3a58b7823a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZThmOWZhNDBlN2JkMDQ5OWQxYzBkODNmZDc1OGFhODViMzA4NDJkYmQ2MWYwZWE2YjdhZTEwZWZlYzc2ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwOTUzOTcyN2I1ZWE3MDg1NGJjMTJkYmQwZWYyYzZjNTlkMmM3MWRmYWNmYTIzNDAwOTEyNWUyOWQ3YjU4ODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzZjcwNDU0YzNjYmI1YTI1MTdiZWFjMDZmZmU5OWZhYmQzNTc4ZTBjNjJjYzBjMGUxZjUxOWQ1YzdhMTE4NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkMTU1OGRlNTlmNjYzOTQ4ODk4ZWI0ZjJiZDVkMDU2OTI1ZjhmYzFjZTUyMDVlNzliMzhmZjY2YjA5YjU2MGEifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_313f6eb0fce9489daba86a3323721aa8",
       "statement": "Radar explicitly allows radar.tailfb3ea.ts.net in allowedHosts because Tailscale Ingress preserves the incoming Host header and Radar in auth.mode none rejects unknown hosts with HTTP 403; this host check is separate from its ingress NetworkPolicy isolation.",
       "evidence": [
@@ -501,10 +511,24 @@
           "version": "repo-lines-v1:sha256:eaa13eafaa73054b8b9ce1fc160aea723a6efbdfb6126e5673684159f257de08:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViOGMwMzBkNGZhZTg4NWYxYjJiZjBkNDQ1OWEzZjBlM2I1Y2ExOGI2OWQ5NGZjZDA4N2YxZjM5NjNlZThjMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MjEzNjNjYTY1NDU3MTliMjhmNzJiMTdmNzdiYTg4N2Q0MzBmM2VlODM0YzY1NDFhNTcyYWVjYzViMjk5MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4YWEyZGQzZGEzZWIwMDNjMTYzNTQ1NmMxOGIxZmNhODBkNzZmMzI2ODA3MmIyZTg0NjVjNjdmMDlhNWJhZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmNzMyODlkZTFiYjVlM2E4NDM0Y2ZmMzYxNjczOGY4NWU3ZDQzMmM5MTM2Y2E4MDk0MGI0NTk4MGE4YWViOGUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_35f2b87c1bae4d2fbce5d935b561e6fb",
+      "statement": "The Argo CD Application for anthropic-oauth-proxy tracks tailnet-microservices main and deliberately uses manual sync as the cross-repository promotion gate rather than automatically promoting upstream changes.",
+      "evidence": [
+        {
+          "resource": "repo://apps/anthropic-oauth-proxy.yaml#L10-L25",
+          "version": "repo-lines-v1:sha256:3b73fbe7ca5094431aefbabc3baa4893e916d25599f08613905a1f9656a78fa7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTFlNTFjZTUzOGVmMTIwZWUyMGNiZGY5NDE1OGJhY2UxY2MxMTc5MDZmODY0ZmVkMmQ5NGUzNzExMGNiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzODE2ZDkxOTgzMDQ5ZTMwN2Y2NWQ5YmNiNjRhYjYzYWM0MzFjNzMwZGUyYjcyNzRkZTMxYTA5MjFhYTE0NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ5YTlhMjM1MDczMjcwNmFmNThjNjQyMTQxYmMyZDlhNjdlNjE1ODA5YzdlZDE2M2Y0M2ViMTljNGZkYmVlZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/architecture.md#L35-L45",
+          "version": "repo-lines-v1:sha256:e0d5940383a52e6a31005587e472bbf7dea0721f52236917e6058cfa6cd62ff4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlMDdhMzQ0MjU0ZjUxYjczMjcyYmIyYzlkMjE1NmM5ZThhOWViMDE5OTNlZThkMzNlMWZkYjkzNjRkYmIyODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZGM1MzgxOTI4ZGRlMzhjMGJhMDlkYjZmNTA4Mzc1NjllN2NmNWQ4YWUwN2NkYzNhYTM1OTVlMDRlZjczMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjMTdiZjBjMjQ4YjBhZDQ3MDg3ZDhlOTNlMWEwNzEyYjliZWYxNmViNWE2Yzk4NTQ3MzhiMDQ5ZWQ3ZWI4YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExY2NhNTVlNmU2YWY3Mzg4NjExODc1YjUwNGRjM2Y1MTc1ZDFiYjE0MDJiMWFjOWY4NzFkODk1ODlhNjI3NDEifQ"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.9.0",
-    "at": "2026-12-20T14:00:37.064Z"
+    "by": "openwiki/0.11.0",
+    "at": "2026-12-27T15:00:01.918Z"
   }
 }

@@ -4,8 +4,8 @@ title: Longhorn durability, backup enrollment, and upgrades
 description: How PVCs use Longhorn storage and scheduled MinIO backups over Tailscale, with safeguards for deletion, upgrades, snapshots, and cluster rebuilds. Explains backup tier wiring and the limits of declarative configuration as recovery evidence.
 tags: [storage, longhorn, backups, recovery, gitops]
 verified:
-  - by: openwiki/0.9.0
-    at: 2026-12-20T14:00:37.064Z
+  - by: openwiki/0.11.0
+    at: 2026-12-27T15:00:01.918Z
 sources:
   - id: openwiki-source-2840a0ee7f2cb10fc28a2016
     resource: repo://.github/major-review.md
@@ -43,7 +43,7 @@ sources:
     resource: repo://minio-config/longhorn-backups-policy.json
   - id: openwiki-source-8175f678b4142601a495a04e
     resource: repo://scripts/validate-gitops.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-20T14:00:37.064Z" }
+generated: { by: "openwiki/0.11.0", at: "2026-12-27T15:00:01.918Z" }
 ---
 
 # Longhorn durability, backup enrollment, and upgrades
@@ -52,7 +52,7 @@ Longhorn is the persistence substrate; MinIO on TrueNAS is the separate S3 backu
 
 ## Ownership and persistence path
 
-The parent `longhorn` Application in [apps/root.yaml](../../apps/root.yaml) reconciles `apps/longhorn` at wave 5. It owns local configuration and the nested `longhorn-helm` Application. The nested Application installs chart **1.13.1** in `longhorn-system`, with self-healing enabled and the pre-upgrade checker Job disabled.
+The parent `longhorn` Application in [apps/root.yaml](../../apps/root.yaml#L114-L153) reconciles `apps/longhorn` at wave 5. It owns local configuration and the nested `longhorn-helm` Application. The nested Application installs chart **1.13.1** in `longhorn-system`, with self-healing enabled and the pre-upgrade checker Job disabled.
 
 [Helm settings](../../apps/longhorn/application.yaml) configure two replicas, `/var/lib/longhorn` as the data path, a 10% minimum available storage setting, and default disk creation on labeled nodes. The chart creates the default `longhorn` StorageClass with two replicas. These are desired settings, not proof that two healthy replicas are currently available.
 
@@ -130,7 +130,7 @@ kubectl label volumes.longhorn.io <volume-name> -n longhorn-system \
   recurring-job-group.longhorn.io/<tier>=enabled
 ```
 
-The [rebuild mapping](../../docs/backup-storage.md) calls for:
+The [rebuild mapping](../../docs/backup-storage.md#volume-tier-assignments) calls for:
 
 | Namespace | PVC | Tier to reapply |
 |---|---|---|
@@ -173,12 +173,11 @@ See [Secrets](../integrations/secrets.md) and [Tailscale networking](../integrat
 
 ## Deletion protection is not data retention
 
-Preserve **`prune: false` on both `longhorn` and `longhorn-helm`**. The parent disables automated pruning of its local configuration resources and nested Application; the child separately disables automated pruning of chart-owned CRDs and controllers. Neither flag controls ordinary workload Applications' pruning or promises protection for their PVCs. If a chart stops rendering a CRD, pruning it would delete the custom resources stored under it and destroy storage control-plane state.
+Preserve **`prune: false` on both `longhorn` and `longhorn-helm`**. The parent disables automated pruning of its local configuration resources and nested Application; the child separately disables automated pruning of chart-owned CRDs and controllers. Neither flag controls ordinary workload Applications' pruning or promises protection for their PVCs. If a chart stops rendering a CRD, pruning it would delete the custom resources stored under it and destroy storage control-plane state. See [Sync Policy Exceptions](../../docs/architecture.md#sync-policy-exceptions).
 
 This safeguard is narrow. Application-level no-prune, per-resource protection, PV reclaim policy, replicas, snapshots, and off-cluster backups are separate controls, not substitutes:
 
 - `prune: false` is an Application policy, not a per-resource deletion lock. In particular, the chart-owned CRDs are not individually protected from pruning; retain the nested no-prune policy rather than assuming resource annotations make it redundant.
-
 - All three repository-defined tiered StorageClasses explicitly use **`reclaimPolicy: Delete`**. Releasing their PV through PVC deletion can delete the underlying volume; no-prune does not turn them into `Retain` volumes. Inspect the actual PV policy before deleting a claim. The default chart-generated class is not defined in `storageclasses.yaml`; inspect its rendered/live policy rather than assuming protection.
 - No-prune does not block direct Kubernetes or Longhorn deletion, schema migrations, or destructive updates to resources that remain desired.
 - The parent Application carries `resources-finalizer.argocd.argoproj.io`. Do not treat disabling automated prune as disabling Application-deletion cascades.
@@ -188,7 +187,7 @@ This safeguard is narrow. Application-level no-prune, per-resource protection, P
 
 ### Storage chart convergence
 
-Keep `preUpgradeChecker.jobEnabled: false`; the [troubleshooting guide](../../docs/troubleshooting.md) records the chart's instruction to disable this hook for GitOps installations. Disabling the hook is not permission to force a downgrade.
+Keep `preUpgradeChecker.jobEnabled: false`; the [troubleshooting guide](../../docs/troubleshooting.md#longhorn-helm-sync-attempts-a-downgrade) records the chart's instruction to disable this hook for GitOps installations. Disabling the hook is not permission to force a downgrade.
 
 Before retrying a failed `longhorn-pre-upgrade` operation, compare desired revision with deployment history and the live chart version:
 
@@ -256,14 +255,16 @@ The repository documents the snapshot primitive and restore-based rollback requi
 
 ## Maintenance and validation gates
 
-Longhorn instance-manager PDBs selecting one healthy pod with zero allowed voluntary disruptions are **expected storage protection**, not an active workload failure. Do not relax them to silence Radar. Before a node drain, verify volume and replica health and follow Longhorn's controlled maintenance procedure; a blocked eviction is a gate to investigate.
+Longhorn instance-manager PDBs selecting one healthy pod with zero allowed voluntary disruptions are [expected storage protection](../../docs/troubleshooting.md#radar-reports-longhorn-pdbs-blocking-evictions), not an active workload failure. Do not relax them to silence Radar. Before a node drain, verify volume and replica health and follow Longhorn's controlled maintenance procedure; a blocked eviction is a gate to investigate.
 
-For a storage or backup change, use these focused checks:
+<!-- openwiki: broken internal link [../testing/validation-gates.md#repository-outages-affect-the-whole-gate] heading anchor "repository-outages-affect-the-whole-gate" does not exist in "../testing/validation-gates.md". Fix the href or restore the target, then delete this comment. -->
+Run `mise run ci` for repository checks. The [GitOps validator](../../scripts/validate-gitops.sh) renders exact-pinned single-source chart Applications under `apps/` with committed `valuesObject` and inline `values`; it fails on floating revisions or nonempty Helm `valueFiles` or `parameters`. It includes CRDs, skips Helm tests, and runs strict kubeconform with missing schemas ignored. `KUBERNETES_VERSION` defaults to `1.36.0` for rendering and schema checks, not live-cluster discovery. With `RENDER_DIR`, the script exports validated per-Application renders for inspection or Major Review diffs. A failed chart download can stop this all-chart gate even when the change does not touch that chart; see [Validation Gates](../testing/validation-gates.md#repository-outages-affect-the-whole-gate) for download failures. A passing gate does not prove admission, reconciliation, recurring-job semantics, MinIO connectivity, runtime health, or restoration.
 
-1. Run the repository's `mise run ci` gate. [validate-gitops.sh](../../scripts/validate-gitops.sh) renders exact-pinned chart Applications from `apps/` with committed `valuesObject` and inline `values`; floating revisions fail, and Helm `valueFiles` or `parameters` are rejected rather than silently omitted. It runs `helm template` with `--include-crds` and `--skip-tests`, then strict kubeconform validation with missing schemas ignored. The Kubernetes render/schema target defaults to `1.36.0` and can be overridden by `KUBERNETES_VERSION`; it is not a live-cluster discovery result. If `RENDER_DIR` is set, the script also exports per-Application renders for Major Review diffs. None of this proves recurring-job selection, S3 connectivity, admission, runtime health, or restore behavior.
-2. Inspect actual PVC-to-PV-to-Longhorn-volume identities, replica health, and recurring-job membership. Test a newly provisioned tiered PVC and preserve compatibility for existing short and `backup-<tier>` labels; do not create duplicate jobs.
-3. Verify ExternalSecret readiness, endpoint configuration, Tailscale egress, advancing volume `status.lastBackupAt`, and successful backup records at the destination. Do not infer success from the cron declaration.
-4. After rebuild, reapply the documented existing-volume tier labels and verify new backups. A reconstructed GitOps control plane does not by itself restore workload data.
-5. Validate a restore and application read/write behavior in a safe target before relying on a recovery plan. No restore-test result or guaranteed RPO/RTO is established by these manifests.
+For a storage or backup change, gather evidence in order:
 
-For broader triage, validation boundaries, and promotion workflow, see [Bootstrap and triage](bootstrap-and-triage.md), [Validation gates](../testing/validation-gates.md), [Reconciliation](../architecture/reconciliation.md), and [Application changes](../workflows/application-changes.md).
+1. **Inspect intent.** Inspect the chart-generated default StorageClass and workload PVCs in the relevant renders. Review the standalone tiered StorageClasses and RecurringJobs separately, since the chart validator does not render them. A StorageClass selector is provisioning intent, not evidence about an existing volume.
+2. **Verify live enrollment.** Trace the PVC to its bound PV and Longhorn Volume. Check replica health and the volume's recurring-job group labels. Test a newly provisioned tiered PVC and preserve compatibility for existing short and `backup-<tier>` labels; do not create duplicate jobs. After a rebuild, reapply the documented labels to the appropriate volumes. A reconstructed GitOps control plane does not restore workload data by itself.
+3. **Verify backup completion.** Check ExternalSecret readiness, endpoint configuration, and Tailscale egress. Confirm the volume's `status.lastBackupAt` advances after its next scheduled run and verify a completed backup record at the destination. Repeat after a rebuild; a declared cron or an enabled label does not prove successful transfer.
+4. **Test the restore.** Restore a backup into a safe target and check application read/write behavior before relying on the recovery plan. A completed backup is not a tested restore; the manifests establish neither a restore-test result nor a guaranteed RPO/RTO.
+
+For broader triage and promotion context, see [Bootstrap and triage](bootstrap-and-triage.md), [Reconciliation](../architecture/reconciliation.md), and [Application changes](../workflows/application-changes.md).
