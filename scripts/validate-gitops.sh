@@ -20,7 +20,10 @@ export HELM_CACHE_HOME="${validation_tmp_dir}/helm/cache"
 export HELM_CONFIG_HOME="${validation_tmp_dir}/helm/config"
 export HELM_DATA_HOME="${validation_tmp_dir}/helm/data"
 
-mkdir -p "${validation_tmp_dir}/schema-cache"
+readonly rendered_dir="${validation_tmp_dir}/rendered"
+readonly crd_schema_dir="${validation_tmp_dir}/crd-schemas"
+
+mkdir -p "${validation_tmp_dir}/schema-cache" "${rendered_dir}" "${crd_schema_dir}"
 
 cd "${repository_root}"
 
@@ -60,22 +63,61 @@ pull_chart() {
   return 1
 }
 
-# Validate a rendered chart, retrying because GitHub sometimes refuses schema
-# downloads for a while (#218). kubeconform retries too, but within seconds.
-# Schemas already downloaded stay in the cache, so a retry asks only for the
-# missing ones. Any other failure, such as an invalid manifest, fails at once.
+# Write a JSON schema for every CustomResourceDefinition version that the
+# rendered charts serve, so custom resources are checked against the versions
+# this repository deploys (#223). A CRD's schema accepts fields it doesn't list
+# and says nothing about metadata, but the API server drops or refuses unknown
+# fields in both, so these schemas refuse them. The "type" test matters: a CRD
+# can have a field that is itself named "properties".
+# A version without a schema gets no file, so kubeconform fails its resources.
+build_crd_schemas() {
+  # shellcheck disable=SC2016 # yq reads these variables, not the shell
+  (cd "${crd_schema_dir}" && yq -o=json -I=0 --split-exp '.["$id"]' '
+    select(.kind == "CustomResourceDefinition") | .spec as $spec
+    | .spec.versions[] | select(.served and .schema.openAPIV3Schema) | .name as $version
+    | .schema.openAPIV3Schema
+    | (.. | select(tag == "!!map" and .type == "object" and has("properties")
+        and .["x-kubernetes-preserve-unknown-fields"] != true
+      ) | .additionalProperties) = false
+    | .properties.metadata = {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string"},
+          "generateName": {"type": "string"},
+          "namespace": {"type": "string"},
+          "creationTimestamp": {},
+          "labels": {"type": "object", "additionalProperties": {"type": "string"}},
+          "annotations": {"type": "object", "additionalProperties": {"type": "string"}},
+          "finalizers": {"type": "array", "items": {"type": "string"}},
+          "ownerReferences": {"type": "array"}
+        }
+      }
+    | .["$id"] = $spec.group + "_" + ($spec.names.kind | downcase) + "_" + $version
+  ' "${rendered_dir}"/*.yaml)
+}
+
+# Validate every rendered chart and every manifest in apps/, retrying because
+# GitHub sometimes refuses schema downloads for a while (#218). kubeconform
+# retries too, but within seconds. Schemas already downloaded stay in the cache,
+# so a retry asks only for the missing ones. Any other failure, such as an
+# invalid manifest, fails at once.
 # kubeconform has no exit code for a failed download, so this matches its text.
+# CustomResourceDefinitions are the only kind skipped; they have no published
+# schema. Any other resource without a schema is an error.
 validate_schemas() {
   local download_error='(failed|error while) downloading schema at |failed parsing schema from '
-  local rendered="$1" log="$1.log" attempt=1 delay others
+  local log="${validation_tmp_dir}/kubeconform.log" attempt=1 delay others
   while true; do
     if kubeconform \
       -cache "${validation_tmp_dir}/schema-cache" \
-      -ignore-missing-schemas \
       -kubernetes-version "${kubernetes_version}" \
+      -schema-location "${crd_schema_dir}/{{.Group}}_{{.ResourceKind}}_{{.ResourceAPIVersion}}.json" \
+      -schema-location default \
+      -skip apiextensions.k8s.io/v1/CustomResourceDefinition \
       -strict \
       -summary \
-      "${rendered}" 2>&1 | tee "${log}"; then
+      "$@" 2>&1 | tee "${log}"; then
       return 0
     fi
     others="$(grep -Ev "^Summary: |${download_error}" "${log}" || true)"
@@ -100,7 +142,7 @@ validate_schemas() {
 yaml_files=()
 while IFS= read -r yaml_file; do
   yaml_files+=("${yaml_file}")
-done < <(rg --files apps -g '*.yaml' | sort)
+done < <(rg --files apps -g '*.{yaml,yml,json}' | sort)
 
 if [[ ${#yaml_files[@]} -eq 0 ]]; then
   echo "No application manifests found under apps/" >&2
@@ -135,7 +177,8 @@ while IFS= read -r application_json; do
 
   values_object_file="${validation_tmp_dir}/${app_name}-values-object.yaml"
   inline_values_file="${validation_tmp_dir}/${app_name}-inline-values.yaml"
-  rendered_file="${validation_tmp_dir}/${app_name}-rendered.yaml"
+  # Numbered, because two Applications can share a name.
+  rendered_file="${rendered_dir}/${rendered_count}-${app_name}.yaml"
 
   printf '%s\n' "${application_json}" \
     | yq -p=json -o=yaml '.application.spec.source.helm.valuesObject // {}' \
@@ -167,8 +210,6 @@ while IFS= read -r application_json; do
   pull_chart "${chart_dir}" "${chart_ref[@]}" --version "${revision#v}"
   helm template "${release_name}" "${chart_dir}"/*.tgz "${helm_args[@]}" > "${rendered_file}"
 
-  validate_schemas "${rendered_file}"
-
   # The Major Review workflow sets RENDER_DIR to diff renders across revisions.
   if [[ -n "${RENDER_DIR:-}" ]]; then
     mkdir -p "${RENDER_DIR}"
@@ -177,7 +218,7 @@ while IFS= read -r application_json; do
 
   rendered_count=$((rendered_count + 1))
 done < <(
-  yq eval-all -o=json -I=0 \
+  yq eval-all -p=yaml -o=json -I=0 \
     'select(.kind == "Application" and .spec.source.chart != null) | {"file": filename, "application": .}' \
     "${yaml_files[@]}"
 )
@@ -192,4 +233,8 @@ if [[ "${rendered_count}" -eq 0 ]]; then
   exit 1
 fi
 
-printf 'Validated %d exact-pinned chart Application(s).\n' "${rendered_count}"
+build_crd_schemas
+validate_schemas "${rendered_dir}" "${yaml_files[@]}"
+
+printf 'Validated %d exact-pinned chart Application(s) and %d file(s) in apps/.\n' \
+  "${rendered_count}" "${#yaml_files[@]}"

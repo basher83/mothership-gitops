@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Offline tests for chart and schema downloads in validate-gitops.sh. Stubs stand in for
-# helm, kubeconform and sleep; rg and yq are real.
+# Tests for validate-gitops.sh. Stubs stand in for helm and sleep; rg and yq are real.
+# The download tests also stub kubeconform and run offline. The manifest tests use the
+# real one.
 set -euo pipefail
 
 script="$(cd "$(dirname "$0")" && pwd)/validate-gitops.sh"
@@ -27,7 +28,7 @@ YAML
 done
 
 # Fails the first FAILS pulls with PULL_ERROR, or hangs if it is "hang".
-# template rejects anything but one archive.
+# template rejects anything but one archive, and prints RENDERS/<chart>.yaml if it exists.
 cat > "${work}/bin/helm" <<'STUB'
 #!/usr/bin/env bash
 if [[ "$1" == pull ]]; then
@@ -40,7 +41,9 @@ if [[ "$1" == pull ]]; then
   touch "${*: -1}/$4-1.0.0.tgz"
 else
   echo template >> "${CALLS}"
-  [[ "$3" == *.tgz && "$4" != *.tgz && "${RENDER_FAILS:-0}" == 0 ]]
+  [[ "$3" == *.tgz && "$4" != *.tgz && "${RENDER_FAILS:-0}" == 0 ]] || exit 1
+  render="${RENDERS:-}/$(basename "$3" -1.0.0.tgz).yaml"
+  if [[ -f "${render}" ]]; then cat "${render}"; fi
 fi
 STUB
 # Fails the first SCHEMA_FAILS runs, printing SCHEMA_ERROR after SCHEMA_SECONDS.
@@ -121,9 +124,9 @@ status408='one.yaml - ConfigMap one failed validation: error while downloading s
 cut_off='one.yaml - ConfigMap one failed validation: failed parsing schema from https://schemas.example.test/configmap-v1.json: unexpected EOF'
 invalid="one.yaml - Service one is invalid: problem validating schema. Check JSON formatting: jsonschema validation failed with 'https://schemas.example.test/service-v1.json#' - at '/spec': additional properties 'portz' not allowed"
 
-check_schema "a schema refused twice then served passes" 2 0 4 "15 30" "${refused}"
-check_schema "a schema answered with HTTP 408 then served passes" 1 0 3 "15" "${status408}"
-check_schema "a schema cut off then served passes" 1 0 3 "15" "${cut_off}"
+check_schema "a schema refused twice then served passes" 2 0 3 "15 30" "${refused}"
+check_schema "a schema answered with HTTP 408 then served passes" 1 0 2 "15" "${status408}"
+check_schema "a schema cut off then served passes" 1 0 2 "15" "${cut_off}"
 check_schema "a schema refused 4 times fails the gate" 4 1 4 "15 30 60" "${refused}"
 if ! grep -qF "${refused}" "${work}/log"; then
   echo "FAIL a schema refused 4 times shows kubeconform's error" >&2
@@ -141,3 +144,99 @@ if ! grep -q "17 s download budget" "${work}/log"; then
   cat "${work}/log" >&2
   exit 1
 fi
+
+# The manifest tests: real kubeconform, against CRDs that the stub charts render.
+mkdir -p "${work}/real" "${work}/renders" "${work}/repo/apps/widget"
+cp "${work}/bin/helm" "${work}/bin/sleep" "${work}/real/"
+
+# crd <group> <kind> <spec schema>: v1 is served and v1alpha1 is not.
+crd() {
+  cat <<YAML
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  name: $2.$1
+spec:
+  group: $1
+  names: {kind: $2}
+  versions:
+    - {name: v1alpha1, served: false, schema: {openAPIV3Schema: {type: object}}}
+    - name: v1
+      served: true
+      schema:
+        openAPIV3Schema:
+          type: object
+          properties:
+            apiVersion: {type: string}
+            kind: {type: string}
+            metadata: {type: object}
+            spec: $3
+YAML
+}
+# A field may be named "properties", as in External Secrets' ClusterSecretStore.
+crd example.test Widget '{type: object, properties: {
+              size: {type: integer},
+              properties: {type: object, additionalProperties: {type: string}},
+              part: {type: object, properties: {name: {type: string}}},
+              free: {type: object, x-kubernetes-preserve-unknown-fields: true, properties: {name: {type: string}}}}}' \
+  > "${work}/renders/one.yaml"
+# The test repository's own Applications have no apiVersion yet.
+crd argoproj.io Application '{type: object, x-kubernetes-preserve-unknown-fields: true}' \
+  > "${work}/renders/two.yaml"
+for chart in one two; do
+  yq -i '.apiVersion = "argoproj.io/v1"' "${work}/repo/apps/${chart}/application.yaml"
+done
+
+widget='apiVersion: example.test/v1
+kind: Widget
+metadata:
+  name: w
+  annotations: {wave: "2"}
+spec:
+  size: 1
+  properties: {any: thing}
+  part: {name: a}
+  free: {name: a, unlisted: b}'
+
+# check_manifest <name> <exit code> <text in the output> <manifest> [extra render of chart one]
+check_manifest() {
+  local code=0
+  rm -rf "${work}/renders-now"
+  cp -R "${work}/renders" "${work}/renders-now"
+  printf '%s\n' "${5:-}" >> "${work}/renders-now/one.yaml"
+  printf '%s\n' "$4" > "${work}/repo/apps/widget/${FILE:-widget.yaml}"
+  (cd "${work}/repo" && PATH="${work}/real:${PATH}" CALLS="${work}/calls-manifest" FAILS=0 \
+    RENDERS="${work}/renders-now" bash "${script}") > "${work}/log" 2>&1 || code=$?
+  rm "${work}/repo/apps/widget/${FILE:-widget.yaml}"
+  if [[ "${code}" != "$2" ]] || ! grep -qF -- "$3" "${work}/log"; then
+    echo "FAIL $1: got exit=${code}, want exit=$2 and: $3" >&2
+    cat "${work}/log" >&2
+    exit 1
+  fi
+  echo "ok   $1"
+}
+
+check_manifest "a valid custom resource passes" 0 "Valid: 3, Invalid: 0, Errors: 0, Skipped: 2" "${widget}"
+check_manifest "a misspelled field fails" 1 "additional properties 'sizee' not allowed" "${widget/size:/sizee:}"
+check_manifest "a misspelled nested field fails" 1 "additional properties 'namee' not allowed" \
+  "${widget/part: \{name:/part: \{namee:}"
+check_manifest "a misspelled metadata field fails" 1 "additional properties 'annotation' not allowed" \
+  "${widget/annotations:/annotation:}"
+check_manifest "an annotation that is not a string fails" 1 "got number, want string" "${widget/\"2\"/2}"
+FILE=widget.yml check_manifest "a misspelled field in a .yml file fails" 1 \
+  "additional properties 'sizee' not allowed" "${widget/size:/sizee:}"
+# With no network these three fail on the schema download instead, so they match
+# only the text that both failures share.
+check_manifest "a version that the chart no longer serves fails" 1 \
+  "Widget w failed validation" "${widget/v1/v1alpha1}"
+check_manifest "a custom resource without a CRD fails" 1 \
+  "Gadget w failed validation" "${widget/Widget/Gadget}"
+check_manifest "a rendered custom resource without a CRD fails, though a later chart shares its Application's name" 1 \
+  "Gadget w failed validation" "${widget}" "---
+${widget/Widget/Gadget}"
+check_manifest "a custom resource whose CRD version has no schema fails" 1 \
+  "Gadget w failed validation" "${widget/Widget/Gadget}" '---
+kind: CustomResourceDefinition
+spec: {group: example.test, names: {kind: Gadget}, versions: [{name: v1, served: true}]}'
+check_manifest "a rendered chart that is not YAML fails" 1 "yaml" "${widget}" "}{"
