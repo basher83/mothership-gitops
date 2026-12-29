@@ -265,27 +265,40 @@ check_app() {
   check_manifest "$1" "$2" "$3" "{apiVersion: argoproj.io/v1, kind: Application, metadata: {name: a}, spec: $4}"
 }
 refused="apps/widget/widget.yaml: Application a"
-check_app "an Application with only a path passes" 0 "Valid: 3, Invalid: 0" "{source: {path: k8s}}"
+git='repoURL: "https://git.example.test", path: k8s'
+check_app "an Application with only a path passes" 0 "Valid: 3, Invalid: 0" "{source: {${git}}}"
 check_app "an Application with a path and an empty chart passes" 0 "Valid: 3, Invalid: 0" \
-  '{source: {chart: "", path: k8s}}'
+  "{source: {chart: '', ${git}}}"
 check_app "an Application that lost its chart fails" 1 "${refused}" "{source: {targetRevision: 1.0.0}}"
 check_app "an Application with an empty chart fails" 1 "${refused}" '{source: {chart: ""}}'
 check_app "an Application with a list of sources fails" 1 "${refused}" "{sources: [{chart: one}]}"
 check_app "an Application with a source and a list of sources fails" 1 "${refused}" \
-  "{source: {path: k8s}, sources: [{chart: one}]}"
+  "{source: {${git}}, sources: [{chart: one}]}"
 check_app "an Application with a source hydrator fails" 1 "${refused}" \
-  "{source: {path: k8s}, sourceHydrator: {drySource: {path: k8s}}}"
-check_app "an Application with a chart and a path fails" 1 "${refused}" "{source: {chart: one, path: k8s}}"
-check_app "an Application with Helm values for a path fails" 1 "${refused}" "{source: {path: k8s, helm: {values: a}}}"
-check_app "an Application with a plugin for a path fails" 1 "${refused}" "{source: {path: k8s, plugin: {name: a}}}"
+  "{source: {${git}}, sourceHydrator: {drySource: {path: k8s}}}"
+check_app "an Application with a chart and a path fails" 1 "${refused}" "{source: {chart: one, ${git}}}"
+check_app "an Application with Helm values for a path fails" 1 "${refused}" "{source: {${git}, helm: {values: a}}}"
+check_app "an Application with a path in an OCI registry fails" 1 "${refused}" \
+  '{source: {repoURL: "oci://charts.example.test/one", path: .}}'
+check_app "an Application with a path in an OCI registry without a scheme fails" 1 "${refused}" \
+  "{source: {repoURL: charts.example.test, path: charts/one}}"
+for tool in plugin kustomize directory; do
+  check_app "an Application with a chart and a ${tool} fails" 1 "${refused}" "{source: {chart: one, ${tool}: {a: b}}}"
+done
+check_app "an Application whose source is a list fails" 1 "${refused}" "{source: [{chart: one}]}"
+check_app "an Application with a plugin for a path fails" 1 "${refused}" "{source: {${git}, plugin: {name: a}}}"
 check_app "an Application with a Helm file parameter fails" 1 "apps/widget/widget.yaml: a uses unsupported Helm" \
   "{source: {chart: one, targetRevision: 1.0.0, helm: {fileParameters: [{name: a, path: b}]}}}"
 FILE=.hidden/a.yaml check_app "an Application in a hidden folder fails" 1 \
   "apps/widget/.hidden/a.yaml: Application a" "{source: {}}"
+FILE=a.jsonnet check_app "an Application in a .jsonnet file fails" 1 "apps/widget/a.jsonnet: Application a" "{source: {}}"
 yq '.spec.source = {}' "${work}/repo/apps/one/application.yaml" > "${work}/repo/apps/three.yaml"
 check_app "two such Applications are each named once" 1 "apps/three.yaml: Application same-name
 apps/widget/widget.yaml: Application a
 The gate" "{source: {}}"
+mv "${work}/repo/apps/three.yaml" "${work}/three.yaml"
+ln -s "${work}/three.yaml" "${work}/repo/apps/three.yaml"
+check_manifest "an Application behind a symlink fails" 1 "apps/three.yaml: Application same-name" "${widget}"
 rm "${work}/repo/apps/three.yaml"
 check_manifest "an Application inside a List fails" 1 "apps/widget/widget.yaml: List a" \
   '{apiVersion: v1, kind: List, items: [{kind: Application, metadata: {name: a}, spec: {source: {chart: one}}}]}'
