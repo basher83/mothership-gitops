@@ -287,11 +287,22 @@ for tool in plugin kustomize directory; do
 done
 check_app "an Application whose source is a list fails" 1 "${refused}" "{source: [{chart: one}]}"
 check_app "an Application with a plugin for a path fails" 1 "${refused}" "{source: {${git}, plugin: {name: a}}}"
-check_app "an Application with a Helm file parameter fails" 1 "apps/widget/widget.yaml: a uses unsupported Helm" \
-  "{source: {chart: one, targetRevision: 1.0.0, helm: {fileParameters: [{name: a, path: b}]}}}"
+for field in valueFiles parameters fileParameters; do
+  check_app "an Application with Helm ${field} fails" 1 "${refused}" "{source: {chart: one, helm: {${field}: [a]}}}"
+done
+for url in http://git.example.test/a ssh://git.example.test/a deploy@git.example.test:a/b.git; do
+  check_app "an Application with a path in ${url} passes" 0 "Valid: 3, Invalid: 0" \
+    "{source: {repoURL: \"${url}\", path: k8s}}"
+done
+check_app "an Application with a path in an OCI registry with a user fails" 1 "${refused}" \
+  '{source: {repoURL: "oci://a@charts.example.test:5000/https://one", path: .}}'
+check_app "an Application whose repoURL is a list fails" 1 "${refused}" "{source: {repoURL: [a], path: .}}"
 FILE=.hidden/a.yaml check_app "an Application in a hidden folder fails" 1 \
   "apps/widget/.hidden/a.yaml: Application a" "{source: {}}"
-FILE=a.jsonnet check_app "an Application in a .jsonnet file fails" 1 "apps/widget/a.jsonnet: Application a" "{source: {}}"
+FILE=a.jsonnet check_app "a .jsonnet file fails" 1 "apps/widget/a.jsonnet: the gate can't check" "{source: {${git}}}"
+echo 'ignored.yaml' > "${work}/repo/.ignore"
+FILE=ignored.yaml check_app "an Application in an ignored file fails" 1 "apps/widget/ignored.yaml: Application a" "{source: {}}"
+rm "${work}/repo/.ignore"
 yq '.spec.source = {}' "${work}/repo/apps/one/application.yaml" > "${work}/repo/apps/three.yaml"
 check_app "two such Applications are each named once" 1 "apps/three.yaml: Application same-name
 apps/widget/widget.yaml: Application a

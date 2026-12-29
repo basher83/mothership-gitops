@@ -153,17 +153,26 @@ validate_schemas() {
 yaml_files=()
 while IFS= read -r yaml_file; do
   yaml_files+=("${yaml_file}")
-done < <(rg --files --hidden --follow apps -g '*.{yaml,yml,json,jsonnet}' | sort)
+done < <(rg --files --hidden --no-ignore --follow apps -g '*.{yaml,yml,json,jsonnet}' | sort)
 
 if [[ ${#yaml_files[@]} -eq 0 ]]; then
   echo "No application manifests found under apps/" >&2
   exit 1
 fi
 
-# The loop below renders each Application whose spec.source has a chart. One
-# with a path in a Git repository is trusted: a chart at that path is not
-# rendered. Refuse every other shape, because the loop would pass over its chart,
-# values and version without a word (#227). A path in any other repository is a
+# ArgoCD evaluates .jsonnet files. Nothing here can, and kubeconform skips them.
+for yaml_file in "${yaml_files[@]}"; do
+  if [[ "${yaml_file}" == *.jsonnet ]]; then
+    echo "${yaml_file}: the gate can't check .jsonnet files; write the resource as YAML or JSON" >&2
+    exit 1
+  fi
+done
+
+# The loop below renders each Application whose spec.source has a chart, from
+# its inline values alone. One with a path and a Git URL (http, ssh or
+# user@host:) is trusted: a chart at that path is not rendered. Refuse every
+# other shape before any download, because the loop would pass over its chart,
+# values or version without a word (#227). Any other URL with a path may be a
 # chart in an OCI registry. Not eval-all, which mixes up the names of several.
 unrendered="$(
   yq eval -p=yaml -o=yaml -r '
@@ -173,10 +182,14 @@ unrendered="$(
         and (.spec.source | tag) == "!!map" and .spec.source.plugin == null
         and (
           ((.spec.source.chart // "") != "" and (.spec.source.path // "") == ""
-            and .spec.source.kustomize == null and .spec.source.directory == null)
+            and .spec.source.kustomize == null and .spec.source.directory == null
+            and (.spec.source.helm.valueFiles // [] | length) == 0
+            and (.spec.source.helm.parameters // [] | length) == 0
+            and (.spec.source.helm.fileParameters // [] | length) == 0)
           or ((.spec.source.chart // "") == "" and (.spec.source.path // "") != ""
             and .spec.source.helm == null
-            and ((.spec.source.repoURL // "") | test("^(https?://|ssh://|git@)")))
+            and ([.spec.source.repoURL | select(tag == "!!str")
+              | select(test("^(https?://|ssh://|[^/:@]+@[^/:@]+:)"))] | length) == 1)
         )
       ) | not)
     | filename + ": " + .kind + " " + (.metadata.name // ([.items[].metadata.name] | join(", ")))
@@ -185,8 +198,9 @@ unrendered="$(
 if [[ -n "${unrendered}" ]]; then
   printf '%s\n' "${unrendered}" >&2
   echo "The gate can't render the resources above, so a chart in them would go unchecked." \
-    "Write each resource as its own document. Give an Application one spec.source," \
-    "with a chart, or with a path in a Git repository and no helm." >&2
+    "Write each resource as its own document. Give an Application one spec.source: a chart" \
+    "with inline Helm values only, or a path in a Git repository with no helm or plugin." \
+    "docs/architecture.md lists what is refused." >&2
   exit 1
 fi
 
@@ -207,14 +221,6 @@ while IFS= read -r application_json; do
       "${source_file}" "${app_name}" "${chart}" "${revision}" >&2
     unpinned_count=$((unpinned_count + 1))
     continue
-  fi
-
-  value_files_count="$(printf '%s\n' "${application_json}" | yq -p=json -r '.application.spec.source.helm.valueFiles // [] | length')"
-  parameters_count="$(printf '%s\n' "${application_json}" | yq -p=json -r '.application.spec.source.helm.parameters // [] | length')"
-  file_parameters_count="$(printf '%s\n' "${application_json}" | yq -p=json -r '.application.spec.source.helm.fileParameters // [] | length')"
-  if [[ "${value_files_count}" -ne 0 || "${parameters_count}" -ne 0 || "${file_parameters_count}" -ne 0 ]]; then
-    echo "${source_file}: ${app_name} uses unsupported Helm valueFiles, parameters or fileParameters" >&2
-    exit 1
   fi
 
   values_object_file="${validation_tmp_dir}/${app_name}-values-object.yaml"

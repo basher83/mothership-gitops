@@ -137,13 +137,15 @@ range.
 
 The gate also fails, and names the file, when it can't render an Application
 from its spec. An Application passes in two shapes: one `spec.source` with a
-chart, rendered with its values, or one with a path in a Git repository and no
-`helm` or `plugin` block. Everything else is refused, because its chart, values
-or version would go unchecked (#227): `spec.sources`, a source hydrator, a path
-in an OCI registry, a chart with a `plugin`, `kustomize` or `directory` block,
-and Helm `valueFiles`, `parameters` or `fileParameters`. So is any
-ApplicationSet or `kind: List`. A path in Git is trusted: its manifests are
-checked only if they are in `apps/`, and a chart there is not rendered.
+chart, rendered with its inline values, or one with a path in a Git repository
+and no `helm` or `plugin` block. Everything else is refused, because its chart,
+values or version would go unchecked (#227): `spec.sources`, a source hydrator,
+a chart with a `plugin`, `kustomize` or `directory` block, and Helm
+`valueFiles`, `parameters` or `fileParameters`. So is a path whose `repoURL` is
+not `http(s)://`, `ssh://` or `user@host:`, because it may be a chart in an OCI
+registry. So are any ApplicationSet, `kind: List` or `.jsonnet` file. A path in
+Git is trusted: its manifests are checked only if they are in `apps/`, and a
+chart there is not rendered.
 
 `tailscale-operator`, `netdata`, `homarr`, and `argo-cd` floated on
 major-version wildcards until 2026-11-07. Renovate cannot bump a wildcard, so
