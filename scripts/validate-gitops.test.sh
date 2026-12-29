@@ -290,6 +290,8 @@ check_app "an Application with a plugin for a path fails" 1 "${refused}" "{sourc
 for field in valueFiles parameters fileParameters; do
   check_app "an Application with Helm ${field} fails" 1 "${refused}" "{source: {chart: one, helm: {${field}: [a]}}}"
 done
+check_app "an Application with Helm valueFiles behind an alias fails" 1 "${refused}" \
+  "{source: {chart: one, helm: {valuesObject: {b: &b [a]}, valueFiles: *b}}}"
 for url in http://git.example.test/a ssh://git.example.test/a deploy@git.example.test:a/b.git; do
   check_app "an Application with a path in ${url} passes" 0 "Valid: 3, Invalid: 0" \
     "{source: {repoURL: \"${url}\", path: k8s}}"

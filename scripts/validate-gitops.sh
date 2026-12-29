@@ -176,7 +176,8 @@ done
 # chart in an OCI registry. Not eval-all, which mixes up the names of several.
 unrendered="$(
   yq eval -p=yaml -o=yaml -r '
-    select(.kind == "Application" or .kind == "ApplicationSet" or .kind == "List")
+    explode(.)
+    | select(.kind == "Application" or .kind == "ApplicationSet" or .kind == "List")
     | select((
         .kind == "Application" and .spec.sources == null and .spec.sourceHydrator == null
         and (.spec.source | tag) == "!!map" and .spec.source.plugin == null
