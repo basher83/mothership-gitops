@@ -26,7 +26,7 @@ description = "Render exact-pinned Helm Applications and validate Kubernetes res
 run = "bash scripts/validate-gitops.sh"
 
 [tasks."test:validate-gitops"]
-description = "Test the chart download retry in scripts/validate-gitops.sh offline"
+description = "Test the chart and schema download retries in scripts/validate-gitops.sh offline"
 run = "bash scripts/validate-gitops.test.sh"
 
 [tasks.ci]

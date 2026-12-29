@@ -2,8 +2,12 @@
 set -euo pipefail
 
 readonly kubernetes_version="${KUBERNETES_VERSION:-1.36.0}"
-# Fast Gate's job limit is 10 minutes.
-readonly download_budget="${CHART_DOWNLOAD_BUDGET:-300}"
+# Shared by chart and schema downloads. Fast Gate's job limit is 10 minutes.
+readonly download_budget="${DOWNLOAD_BUDGET:-300}"
+# Seconds to wait before each schema retry. GitHub's window for refusing schema
+# downloads is unknown, so these are a choice: a short wait first, then past the
+# minute that GitHub's REST API docs ask for after a rate limit.
+readonly schema_waits=(15 30 60)
 readonly repository_root="$(git rev-parse --show-toplevel)"
 readonly validation_tmp_dir="$(mktemp -d "${TMPDIR:-/tmp}/mothership-gitops-validate.XXXXXX")"
 
@@ -54,6 +58,43 @@ pull_chart() {
     fi
   done
   return 1
+}
+
+# Validate a rendered chart, retrying because GitHub sometimes refuses schema
+# downloads for a while (#218). kubeconform retries too, but within seconds.
+# Schemas already downloaded stay in the cache, so a retry asks only for the
+# missing ones. Any other failure, such as an invalid manifest, fails at once.
+validate_schemas() {
+  local rendered="$1" log="$1.log" attempt=1 delay others
+  while true; do
+    if kubeconform \
+      -cache "${validation_tmp_dir}/schema-cache" \
+      -ignore-missing-schemas \
+      -kubernetes-version "${kubernetes_version}" \
+      -strict \
+      -summary \
+      "${rendered}" > "${log}" 2>&1; then
+      cat "${log}"
+      return 0
+    fi
+    cat "${log}"
+    others="$(grep -Ev '^Summary: |failed downloading schema' "${log}" || true)"
+    if [[ -n "${others}" ]] || ! grep -q 'failed downloading schema' "${log}"; then
+      return 1
+    fi
+    echo "schema download failed (attempt ${attempt} of $((${#schema_waits[@]} + 1)))" >&2
+    if [[ "${attempt}" -gt "${#schema_waits[@]}" ]]; then
+      return 1
+    fi
+    delay="${schema_waits[attempt - 1]}"
+    if [[ $((SECONDS + delay)) -ge "${download_budget}" ]]; then
+      echo "schema downloads stopped: a ${delay} s wait would pass the ${download_budget} s download budget" >&2
+      return 1
+    fi
+    echo "retrying in ${delay} s" >&2
+    sleep "${delay}"
+    attempt=$((attempt + 1))
+  done
 }
 
 yaml_files=()
@@ -126,13 +167,7 @@ while IFS= read -r application_json; do
   pull_chart "${chart_dir}" "${chart_ref[@]}" --version "${revision#v}"
   helm template "${release_name}" "${chart_dir}"/*.tgz "${helm_args[@]}" > "${rendered_file}"
 
-  kubeconform \
-    -cache "${validation_tmp_dir}/schema-cache" \
-    -ignore-missing-schemas \
-    -kubernetes-version "${kubernetes_version}" \
-    -strict \
-    -summary \
-    "${rendered_file}"
+  validate_schemas "${rendered_file}"
 
   # The Major Review workflow sets RENDER_DIR to diff renders across revisions.
   if [[ -n "${RENDER_DIR:-}" ]]; then

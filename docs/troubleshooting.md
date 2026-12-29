@@ -590,6 +590,22 @@ Fix: if the attempts or the budget ran out, re-run the job once the host
 recovers. If the same chart fails on every run, the repository itself has moved
 or gone; see the next section.
 
+## Schema Download Refused in Fast Gate
+
+Symptom: `mise run validate:gitops` (Fast Gate) fails with
+`failed downloading schema at https://raw.githubusercontent.com/... giving up
+after 3 attempt(s)`. Each run names a different schema, and other runs in the
+same minutes pass (#218).
+
+Cause: GitHub refused the download, most likely a rate limit. The manifest is
+not at fault. `scripts/validate-gitops.sh` runs kubeconform up to 4 times per
+chart, waiting 15, 30 and 60 s, and logs `schema download failed (attempt N of
+4)`. It does not start a wait that would pass the 300 s download budget it
+shares with chart downloads. Any other kubeconform failure, such as an invalid
+manifest, is not retried.
+
+Fix: re-run the job after a few minutes.
+
 ## Chart Repository Index Returns 404
 
 Symptom: `mise run validate:gitops` (Fast Gate) fails with
