@@ -135,6 +135,13 @@ than the one ArgoCD deploys, and it would upgrade without a Renovate PR. Pin new
 charts to an exact version, or to the live version when converting an existing
 range.
 
+The gate also fails, and names the file, when it can't render an Application:
+`spec.sources` or a source hydrator, Helm values for a path, or a `spec.source`
+with both a chart and a path or with neither. It refuses any ApplicationSet or
+`kind: List` too, because either can hold a chart. The chart, its values and its
+version would otherwise go unchecked (#227). An Application with only a path
+passes, and its manifests are checked only if they are in `apps/`.
+
 `tailscale-operator`, `netdata`, `homarr`, and `argo-cd` floated on
 major-version wildcards until 2026-11-07. Renovate cannot bump a wildcard, so
 they upgraded unattended within their major. They were pinned to the versions

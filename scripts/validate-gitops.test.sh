@@ -259,6 +259,27 @@ FILE=widget.yml check_manifest "a misspelled field in a .yml file fails" 1 \
   "additional properties 'sizee' not allowed" "${widget/size:/sizee:}"
 FILE=../a.json check_manifest "a misspelled field in a .json file fails" 1 \
   "additional properties 'sizee' not allowed" "$(yq -o=json <<< "${widget/size:/sizee:}")"
+
+# check_app <name> <exit code> <text in the output> <spec of an Application named a>
+check_app() {
+  check_manifest "$1" "$2" "$3" "{apiVersion: argoproj.io/v1, kind: Application, metadata: {name: a}, spec: $4}"
+}
+refused="apps/widget/widget.yaml: Application a"
+check_app "an Application with only a path passes" 0 "Valid: 3, Invalid: 0" "{source: {path: k8s}}"
+check_app "an Application that lost its chart fails" 1 "${refused}" "{source: {targetRevision: 1.0.0}}"
+check_app "an Application with an empty chart fails" 1 "${refused}" '{source: {chart: ""}}'
+check_app "an Application with a list of sources fails" 1 "${refused}" "{sources: [{chart: one}]}"
+check_app "an Application with a source and a list of sources fails" 1 "${refused}" \
+  "{source: {path: k8s}, sources: [{chart: one}]}"
+check_app "an Application with a source hydrator fails" 1 "${refused}" \
+  "{source: {path: k8s}, sourceHydrator: {drySource: {path: k8s}}}"
+check_app "an Application with a chart and a path fails" 1 "${refused}" "{source: {chart: one, path: k8s}}"
+check_app "an Application with Helm values for a path fails" 1 "${refused}" "{source: {path: k8s, helm: {values: a}}}"
+check_manifest "an Application inside a List fails" 1 "apps/widget/widget.yaml: List a" \
+  '{apiVersion: v1, kind: List, items: [{kind: Application, metadata: {name: a}, spec: {source: {chart: one}}}]}'
+check_manifest "an ApplicationSet fails" 1 "apps/widget/widget.yaml: ApplicationSet a" \
+  '{apiVersion: argoproj.io/v1, kind: ApplicationSet, metadata: {name: a}}'
+
 check_manifest "a rendered chart that is not YAML fails" 1 "yaml" "${widget}" "}{"
 check_manifest "a misspelled field in a built-in kind fails" 1 "additional properties 'defaultBackends' not allowed" \
   '{apiVersion: networking.k8s.io/v1, kind: Ingress, metadata: {name: i}, spec: {defaultBackends: {}}}'

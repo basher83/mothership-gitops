@@ -160,6 +160,29 @@ if [[ ${#yaml_files[@]} -eq 0 ]]; then
   exit 1
 fi
 
+# The loop below renders each Application whose spec.source has a chart. One
+# with only a path has no chart to render. Refuse every other shape, because the
+# loop would pass over its chart, values and version without a word (#227).
+unrendered="$(
+  yq eval-all -p=yaml -o=yaml -r '
+    select(.kind == "Application" or .kind == "ApplicationSet" or .kind == "List")
+    | select((
+        .kind == "Application" and .spec.sources == null and .spec.sourceHydrator == null
+        and (
+          ((.spec.source.chart // "") != "" and (.spec.source.path // "") == "")
+          or ((.spec.source.chart // "") == "" and (.spec.source.path // "") != "" and .spec.source.helm == null)
+        )
+      ) | not)
+    | filename + ": " + .kind + " " + (.metadata.name // ([.items[].metadata.name] | join(", ")))
+  ' "${yaml_files[@]}"
+)"
+if [[ -n "${unrendered}" ]]; then
+  printf '%s\n' "${unrendered}" >&2
+  echo "The gate can't render the resources above, so a chart in them would go unchecked." \
+    "Write each as its own Application whose spec.source has a chart, or a path and no helm" >&2
+  exit 1
+fi
+
 rendered_count=0
 unpinned_count=0
 
@@ -230,7 +253,7 @@ while IFS= read -r application_json; do
   rendered_count=$((rendered_count + 1))
 done < <(
   yq eval-all -p=yaml -o=json -I=0 \
-    'select(.kind == "Application" and .spec.source.chart != null) | {"file": filename, "application": .}' \
+    'select(.kind == "Application" and (.spec.source.chart // "") != "") | {"file": filename, "application": .}' \
     "${yaml_files[@]}"
 )
 
