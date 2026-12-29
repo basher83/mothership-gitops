@@ -121,16 +121,19 @@ the Renovate and GitHub Actions schemas, lints the workflows and their shell
 steps with arbitre and shellcheck (`.github/arbitre.yaml` sets the `correctness`
 profile and requires a version comment on SHA-pinned actions; a branch comment
 such as `# main` also passes, but the action's inputs are then not checked), then
-renders every exact-pinned Helm Application with its committed values and validates rendered built-in
-Kubernetes resources with kubeconform. The workflow runs on `renovate/**`
-branch pushes so the inherited `prCreation: not-pending` policy receives a
-repository-owned result before Renovate creates a PR. The render is
-cluster-independent: it does not prove CRD semantics, admission behavior,
-Argo reconciliation, or live runtime health. A chart Application with a
-floating `targetRevision` fails the gate. A range would re-resolve on every
-render, so a pull request could test a different version than the one ArgoCD
-deploys, and it would upgrade without a Renovate PR. Pin new charts to an
-exact version, or to the live version when converting an existing range.
+renders every exact-pinned Helm Application with its committed values, and
+validates the rendered resources and every manifest in `apps/` with
+kubeconform. Custom resources are checked against the CRDs that those charts
+render, so against the versions this repository deploys. The workflow runs on
+`renovate/**` branch pushes so the inherited `prCreation: not-pending` policy
+receives a repository-owned result before Renovate creates a PR. The render is
+cluster-independent: it does not check the CRDs themselves, their CEL validation
+rules, admission behavior, Argo reconciliation, or live runtime health. A chart
+Application with a floating `targetRevision` fails the gate. A range would
+re-resolve on every render, so a pull request could test a different version
+than the one ArgoCD deploys, and it would upgrade without a Renovate PR. Pin new
+charts to an exact version, or to the live version when converting an existing
+range.
 
 `tailscale-operator`, `netdata`, `homarr`, and `argo-cd` floated on
 major-version wildcards until 2026-11-07. Renovate cannot bump a wildcard, so

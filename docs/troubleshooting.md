@@ -626,13 +626,37 @@ after 3 attempt(s)`. The schema named can differ between runs, and other runs in
 the same minutes pass (#218).
 
 Cause: GitHub refused the download, through a rate limit or a brief outage. The
-log doesn't say which. The manifest is not at fault. `scripts/validate-gitops.sh` runs kubeconform up to 4 times per
-chart, waiting 15, 30 and 60 s, and logs `schema download failed (attempt N of
-4)`. It does not start a wait that would pass the 300 s download budget it
-shares with chart downloads. Any other kubeconform failure, such as an invalid
-manifest, is not retried.
+log doesn't say which. The manifest is not at fault. `scripts/validate-gitops.sh`
+runs kubeconform up to 4 times, waiting 15, 30 and 60 s, and logs
+`schema download failed (attempt N of 4)`. It does not start a wait that would
+pass the 300 s download budget it shares with chart downloads. Any other
+kubeconform failure, such as an invalid manifest, is not retried.
 
 Fix: re-run the job after a few minutes.
+
+## Could Not Find Schema in Fast Gate
+
+Symptom: `mise run validate:gitops` (Fast Gate) fails with
+`<file> - <Kind> <name> failed validation: could not find schema for <Kind>`.
+A path under `rendered/` is a chart's output; any other path is a manifest in
+`apps/`.
+
+Cause: no schema matches the resource's `apiVersion` and `kind`. The gate builds
+schemas for custom resources from the CRDs that the charts in `apps/` render,
+and only for the versions those CRDs serve (#223). So one of these is true:
+
+- The `apiVersion` or `kind` is misspelled.
+- A chart upgrade stopped serving that version. Move the manifest to a version
+  the new chart serves, in the same PR.
+- No chart in `apps/` installs the CRD, for example because it comes from
+  another repository. The gate can't check such a resource. Teach
+  `build_crd_schemas` in `scripts/validate-gitops.sh` where to read that CRD;
+  don't bring back `-ignore-missing-schemas`, which would hide the other causes.
+- Built-in kinds such as Service fail too: the schema host has no schemas for
+  the `kubernetes_version` set in `scripts/validate-gitops.sh`.
+- The schema exists but does not compile. kubeconform gives the same message for
+  that. If the `apiVersion` and `kind` are right and the chart serves them,
+  look for a construct in the CRD that `build_crd_schemas` converts wrongly.
 
 ## Chart Repository Index Returns 404
 
