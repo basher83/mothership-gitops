@@ -4,9 +4,9 @@ set -euo pipefail
 readonly kubernetes_version="${KUBERNETES_VERSION:-1.36.0}"
 # Shared by chart and schema downloads. Fast Gate's job limit is 10 minutes.
 readonly download_budget="${DOWNLOAD_BUDGET:-300}"
-# Seconds to wait before each schema retry. GitHub's window for refusing schema
-# downloads is unknown, so these are a choice: a short wait first, then past the
-# minute that GitHub's REST API docs ask for after a rate limit.
+# Seconds to wait before each schema retry. How long GitHub refuses schema
+# downloads for is unknown, so these are a choice: a short wait first, then past
+# the minute that GitHub's REST API docs ask for after a rate limit.
 readonly schema_waits=(15 30 60)
 readonly repository_root="$(git rev-parse --show-toplevel)"
 readonly validation_tmp_dir="$(mktemp -d "${TMPDIR:-/tmp}/mothership-gitops-validate.XXXXXX")"
@@ -64,7 +64,9 @@ pull_chart() {
 # downloads for a while (#218). kubeconform retries too, but within seconds.
 # Schemas already downloaded stay in the cache, so a retry asks only for the
 # missing ones. Any other failure, such as an invalid manifest, fails at once.
+# kubeconform has no exit code for a failed download, so this matches its text.
 validate_schemas() {
+  local download_error='(failed|error while) downloading schema at |failed parsing schema from '
   local rendered="$1" log="$1.log" attempt=1 delay others
   while true; do
     if kubeconform \
@@ -73,13 +75,11 @@ validate_schemas() {
       -kubernetes-version "${kubernetes_version}" \
       -strict \
       -summary \
-      "${rendered}" > "${log}" 2>&1; then
-      cat "${log}"
+      "${rendered}" 2>&1 | tee "${log}"; then
       return 0
     fi
-    cat "${log}"
-    others="$(grep -Ev '^Summary: |failed downloading schema' "${log}" || true)"
-    if [[ -n "${others}" ]] || ! grep -q 'failed downloading schema' "${log}"; then
+    others="$(grep -Ev "^Summary: |${download_error}" "${log}" || true)"
+    if [[ -n "${others}" ]] || ! grep -Eq "${download_error}" "${log}"; then
       return 1
     fi
     echo "schema download failed (attempt ${attempt} of $((${#schema_waits[@]} + 1)))" >&2

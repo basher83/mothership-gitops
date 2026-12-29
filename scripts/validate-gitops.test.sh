@@ -43,11 +43,12 @@ else
   [[ "$3" == *.tgz && "$4" != *.tgz && "${RENDER_FAILS:-0}" == 0 ]]
 fi
 STUB
-# Fails the first SCHEMA_FAILS runs, printing SCHEMA_ERROR.
+# Fails the first SCHEMA_FAILS runs, printing SCHEMA_ERROR after SCHEMA_SECONDS.
 cat > "${work}/bin/kubeconform" <<'STUB'
 #!/usr/bin/env bash
 echo validate >> "${CALLS}"
 if (( $(grep -c validate "${CALLS}") <= ${SCHEMA_FAILS:-0} )); then
+  /bin/sleep "${SCHEMA_SECONDS:-0}"
   echo "${SCHEMA_ERROR}"
   echo "Summary: 2 resources found in 1 file - Valid: 0, Invalid: 0, Errors: 2, Skipped: 0"
   exit 1
@@ -113,19 +114,29 @@ check_schema() {
   echo "ok   $1"
 }
 
-# Error text from kubeconform 0.8.0 in Fast Gate runs 52232768742 and
-# 52324111952, with the URL shortened.
+# Error text from kubeconform 0.8.0, with the URL shortened: a Fast Gate log
+# (run 52232768742), then two answers its own HTTP client does not retry.
 refused='one.yaml - StatefulSet one failed validation: failed downloading schema at https://schemas.example.test/statefulset-apps-v1.json: Get "https://schemas.example.test/statefulset-apps-v1.json": GET https://schemas.example.test/statefulset-apps-v1.json giving up after 3 attempt(s)'
+status408='one.yaml - ConfigMap one failed validation: error while downloading schema at https://schemas.example.test/configmap-v1.json - received HTTP status 408'
+cut_off='one.yaml - ConfigMap one failed validation: failed parsing schema from https://schemas.example.test/configmap-v1.json: unexpected EOF'
 invalid="one.yaml - Service one is invalid: problem validating schema. Check JSON formatting: jsonschema validation failed with 'https://schemas.example.test/service-v1.json#' - at '/spec': additional properties 'portz' not allowed"
 
 check_schema "a schema refused twice then served passes" 2 0 4 "15 30" "${refused}"
+check_schema "a schema answered with HTTP 408 then served passes" 1 0 3 "15" "${status408}"
+check_schema "a schema cut off then served passes" 1 0 3 "15" "${cut_off}"
 check_schema "a schema refused 4 times fails the gate" 4 1 4 "15 30 60" "${refused}"
+if ! grep -qF "${refused}" "${work}/log"; then
+  echo "FAIL a schema refused 4 times shows kubeconform's error" >&2
+  cat "${work}/log" >&2
+  exit 1
+fi
 check_schema "an invalid manifest fails without a retry" 1 1 1 "" "${invalid}"
 check_schema "an invalid manifest beside a refused schema fails without a retry" 1 1 1 "" \
   "${refused}"$'\n'"${invalid}"
 
-BUDGET=10 check_schema "a schema retry does not wait past the budget" 1 1 1 "" "${refused}"
-if ! grep -q "10 s download budget" "${work}/log"; then
+# The 15 s wait fits 17 s on its own, but not after the 2 s already spent.
+BUDGET=17 SCHEMA_SECONDS=2 check_schema "a schema retry does not wait past the budget" 1 1 1 "" "${refused}"
+if ! grep -q "17 s download budget" "${work}/log"; then
   echo "FAIL a stopped schema retry names the budget in its error" >&2
   cat "${work}/log" >&2
   exit 1
