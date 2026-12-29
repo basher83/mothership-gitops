@@ -197,6 +197,7 @@ crd example.test Widget '{type: object, required: [size, mode], properties: {
               properties: {type: object, additionalProperties: {type: string}},
               part: {type: object, properties: {name: {type: string}}},
               none: {type: object, nullable: true},
+              filled: {type: object, required: [mode], properties: {mode: {type: string, default: a}}},
               free: {type: object, x-kubernetes-preserve-unknown-fields: true, properties: {name: {type: string}}}}}' spec \
   > "${work}/renders/one.yaml"
 # The test repository's own Applications have no apiVersion yet.
@@ -215,6 +216,7 @@ spec:
   size: 1
   properties: &map {any: thing}
   none: null
+  filled: {}
   part: {name: ab}
   free: {name: a, unlisted: b}'
 
@@ -243,6 +245,8 @@ check_manifest "a misspelled nested field fails" 1 "additional properties 'namee
 check_manifest "a field in an object that declares none fails" 1 "additional properties 'any' not allowed" \
   "${widget/none: null/none: *map}"
 check_manifest "a missing required field fails" 1 "missing property 'size'" "${widget/size: 1/}"
+check_manifest "a custom resource without its spec fails" 1 "missing property 'spec'" \
+  '{apiVersion: example.test/v1, kind: Widget, metadata: {name: w}}'
 check_manifest "a repeated field fails" 1 'key "size" already set in map' "${widget}"$'\n  size: 2'
 check_manifest "a kind with a wrong capital fails" 1 "value must be 'Widget'" "${widget/Widget/widget}"
 check_manifest "a manifest without a name fails" 1 "missing property 'name'" "${widget/name: w/}"

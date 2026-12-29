@@ -67,9 +67,10 @@ pull_chart() {
 # rendered charts serve, so custom resources are checked against the versions
 # this repository deploys (#223). A CRD's schema accepts fields it doesn't list
 # and says nothing about metadata, but the API server drops or refuses unknown
-# fields in both, so these schemas refuse them. The "type" test matters: a CRD
-# can have a field that is itself named "properties". A version without a schema
-# gets no file, so kubeconform fails its resources.
+# fields in both, so these schemas refuse them. Only a map whose "type" is
+# "object" is an object's schema; testing just for "properties" or "required"
+# would also match a CRD field with that name. A version without a schema gets no
+# file, so kubeconform fails its resources.
 build_crd_schemas() {
   # shellcheck disable=SC2016 # yq reads these variables, not the shell
   (cd "${crd_schema_dir}" && yq -o=json -I=0 --split-exp '.["$id"]' '
@@ -87,8 +88,8 @@ build_crd_schemas() {
     | (.. | select(tag == "!!map" and .nullable == true and has("type")) | .type) |= [., "null"]
     # kubeconform ignores case when it looks up the schema for a kind.
     | .properties.kind = {"enum": [$spec.names.kind]}
-    # Fields that only the server sets, such as uid, are left out: they come from
-    # a live object and do not belong in Git.
+    # Other metadata fields are refused. The server or a controller sets most of
+    # them, such as uid, and an apply needs name instead of generateName.
     | .required = ((.required // []) + ["metadata"] | unique)
     | .properties.metadata = {
         "type": "object",
