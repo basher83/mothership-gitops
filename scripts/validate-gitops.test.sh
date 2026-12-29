@@ -300,8 +300,9 @@ check_app "an Application whose repoURL is a list fails" 1 "${refused}" "{source
 FILE=.hidden/a.yaml check_app "an Application in a hidden folder fails" 1 \
   "apps/widget/.hidden/a.yaml: Application a" "{source: {}}"
 FILE=a.jsonnet check_app "a .jsonnet file fails" 1 "apps/widget/a.jsonnet: the gate can't check" "{source: {${git}}}"
-echo 'ignored.yaml' > "${work}/repo/.ignore"
-FILE=ignored.yaml check_app "an Application in an ignored file fails" 1 "apps/widget/ignored.yaml: Application a" "{source: {}}"
+echo '.hidden/' > "${work}/repo/.ignore"
+FILE=.hidden/a.yaml check_app "an Application in an ignored folder fails" 1 \
+  "apps/widget/.hidden/a.yaml: Application a" "{source: {}}"
 rm "${work}/repo/.ignore"
 yq '.spec.source = {}' "${work}/repo/apps/one/application.yaml" > "${work}/repo/apps/three.yaml"
 check_app "two such Applications are each named once" 1 "apps/three.yaml: Application same-name
