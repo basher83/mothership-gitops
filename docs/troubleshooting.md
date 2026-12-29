@@ -306,6 +306,34 @@ than make the response concise.
 The full evidence, rejected hypotheses, and open corrective actions are in the
 [2026-08-27 incident report](incidents/2026-08-27-phoenix-experiment-timeouts.md).
 
+## Phoenix OOM-Killed by a Large Span Query
+
+Symptom: the gateway returns 502 for Phoenix, and the pod shows a new restart
+with `lastState.terminated.reason: OOMKilled`.
+
+A GraphQL `spans` query that selects `attributes` makes Phoenix load and parse
+the full JSON of every span on the page before it replies. LLM spans carry whole
+prompts. On 2026-12-28 the 850 LLM spans in `assistant_agent` held 637 MB, and
+one query for all of them needed at least 3 GiB on top of idle.
+
+Select only the fields you need. `modelName`, `startTime`, `statusCode` and the
+token counts are fields on `Span`, so none of them needs `attributes`:
+
+```graphql
+{ node(id: "<project id>") { ... on Project {
+  spans(first: 1000, filterCondition: "span_kind == 'LLM'") {
+    edges { node { startTime statusCode modelName } }
+  }
+} } }
+```
+
+When you do need `attributes`, filter to the few spans you want. Small pages
+alone are not enough, because memory is not fully released between requests:
+walking those spans 50 at a time still grew a local Phoenix to 1.9 GiB.
+
+The 6Gi limit in `apps/phoenix/application.yaml` is headroom, not a guarantee.
+The cost of an `attributes` query grows with the project.
+
 ## Radar Repeats Argo Application “Spec Changed”
 
 Symptom: Radar records an ArgoCD Application generation change every few
