@@ -145,7 +145,7 @@ if ! grep -q "17 s download budget" "${work}/log"; then
 fi
 
 # The manifest tests: real kubeconform, against CRDs that the stub charts render.
-mkdir -p "${work}/real" "${work}/renders" "${work}/repo/apps/widget"
+mkdir -p "${work}/real" "${work}/renders" "${work}/repo/apps/widget/.hidden"
 cp "${work}/bin/helm" "${work}/bin/sleep" "${work}/real/"
 # Reads built-in schemas from a folder instead of GitHub. It holds one, for Ingress.
 KUBECONFORM="$(command -v kubeconform)"
@@ -230,7 +230,7 @@ check_manifest() {
   (cd "${work}/repo" && PATH="${work}/real:${PATH}" CALLS="${work}/calls-manifest" FAILS=0 \
     RENDERS="${work}/renders-now" bash "${script}") > "${work}/log" 2>&1 || code=$?
   rm "${work}/repo/apps/widget/${FILE:-widget.yaml}"
-  if [[ "${code}" != "$2" ]] || ! grep -qF -- "$3" "${work}/log"; then
+  if [[ "${code}" != "$2" ]] || [[ "$(< "${work}/log")" != *"$3"* ]]; then
     echo "FAIL $1: got exit=${code}, want exit=$2 and: $3" >&2
     cat "${work}/log" >&2
     exit 1
@@ -266,6 +266,8 @@ check_app() {
 }
 refused="apps/widget/widget.yaml: Application a"
 check_app "an Application with only a path passes" 0 "Valid: 3, Invalid: 0" "{source: {path: k8s}}"
+check_app "an Application with a path and an empty chart passes" 0 "Valid: 3, Invalid: 0" \
+  '{source: {chart: "", path: k8s}}'
 check_app "an Application that lost its chart fails" 1 "${refused}" "{source: {targetRevision: 1.0.0}}"
 check_app "an Application with an empty chart fails" 1 "${refused}" '{source: {chart: ""}}'
 check_app "an Application with a list of sources fails" 1 "${refused}" "{sources: [{chart: one}]}"
@@ -275,6 +277,16 @@ check_app "an Application with a source hydrator fails" 1 "${refused}" \
   "{source: {path: k8s}, sourceHydrator: {drySource: {path: k8s}}}"
 check_app "an Application with a chart and a path fails" 1 "${refused}" "{source: {chart: one, path: k8s}}"
 check_app "an Application with Helm values for a path fails" 1 "${refused}" "{source: {path: k8s, helm: {values: a}}}"
+check_app "an Application with a plugin for a path fails" 1 "${refused}" "{source: {path: k8s, plugin: {name: a}}}"
+check_app "an Application with a Helm file parameter fails" 1 "apps/widget/widget.yaml: a uses unsupported Helm" \
+  "{source: {chart: one, targetRevision: 1.0.0, helm: {fileParameters: [{name: a, path: b}]}}}"
+FILE=.hidden/a.yaml check_app "an Application in a hidden folder fails" 1 \
+  "apps/widget/.hidden/a.yaml: Application a" "{source: {}}"
+yq '.spec.source = {}' "${work}/repo/apps/one/application.yaml" > "${work}/repo/apps/three.yaml"
+check_app "two such Applications are each named once" 1 "apps/three.yaml: Application same-name
+apps/widget/widget.yaml: Application a
+The gate" "{source: {}}"
+rm "${work}/repo/apps/three.yaml"
 check_manifest "an Application inside a List fails" 1 "apps/widget/widget.yaml: List a" \
   '{apiVersion: v1, kind: List, items: [{kind: Application, metadata: {name: a}, spec: {source: {chart: one}}}]}'
 check_manifest "an ApplicationSet fails" 1 "apps/widget/widget.yaml: ApplicationSet a" \

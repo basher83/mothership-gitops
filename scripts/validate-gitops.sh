@@ -153,7 +153,7 @@ validate_schemas() {
 yaml_files=()
 while IFS= read -r yaml_file; do
   yaml_files+=("${yaml_file}")
-done < <(rg --files apps -g '*.{yaml,yml,json}' | sort)
+done < <(rg --files --hidden apps -g '*.{yaml,yml,json}' | sort)
 
 if [[ ${#yaml_files[@]} -eq 0 ]]; then
   echo "No application manifests found under apps/" >&2
@@ -161,16 +161,18 @@ if [[ ${#yaml_files[@]} -eq 0 ]]; then
 fi
 
 # The loop below renders each Application whose spec.source has a chart. One
-# with only a path has no chart to render. Refuse every other shape, because the
-# loop would pass over its chart, values and version without a word (#227).
+# with only a path is trusted: a chart at that path is not rendered. Refuse every
+# other shape, because the loop would pass over its chart, values and version
+# without a word (#227). Not eval-all, which mixes up the names of several.
 unrendered="$(
-  yq eval-all -p=yaml -o=yaml -r '
+  yq eval -p=yaml -o=yaml -r '
     select(.kind == "Application" or .kind == "ApplicationSet" or .kind == "List")
     | select((
         .kind == "Application" and .spec.sources == null and .spec.sourceHydrator == null
         and (
           ((.spec.source.chart // "") != "" and (.spec.source.path // "") == "")
-          or ((.spec.source.chart // "") == "" and (.spec.source.path // "") != "" and .spec.source.helm == null)
+          or ((.spec.source.chart // "") == "" and (.spec.source.path // "") != ""
+            and .spec.source.helm == null and .spec.source.plugin == null)
         )
       ) | not)
     | filename + ": " + .kind + " " + (.metadata.name // ([.items[].metadata.name] | join(", ")))
@@ -179,7 +181,8 @@ unrendered="$(
 if [[ -n "${unrendered}" ]]; then
   printf '%s\n' "${unrendered}" >&2
   echo "The gate can't render the resources above, so a chart in them would go unchecked." \
-    "Write each as its own Application whose spec.source has a chart, or a path and no helm" >&2
+    "Write each resource as its own document. Give an Application one spec.source," \
+    "with a chart, or with a path and no helm or plugin." >&2
   exit 1
 fi
 
@@ -204,8 +207,9 @@ while IFS= read -r application_json; do
 
   value_files_count="$(printf '%s\n' "${application_json}" | yq -p=json -r '.application.spec.source.helm.valueFiles // [] | length')"
   parameters_count="$(printf '%s\n' "${application_json}" | yq -p=json -r '.application.spec.source.helm.parameters // [] | length')"
-  if [[ "${value_files_count}" -ne 0 || "${parameters_count}" -ne 0 ]]; then
-    echo "${source_file}: ${app_name} uses unsupported Helm valueFiles or parameters" >&2
+  file_parameters_count="$(printf '%s\n' "${application_json}" | yq -p=json -r '.application.spec.source.helm.fileParameters // [] | length')"
+  if [[ "${value_files_count}" -ne 0 || "${parameters_count}" -ne 0 || "${file_parameters_count}" -ne 0 ]]; then
+    echo "${source_file}: ${app_name} uses unsupported Helm valueFiles, parameters or fileParameters" >&2
     exit 1
   fi
 
