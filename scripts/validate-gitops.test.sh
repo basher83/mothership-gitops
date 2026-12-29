@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
-# Tests for validate-gitops.sh. Stubs stand in for helm and sleep; rg and yq are real.
-# The download tests also stub kubeconform and run offline. The manifest tests use the
-# real one.
+# Offline tests for validate-gitops.sh. Stubs stand in for helm and sleep; rg and yq are
+# real. The download tests also stub kubeconform. The manifest tests use the real one.
 set -euo pipefail
 
 script="$(cd "$(dirname "$0")" && pwd)/validate-gitops.sh"
@@ -148,6 +147,22 @@ fi
 # The manifest tests: real kubeconform, against CRDs that the stub charts render.
 mkdir -p "${work}/real" "${work}/renders" "${work}/repo/apps/widget"
 cp "${work}/bin/helm" "${work}/bin/sleep" "${work}/real/"
+# Reads built-in schemas from a folder instead of GitHub. It holds one, for Ingress.
+KUBECONFORM="$(command -v kubeconform)"
+export KUBECONFORM BUILTIN_SCHEMAS="${work}/builtin"
+cat > "${work}/real/kubeconform" <<'STUB'
+#!/usr/bin/env bash
+args=()
+for arg in "$@"; do
+  if [[ "${arg}" == default ]]; then arg="${BUILTIN_SCHEMAS}/{{.ResourceKind}}.json"; fi
+  args+=("${arg}")
+done
+exec "${KUBECONFORM}" "${args[@]}"
+STUB
+chmod +x "${work}/real/kubeconform"
+mkdir -p "${BUILTIN_SCHEMAS}"
+echo '{"properties": {"spec": {"properties": {"defaultBackend": {}}, "additionalProperties": false}}}' \
+  > "${BUILTIN_SCHEMAS}/ingress.json"
 
 # crd <group> <kind> <spec schema> <required>: v1 is served and v1alpha1 is not.
 crd() {
@@ -181,6 +196,7 @@ crd example.test Widget '{type: object, required: [size, mode], properties: {
               size: {type: integer},
               properties: {type: object, additionalProperties: {type: string}},
               part: {type: object, properties: {name: {type: string}}},
+              none: {type: object, nullable: true},
               free: {type: object, x-kubernetes-preserve-unknown-fields: true, properties: {name: {type: string}}}}}' spec \
   > "${work}/renders/one.yaml"
 # The test repository's own Applications have no apiVersion yet.
@@ -197,7 +213,8 @@ metadata:
   annotations: {wave: "2"}
 spec:
   size: 1
-  properties: {any: thing}
+  properties: &map {any: thing}
+  none: null
   part: {name: ab}
   free: {name: a, unlisted: b}'
 
@@ -223,6 +240,8 @@ check_manifest "a valid custom resource passes" 0 "Valid: 3, Invalid: 0, Errors:
 check_manifest "a misspelled field fails" 1 "additional properties 'sizee' not allowed" "${widget/size:/sizee:}"
 check_manifest "a misspelled nested field fails" 1 "additional properties 'namee' not allowed" \
   "${widget/name: ab/namee: ab}"
+check_manifest "a field in an object that declares none fails" 1 "additional properties 'any' not allowed" \
+  "${widget/none: null/none: *map}"
 check_manifest "a missing required field fails" 1 "missing property 'size'" "${widget/size: 1/}"
 check_manifest "a repeated field fails" 1 'key "size" already set in map' "${widget}"$'\n  size: 2'
 check_manifest "a kind with a wrong capital fails" 1 "value must be 'Widget'" "${widget/Widget/widget}"
@@ -237,18 +256,16 @@ FILE=widget.yml check_manifest "a misspelled field in a .yml file fails" 1 \
 FILE=../a.json check_manifest "a misspelled field in a .json file fails" 1 \
   "additional properties 'sizee' not allowed" "$(yq -o=json <<< "${widget/size:/sizee:}")"
 check_manifest "a rendered chart that is not YAML fails" 1 "yaml" "${widget}" "}{"
-# With no network the rest fail on a schema download instead, so they match only
-# the text that both failures share.
-check_manifest "a misspelled field in a built-in kind fails" 1 "Ingress i " \
+check_manifest "a misspelled field in a built-in kind fails" 1 "additional properties 'defaultBackends' not allowed" \
   '{apiVersion: networking.k8s.io/v1, kind: Ingress, metadata: {name: i}, spec: {defaultBackends: {}}}'
 check_manifest "a version that the chart no longer serves fails" 1 \
-  "Widget w failed validation" "${widget/v1/v1alpha1}"
+  "could not find schema for Widget" "${widget/v1/v1alpha1}"
 check_manifest "a custom resource without a CRD fails" 1 \
-  "Gadget w failed validation" "${widget/Widget/Gadget}"
+  "could not find schema for Gadget" "${widget/Widget/Gadget}"
 check_manifest "a rendered custom resource without a CRD fails, though a later chart shares its Application's name" 1 \
-  "Gadget w failed validation" "${widget}" "---
+  "could not find schema for Gadget" "${widget}" "---
 ${widget/Widget/Gadget}"
 check_manifest "a custom resource whose CRD version has no schema fails" 1 \
-  "Gadget w failed validation" "${widget/Widget/Gadget}" '---
+  "could not find schema for Gadget" "${widget/Widget/Gadget}" '---
 kind: CustomResourceDefinition
 spec: {group: example.test, names: {kind: Gadget}, versions: [{name: v1, served: true}]}'

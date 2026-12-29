@@ -68,15 +68,15 @@ pull_chart() {
 # this repository deploys (#223). A CRD's schema accepts fields it doesn't list
 # and says nothing about metadata, but the API server drops or refuses unknown
 # fields in both, so these schemas refuse them. The "type" test matters: a CRD
-# can have a field that is itself named "properties".
-# A version without a schema gets no file, so kubeconform fails its resources.
+# can have a field that is itself named "properties". A version without a schema
+# gets no file, so kubeconform fails its resources.
 build_crd_schemas() {
   # shellcheck disable=SC2016 # yq reads these variables, not the shell
   (cd "${crd_schema_dir}" && yq -o=json -I=0 --split-exp '.["$id"]' '
     select(.kind == "CustomResourceDefinition") | .spec as $spec
     | .spec.versions[] | select(.served and .schema.openAPIV3Schema) | .name as $version
     | .schema.openAPIV3Schema
-    | (.. | select(tag == "!!map" and .type == "object" and has("properties")
+    | (.. | select(tag == "!!map" and .type == "object" and .additionalProperties == null
         and .["x-kubernetes-preserve-unknown-fields"] != true
       ) | .additionalProperties) = false
     # The API server fills in defaults before it checks required fields. An
@@ -84,8 +84,11 @@ build_crd_schemas() {
     | del(.. | select(tag == "!!map" and .type == "object") | . as $object
         | .required[] | select(. as $field | $object.properties[$field].default != null))
     | del(.. | select(tag == "!!map" and .type == "object" and (.required | length) == 0) | .required)
+    | (.. | select(tag == "!!map" and .nullable == true and has("type")) | .type) |= [., "null"]
     # kubeconform ignores case when it looks up the schema for a kind.
     | .properties.kind = {"enum": [$spec.names.kind]}
+    # Fields that only the server sets, such as uid, are left out: they come from
+    # a live object and do not belong in Git.
     | .required = ((.required // []) + ["metadata"] | unique)
     | .properties.metadata = {
         "type": "object",
@@ -97,8 +100,7 @@ build_crd_schemas() {
           "creationTimestamp": {},
           "labels": {"type": "object", "additionalProperties": {"type": "string"}},
           "annotations": {"type": "object", "additionalProperties": {"type": "string"}},
-          "finalizers": {"type": "array", "items": {"type": "string"}},
-          "ownerReferences": {"type": "array"}
+          "finalizers": {"type": "array", "items": {"type": "string"}}
         }
       }
     | .["$id"] = $spec.group + "_" + ($spec.names.kind | downcase) + "_" + $version
