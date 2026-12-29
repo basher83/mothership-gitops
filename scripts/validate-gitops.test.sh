@@ -149,7 +149,7 @@ fi
 mkdir -p "${work}/real" "${work}/renders" "${work}/repo/apps/widget"
 cp "${work}/bin/helm" "${work}/bin/sleep" "${work}/real/"
 
-# crd <group> <kind> <spec schema>: v1 is served and v1alpha1 is not.
+# crd <group> <kind> <spec schema> <required>: v1 is served and v1alpha1 is not.
 crd() {
   cat <<YAML
 ---
@@ -167,6 +167,7 @@ spec:
       schema:
         openAPIV3Schema:
           type: object
+          required: [$4]
           properties:
             apiVersion: {type: string}
             kind: {type: string}
@@ -175,14 +176,15 @@ spec:
 YAML
 }
 # A field may be named "properties", as in External Secrets' ClusterSecretStore.
-crd example.test Widget '{type: object, properties: {
+crd example.test Widget '{type: object, required: [size, mode], properties: {
+              mode: {type: string, default: a},
               size: {type: integer},
               properties: {type: object, additionalProperties: {type: string}},
               part: {type: object, properties: {name: {type: string}}},
-              free: {type: object, x-kubernetes-preserve-unknown-fields: true, properties: {name: {type: string}}}}}' \
+              free: {type: object, x-kubernetes-preserve-unknown-fields: true, properties: {name: {type: string}}}}}' spec \
   > "${work}/renders/one.yaml"
 # The test repository's own Applications have no apiVersion yet.
-crd argoproj.io Application '{type: object, x-kubernetes-preserve-unknown-fields: true}' \
+crd argoproj.io Application '{type: object, x-kubernetes-preserve-unknown-fields: true}' "metadata, spec" \
   > "${work}/renders/two.yaml"
 for chart in one two; do
   yq -i '.apiVersion = "argoproj.io/v1"' "${work}/repo/apps/${chart}/application.yaml"
@@ -196,7 +198,7 @@ metadata:
 spec:
   size: 1
   properties: {any: thing}
-  part: {name: a}
+  part: {name: ab}
   free: {name: a, unlisted: b}'
 
 # check_manifest <name> <exit code> <text in the output> <manifest> [extra render of chart one]
@@ -220,14 +222,25 @@ check_manifest() {
 check_manifest "a valid custom resource passes" 0 "Valid: 3, Invalid: 0, Errors: 0, Skipped: 2" "${widget}"
 check_manifest "a misspelled field fails" 1 "additional properties 'sizee' not allowed" "${widget/size:/sizee:}"
 check_manifest "a misspelled nested field fails" 1 "additional properties 'namee' not allowed" \
-  "${widget/part: \{name:/part: \{namee:}"
+  "${widget/name: ab/namee: ab}"
+check_manifest "a missing required field fails" 1 "missing property 'size'" "${widget/size: 1/}"
+check_manifest "a repeated field fails" 1 'key "size" already set in map' "${widget}"$'\n  size: 2'
+check_manifest "a kind with a wrong capital fails" 1 "value must be 'Widget'" "${widget/Widget/widget}"
+check_manifest "a manifest without a name fails" 1 "missing property 'name'" "${widget/name: w/}"
+check_manifest "a manifest without metadata fails" 1 "missing property 'metadata'" \
+  '{apiVersion: example.test/v1, kind: Widget, spec: {size: 1}}'
 check_manifest "a misspelled metadata field fails" 1 "additional properties 'annotation' not allowed" \
   "${widget/annotations:/annotation:}"
 check_manifest "an annotation that is not a string fails" 1 "got number, want string" "${widget/\"2\"/2}"
 FILE=widget.yml check_manifest "a misspelled field in a .yml file fails" 1 \
   "additional properties 'sizee' not allowed" "${widget/size:/sizee:}"
-# With no network these three fail on the schema download instead, so they match
-# only the text that both failures share.
+FILE=../a.json check_manifest "a misspelled field in a .json file fails" 1 \
+  "additional properties 'sizee' not allowed" "$(yq -o=json <<< "${widget/size:/sizee:}")"
+check_manifest "a rendered chart that is not YAML fails" 1 "yaml" "${widget}" "}{"
+# With no network the rest fail on a schema download instead, so they match only
+# the text that both failures share.
+check_manifest "a misspelled field in a built-in kind fails" 1 "Ingress i " \
+  '{apiVersion: networking.k8s.io/v1, kind: Ingress, metadata: {name: i}, spec: {defaultBackends: {}}}'
 check_manifest "a version that the chart no longer serves fails" 1 \
   "Widget w failed validation" "${widget/v1/v1alpha1}"
 check_manifest "a custom resource without a CRD fails" 1 \
@@ -239,4 +252,3 @@ check_manifest "a custom resource whose CRD version has no schema fails" 1 \
   "Gadget w failed validation" "${widget/Widget/Gadget}" '---
 kind: CustomResourceDefinition
 spec: {group: example.test, names: {kind: Gadget}, versions: [{name: v1, served: true}]}'
-check_manifest "a rendered chart that is not YAML fails" 1 "yaml" "${widget}" "}{"

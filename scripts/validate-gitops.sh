@@ -79,12 +79,20 @@ build_crd_schemas() {
     | (.. | select(tag == "!!map" and .type == "object" and has("properties")
         and .["x-kubernetes-preserve-unknown-fields"] != true
       ) | .additionalProperties) = false
+    # The API server fills in defaults before it checks required fields. An
+    # empty "required" list is not valid in a schema.
+    | del(.. | select(tag == "!!map" and .type == "object") | . as $object
+        | .required[] | select(. as $field | $object.properties[$field].default != null))
+    | del(.. | select(tag == "!!map" and .type == "object" and (.required | length) == 0) | .required)
+    # kubeconform ignores case when it looks up the schema for a kind.
+    | .properties.kind = {"enum": [$spec.names.kind]}
+    | .required = ((.required // []) + ["metadata"] | unique)
     | .properties.metadata = {
         "type": "object",
         "additionalProperties": false,
+        "required": ["name"],
         "properties": {
-          "name": {"type": "string"},
-          "generateName": {"type": "string"},
+          "name": {"type": "string", "minLength": 1},
           "namespace": {"type": "string"},
           "creationTimestamp": {},
           "labels": {"type": "object", "additionalProperties": {"type": "string"}},
