@@ -77,9 +77,9 @@ jobs:
 
       - name: Install Mise tools
         if: steps.dedupe.outputs.skip != 'true'
-        uses: jdx/mise-action@52c224d3fd1306f28093070a2459b5ad26d3fcf7 # v5.8.0
+        uses: jdx/mise-action@bc30249b41c81d3b2b854c6d75811b645312ae9f # v5.9.1
         with:
-          version: 2026.12.22
+          version: 2026.12.23
           cache: true
 
       # Base is merge-base(base SHA, head SHA), the same commit the reviewer's
