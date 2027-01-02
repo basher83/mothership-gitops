@@ -145,7 +145,7 @@ if ! grep -q "17 s download budget" "${work}/log"; then
 fi
 
 # The manifest tests: real kubeconform, against CRDs that the stub charts render.
-mkdir -p "${work}/real" "${work}/renders" "${work}/repo/apps/widget"
+mkdir -p "${work}/real" "${work}/renders" "${work}/repo/apps/widget/.hidden"
 cp "${work}/bin/helm" "${work}/bin/sleep" "${work}/real/"
 # Reads built-in schemas from a folder instead of GitHub. It holds one, for Ingress.
 KUBECONFORM="$(command -v kubeconform)"
@@ -230,7 +230,7 @@ check_manifest() {
   (cd "${work}/repo" && PATH="${work}/real:${PATH}" CALLS="${work}/calls-manifest" FAILS=0 \
     RENDERS="${work}/renders-now" bash "${script}") > "${work}/log" 2>&1 || code=$?
   rm "${work}/repo/apps/widget/${FILE:-widget.yaml}"
-  if [[ "${code}" != "$2" ]] || ! grep -qF -- "$3" "${work}/log"; then
+  if [[ "${code}" != "$2" ]] || [[ "$(< "${work}/log")" != *"$3"* ]]; then
     echo "FAIL $1: got exit=${code}, want exit=$2 and: $3" >&2
     cat "${work}/log" >&2
     exit 1
@@ -259,6 +259,66 @@ FILE=widget.yml check_manifest "a misspelled field in a .yml file fails" 1 \
   "additional properties 'sizee' not allowed" "${widget/size:/sizee:}"
 FILE=../a.json check_manifest "a misspelled field in a .json file fails" 1 \
   "additional properties 'sizee' not allowed" "$(yq -o=json <<< "${widget/size:/sizee:}")"
+
+# check_app <name> <exit code> <text in the output> <spec of an Application named a>
+check_app() {
+  check_manifest "$1" "$2" "$3" "{apiVersion: argoproj.io/v1, kind: Application, metadata: {name: a}, spec: $4}"
+}
+refused="apps/widget/widget.yaml: Application a"
+git='repoURL: "https://git.example.test", path: k8s'
+check_app "an Application with only a path passes" 0 "Valid: 3, Invalid: 0" "{source: {${git}}}"
+check_app "an Application with a path and an empty chart passes" 0 "Valid: 3, Invalid: 0" \
+  "{source: {chart: '', ${git}}}"
+check_app "an Application that lost its chart fails" 1 "${refused}" "{source: {targetRevision: 1.0.0}}"
+check_app "an Application with an empty chart fails" 1 "${refused}" '{source: {chart: ""}}'
+check_app "an Application with a list of sources fails" 1 "${refused}" "{sources: [{chart: one}]}"
+check_app "an Application with a source and a list of sources fails" 1 "${refused}" \
+  "{source: {${git}}, sources: [{chart: one}]}"
+check_app "an Application with a source hydrator fails" 1 "${refused}" \
+  "{source: {${git}}, sourceHydrator: {drySource: {path: k8s}}}"
+check_app "an Application with a chart and a path fails" 1 "${refused}" "{source: {chart: one, ${git}}}"
+check_app "an Application with Helm values for a path fails" 1 "${refused}" "{source: {${git}, helm: {values: a}}}"
+check_app "an Application with a path in an OCI registry fails" 1 "${refused}" \
+  '{source: {repoURL: "oci://charts.example.test/one", path: .}}'
+check_app "an Application with a path in an OCI registry without a scheme fails" 1 "${refused}" \
+  "{source: {repoURL: charts.example.test, path: charts/one}}"
+for tool in plugin kustomize directory; do
+  check_app "an Application with a chart and a ${tool} fails" 1 "${refused}" "{source: {chart: one, ${tool}: {a: b}}}"
+done
+check_app "an Application whose source is a list fails" 1 "${refused}" "{source: [{chart: one}]}"
+check_app "an Application with a plugin for a path fails" 1 "${refused}" "{source: {${git}, plugin: {name: a}}}"
+for field in valueFiles parameters fileParameters; do
+  check_app "an Application with Helm ${field} fails" 1 "${refused}" "{source: {chart: one, helm: {${field}: [a]}}}"
+done
+check_app "an Application with Helm valueFiles behind an alias fails" 1 "${refused}" \
+  "{source: {chart: one, helm: {valuesObject: {b: &b [a]}, valueFiles: *b}}}"
+for url in http://git.example.test/a ssh://git.example.test/a deploy@git.example.test:a/b.git; do
+  check_app "an Application with a path in ${url} passes" 0 "Valid: 3, Invalid: 0" \
+    "{source: {repoURL: \"${url}\", path: k8s}}"
+done
+check_app "an Application with a path in an OCI registry with a user fails" 1 "${refused}" \
+  '{source: {repoURL: "oci://a@charts.example.test:5000/https://one", path: .}}'
+check_app "an Application whose repoURL is a list fails" 1 "${refused}" "{source: {repoURL: [a], path: .}}"
+FILE=.hidden/a.yaml check_app "an Application in a hidden folder fails" 1 \
+  "apps/widget/.hidden/a.yaml: Application a" "{source: {}}"
+FILE=a.jsonnet check_app "a .jsonnet file fails" 1 "apps/widget/a.jsonnet: the gate can't check" "{source: {${git}}}"
+echo '.hidden/' > "${work}/repo/.ignore"
+FILE=.hidden/a.yaml check_app "an Application in an ignored folder fails" 1 \
+  "apps/widget/.hidden/a.yaml: Application a" "{source: {}}"
+rm "${work}/repo/.ignore"
+yq '.spec.source = {}' "${work}/repo/apps/one/application.yaml" > "${work}/repo/apps/three.yaml"
+check_app "two such Applications are each named once" 1 "apps/three.yaml: Application same-name
+apps/widget/widget.yaml: Application a
+The gate" "{source: {}}"
+mv "${work}/repo/apps/three.yaml" "${work}/three.yaml"
+ln -s "${work}/three.yaml" "${work}/repo/apps/three.yaml"
+check_manifest "an Application behind a symlink fails" 1 "apps/three.yaml: Application same-name" "${widget}"
+rm "${work}/repo/apps/three.yaml"
+check_manifest "an Application inside a List fails" 1 "apps/widget/widget.yaml: List a" \
+  '{apiVersion: v1, kind: List, items: [{kind: Application, metadata: {name: a}, spec: {source: {chart: one}}}]}'
+check_manifest "an ApplicationSet fails" 1 "apps/widget/widget.yaml: ApplicationSet a" \
+  '{apiVersion: argoproj.io/v1, kind: ApplicationSet, metadata: {name: a}}'
+
 check_manifest "a rendered chart that is not YAML fails" 1 "yaml" "${widget}" "}{"
 check_manifest "a misspelled field in a built-in kind fails" 1 "additional properties 'defaultBackends' not allowed" \
   '{apiVersion: networking.k8s.io/v1, kind: Ingress, metadata: {name: i}, spec: {defaultBackends: {}}}'
